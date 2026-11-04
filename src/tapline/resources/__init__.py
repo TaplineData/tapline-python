@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from .account import Account, SyncAccount
 from .airbnb import Airbnb, SyncAirbnb
+from .bing import Bing, SyncBing
 from .birdeye import Birdeye, SyncBirdeye
 from .brave_search import BraveSearch, SyncBraveSearch
 from .expedia import Expedia, SyncExpedia
@@ -30,6 +31,7 @@ from .zillow import SyncZillow, Zillow
 __all__ = [
     "Account",
     "Airbnb",
+    "Bing",
     "Birdeye",
     "BraveSearch",
     "Expedia",
@@ -50,6 +52,7 @@ __all__ = [
     "Pumpfun",
     "SyncAccount",
     "SyncAirbnb",
+    "SyncBing",
     "SyncBirdeye",
     "SyncBraveSearch",
     "SyncExpedia",

@@ -5,7 +5,7 @@ Async is the unprefixed name because that is how the API is expected to be
 called: every endpoint fetches from its upstream site live, so a caller almost
 always wants several in flight at once. Each client carries ``account``, for
 the key's credit balance, and one namespace per service (``airbnb``,
-``birdeye``, ``brave_search``, ``expedia``, ``facebook``,
+``bing``, ``birdeye``, ``brave_search``, ``expedia``, ``facebook``,
 ``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gmgn``,
 ``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pinterest``,
 ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``, ``zillow``),
@@ -24,6 +24,7 @@ from ._types import Headers, NotGiven, Timeout, not_given
 from .resources import (
     Account,
     Airbnb,
+    Bing,
     Birdeye,
     BraveSearch,
     Expedia,
@@ -44,6 +45,7 @@ from .resources import (
     Pumpfun,
     SyncAccount,
     SyncAirbnb,
+    SyncBing,
     SyncBirdeye,
     SyncBraveSearch,
     SyncExpedia,
@@ -104,6 +106,9 @@ class TaplineClient(AsyncAPIClient):
 
     airbnb: Airbnb
     """The Airbnb endpoints."""
+
+    bing: Bing
+    """The Bing endpoints."""
 
     birdeye: Birdeye
     """The Birdeye endpoints."""
@@ -218,6 +223,7 @@ class TaplineClient(AsyncAPIClient):
         )
         self.account = Account(self)
         self.airbnb = Airbnb(self)
+        self.bing = Bing(self)
         self.birdeye = Birdeye(self)
         self.brave_search = BraveSearch(self)
         self.geckoterminal = Geckoterminal(self)
@@ -264,6 +270,9 @@ class SyncTaplineClient(SyncAPIClient):
 
     airbnb: SyncAirbnb
     """The Airbnb endpoints."""
+
+    bing: SyncBing
+    """The Bing endpoints."""
 
     birdeye: SyncBirdeye
     """The Birdeye endpoints."""
@@ -378,6 +387,7 @@ class SyncTaplineClient(SyncAPIClient):
         )
         self.account = SyncAccount(self)
         self.airbnb = SyncAirbnb(self)
+        self.bing = SyncBing(self)
         self.birdeye = SyncBirdeye(self)
         self.brave_search = SyncBraveSearch(self)
         self.geckoterminal = SyncGeckoterminal(self)

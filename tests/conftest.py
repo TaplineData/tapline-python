@@ -16,6 +16,7 @@ import json
 import re
 import time
 from collections.abc import AsyncIterator, Callable
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -67,14 +68,24 @@ def extras(value: Any, trail: str) -> list[str]:
 CAPTURE_PATH_STEP = re.compile(r"([^.\[\]]+)|\[(\d+)\]")
 
 
+def find_utc_today() -> date:
+    return datetime.now(timezone.utc).date()
+
+
 def resolve_derived(request: dict[str, Any], produce: Callable[[str], Any]) -> dict[str, Any]:
     """Inputs a capture took from another case (a token, a cursor), read from calling that case now.
 
     ``request["derived"]`` maps a parameter to ``{"$from": stem, "path": ...}``; ``produce``
-    calls the case named by ``stem``. Short-lived values then work long after the capture.
+    calls the case named by ``stem``. ``request["relative"]`` maps a date parameter to its
+    days from today, counted again from the day the test runs. Short-lived values and
+    dates then work long after the capture.
     """
     captured_params = request.get("params") or {}
-    resolved: dict[str, Any] = {}
+    today = find_utc_today()
+    resolved: dict[str, Any] = {
+        name: (today + timedelta(days=days)).isoformat()
+        for name, days in (request.get("relative") or {}).items()
+    }
     for name, source in (request.get("derived") or {}).items():
         value: Any = pydantic.TypeAdapter(Any).dump_python(
             produce(source["$from"]), mode="json", by_alias=True

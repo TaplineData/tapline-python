@@ -1,6 +1,6 @@
 # tapline
 
-Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pumpfun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, and Google Maps in Python.
+Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pumpfun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, and Google Maps in Python.
 
 [![PyPI](https://img.shields.io/pypi/v/tapline)](https://pypi.org/project/tapline/)
 [![Python](https://img.shields.io/pypi/pyversions/tapline)](https://pypi.org/project/tapline/)
@@ -27,6 +27,7 @@ Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, Go
 | Zillow | Search homes for sale, for rent or recently sold, read a property, its price and tax records with schools and agents, its value history and comparables, and look up locations | [Zillow guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/zillow/README.md) |
 | Expedia | Search hotels and vacation homes, read hotel details, reviews and price calendars, price every room and rate plan, find things to do, and search flights with their fares and a fare calendar | [Expedia guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/expedia/README.md) |
 | Brave Search | Search the web, news, videos and images, get Brave's AI answers with their sources, find places, get driving and transit directions, and read sports standings, games and box scores | [Brave Search guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/brave_search/README.md) |
+| Bing | Search the web, images, videos, news and products, ask Copilot with its sources, read places and products with their reviews, and search hotel rates and flight fares | [Bing guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/bing/README.md) |
 | Indeed | Search job postings with pay, attributes and apply details on 62 country sites, read companies with their ratings and jobs, look up reported pay, and get search suggestions | [Indeed guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/indeed/README.md) |
 | Facebook Ad Library | Search the Ad Library by keyword or advertiser, read ads with their versions and who paid for them, look up advertisers and their audiences, and read the political and issue ads report | [Facebook Ad Library guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook_ad_library/README.md) |
 | Facebook Marketplace | Find Marketplace locations, search and browse listings around a point, read a listing with its seller, photos and videos, and map rentals | [Facebook Marketplace guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook_marketplace/README.md) |
@@ -232,6 +233,7 @@ Use the [Tapline API reference](https://tapline.sh/docs?utm_source=python_client
 - [Zillow](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/zillow/README.md)
 - [Expedia](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/expedia/README.md)
 - [Brave Search](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/brave_search/README.md)
+- [Bing](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/bing/README.md)
 - [Indeed](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/indeed/README.md)
 - [Facebook Ad Library](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook_ad_library/README.md)
 - [Facebook Marketplace](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook_marketplace/README.md)
