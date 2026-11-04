@@ -5,7 +5,7 @@ Async is the unprefixed name because that is how the API is expected to be
 called: every endpoint fetches from its upstream site live, so a caller almost
 always wants several in flight at once. Each client carries ``account``, for
 the key's credit balance, and one namespace per service (``airbnb``,
-``birdeye``, ``brave_search``, ``expedia``, ``facebook``,
+``birdeye``, ``brave_search``, ``duckduckgo``, ``expedia``, ``facebook``,
 ``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gmgn``,
 ``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pinterest``,
 ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``, ``zillow``),
@@ -26,6 +26,7 @@ from .resources import (
     Airbnb,
     Birdeye,
     BraveSearch,
+    Duckduckgo,
     Expedia,
     Facebook,
     FacebookAdLibrary,
@@ -46,6 +47,7 @@ from .resources import (
     SyncAirbnb,
     SyncBirdeye,
     SyncBraveSearch,
+    SyncDuckduckgo,
     SyncExpedia,
     SyncFacebook,
     SyncFacebookAdLibrary,
@@ -110,6 +112,9 @@ class TaplineClient(AsyncAPIClient):
 
     brave_search: BraveSearch
     """The Brave Search endpoints."""
+
+    duckduckgo: Duckduckgo
+    """The DuckDuckGo endpoints."""
 
     geckoterminal: Geckoterminal
     """The GeckoTerminal endpoints."""
@@ -220,6 +225,7 @@ class TaplineClient(AsyncAPIClient):
         self.airbnb = Airbnb(self)
         self.birdeye = Birdeye(self)
         self.brave_search = BraveSearch(self)
+        self.duckduckgo = Duckduckgo(self)
         self.geckoterminal = Geckoterminal(self)
         self.expedia = Expedia(self)
         self.facebook = Facebook(self)
@@ -270,6 +276,9 @@ class SyncTaplineClient(SyncAPIClient):
 
     brave_search: SyncBraveSearch
     """The Brave Search endpoints."""
+
+    duckduckgo: SyncDuckduckgo
+    """The DuckDuckGo endpoints."""
 
     geckoterminal: SyncGeckoterminal
     """The GeckoTerminal endpoints."""
@@ -380,6 +389,7 @@ class SyncTaplineClient(SyncAPIClient):
         self.airbnb = SyncAirbnb(self)
         self.birdeye = SyncBirdeye(self)
         self.brave_search = SyncBraveSearch(self)
+        self.duckduckgo = SyncDuckduckgo(self)
         self.geckoterminal = SyncGeckoterminal(self)
         self.expedia = SyncExpedia(self)
         self.facebook = SyncFacebook(self)

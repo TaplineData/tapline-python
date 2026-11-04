@@ -6,6 +6,7 @@ from .account import Account, SyncAccount
 from .airbnb import Airbnb, SyncAirbnb
 from .birdeye import Birdeye, SyncBirdeye
 from .brave_search import BraveSearch, SyncBraveSearch
+from .duckduckgo import Duckduckgo, SyncDuckduckgo
 from .expedia import Expedia, SyncExpedia
 from .facebook import Facebook, SyncFacebook
 from .facebook_ad_library import FacebookAdLibrary, SyncFacebookAdLibrary
@@ -32,6 +33,7 @@ __all__ = [
     "Airbnb",
     "Birdeye",
     "BraveSearch",
+    "Duckduckgo",
     "Expedia",
     "Facebook",
     "FacebookAdLibrary",
@@ -52,6 +54,7 @@ __all__ = [
     "SyncAirbnb",
     "SyncBirdeye",
     "SyncBraveSearch",
+    "SyncDuckduckgo",
     "SyncExpedia",
     "SyncFacebook",
     "SyncFacebookAdLibrary",
