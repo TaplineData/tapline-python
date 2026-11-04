@@ -125,12 +125,14 @@ for result in page.results:
 
 cursor = page.pagination.next_cursor
 while cursor:
-    page = tapline.duckduckgo.search(query="breaking bad", region="uk-en", freshness="past_month", cursor=cursor)
+    page = tapline.duckduckgo.search(
+        query="breaking bad", region="uk-en", freshness="past_month", cursor=cursor
+    )
     print(len(page.results))
     cursor = page.pagination.next_cursor
 ```
 
-Send the same query and filters with every page: a cursor is bound to the query it came from, and a cursor from another query answers an uncharged 400 `invalid_cursor`. `pagination.completion` is `exhausted` on the last page.
+Send the same query and filters with every page. A cursor is bound to the query it came from, and one sent with another query answers an uncharged 400 `invalid_cursor`. `pagination.completion` is `exhausted` on the last page.
 
 Web search takes `-term` to exclude a word. DuckDuckGo answers quoted phrases and operators such as `site:`, `intitle:` and `filetype:` with a challenge, so the API refuses them with an uncharged 422 before calling DuckDuckGo.
 
@@ -154,7 +156,10 @@ for place in places.results:
     print(place.name, place.address, place.rating)
 
 boxed = tapline.duckduckgo.search_places(
-    query="coffee shops", bbox_top_left="40.80,-74.02", bbox_bottom_right="40.70,-73.93", strict_bbox=True
+    query="coffee shops",
+    bbox_top_left="40.80,-74.02",
+    bbox_bottom_right="40.70,-73.93",
+    strict_bbox=True,
 )
 ```
 
@@ -189,7 +194,7 @@ print(quote.companyName, quote.latestPrice, quote.changePercent)
 `from` is a Python keyword, so `convert_currency`, `convert_crypto` and `translate` take it as `from_`. The model reads it back as `rate.from_`.
 
 - `get_weather` takes a `place` or a `latitude` and `longitude`, not both. The forecast comes from Apple WeatherKit in metric units (`currentWeather.metadata.units` is `m`). A place DuckDuckGo geocodes to somewhere unrelated answers 404; send coordinates instead.
-- `convert_currency`: `to[].mid` is the converted amount, not the rate. `convert_crypto`: `quotes[].price` is the price of the whole `amount`.
+- On `convert_currency`, `to[].mid` is the converted amount, not the rate. On `convert_crypto`, `quotes[].price` is the price of the whole `amount`.
 - `get_pronunciation_audio` links expire after about an hour.
 - `list_bangs` returns the full !bang list, which DuckDuckGo refreshes daily.
 - Sports leagues are `nfl`, `nba`, `mlb`, `nhl`, `ncaafb`, `ncaamb`, `epl`, `la_liga`, `serie_a`, `bundesliga`, `ligue_1`, `mls` and `world_cup`. `list_sports_matches` covers `tennis`, `cricket` and `rugby`, and `list_sports_races` covers `f1` and `nascar`. `world_cup` games answer 404 outside the tournament.
@@ -203,6 +208,6 @@ print(quote.companyName, quote.latestPrice, quote.changePercent)
 
 ## Handle errors and check costs
 
-Failed calls raise the errors described in the [package guide](../../../README.md#handle-errors). Validation errors are not charged: a malformed input, a refused operator or filter combination, or a cursor this API did not issue. A lookup with no answer (an unknown word, symbol, package or flight) answers 404 `not_found` and is charged. A link preview of an unreachable URL (`get_link_preview`) or a translation DuckDuckGo rejects (`translate`) answers 400 `invalid_request` and is charged. A lookup DuckDuckGo has retired answers 410 `endpoint_retired` and upstream failures answer 503; neither is charged.
+Failed calls raise the errors described in the [package guide](../../../README.md#handle-errors). Validation errors are not charged. They cover malformed inputs, refused operators and filter combinations, and cursors this API did not issue. A lookup with no answer (an unknown word, symbol, package or flight) answers 404 `not_found` and is charged. A link preview of an unreachable URL (`get_link_preview`) or a translation DuckDuckGo rejects (`translate`) answers 400 `invalid_request` and is charged. A lookup DuckDuckGo has retired answers 410 `endpoint_retired` and upstream failures answer 503; neither is charged.
 
 The [DuckDuckGo API reference](https://tapline.sh/docs?utm_source=python_client&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=duckduckgo_readme#/duckduckgo) lists the inputs, response fields, and credit cost for each method.
