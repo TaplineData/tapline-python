@@ -1056,8 +1056,9 @@ class Duckduckgo(AsyncAPIResource):
         Args:
             query: What to find, such as `coffee shops`; search around a point or
                 inside a box.
-            bbox_bottom_right: Corner of a map box as `latitude,longitude`.
-            bbox_top_left: Corner of a map box as `latitude,longitude`.
+            bbox_bottom_right: South-east corner of a map box as
+                `latitude,longitude`.
+            bbox_top_left: North-west corner of a map box as `latitude,longitude`.
             latitude: Latitude; send with `longitude`.
             longitude: Longitude; send with `latitude`.
             strict_bbox: Only places inside the box; needs a box.
@@ -2214,8 +2215,9 @@ class SyncDuckduckgo(SyncAPIResource):
         Args:
             query: What to find, such as `coffee shops`; search around a point or
                 inside a box.
-            bbox_bottom_right: Corner of a map box as `latitude,longitude`.
-            bbox_top_left: Corner of a map box as `latitude,longitude`.
+            bbox_bottom_right: South-east corner of a map box as
+                `latitude,longitude`.
+            bbox_top_left: North-west corner of a map box as `latitude,longitude`.
             latitude: Latitude; send with `longitude`.
             longitude: Longitude; send with `latitude`.
             strict_bbox: Only places inside the box; needs a box.

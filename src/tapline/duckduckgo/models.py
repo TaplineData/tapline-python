@@ -5632,17 +5632,17 @@ class SearchPlacesParams(BaseModel):
         ),
     ] = None
     """
-    Corner of a map box as `latitude,longitude`.
+    North-west corner of a map box as `latitude,longitude`.
     """
     bbox_bottom_right: Annotated[
         str | None,
         Field(
-            examples=["40.80,-74.02"],
+            examples=["40.70,-73.93"],
             pattern="^-?\\d{1,2}(\\.\\d+)?,-?\\d{1,3}(\\.\\d+)?$",
         ),
     ] = None
     """
-    Corner of a map box as `latitude,longitude`.
+    South-east corner of a map box as `latitude,longitude`.
     """
     strict_bbox: bool | None = False
     """
