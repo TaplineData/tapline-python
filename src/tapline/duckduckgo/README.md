@@ -119,24 +119,22 @@ Paged methods cost their credits per page.
 ## Search the web and page through results
 
 ```python
-page = tapline.duckduckgo.search(query="breaking bad", region="uk-en", freshness="past_month")
-for result in page.results:
-    print(result.title, result.url, result.domain)
-
-cursor = page.pagination.next_cursor
-while cursor:
-    page = tapline.duckduckgo.search(
+for page in tapline.duckduckgo.pages(
+    lambda cursor: tapline.duckduckgo.search(
         query="breaking bad", region="uk-en", freshness="past_month", cursor=cursor
     )
-    print(len(page.results))
-    cursor = page.pagination.next_cursor
+):
+    for result in page.results:
+        print(result.title, result.url, result.domain)
 ```
+
+Each page costs its credits, so break out of the walk once you have enough. On the async `TaplineClient`, drive the same walk with `async for`.
 
 Send the same query and filters with every page. A cursor is bound to the query it came from, and one sent with another query answers an uncharged 400 `invalid_cursor`. `pagination.completion` is `exhausted` on the last page.
 
 Web search takes `-term` to exclude a word. DuckDuckGo answers quoted phrases and operators such as `site:`, `intitle:` and `filetype:` with a challenge, so the API refuses them with an uncharged 422 before calling DuckDuckGo.
 
-Images page by 100, videos by 60 and news by 30, up to an offset of 1,000.
+Images page by 100, videos by 60 and news by 30, up to an offset of 1,000. The last page before that cap ends with `pagination.completion` set to `depth_limit`.
 
 ## Search news
 
@@ -172,8 +170,9 @@ shop = tapline.duckduckgo.search_shopping(query="running shoes")
 for product in shop.results:
     print(product.title, product.price.text, product.merchant, product.landing_url)
 
-brand = shop.filters[0].options[0]
-filtered = tapline.duckduckgo.search_shopping(query="running shoes", cursor=brand.cursor)
+if shop.filters and shop.filters[0].options:
+    brand = shop.filters[0].options[0]
+    filtered = tapline.duckduckgo.search_shopping(query="running shoes", cursor=brand.cursor)
 ```
 
 Each filter option and sort option carries a `cursor` that applies it; pass it back with the same `query`. `pagination.page` counts pages and `estimated_total_pages` is DuckDuckGo's own estimate. Shopping queries are at most 100 characters.

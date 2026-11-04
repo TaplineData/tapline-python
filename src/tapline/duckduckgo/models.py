@@ -15,6 +15,7 @@ from tapline._models import PREFER_ENUM, BaseModel
 
 class DuckDuckGoCursorCompletion(str, Enum):
     EXHAUSTED = "exhausted"
+    DEPTH_LIMIT = "depth_limit"
 
 
 class DuckDuckGoFreshness(str, Enum):
@@ -1029,17 +1030,9 @@ class DuckDuckGoHexPackageDownloads(BaseModel):
 
 class DuckDuckGoHexPackageMeta(BaseModel):
     description: str
-    links: DuckDuckGoHexPackageMetaLinks
+    links: dict[str, str]
     licenses: list[str]
     maintainers: list[str]
-
-
-class DuckDuckGoHexPackageMetaLinks(BaseModel):
-    Changelog: str | None = None
-    GitHub: str
-    Function_reference: Annotated[str | None, Field(alias="Function reference")] = None
-    Sponsor: str | None = None
-    User_guide: Annotated[str | None, Field(alias="User guide")] = None
 
 
 class DuckDuckGoHexPackageOwnersItem(BaseModel):
@@ -1279,6 +1272,19 @@ class DuckDuckGoIntradayPoint(BaseModel):
     minute: str
 
 
+class DuckDuckGoKeybaseProof(BaseModel):
+    sig_id: str
+    proof_id: str
+    service_url: str
+    proof_url: str
+    human_url: str
+    proof_type: str
+    nametag: str
+    state: int
+    presentation_group: str
+    presentation_tag: str
+
+
 class DuckDuckGoKeybaseUser(BaseModel):
     them: DuckDuckGoKeybaseUserThem
     status: DuckDuckGoKeybaseUserStatus
@@ -1293,9 +1299,9 @@ class DuckDuckGoKeybaseUserThem(BaseModel):
     id: str
     proofs_summary: DuckDuckGoKeybaseUserThemProofsSummary
     basics: DuckDuckGoKeybaseUserThemBasics
-    profile: DuckDuckGoKeybaseUserThemProfile
+    profile: DuckDuckGoKeybaseUserThemProfile | None = None
     public_keys: DuckDuckGoKeybaseUserThemPublicKeys
-    pictures: DuckDuckGoKeybaseUserThemPictures
+    pictures: DuckDuckGoKeybaseUserThemPictures | None = None
 
 
 class DuckDuckGoKeybaseUserThemBasics(BaseModel):
@@ -1321,220 +1327,17 @@ class DuckDuckGoKeybaseUserThemPicturesPrimary(BaseModel):
 
 
 class DuckDuckGoKeybaseUserThemProfile(BaseModel):
-    full_name: str
-    bio: str
-    location: str
-    mtime: str | None
+    full_name: str | None = None
+    bio: str | None = None
+    location: str | None = None
+    mtime: str | None = None
 
 
 class DuckDuckGoKeybaseUserThemProofsSummary(BaseModel):
-    by_sig_id: DuckDuckGoKeybaseUserThemProofsSummaryBySigId
-    all: list[DuckDuckGoKeybaseUserThemProofsSummaryAllItem]
-    by_presentation_group: DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroup
+    by_sig_id: dict[str, DuckDuckGoKeybaseProof]
+    all: list[DuckDuckGoKeybaseProof]
+    by_presentation_group: dict[str, list[DuckDuckGoKeybaseProof]]
     has_web: bool
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryAllItem(BaseModel):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroup(BaseModel):
-    twitter: list[DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupTwitterItem]
-    github: list[DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupGithubItem]
-    reddit: list[DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupRedditItem]
-    hackernews: list[DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupHackernewsItem]
-    web_chriscoyne_com: Annotated[
-        list[DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupWebChriscoyneComItem],
-        Field(alias="web:chriscoyne.com"),
-    ]
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupGithubItem(BaseModel):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupHackernewsItem(BaseModel):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupRedditItem(BaseModel):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupTwitterItem(BaseModel):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupWebChriscoyneComItem(BaseModel):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryBySigId(BaseModel):
-    field_0d9f6b71c043f2ef80b6dea44338471edc3ef76e2cee236dd397412ad9631aa90f: Annotated[
-        DuckDuckGoKeybaseUserThemProofsSummaryBySigId0d9f6b71c043f2ef80b6dea44338471edc3ef76e2cee236dd397412ad9631aa90f,
-        Field(alias="0d9f6b71c043f2ef80b6dea44338471edc3ef76e2cee236dd397412ad9631aa90f"),
-    ]
-    field_2664f7178ecd207dd498153cfb80dd742a2c209df3346311e302038cefe70bb90f: Annotated[
-        DuckDuckGoKeybaseUserThemProofsSummaryBySigId2664f7178ecd207dd498153cfb80dd742a2c209df3346311e302038cefe70bb90f,
-        Field(alias="2664f7178ecd207dd498153cfb80dd742a2c209df3346311e302038cefe70bb90f"),
-    ]
-    field_477e5895df8701d0982428c563755669b0bbdfc51cbe01dbb24f26c08e4c47b70f: Annotated[
-        DuckDuckGoKeybaseUserThemProofsSummaryBySigId477e5895df8701d0982428c563755669b0bbdfc51cbe01dbb24f26c08e4c47b70f,
-        Field(alias="477e5895df8701d0982428c563755669b0bbdfc51cbe01dbb24f26c08e4c47b70f"),
-    ]
-    field_646378c66fb1b2d05835dd67a4a5e2e895d03088940c0a707b096742fa91b1890f: Annotated[
-        DuckDuckGoKeybaseUserThemProofsSummaryBySigId646378c66fb1b2d05835dd67a4a5e2e895d03088940c0a707b096742fa91b1890f,
-        Field(alias="646378c66fb1b2d05835dd67a4a5e2e895d03088940c0a707b096742fa91b1890f"),
-    ]
-    field_4cc5a8b2ace43914fa0a10662dc6f3b680275ebfcf0314ea1ee999dca2a5601d0f: Annotated[
-        DuckDuckGoKeybaseUserThemProofsSummaryBySigId4cc5a8b2ace43914fa0a10662dc6f3b680275ebfcf0314ea1ee999dca2a5601d0f,
-        Field(alias="4cc5a8b2ace43914fa0a10662dc6f3b680275ebfcf0314ea1ee999dca2a5601d0f"),
-    ]
-    dbf530c689d2f3af60c5b11341d5eb2ad229995d6ef39dfd1661962d088a75ec0f: DuckDuckGoKeybaseUserThemProofsSummaryBySigIdDbf530c689d2f3af60c5b11341d5eb2ad229995d6ef39dfd1661962d088a75ec0f
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryBySigId0d9f6b71c043f2ef80b6dea44338471edc3ef76e2cee236dd397412ad9631aa90f(
-    BaseModel
-):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryBySigId2664f7178ecd207dd498153cfb80dd742a2c209df3346311e302038cefe70bb90f(
-    BaseModel
-):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryBySigId477e5895df8701d0982428c563755669b0bbdfc51cbe01dbb24f26c08e4c47b70f(
-    BaseModel
-):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryBySigId4cc5a8b2ace43914fa0a10662dc6f3b680275ebfcf0314ea1ee999dca2a5601d0f(
-    BaseModel
-):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryBySigId646378c66fb1b2d05835dd67a4a5e2e895d03088940c0a707b096742fa91b1890f(
-    BaseModel
-):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
-
-
-class DuckDuckGoKeybaseUserThemProofsSummaryBySigIdDbf530c689d2f3af60c5b11341d5eb2ad229995d6ef39dfd1661962d088a75ec0f(
-    BaseModel
-):
-    sig_id: str
-    proof_id: str
-    service_url: str
-    proof_url: str
-    human_url: str
-    proof_type: str
-    nametag: str
-    state: int
-    presentation_group: str
-    presentation_tag: str
 
 
 class DuckDuckGoKeybaseUserThemPublicKeys(BaseModel):
@@ -1699,10 +1502,10 @@ class DuckDuckGoLinkPreview(BaseModel):
 
 
 class DuckDuckGoLinkPreviewThirdPartyLinks(BaseModel):
-    twitter: str
-    facebook: str
-    instagram: str
-    youtube: str
+    twitter: str | None = None
+    facebook: str | None = None
+    instagram: str | None = None
+    youtube: str | None = None
 
 
 class DuckDuckGoNearEarthObjects(BaseModel):
@@ -2514,7 +2317,7 @@ class DuckDuckGoRhymes(BaseModel):
 class DuckDuckGoRubyGem(BaseModel):
     name: str
     authors: str
-    metadata: DuckDuckGoRubyGemMetadata
+    metadata: dict[str, str]
     documentation_uri: str | None
     homepage_uri: str | None
     funding_uri: str | None
@@ -2532,18 +2335,6 @@ class DuckDuckGoRubyGem(BaseModel):
     info: str
     downloads: int
     version_downloads: int
-
-
-class DuckDuckGoRubyGemMetadata(BaseModel):
-    documentation_uri: str | None = None
-    bug_tracker_uri: str | None = None
-    mailing_list_uri: str | None = None
-    rubygems_mfa_required: str | None = None
-    changelog_uri: str | None = None
-    source_code_uri: str | None = None
-    homepage_uri: str | None = None
-    wiki_uri: str | None = None
-    allowed_push_host: str | None = None
 
 
 class DuckDuckGoRubyGemsSearch(BaseModel):
@@ -3796,19 +3587,17 @@ class DuckDuckGoTflLineStatus(BaseModel):
 
 
 class DuckDuckGoThesaurus(BaseModel):
-    adjective: DuckDuckGoThesaurusAdjective
-    noun: DuckDuckGoThesaurusNoun | None = None
+    adjective: DuckDuckGoThesaurusEntry | None = None
+    noun: DuckDuckGoThesaurusEntry | None = None
+    adverb: DuckDuckGoThesaurusEntry | None = None
+    verb: DuckDuckGoThesaurusEntry | None = None
 
 
-class DuckDuckGoThesaurusAdjective(BaseModel):
-    syn: list[str]
+class DuckDuckGoThesaurusEntry(BaseModel):
+    syn: list[str] | None = None
     ant: list[str] | None = None
     rel: list[str] | None = None
-    sim: list[str]
-
-
-class DuckDuckGoThesaurusNoun(BaseModel):
-    syn: list[str]
+    sim: list[str] | None = None
 
 
 class DuckDuckGoTimeLocations(BaseModel):
@@ -4021,44 +3810,44 @@ class DuckDuckGoTorRelays(BaseModel):
 
 
 class DuckDuckGoTorRelaysRelaysItem(BaseModel):
-    family_ids: list[str]
+    family_ids: list[str] | None = None
     nickname: str
-    exit_policy_summary: DuckDuckGoTorRelaysRelaysItemExitPolicySummary
-    version_status: str
-    country: str
+    exit_policy_summary: DuckDuckGoTorRelaysRelaysItemExitPolicySummary | None = None
+    version_status: str | None = None
+    country: str | None = None
     fingerprint: str
     or_addresses: list[str]
     last_seen: str
     last_changed_address_or_port: str
     first_seen: str
     running: bool
-    flags: list[str]
-    country_name: str
-    as_: Annotated[str, Field(alias="as")]
-    as_name: str
+    flags: list[str] | None = None
+    country_name: str | None = None
+    as_: Annotated[str | None, Field(alias="as")] = None
+    as_name: str | None = None
     consensus_weight: int
-    unverified_host_names: list[str]
-    last_restarted: str
-    bandwidth_rate: int
-    bandwidth_burst: int
-    observed_bandwidth: int
-    advertised_bandwidth: int
-    exit_policy: list[str]
-    contact: str
-    platform: str
-    version: str
-    effective_family: list[str]
-    family_cert: str
-    consensus_weight_fraction: float
-    guard_probability: float
-    middle_probability: float
-    exit_probability: float
-    recommended_version: bool
-    measured: bool
+    unverified_host_names: list[str] | None = None
+    last_restarted: str | None = None
+    bandwidth_rate: int | None = None
+    bandwidth_burst: int | None = None
+    observed_bandwidth: int | None = None
+    advertised_bandwidth: int | None = None
+    exit_policy: list[str] | None = None
+    contact: str | None = None
+    platform: str | None = None
+    version: str | None = None
+    effective_family: list[str] | None = None
+    family_cert: str | None = None
+    consensus_weight_fraction: float | None = None
+    guard_probability: float | None = None
+    middle_probability: float | None = None
+    exit_probability: float | None = None
+    recommended_version: bool | None = None
+    measured: bool | None = None
 
 
 class DuckDuckGoTorRelaysRelaysItemExitPolicySummary(BaseModel):
-    reject: list[str]
+    reject: list[str] | None = None
 
 
 class DuckDuckGoTranslation(BaseModel):
@@ -4183,25 +3972,25 @@ class DuckDuckGoTvShow(BaseModel):
     rating: DuckDuckGoTvShowRating
     status: str
     updated: int
-    network: DuckDuckGoTvShowNetwork
+    network: DuckDuckGoTvShowNetwork | None
+    webChannel: DuckDuckGoTvShowNetwork | None
     type: str
     genres: list[str]
-    runtime: int
+    runtime: int | None
     averageRuntime: int
-    premiered: str
+    premiered: str | None
     ended: str | None
-    officialSite: str
+    officialSite: str | None
     schedule: DuckDuckGoTvShowSchedule
     weight: int
-    webChannel: str | None
-    dvdCountry: str | None
+    dvdCountry: DuckDuckGoTvShowNetworkCountry | None
     externals: DuckDuckGoTvShowExternals
     field_embedded: Annotated[DuckDuckGoTvShowEmbedded, Field(alias="_embedded")]
-    image: DuckDuckGoTvShowImage
+    image: DuckDuckGoTvShowImage | None
 
 
 class DuckDuckGoTvShowEmbedded(BaseModel):
-    previousepisode: DuckDuckGoTvShowEmbeddedPreviousepisode
+    previousepisode: DuckDuckGoTvShowEmbeddedPreviousepisode | None = None
 
 
 class DuckDuckGoTvShowEmbeddedPreviousepisode(BaseModel):
@@ -4256,7 +4045,7 @@ class DuckDuckGoTvShowImage(BaseModel):
 
 
 class DuckDuckGoTvShowLinks(BaseModel):
-    previousepisode: DuckDuckGoTvShowLinksPreviousepisode
+    previousepisode: DuckDuckGoTvShowLinksPreviousepisode | None = None
     self: DuckDuckGoTvShowLinksSelf
     nextepisode: DuckDuckGoTvShowLinksNextepisode | None = None
 
@@ -5021,15 +4810,15 @@ class DuckDuckGoWhoisWhoisRecordNameServers(BaseModel):
 
 
 class DuckDuckGoWhoisWhoisRecordRegistrant(BaseModel):
-    name: str
-    country: str
-    organization: str
-    street1: str
-    city: str
-    state: str
-    postalCode: str
-    countryCode: str
-    telephone: str
+    name: str | None = None
+    country: str | None = None
+    organization: str | None = None
+    street1: str | None = None
+    city: str | None = None
+    state: str | None = None
+    postalCode: str | None = None
+    countryCode: str | None = None
+    telephone: str | None = None
 
 
 class DuckDuckGoWhoisWhoisRecordRegistryData(BaseModel):
@@ -5063,7 +4852,7 @@ class DuckDuckGoWhoisWhoisRecordRegistryDataNameServers(BaseModel):
 
 
 class DuckDuckGoWhoisWhoisRecordRegistryDataRegistrant(BaseModel):
-    email: str
+    email: str | None = None
 
 
 class DuckDuckGoWordOfTheDay(BaseModel):
