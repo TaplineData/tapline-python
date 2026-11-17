@@ -4,12 +4,17 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import Enum, IntEnum
 from typing import Annotated, Any, Literal, TypeAlias
 
 from pydantic import Field, RootModel
 
 from tapline._models import PREFER_ENUM, BaseModel
+
+
+class ActivityType(str, Enum):
+    CREATE = "create"
+    FEE_CLAIM = "fee_claim"
 
 
 class BalanceChain(str, Enum):
@@ -70,6 +75,11 @@ class CalloutWindow(str, Enum):
     ALLTIME = "alltime"
 
 
+class CallsWindow(str, Enum):
+    FIELD_5M = "5m"
+    FIELD_1H = "1h"
+
+
 class CandleResolution(str, Enum):
     FIELD_1S = "1s"
     FIELD_15S = "15s"
@@ -80,6 +90,23 @@ class CandleResolution(str, Enum):
     FIELD_1H = "1h"
     FIELD_4H = "4h"
     FIELD_1D = "1d"
+
+
+class CardCategory(str, Enum):
+    POKEMON = "pokemon"
+    ONE_PIECE = "one_piece"
+    SPORTS = "sports"
+    WATCH = "watch"
+    RIFTBOUND = "riftbound"
+    DRAGON_BALL = "dragon_ball"
+    YUGIOH = "yugioh"
+    OTHER = "other"
+
+
+class CardListingSort(str, Enum):
+    PRICE_ASC = "price_asc"
+    PRICE_DESC = "price_desc"
+    LISTED_AT_DESC = "listed_at_desc"
 
 
 class ClipType(str, Enum):
@@ -127,6 +154,14 @@ class FeePeriod(str, Enum):
     FIELD_1D = "1d"
     FIELD_7D = "7d"
     FIELD_30D = "30d"
+
+
+class FeeSeriesPeriod(str, Enum):
+    FIELD_1D = "1d"
+    FIELD_7D = "7d"
+    FIELD_30D = "30d"
+    FIELD_90D = "90d"
+    FIELD_365D = "365d"
 
 
 class FeedChain(str, Enum):
@@ -269,12 +304,6 @@ class MultichainTokenChain(str, Enum):
     UNICHAIN = "unichain"
 
 
-class NarrativeSource(str, Enum):
-    TRENDING = "trending"
-    MOVERS = "movers"
-    NEW = "new"
-
-
 class OrderDirection(str, Enum):
     ASC = "asc"
     DESC = "desc"
@@ -317,6 +346,36 @@ class PositionsPeriod(str, Enum):
     WEEKLY = "weekly"
 
 
+class PredictionGroup(str, Enum):
+    POPULAR = "popular"
+    GAME = "game"
+    PLAYERS = "players"
+    HALVES = "halves"
+    QUARTERS = "quarters"
+
+
+class PredictionSort(str, Enum):
+    VOLUME_24H = "volume_24h"
+    CHANGE_24H = "change_24h"
+
+
+class PriceLevelBucket(IntEnum):
+    INTEGER_10 = 10
+    INTEGER_25 = 25
+    INTEGER_50 = 50
+    INTEGER_100 = 100
+    INTEGER_200 = 200
+    INTEGER_500 = 500
+
+
+class PriceLevelKind(str, Enum):
+    ENTRY = "entry"
+    LIQUIDATION = "liquidation"
+    TAKE_PROFIT = "take_profit"
+    STOP_LOSS = "stop_loss"
+    LIMIT = "limit"
+
+
 class PriceMeasure(str, Enum):
     PRICE_USD = "price_usd"
     PRICE_QUOTE = "price_quote"
@@ -349,6 +408,11 @@ class PublicError(str, Enum):
     TURNSTILE_UNAVAILABLE = "turnstile_unavailable"
 
 
+class RecommendationSurface(str, Enum):
+    SEARCH_ENTRY = "search_entry"
+    FIRST_BUY_PICKS = "first_buy_picks"
+
+
 class ReplyFilter(str, Enum):
     ALL = "ALL"
     EXCLUDE_AUTHOR = "EXCLUDE_AUTHOR"
@@ -365,6 +429,123 @@ class RollingWindow(str, Enum):
     FIELD_1D = "1d"
     FIELD_1W = "1w"
     FIELD_1M = "1m"
+
+
+class SearchPlatform(str, Enum):
+    BONK = "bonk"
+    BAGS = "bags"
+    BELIEVE = "believe"
+    MOONSHOT = "moonshot"
+    JUP_STUDIO = "jup_studio"
+    BASEDPAD = "basedpad"
+    HOOKED = "hooked"
+    DBC = "dbc"
+    RAYDIUM = "raydium"
+
+
+class SearchProgram(str, Enum):
+    PUMP = "pump"
+    METEORA_DBC = "meteora_dbc"
+    RAYDIUM_LAUNCHPAD = "raydium_launchpad"
+    RAYDIUM_LAUNCHPAD_BONK = "raydium_launchpad_bonk"
+    LOADOUT = "loadout"
+    MEME_FUN = "meme_fun"
+    NON_LAUNCHPAD = "non_launchpad"
+    STONKFUN = "stonkfun"
+    FLOOR = "floor"
+    TRENCH = "trench"
+    FOUR_MEME = "four_meme"
+    ROBINHOOD_LAUNCHPAD = "robinhood_launchpad"
+    ROOKET = "rooket"
+    LIQUID_LAUNCH = "liquid_launch"
+    FLAP = "flap"
+    PONS = "pons"
+    DYORPUMP = "dyorpump"
+    LOTUS_LAUNCHPAD = "lotus_launchpad"
+    WARP_LAUNCHPAD = "warp_launchpad"
+    STOCK_FACTORY = "stock_factory"
+    OPEN_FOUR = "open_four"
+    O1_LAUNCHPAD = "o1_launchpad"
+    TIDEPOOL = "tidepool"
+    CALAMARI = "calamari"
+    SHARC_LAUNCHPAD = "sharc_launchpad"
+    INKYPUMP = "inkypump"
+    TOLLY_LAUNCHPAD = "tolly_launchpad"
+    ARGUS_LAUNCHPAD = "argus_launchpad"
+    LIFT_LAUNCHPAD = "lift_launchpad"
+    MINARA_LAUNCHPAD = "minara_launchpad"
+    UNISWAP_LIQUIDITY_LAUNCHER = "uniswap_liquidity_launcher"
+    UNISWAP_CCA = "uniswap_cca"
+    DOPPLER = "doppler"
+    KUMBAYA_FIRE = "kumbaya_fire"
+    ABYSS_LAUNCHPAD = "abyss_launchpad"
+    IGNIX = "ignix"
+    NADFUN = "nadfun"
+    PRINTR = "printr"
+    GENIUS_LAUNCHPAD = "genius_launchpad"
+    ARENA_LAUNCHPAD = "arena_launchpad"
+    SEI_CURVE = "sei_curve"
+    ALT_FUN = "alt_fun"
+    SUNPUMP = "sunpump"
+    VIRTUALS = "virtuals"
+    COREPAD = "corepad"
+    SIGNAL = "signal"
+    URANUS = "uranus"
+    BLUM = "blum"
+    BCL = "bcl"
+    GASPUMP = "gaspump"
+    MEMESLAB = "memeslab"
+    NEARLY_TRADE = "nearly_trade"
+    MEME_COOKING = "meme_cooking"
+    JUSTHOOT = "justhoot"
+    LAUNCHY = "launchy"
+    ASCEND = "ascend"
+    STARKOVIA = "starkovia"
+    STARK_INDUSTRY = "stark_industry"
+    STRKPUMP = "strkpump"
+    STRK_LAUNCH = "strk_launch"
+    SLAY = "slay"
+    UNRUGGABLE = "unruggable"
+    METADAO = "metadao"
+    FLOOR_EVM = "floor_evm"
+    ELYSPUMP = "elyspump"
+    KALOS = "kalos"
+    KLEOS = "kleos"
+    AKA_FUN = "aka_fun"
+    MONTRA = "montra"
+    ASCEND_EVM = "ascend_evm"
+    BOXA = "boxa"
+    STOCKIUM = "stockium"
+    RONS = "rons"
+    OBOL = "obol"
+    VOLTA = "volta"
+    QUOTED = "quoted"
+    ELEOS = "eleos"
+    PERPME = "perpme"
+    ELYXA = "elyxa"
+    STANDS_SOCIAL = "stands_social"
+    HYPERLOGIC = "hyperlogic"
+    MESA = "mesa"
+    STYXN = "styxn"
+    ZYORA = "zyora"
+    ARKHAMPAD = "arkhampad"
+    MERKLEWOOD = "merklewood"
+    ELYPAD = "elypad"
+    BOURSELY = "boursely"
+    TARTARUS = "tartarus"
+    WORMPAD = "wormpad"
+    HIPS = "hips"
+    PANGEA = "pangea"
+    CLANKER = "clanker"
+    KINETIQ_STRATEGY = "kinetiq_strategy"
+    HELIOS = "helios"
+    EVERMOR = "evermor"
+    NECTAR = "nectar"
+    ELYSIUM_MACHINES = "elysium_machines"
+    ELYRA_MARKETS = "elyra_markets"
+    ELYSPAD = "elyspad"
+    BANGER = "banger"
+    WOLFSTREET = "wolfstreet"
 
 
 class TokenChain(str, Enum):
@@ -496,6 +677,20 @@ class Attachment(BaseModel):
     playback: Playback | None = None
 
 
+class BadgeIdsRequest(BaseModel):
+    ids: Annotated[
+        list[Id],
+        Field(
+            examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]],
+            max_length=100,
+            min_length=1,
+        ),
+    ]
+    """
+    Wallet addresses (Solana or EVM) or user ids, 1 to 100.
+    """
+
+
 class BanStatusParams(BaseModel):
     address: Annotated[
         str,
@@ -580,7 +775,7 @@ class BountyFeedRecentParams(BaseModel):
     """
     Maximum feed entries to return.
     """
-    cursor: str | None = None
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9+/]{4,1000}={0,2}$")] = None
     """
     `nextCursor` from the previous page; omit for the first page.
     """
@@ -642,7 +837,7 @@ class BountySubmissionsParams(BaseModel):
     """
     Maximum submissions to return.
     """
-    cursor: str | None = None
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9+/]{4,1000}={0,2}$")] = None
     """
     `nextCursor` from the previous page; omit for the first page.
     """
@@ -673,7 +868,7 @@ class BountyTasksParams(BaseModel):
     """
     Restrict to bounties on one Solana coin.
     """
-    cursor: str | None = None
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9+/]{4,1000}={0,2}$")] = None
     """
     `nextCursor` from the previous page; omit for the first page.
     """
@@ -983,10 +1178,132 @@ class CalloutStatsParams(BaseModel):
     """
 
 
+class CalloutTailer(BaseModel):
+    walletAddress: str
+    pnlUsd: float | None
+    positionUsd: float | None
+    amountHeld: float | None
+    pnl1hUsd: float | None
+    pnl4hUsd: float | None
+    pnl24hUsd: float | None
+    ath1hUsd: float | None
+    ath4hUsd: float | None
+    ath24hUsd: float | None
+    isExited: bool | None
+    firstSeenAt: int
+    profile: NormalizedProfile
+    chainId: int
+
+
+class CalloutTailersParams(BaseModel):
+    callout_id: Annotated[
+        str,
+        Field(
+            examples=["e90191b5-d411-472b-9913-b33b28db40b2"],
+            pattern="^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+        ),
+    ]
+    """
+    Callout UUID.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=200)] = 50
+    """
+    Maximum wallets to return.
+    """
+    offset: Annotated[int | None, Field(ge=0, le=10000)] = 0
+    """
+    Rows to skip; add `limit` for the next page while `hasMore` is true.
+    """
+
+
+class CardHolding(BaseModel):
+    assetId: str
+    certNumber: str | None
+    name: str | None
+    cardName: str | None
+    setName: str | None
+    markUsd: float | None
+    insuredValueUsd: float | None
+    buybackValueUsd: float | None
+    listing: CardHoldingListing | None
+    status: str | None
+    buybackForced: bool | None
+    grade: str | None
+    gradeValue: str | None
+    grader: str | None
+    markAsOf: str | None
+    insuredAsOf: str | None
+    buybackExpiresAt: str | None
+    markSource: str | None
+    provider: str | None
+    category: str | None
+    year: str | None
+    imageUrl: str | None
+
+
+class CardHoldingListing(BaseModel):
+    priceUsd: float | None
+    marketplace: str | None
+    listedAt: str | None
+
+
+class CardListing(BaseModel):
+    cardId: str
+    listingAddress: str
+    certNumber: str
+    name: str
+    setName: str
+    priceUsdEstimate: float
+    priceUnits: str
+    priceMint: str
+    priceDecimals: int
+    bestBidUnits: str | None
+    grade: str
+    grader: str
+    listedAtUnixMs: int
+    expiresAtUnixMs: int
+    fetchedAtUnixMs: int
+    seller: str
+    collection: str
+    venue: str
+    provider: str
+    category: str
+    imageUrl: str
+    backImageUrl: str
+
+
+class CardListingsParams(BaseModel):
+    collection: Annotated[str | None, Field(pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$")] = None
+    """
+    Only cards of this collection address.
+    """
+    category: CardCategory | None = None
+    """
+    Only cards of this category.
+    """
+    sort: CardListingSort | None = CardListingSort.PRICE_ASC
+    """
+    Listing order.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=100)] = 30
+    """
+    Maximum listings to return.
+    """
+    cursor: Annotated[str | None, Field(max_length=256, min_length=1)] = None
+    """
+    `nextCursor` from the previous page.
+    """
+
+
 class Cash(BaseModel):
     chain: str
     amount: float
     valueUsd: float
+
+
+class ChainAddress(BaseModel):
+    chainId: str
+    address: str
 
 
 class ChainCandlesParams(BaseModel):
@@ -1250,6 +1567,10 @@ class Coin(BaseModel):
     price_change_24h_bps: int | None = None
 
 
+class Coin1(RootModel[str]):
+    root: Annotated[str, Field(pattern="^[A-Za-z0-9_.:-]{1,32}$")]
+
+
 class CoinBoardParams(BaseModel):
     board: Annotated[CoinBoard, Field(examples=["graduated"])]
     """
@@ -1342,25 +1663,6 @@ class CoinMayhemStats(BaseModel):
     netSolDeployed: str
 
 
-class CoinNarrativesParams(BaseModel):
-    limit: Annotated[int | None, Field(ge=1, le=100)] = 20
-    """
-    Maximum narratives to return.
-    """
-    cursor: str | None = None
-    """
-    `cursor` from the previous answer; omit for the first page.
-    """
-    source: NarrativeSource | None = None
-    """
-    Board the narratives cover.
-    """
-    locale: Annotated[str | None, Field(max_length=16)] = None
-    """
-    Language, such as `en`.
-    """
-
-
 class CoinParams(BaseModel):
     mint: Annotated[
         str,
@@ -1379,6 +1681,42 @@ class CoinParams(BaseModel):
     chain: TokenChain | None = None
     """
     Pin an EVM address that exists on several chains to one of them. A coin that is not on this chain answers 404. Omit to let pump.fun pick.
+    """
+
+
+class CoinPool(BaseModel):
+    address: str
+    liquidityUsd: str | None
+    reserves: CoinPoolReserves
+    isCanonical: bool
+    protocol: str
+    quoteMint: str
+    baseDecimals: int
+    quoteDecimals: int
+    asOfBlock: str | None
+
+
+class CoinPoolReserves(BaseModel):
+    base: TokenAmount
+    quote: TokenAmount
+
+
+class CoinPoolsCoin(BaseModel):
+    address: str
+    chainId: str
+    decimals: int
+
+
+class CoinPoolsParams(BaseModel):
+    mint: Annotated[
+        str,
+        Field(
+            examples=["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"],
+            pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+        ),
+    ]
+    """
+    Solana mint address. pump.fun refuses EVM tokens here.
     """
 
 
@@ -1412,10 +1750,171 @@ class CoinPosition(BaseModel):
     receiptBasisUsd: float | None = None
 
 
+class CoinQuoteAsset(BaseModel):
+    mint: str
+    symbol: str
+    ticker: str
+    price_usd: float | None
+    market_cap_usd: float | None
+    liquidity_usd: float | None
+    minimum_sol_buy: float | None
+    minimum_usdc_buy: float | None
+    asset_type: str | None
+    decimals: int
+    image_url: str | None
+
+
+class CoinRecommendationsParams(BaseModel):
+    surface: RecommendationSurface
+    """
+    Which list of picks to read.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=10)] = 5
+    """
+    Maximum coins to return.
+    """
+
+
+class CoinRow(BaseModel):
+    mint: str
+    chain_id: str | None = None
+    recommendation_id: str | None = None
+    name: str | None = None
+    symbol: str | None = None
+    description: str | None = None
+    website: str | None = None
+    twitter: str | None = None
+    telegram: str | None = None
+    discord: str | None = None
+    metadata_uri: str | None = None
+    explore_calls: ExploreCallCounts | None = None
+    recommendation_rank: int | None = None
+    price_usd: float | None = None
+    usd_market_cap: float | None = None
+    market_cap_usd: float | None = None
+    market_cap: float | None = None
+    market_cap_quote: float | None = None
+    fdv_usd: float | None = None
+    volume_24h_usd: float | None = None
+    volume_1h_usd: float | None = None
+    price_change_24h_bps: int | None = None
+    ath_market_cap: float | None = None
+    canonical_pool_liquidity_usd: float | None = None
+    num_participants: int | None = None
+    total_supply: int | None = None
+    total_supply_str: str | None = None
+    circulating_supply_str: str | None = None
+    virtual_sol_reserves: int | None = None
+    virtual_token_reserves: int | None = None
+    virtual_quote_reserves: int | None = None
+    real_token_reserves: int | None = None
+    complete: bool | None = None
+    verified: bool | None = None
+    security_verdict: CoinRowSecurityVerdict | None = None
+    hidden: bool | None = None
+    show_name: bool | None = None
+    nsfw: bool | None = None
+    is_banned: bool | None = None
+    is_currently_live: bool | None = None
+    hide_banner: bool | None = None
+    initialized: bool | None = None
+    preview: bool | None = None
+    is_charity: bool | None = None
+    is_cashback_enabled: bool | None = None
+    is_holder_reward: bool | None = None
+    tokenized_agent: bool | None = None
+    indexed_by_pump: bool | None = None
+    is_backfill: bool | None = None
+    boost_mode: str | None = None
+    mayhem_state: str | None = None
+    created_timestamp: int | None = None
+    last_trade_timestamp: int | None = None
+    ath_market_cap_timestamp: int | None = None
+    king_of_the_hill_timestamp: int | None = None
+    livestream_ban_expiry: int | None = None
+    thumbnail_updated_at: int | None = None
+    creator: str | None = None
+    cto_address: str | None = None
+    issuer: str | None = None
+    platform: str | None = None
+    asset_class: str | None = None
+    assetClass: str | None = None
+    chain: str | None = None
+    underlying_symbol: str | None = None
+    program: str | None = None
+    protocol: str | None = None
+    token_program: str | None = None
+    quote_mint: str | None = None
+    base_decimals: int | None = None
+    quote_decimals: int | None = None
+    bonding_curve: str | None = None
+    associated_bonding_curve: str | None = None
+    pool_address: str | None = None
+    pump_swap_pool: str | None = None
+    raydium_pool: str | None = None
+    market_id: str | None = None
+    multichain_family: int | None = None
+    depth: int | None = None
+    transfer_fee_bps: int | None = None
+    transfer_hook_program: str | None = None
+    source: str | None = None
+    search_priority: bool | None = None
+    exact_match: bool | None = None
+    mayhem: Mayhem | None = None
+    perp: PerpPerp | None = None
+    prediction: PredictionMarket | None = None
+    image_uri: str | None = None
+    image_backdrop: str | None = None
+    thumbnail: str | None = None
+    playlist_url: str | None = None
+    playlist_url_high: str | None = None
+    playlist_url_low: str | None = None
+    vod_playlist_url: str | None = None
+    playlist_status: str | None = None
+    playlist_updated_at: str | None = None
+    banner_uri: str | None = None
+
+
+class CoinRowSecurityVerdict(BaseModel):
+    verdict: str
+    reasons: list[str]
+    scope: str
+    decided_by: str
+    provider: str
+    source: str
+    version: int
+    updated_at: int
+
+
 class CoinSocial(BaseModel):
     twitter: str | None
     telegram: str | None
     website: str | None
+
+
+class CoinSummary(BaseModel):
+    subject: str | None
+    text: str
+    generatedAt: str
+    sources: list[SummarySource]
+    similarCoins: list[SummarySimilarCoin]
+
+
+class CoinSummaryParams(BaseModel):
+    mint: Annotated[
+        str,
+        Field(
+            examples=["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"],
+            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
+        ),
+    ]
+    """
+    Coin address: a Solana mint or an EVM token (0x).
+    """
+    chain: TokenChain | None = None
+    """
+    Chain of the coin. Omit to let pump.fun detect it.
+    """
 
 
 class CoinTopCalloutsParams(BaseModel):
@@ -1660,6 +2159,37 @@ class CompetitionEntryParams(BaseModel):
     """
 
 
+class CompetitionEntryPositionsParams(BaseModel):
+    competition_id: Annotated[
+        str,
+        Field(
+            examples=["2b6237ac-5c76-4a40-a669-d1a1d29d2dae"],
+            pattern="^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+        ),
+    ]
+    """
+    Competition UUID. Slugs work on `/competitions/{competition}` only.
+    """
+    entry_id: Annotated[
+        str,
+        Field(
+            examples=["d2196ae2-e917-4b20-a38d-9edd579304f7"],
+            pattern="^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+        ),
+    ]
+    """
+    Competition entry UUID.
+    """
+    page: Annotated[int | None, Field(ge=0)] = 0
+    """
+    Page number, from 0.
+    """
+    page_size: Annotated[int | None, Field(ge=1, le=200)] = 50
+    """
+    Positions per page.
+    """
+
+
 class CompetitionHighlightsParams(BaseModel):
     competition_id: Annotated[
         str,
@@ -1721,6 +2251,10 @@ class CompetitionWinner(BaseModel):
     resolvedAvatarDecoration: str | None = None
 
 
+class ConditionId(RootModel[str]):
+    root: Annotated[str, Field(pattern="^0x[0-9a-fA-F]{64}$")]
+
+
 class Contributor(BaseModel):
     depositorAddress: str
     legsByMint: list[Legsbymint]
@@ -1775,11 +2309,39 @@ class CreatorFeesTotalParams(BaseModel):
     """
 
 
+class CreatorUnsweptFeesParams(BaseModel):
+    address: Annotated[
+        str,
+        Field(
+            examples=["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"],
+            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
+        ),
+    ]
+    """
+    Wallet address, Solana or EVM (0x).
+    """
+
+
 class Criteria(BaseModel):
     id: str
     text: str
     required: bool
     order: int
+
+
+class CustomPairCoinsParams(BaseModel):
+    limit: Annotated[int | None, Field(ge=1, le=100)] = 48
+    """
+    Maximum coins to return.
+    """
+    offset: Annotated[int | None, Field(ge=0, le=2147483647)] = 0
+    """
+    Rows to skip.
+    """
+    include_nsfw: bool | None = False
+    """
+    Include coins flagged not-safe-for-work.
+    """
 
 
 class Daily(BaseModel):
@@ -1899,6 +2461,34 @@ class Entry(BaseModel):
     resolvedAvatarDecoration: str | None = None
 
 
+class EntryPosition(BaseModel):
+    mint: str | None = None
+    chainId: int | None = None
+    name: str | None = None
+    symbol: str | None = None
+    pnlUsd: float | None = None
+    pnlPercentage: float | None = None
+    realizedPnlUsd: float | None = None
+    unrealizedPnlUsd: float | None = None
+    buySpendUsd: float | None = None
+    openingCostUsd: float | None = None
+    valueUsd: float | None = None
+    costBasisUsd: float | None = None
+    amountHeld: float | None = None
+    priceMissing: bool | None = None
+    members: list[EntryPositionMember] | None = None
+    imageUri: str | None = None
+
+
+class EntryPositionMember(BaseModel):
+    userId: str | None = None
+    walletAddress: str | None = None
+    pnlUsd: float | None = None
+    realizedPnlUsd: float | None = None
+    unrealizedPnlUsd: float | None = None
+    buySpendUsd: float | None = None
+
+
 class ErrorDetail(BaseModel):
     type: str | None = None
     loc: list[str | int] | None = None
@@ -1945,6 +2535,48 @@ class EvidenceLeaderboard(BaseModel):
     finishes: list[Finishe]
 
 
+class ExcludeQuoteMint(RootModel[str]):
+    root: Annotated[str, Field(max_length=66, min_length=2, pattern="^[^,]*$")]
+
+
+class ExploreCallCounts(BaseModel):
+    calls: int
+    callers: int
+    topMultiple: float
+    lastCallAt: str
+
+
+class ExploreCallTotals(BaseModel):
+    calls: int
+    coins: int
+
+
+class ExploreCallsParams(BaseModel):
+    window: CallsWindow
+    """
+    Window the callouts are counted over.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=100)] = 50
+    """
+    Maximum coins to return.
+    """
+    offset: Annotated[int | None, Field(ge=0, le=2147483647)] = 0
+    """
+    Rows to skip.
+    """
+    include_nsfw: bool | None = False
+    """
+    Include coins flagged not-safe-for-work.
+    """
+
+
+class ExploreCallsStatsParams(BaseModel):
+    window: CallsWindow
+    """
+    Window the callouts are counted over.
+    """
+
+
 class Facet(BaseModel):
     status: list[Status]
     phase: list[Status]
@@ -1959,6 +2591,15 @@ class FeeDetail(BaseModel):
     ata_rent: CostBasis
     protocol: CostBasis
     cashback: CostBasis
+
+
+class FeeQuote(BaseModel):
+    address: str
+
+
+class FeeSeriesBucket(BaseModel):
+    bucketStart: int
+    byQuote: list[QuotedFeeAmount]
 
 
 class FeeSharingTotalsParams(BaseModel):
@@ -2289,6 +2930,20 @@ class GetCalloutStatsResponse(BaseModel):
     lastRound: Daily | None = None
 
 
+class GetCalloutTailersResponse(BaseModel):
+    tailers: list[CalloutTailer]
+    hasMore: bool
+    recommendationId: str | None = None
+
+
+class GetCardListingsResponse(BaseModel):
+    listings: list[CardListing]
+    total: int
+    degradedCollections: list[str]
+    fetchedAtUnixMs: int
+    nextCursor: str
+
+
 class GetChainCandlesResponse(BaseModel):
     candles: list[GetChainCandlesResponseCandle]
     hasOlder: bool
@@ -2367,10 +3022,11 @@ class GetCoinMayhemStateResponse(RootModel[CoinMayhemState | None]):
     root: CoinMayhemState | None
 
 
-class GetCoinNarrativesResponse(BaseModel):
-    narratives: list[Any]
-    cursor: str
-    hasMore: bool
+class GetCoinPoolsResponse(BaseModel):
+    pools: list[CoinPool]
+    coin: CoinPoolsCoin
+    asOfBlock: str | None
+    source: str
 
 
 class GetCoinResponse(BaseModel):
@@ -2454,6 +3110,10 @@ class GetCoinResponse(BaseModel):
     price_change_24h_bps: int | None = None
 
 
+class GetCoinSummaryResponse(BaseModel):
+    summary: CoinSummary | None
+
+
 class GetCoinTopCalloutsResponse(BaseModel):
     callouts: list[GetMintPositionsResponsePosition]
     totalCount: int
@@ -2463,6 +3123,19 @@ class GetCoinTopCalloutsResponse(BaseModel):
 class GetCompetitionEntryHighlightsResponse(BaseModel):
     entryId: str
     tokens: list[Token]
+
+
+class GetCompetitionEntryPositionsResponse(BaseModel):
+    rows: list[EntryPosition] | None = None
+    entryId: str | None = None
+    entryPnlUsd: float | None = None
+    entryPnlPercentage: float | None = None
+    complete: bool | None = None
+    struck: bool | None = None
+    builtAtMs: int | None = None
+    total: int | None = None
+    page: int | None = None
+    pageSize: int | None = None
 
 
 class GetCompetitionEntryResponse(BaseModel):
@@ -2490,6 +3163,23 @@ class GetCreatorFeesResponse(BaseModel):
     isClaimable: bool | None = None
     series: list[Series]
     claimable: SeriesEarned | None = None
+
+
+class GetCreatorUnsweptFeesResponse(BaseModel):
+    coins: list[UnsweptFeeCoin]
+    creator: str
+    examined: int
+    truncated: bool
+    slot: int
+
+
+class GetExploreCallsStatsResponse(BaseModel):
+    callsByMint: dict[str, ExploreCallCounts]
+    totals: ExploreCallTotals
+    complete: bool
+    heldOver: bool
+    generatedAt: str
+    window: str
 
 
 class GetFollowSuggestionsResponse(BaseModel):
@@ -2965,6 +3655,18 @@ class GetOnboardingSuggestionsResponseEntry(BaseModel):
     followers: int
 
 
+class GetPackMachinesResponse(BaseModel):
+    machines: list[PackMachine]
+    fetched_at: int
+
+
+class GetPacksResponse(BaseModel):
+    packs: list[Pack]
+    tiers: list[PackTier]
+    degraded: list[str]
+    fetched_at: dict[str, int]
+
+
 class GetPayoutsLeaderboardResponse(BaseModel):
     entries: list[GetPayoutsLeaderboardResponseEntry]
     totalEarners: int
@@ -2993,6 +3695,15 @@ class GetPayoutsLeaderboardResponseEntry(BaseModel):
 class GetPerpOrdersResponse(BaseModel):
     orders: list[Any]
     stateAsOf: None
+
+
+class GetPerpPriceLevelsResponse(BaseModel):
+    coin: str
+    markPx: str | None
+    sets: list[PerpPriceLevelSet]
+    asOf: str | None
+    bucketBps: int
+    minWallets: int
 
 
 class GetPerpTradesResponse(BaseModel):
@@ -3028,6 +3739,14 @@ class GetPerpTradesResponseTrade(BaseModel):
     valueNative: str | None
     coin: Pool | None
     perp: Perp | None = None
+
+
+class GetPerpsNewsResponse(BaseModel):
+    stories: list[PerpNewsStory]
+    events: list[PerpNewsEvent]
+    since: str
+    eventsFrom: str
+    eventsTo: str
 
 
 class GetPlaylistMapResponse(BaseModel):
@@ -3161,6 +3880,42 @@ class GetPortfolioValueChartResponsePoint(BaseModel):
     value: float
 
 
+class GetPredictionEventResponse(BaseModel):
+    slug: str
+    title: str
+    description: str
+    resolutionSource: str | None
+    volume: float
+    volume24hr: float
+    liquidity: float
+    openInterest: float
+    marketCount: int
+    startDate: str
+    endDate: str
+    series: str | None
+    tags: list[str]
+    tagSlugs: list[str]
+
+
+class GetPredictionTopicsResponse(BaseModel):
+    rails: list[PredictionTopicRail]
+
+
+class GetPumpTokenRevenueResponse(BaseModel):
+    days: list[PumpTokenDay]
+    circulatingSupply: int | None = None
+    currentMarketCap: float | None = None
+
+
+class GetReferralFeesResponse(BaseModel):
+    withdrawnUsd: str | None = None
+    withdrawn: list[QuotedFeeAmount]
+    withdrawals: list[ReferralWithdrawal]
+    referrer: str
+    asOf: int | None = None
+    next: str | None = None
+
+
 class GetReplyLikersResponse(BaseModel):
     likers: list[Liker]
     hasMore: bool
@@ -3197,6 +3952,10 @@ class GetSearchQuoteFacetsResponse(BaseModel):
     otherCount: int
 
 
+class GetShareholderFeeSeriesResponse(BaseModel):
+    series: list[FeeSeriesBucket]
+
+
 class GetShareholderFeesResponse(BaseModel):
     coins: list[GetShareholderFeesResponseCoin]
     totals: GetShareholderFeesResponseTotal
@@ -3225,6 +3984,17 @@ class GetSolPriceResponse(BaseModel):
     solPrice: float
     asOfTimestamp: int
     stale: bool
+
+
+class GetStocksResponse(BaseModel):
+    rows: list[TokenizedStock]
+    asOf: str
+
+
+class GetSwapFeeRatesResponse(BaseModel):
+    protocol_bps: int
+    referrer_bps: int
+    reduced: ReducedSwapFeeRates
 
 
 class GetTokenHolderCountResponse(BaseModel):
@@ -3260,15 +4030,15 @@ class GetTopTraderTradesResponseTrade(BaseModel):
     tx: str
     isBuy: bool
     timestamp: str
-    amountUsd: float
+    amountUsd: float | None
     baseAmount: float
-    priceUsd: float
+    priceUsd: float | None
     mint: str
     chainId: int
     walletAddress: str
     userId: str
     slotIndexId: str
-    amountSol: float
+    amountSol: float | None
 
 
 class GetTopTraderTradesResponseTrader(BaseModel):
@@ -3307,6 +4077,17 @@ class GetUserAchievementsResponseAchievement(BaseModel):
     holderCount: int
     holderPercent: float
     evidence: Evidence | None
+
+
+class GetUserActivityResponse(BaseModel):
+    rows: list[UserActivityRow]
+    coins: list[UserActivityCoin]
+    scannedThrough: str | None
+    nextCursor: str | None
+
+
+class GetUserBadgesResponse(RootModel[dict[str, list[str]]]):
+    root: dict[str, list[str]]
 
 
 class GetUserCalloutRepliesResponse(BaseModel):
@@ -3651,6 +4432,11 @@ class GetWalletBalanceSummaryResponseData(BaseModel):
     multi_chain_breakdown: MultiChainBreakdown | None = None
 
 
+class GetWalletBalancesBatchResponse(BaseModel):
+    wallets: dict[str, WalletBalanceTotals | None]
+    funding: dict[str, Any] | None = None
+
+
 class GetWalletBalancesResponse(BaseModel):
     success: bool
     data: GetWalletBalancesResponseData
@@ -3668,6 +4454,13 @@ class GetWalletBalancesResponsePagination(BaseModel):
     size: int
     total: int
     totalPages: int
+
+
+class GetWalletCardsResponse(BaseModel):
+    holdings: list[CardHolding]
+    marks_degraded: bool
+    fetched_at: int
+    listings_fetched_at: int
 
 
 class GetWalletOverviewResponse(BaseModel):
@@ -3692,6 +4485,14 @@ class GetWalletPnlBatchResponseData(BaseModel):
     has_untrusted_sol_basis: bool | None = None
     fee: CostBasis
     fee_detail: FeeDetail
+
+
+class GetWalletReplayResponse(BaseModel):
+    walletTrades: list[ReplayTrade]
+    position: ReplayPosition
+    card: ReplayCard
+    candles: ReplayCandles | None
+    window: ReplayWindow
 
 
 class GetWalletScreeningResponse(BaseModel):
@@ -3994,6 +4795,15 @@ class HomeFeedParams(BaseModel):
 
 
 class Id(RootModel[str]):
+    root: Annotated[
+        str,
+        Field(
+            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        ),
+    ]
+
+
+class Id1(RootModel[str]):
     root: Annotated[str, Field(max_length=64)]
 
 
@@ -4409,6 +5219,17 @@ class Location(BaseModel):
     lat: float
 
 
+class MajorCoinsParams(BaseModel):
+    limit: Annotated[int | None, Field(ge=1, le=100)] = 60
+    """
+    Maximum coins to return.
+    """
+    offset: Annotated[int | None, Field(ge=0, le=2147483647)] = 0
+    """
+    Rows to skip.
+    """
+
+
 class MapEntry(BaseModel):
     playlistKey: str | None
     playlistUrl: str | None
@@ -4689,7 +5510,7 @@ class Mint(RootModel[str]):
     root: Annotated[str, Field(pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$")]
 
 
-class Mint3(RootModel[str]):
+class Mint2(RootModel[str]):
     root: Annotated[str, Field(pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$")]
 
 
@@ -4924,10 +5745,109 @@ class NewCalloutsFeedParams(BaseModel):
     """
 
 
+class NormalizedProfile(BaseModel):
+    userId: str
+    username: str
+    walletAddress: str | None
+    bio: str
+    followerCount: int
+    followingCount: int
+    memberCount: int
+    isVerified: bool
+    verifiedBadgeVisible: bool
+    isPumpUser: bool
+    membershipPolicy: str | None
+    createdAt: str
+    updatedAt: str
+    socials: list[Social]
+    groupBadges: list[Groupbadge]
+    activeCompetitionEntry: ActiveCompetitionEntry | None
+    kind: str
+    profileImageUrl: str
+    headerImageUrl: str
+    resolvedAvatarDecoration: str | None
+    generatedMedia: Generatedmedia | None
+
+
 class OnboardingSuggestionsParams(BaseModel):
     limit: Annotated[int | None, Field(ge=1, le=25)] = 10
     """
     Maximum traders to return.
+    """
+
+
+class Pack(BaseModel):
+    id: str
+    slug: str
+    provider_pack_id: str
+    name: str
+    price_usdc: str
+    price_units: str
+    ev_usd: float | None
+    tier_usd: int
+    buyback_pct: float | None
+    popularity: int
+    max_per_pull: int
+    stock: PackStock | None
+    low_threshold: int | None
+    partner_fee_usd: float | None
+    odds: list[PackOdds]
+    availability: str
+    capabilities: PackCapabilities
+    buyback_window_s: int | None
+    fetched_at: int
+    provider: str
+    category: str
+    value_basis: str
+    image_url: str
+    provider_image_url: str
+
+
+class PackCapabilities(BaseModel):
+    multi_pull: bool
+    turbo: bool
+    inventory_preview: bool
+    chase_preview: bool
+    ship: bool
+    market_list: bool
+    market_buy: bool
+
+
+class PackMachine(BaseModel):
+    pack_type: str
+    level: str
+    stock: PackStock
+    low_threshold: int
+
+
+class PackOdds(BaseModel):
+    name: str
+    rank: int
+    weight_pct: float
+    value_low_usd: float
+    value_high_usd: float | None
+    stock: int | None
+
+
+class PackStock(BaseModel):
+    common: int
+    uncommon: int
+    rare: int
+    epic: int
+
+
+class PackTier(BaseModel):
+    category: str
+    tier_usd: int
+    primary: Pack
+    alternates: list[Pack]
+    all_sold_out: bool
+
+
+class PacksParams(BaseModel):
+    category: CardCategory | None = None
+    """
+    Only packs of this card category.
     """
 
 
@@ -5017,6 +5937,34 @@ class PerpMarket(BaseModel):
     image_backdrop: str | None = None
 
 
+class PerpNewsEvent(BaseModel):
+    id: str
+    title: str
+    note: str
+    sourceUrl: str
+    importance: int
+    at: str
+    scope: str
+    scopeValue: str | None
+    kind: str
+
+
+class PerpNewsStory(BaseModel):
+    id: str
+    headline: str
+    what: str | None
+    leadUrl: str
+    impact: int
+    confidence: float
+    reports: int
+    publishedAt: str
+    lastSeenAt: str
+    coins: list[str]
+    leadPublisher: str
+    outlets: list[str]
+    category: str
+
+
 class PerpOrdersParams(BaseModel):
     address: Annotated[
         str,
@@ -5052,6 +6000,36 @@ class PerpPerp(BaseModel):
     priceChange24hBps: int
 
 
+class PerpPriceLevel(BaseModel):
+    lowPx: str
+    highPx: str
+    avgPx: str
+    notionalUsd: str
+    wallets: int
+    longs: int
+    shorts: int
+
+
+class PerpPriceLevelSet(BaseModel):
+    kind: str
+    levels: list[PerpPriceLevel]
+
+
+class PerpPriceLevelsParams(BaseModel):
+    coin: Annotated[str, Field(examples=["BTC"], pattern="^(?:[a-z0-9]{1,16}:)?[A-Za-z0-9]{1,32}$")]
+    """
+    HyperCore perp name, case kept: `BTC`, `kPEPE`, or a builder perp such as `xyz:NVDA`.
+    """
+    bucket_bps: PriceLevelBucket | None = PriceLevelBucket.INTEGER_25
+    """
+    Band width in basis points of the price.
+    """
+    kinds: Annotated[list[PriceLevelKind] | None, Field(max_length=5)] = None
+    """
+    Level kinds to return. Repeat the parameter for several; omit it for all.
+    """
+
+
 class PerpTradesParams(BaseModel):
     address: Annotated[
         str,
@@ -5074,6 +6052,34 @@ class PerpTradesParams(BaseModel):
     kinds: list[PerpTradeKind] | None = None
     """
     Row kinds. pump.fun returns fills and transfers by default.
+    """
+
+
+class PerpsNewsParams(BaseModel):
+    coins: Annotated[list[Coin1], Field(examples=[["BTC", "ETH"]], max_length=200, min_length=1)]
+    """
+    Perp names such as `BTC` or `xyz:TSLA`, at most 200. Repeat the parameter for several.
+    """
+    since: Annotated[
+        str | None,
+        Field(
+            pattern="^\\d{4}-\\d{2}-\\d{2}(?:[T ]\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d{1,9})?)?(?:Z|[+-]\\d{2}:?\\d{2})?)?$"
+        ),
+    ] = None
+    """
+    Only stories published after this ISO 8601 time. Default 48 hours ago; pump.fun keeps 30 days.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=200)] = 50
+    """
+    Maximum stories to return.
+    """
+    min_impact: Annotated[int | None, Field(ge=0, le=2)] = 0
+    """
+    Only stories whose absolute impact score is at least this.
+    """
+    events_days: Annotated[int | None, Field(ge=1, le=90)] = 14
+    """
+    Days of upcoming events to include.
     """
 
 
@@ -5306,6 +6312,213 @@ class PositionQuote(BaseModel):
     reply: Reply
 
 
+class PredictionCombo(BaseModel):
+    yesPositionId: str | None
+    noPositionId: str | None
+    line: str | None
+    spread: str
+    status: str
+    sportsMarketType: str | None
+
+
+class PredictionEventParams(BaseModel):
+    condition_id: Annotated[
+        str,
+        Field(
+            examples=["0x6368d1c0daed920fb7cb4444636b605e8b02d700dfdf70bba2758a7c0c4054cb"],
+            pattern="^0x[0-9a-fA-F]{64}$",
+        ),
+    ]
+    """
+    Polymarket condition id: the `mint` of a prediction row.
+    """
+
+
+class PredictionEventSummary(BaseModel):
+    slug: str
+    title: str
+    volume24hUsd: str
+    outcomeCount: int
+    leader: PredictionLeader
+    topics: list[PredictionEventTopic] | None = None
+    comboEnabled: bool
+    recurrence: str | None = None
+    sourceUrl: str | None = None
+    image: str
+
+
+class PredictionEventTopic(BaseModel):
+    slug: str
+    label: str
+
+
+class PredictionGame(BaseModel):
+    score: PredictionGameScore
+    status: str
+    period: str
+    clock: str
+    startTime: str
+    home: PredictionTeam
+    away: PredictionTeam
+    league: PredictionLeague | None
+    tournament: PredictionTournament | None = None
+    bestOf: int | None = None
+    streamUrl: str | None = None
+
+
+class PredictionGameScore(BaseModel):
+    home: int | None
+    away: int | None
+    raw: str
+
+
+class PredictionLeader(BaseModel):
+    conditionId: str
+    tokenId: str
+    name: str
+    price: float
+
+
+class PredictionLeague(BaseModel):
+    code: str
+    name: str
+    image: str
+
+
+class PredictionMarket(BaseModel):
+    eventSlug: str
+    question: str
+    groupItemTitle: str | None = None
+    outcomes: list[PredictionOutcome]
+    volume24hUsd: str
+    liquidityUsd: str
+    openInterestUsd: str | None = None
+    dayChange: float | None = None
+    resolved: bool
+    winningTokenId: str | None
+    endDate: str
+    resolvedAt: str | None
+    event: PredictionEventSummary
+    negRisk: bool
+    tickSize: str
+    minOrderSize: str
+    sportsMarketType: str | None = None
+    marketKind: str | None = None
+    marketPeriod: str | None = None
+    partyShort: str | None = None
+    partyColor: str | None = None
+    combo: PredictionCombo | None
+    game: PredictionGame | None = None
+    reference: PredictionReference | None = None
+    image: str | None = None
+
+
+class PredictionOutcome(BaseModel):
+    tokenId: str
+    name: str
+    price: float
+
+
+class PredictionPricePoint(BaseModel):
+    timeMs: int
+    price: str
+
+
+class PredictionReference(BaseModel):
+    symbol: str
+    price: str
+    openPrice: str | None
+    series: list[PredictionPricePoint]
+    recentResults: list[PredictionRoundResult]
+    priceTime: str
+    openPriceTime: str | None
+    windowStart: str | None
+    seriesBucketMs: int
+
+
+class PredictionRoundResult(BaseModel):
+    windowStart: str
+    outcome: str
+
+
+class PredictionRow(BaseModel):
+    mint: str
+    name: str
+    description: str
+    prediction: PredictionMarket
+    chain: str
+    assetClass: str
+    image_uri: str
+
+
+class PredictionTeam(BaseModel):
+    id: str
+    name: str
+    abbreviation: str
+    tokenId: str
+    ordering: str
+    league: str
+    color: str
+    secondaryColor: str | None
+    logo: str
+
+
+class PredictionTopic(BaseModel):
+    slug: str
+    label: str
+    activeEvents: int
+
+
+class PredictionTopicRail(BaseModel):
+    category: str
+    topics: list[PredictionTopic]
+
+
+class PredictionTournament(BaseModel):
+    name: str
+    stage: str | None
+    tier: str | None
+
+
+class PredictionsParams(BaseModel):
+    sort: PredictionSort | None = PredictionSort.VOLUME_24H
+    """
+    Ranking column.
+    """
+    category: Annotated[str | None, Field(pattern="^[a-z0-9._-]{1,100}$")] = None
+    """
+    Topic slug from `/coins/predictions/topics`, such as `crypto`.
+    """
+    event: Annotated[str | None, Field(max_length=200, min_length=1)] = None
+    """
+    Polymarket event slug: every market of that event.
+    """
+    group: PredictionGroup | None = None
+    """
+    Market group within `event`; needs `event`.
+    """
+    combo: bool | None = None
+    """
+    `true` reads the combo board; alone or with `category`.
+    """
+    condition_ids: Annotated[list[ConditionId] | None, Field(max_length=100)] = None
+    """
+    Markets by condition id, at most 100; `limit` and `offset` do not apply.
+    """
+    search: Annotated[str | None, Field(max_length=50, min_length=1)] = None
+    """
+    Search open markets by text.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=150)] = 30
+    """
+    Maximum markets to return.
+    """
+    offset: Annotated[int | None, Field(ge=0, le=149)] = 0
+    """
+    Rows to skip.
+    """
+
+
 class Prize(BaseModel):
     rankFrom: int
     rankTo: int
@@ -5314,7 +6527,7 @@ class Prize(BaseModel):
 
 class ProfileIdsRequest(BaseModel):
     ids: Annotated[
-        list[Id],
+        list[Id1],
         Field(
             examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]],
             max_length=200,
@@ -5331,6 +6544,23 @@ class ProfilePin(BaseModel):
     pinnedUpdate: Update | None
 
 
+class ProfilePinParams(BaseModel):
+    address: Annotated[
+        str,
+        Field(
+            examples=["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"],
+            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        ),
+    ]
+    """
+    Wallet address (Solana or EVM) or pump.fun user id (UUID).
+    """
+    updates_limit: Annotated[int | None, Field(ge=0, le=20)] = 5
+    """
+    Author updates to attach to the pinned callout.
+    """
+
+
 class Progress(BaseModel):
     metric: str
     currentValue: float
@@ -5338,6 +6568,21 @@ class Progress(BaseModel):
     nextAchievementId: str | None
     previousThreshold: int | None
     previousAchievementId: str | None
+
+
+class PumpTokenDay(BaseModel):
+    date: str
+    revenueUsd: float
+    stableRevenue: float
+    buybacksUsd: float
+    buybacksSol: float
+    pumpTokensBought: float
+    pumpPriceUsd: float
+    buybackPercentage: float
+    transactionCount: int
+    cumulativeBuybackUsd: float
+    cumulativeUsd: float
+    isPartial: bool
 
 
 class Qr(BaseModel):
@@ -5411,6 +6656,23 @@ class QuoteEntry(BaseModel):
     imageUri: str | None
 
 
+class QuoteMint(RootModel[str]):
+    root: Annotated[str, Field(max_length=66, min_length=2, pattern="^[^,]*$")]
+
+
+class QuoteToken(BaseModel):
+    address: str
+    symbol: str
+    decimals: int
+    chainId: str
+
+
+class QuotedFeeAmount(BaseModel):
+    usd: str | None = None
+    amount: TokenAmount
+    quote: FeeQuote
+
+
 class Quotefacet(BaseModel):
     mint: str
     coinCount: int
@@ -5418,20 +6680,6 @@ class Quotefacet(BaseModel):
     name: str | None = None
     imageUri: str | None = None
     assetClass: str | None = None
-
-
-class RawCoinsBatchRequest(BaseModel):
-    mints: Annotated[
-        list[Mint],
-        Field(
-            examples=[["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"]],
-            max_length=500,
-            min_length=1,
-        ),
-    ]
-    """
-    Coin addresses (Solana mints or EVM tokens), 1 to 500.
-    """
 
 
 class Realized(BaseModel):
@@ -5448,6 +6696,124 @@ class Recipient(BaseModel):
     address: str
     shareBps: int
     amount: Baseamount
+
+
+class ReducedSwapFeeRates(BaseModel):
+    mints: list[str]
+    protocol_bps: int
+    referrer_bps: int
+
+
+class ReferralFeesParams(BaseModel):
+    address: Annotated[
+        str,
+        Field(
+            examples=["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"],
+            pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+        ),
+    ]
+    """
+    Solana wallet address. pump.fun refuses EVM wallets here.
+    """
+    period: FeePeriod | None = None
+    """
+    Window ending now. Omit for the lifetime.
+    """
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]+$")] = None
+    """
+    `next` from the previous page; omit for the first page.
+    """
+
+
+class ReferralWithdrawal(BaseModel):
+    txId: str | None = None
+    ordinal: str | None = None
+    amount: QuotedFeeAmount | None = None
+    blockTime: str | None = None
+
+
+class ReplayCandle(BaseModel):
+    openTimeMs: int
+    open: str
+    high: str
+    low: str
+    close: str
+    volumeUsd: str
+    trades: int
+    final: bool
+    isCorrection: bool
+    pool: ChainAddress
+
+
+class ReplayCandleSeries(BaseModel):
+    res: str
+    measure: str
+
+
+class ReplayCandles(BaseModel):
+    candles: list[ReplayCandle]
+    hasOlder: bool
+    served: ReplayCandleSeries
+    source: str
+    graduatedAt: str | None
+    createdMs: int
+    supplyUsed: str
+
+
+class ReplayCard(BaseModel):
+    address: str
+    name: str
+    symbol: str
+    priceUsd: str
+    marketCapUsd: str
+    circulatingSupply: TokenAmount | None
+    decimals: int
+    chainId: str
+    imageUrl: str
+
+
+class ReplayPosition(BaseModel):
+    valueUsd: str | None
+    realizedPnlUsd: str | None
+    unrealizedPnlUsd: str | None
+    costBasisUsd: str | None
+    totalBoughtUsd: str | None
+    totalSoldUsd: str | None
+    balance: TokenAmount | None
+    buys: int
+    sells: int
+    isExited: bool
+    asOf: str | None
+
+
+class ReplayTrade(BaseModel):
+    txId: str
+    ordinalKey: str
+    side: str
+    valueUsd: str
+    priceUsd: str
+    baseAmount: TokenAmount
+    valueNative: str
+    quoteAmount: TokenAmount | None
+    priceQuote: str | None
+    quotePriceUsd: str | None
+    late: bool
+    isBackfill: bool
+    blockTimeMs: int
+    trader: TradeAccount
+    pool: ChainAddress
+    quote: QuoteToken | None
+    kind: str
+    venue: str
+    blockId: str
+    txIndex: int
+    eventIndex: int
+    legIndex: int
+
+
+class ReplayWindow(BaseModel):
+    fromMs: int | None
+    toMs: int | None
 
 
 class Replayintro(BaseModel):
@@ -5839,6 +7205,94 @@ class SearchCoinsParams(BaseModel):
     """
     Only coins at most this many seconds old.
     """
+    min_market_cap_sol: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins whose market cap in SOL is at least this.
+    """
+    max_market_cap_sol: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins whose market cap in SOL is at most this.
+    """
+    min_ath_market_cap_sol: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins whose all-time-high market cap in SOL is at least this.
+    """
+    max_ath_market_cap_sol: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins whose all-time-high market cap in SOL is at most this.
+    """
+    min_market_cap_usd: Annotated[float | None, Field(ge=0.0)] = None
+    """
+    Only coins whose market cap in USD is at least this.
+    """
+    max_market_cap_usd: Annotated[float | None, Field(ge=0.0)] = None
+    """
+    Only coins whose market cap in USD is at most this.
+    """
+    max_last_trade_age_seconds: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins traded in the last this many seconds.
+    """
+    currently_live: bool | None = None
+    """
+    `true` keeps coins whose creator is livestreaming now.
+    """
+    mayhem_state: MayhemState | None = None
+    """
+    Only coins in this mayhem state.
+    """
+    program: SearchProgram | None = None
+    """
+    Only coins launched on this launchpad.
+    """
+    platform: SearchPlatform | None = None
+    """
+    Only coins launched through this platform.
+    """
+    boost_modes: list[BoostMode] | None = None
+    """
+    Only coins in these boost states. Repeat the parameter for several.
+    """
+    quote_mints: Annotated[list[QuoteMint] | None, Field(max_length=48)] = None
+    """
+    Only coins quoted in these token addresses, at most 48.
+    """
+    exclude_quote_mints: Annotated[list[ExcludeQuoteMint] | None, Field(max_length=48)] = None
+    """
+    Leave out coins quoted in these token addresses, at most 48.
+    """
+    active_viewer_count: Annotated[int | None, Field(ge=0, le=2147483647)] = None
+    """
+    Only coins whose livestream has at least this many viewers.
+    """
+    is_cashback_enabled: bool | None = None
+    """
+    Only coins with trading cashback on or off.
+    """
+    is_holder_reward: bool | None = None
+    """
+    Only coins that do or do not pay holder rewards.
+    """
+    tokenized_agent: bool | None = None
+    """
+    Only coins that are or are not tokenized agents.
+    """
+    is_charity: bool | None = None
+    """
+    Only charity coins, or only coins that are not.
+    """
+    launchpad_only: bool | None = None
+    """
+    `true` keeps coins born on a launchpad.
+    """
+    max_depth: Annotated[int | None, Field(ge=0, le=4294967295)] = None
+    """
+    Only coins whose bonding-curve depth is at most this.
+    """
+    pump_swap_graduated_only: bool | None = None
+    """
+    `true` keeps pump coins that migrated to PumpSwap.
+    """
 
 
 class SearchFollowersParams(BaseModel):
@@ -5891,6 +7345,25 @@ class SearchFollowingParams(BaseModel):
     """
 
 
+class SearchGroupsParams(BaseModel):
+    search_term: Annotated[str, Field(examples=["an"], max_length=50, min_length=2)]
+    """
+    Search term, 2 to 50 characters.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=100)] = 20
+    """
+    Maximum squads to return.
+    """
+    offset: Annotated[int | None, Field(ge=0, le=500)] = 0
+    """
+    Rows to skip.
+    """
+
+
+class SearchGroupsResponse(BaseModel):
+    results: list[NormalizedProfile]
+
+
 class SearchQuoteFacetsParams(BaseModel):
     search_term: Annotated[str | None, Field(max_length=50)] = None
     """
@@ -5917,6 +7390,139 @@ class SearchQuoteFacetsParams(BaseModel):
     max_age_seconds: Annotated[int | None, Field(ge=0)] = None
     """
     Only coins at most this many seconds old.
+    """
+
+
+class SearchRecentCoinsParams(BaseModel):
+    search_term: Annotated[str, Field(examples=["pepe"], max_length=50, min_length=1)]
+    """
+    Free-text search term.
+    """
+    offset: Annotated[int | None, Field(ge=0, le=2147483647)] = 0
+    """
+    Rows to skip.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=50)] = 10
+    """
+    Maximum coins to return.
+    """
+    include_nsfw: bool | None = False
+    """
+    Include coins flagged not-safe-for-work.
+    """
+    include_perps: bool | None = False
+    """
+    Append up to 5 matching HyperCore perps after the coins, first page only.
+    """
+    include_predictions: bool | None = False
+    """
+    Append up to 5 matching prediction markets after the coins, first page only.
+    """
+    creator: Annotated[
+        str | None, Field(pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$")
+    ] = None
+    """
+    Only coins launched by this wallet, Solana or EVM (0x).
+    """
+    complete: bool | None = None
+    """
+    `true` keeps graduated coins only, `false` bonding-curve coins only.
+    """
+    min_age_seconds: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins at least this many seconds old.
+    """
+    max_age_seconds: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins at most this many seconds old.
+    """
+    min_market_cap_sol: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins whose market cap in SOL is at least this.
+    """
+    max_market_cap_sol: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins whose market cap in SOL is at most this.
+    """
+    min_ath_market_cap_sol: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins whose all-time-high market cap in SOL is at least this.
+    """
+    max_ath_market_cap_sol: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins whose all-time-high market cap in SOL is at most this.
+    """
+    min_market_cap_usd: Annotated[float | None, Field(ge=0.0)] = None
+    """
+    Only coins whose market cap in USD is at least this.
+    """
+    max_market_cap_usd: Annotated[float | None, Field(ge=0.0)] = None
+    """
+    Only coins whose market cap in USD is at most this.
+    """
+    max_last_trade_age_seconds: Annotated[int | None, Field(ge=0)] = None
+    """
+    Only coins traded in the last this many seconds.
+    """
+    currently_live: bool | None = None
+    """
+    `true` keeps coins whose creator is livestreaming now.
+    """
+    mayhem_state: MayhemState | None = None
+    """
+    Only coins in this mayhem state.
+    """
+    program: SearchProgram | None = None
+    """
+    Only coins launched on this launchpad.
+    """
+    platform: SearchPlatform | None = None
+    """
+    Only coins launched through this platform.
+    """
+    boost_modes: list[BoostMode] | None = None
+    """
+    Only coins in these boost states. Repeat the parameter for several.
+    """
+    quote_mints: Annotated[list[QuoteMint] | None, Field(max_length=48)] = None
+    """
+    Only coins quoted in these token addresses, at most 48.
+    """
+    exclude_quote_mints: Annotated[list[ExcludeQuoteMint] | None, Field(max_length=48)] = None
+    """
+    Leave out coins quoted in these token addresses, at most 48.
+    """
+    active_viewer_count: Annotated[int | None, Field(ge=0, le=2147483647)] = None
+    """
+    Only coins whose livestream has at least this many viewers.
+    """
+    is_cashback_enabled: bool | None = None
+    """
+    Only coins with trading cashback on or off.
+    """
+    is_holder_reward: bool | None = None
+    """
+    Only coins that do or do not pay holder rewards.
+    """
+    tokenized_agent: bool | None = None
+    """
+    Only coins that are or are not tokenized agents.
+    """
+    is_charity: bool | None = None
+    """
+    Only charity coins, or only coins that are not.
+    """
+    launchpad_only: bool | None = None
+    """
+    `true` keeps coins born on a launchpad.
+    """
+    max_depth: Annotated[int | None, Field(ge=0, le=4294967295)] = None
+    """
+    Only coins whose bonding-curve depth is at most this.
+    """
+    pump_swap_graduated_only: bool | None = None
+    """
+    `true` keeps pump coins that migrated to PumpSwap.
     """
 
 
@@ -6028,6 +7634,15 @@ class SearchedCoin(BaseModel):
     preview: bool | None = None
     volume_24h_usd: float | None = None
     price_change_24h_bps: int | None = None
+    num_participants: int | None = None
+    thumbnail: str | None = None
+    thumbnail_updated_at: int | None = None
+    playlist_url: str | None = None
+    playlist_url_high: str | None = None
+    playlist_url_low: str | None = None
+    vod_playlist_url: str | None = None
+    playlist_status: str | None = None
+    playlist_updated_at: str | None = None
 
 
 class SecurityVerdict(BaseModel):
@@ -6062,6 +7677,27 @@ class Shareholder(BaseModel):
     address: str
     shareBps: int
     isAdmin: bool
+
+
+class ShareholderFeeSeriesParams(BaseModel):
+    address: Annotated[
+        str,
+        Field(
+            examples=["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"],
+            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
+        ),
+    ]
+    """
+    Wallet address, Solana or EVM (0x).
+    """
+    interval: CreatorFeeInterval | None = CreatorFeeInterval.FIELD_1D
+    """
+    Bucket width. `5m` spans `1d` only, `30m` up to `7d`, `1d` any period.
+    """
+    period: FeeSeriesPeriod | None = FeeSeriesPeriod.FIELD_30D
+    """
+    Window ending now.
+    """
 
 
 class ShareholderFeesParams(BaseModel):
@@ -6263,6 +7899,21 @@ class Summary(BaseModel):
     totalValueUsd: float | None = None
 
 
+class SummarySimilarCoin(BaseModel):
+    mint: str
+    name: str
+    reason: str
+
+
+class SummarySource(BaseModel):
+    title: str
+    excerpt: str
+    url: str
+    postedAt: str | None
+    author: str
+    kind: str
+
+
 class TailHistogram(BaseModel):
     buckets: list[TailHistogramBucket]
     callouts: int
@@ -6317,6 +7968,11 @@ class Token(BaseModel):
     imageUri: str | None
 
 
+class TokenAmount(BaseModel):
+    raw: str
+    decimals: int
+
+
 class TokenHolderCountParams(BaseModel):
     mint: Annotated[
         str,
@@ -6366,6 +8022,26 @@ class TokenMetadataBatchRequest(BaseModel):
     """
     Look every address up on this chain and leave out those not on it. Omit to let pump.fun pick each address's chain.
     """
+
+
+class TokenizedStock(BaseModel):
+    mint: str
+    name: str
+    symbol: str
+    underlyingSymbol: str
+    priceUsd: float
+    priceChange24hPct: float
+    volume24hUsd: float
+    liquidityUsd: float
+    tokenMarketCapUsd: float
+    underlyingMarketCapUsd: float | None
+    valuationAsOf: str | None
+    issuer: str
+    chain: str
+    assetClass: str
+    valuationKind: str | None
+    imageUri: str
+    imageBackdrop: str | None
 
 
 class Tokenpnl(BaseModel):
@@ -6442,25 +8118,21 @@ class TopTokenMintsParams(BaseModel):
 
 
 class TopTraderTradesParams(BaseModel):
-    mint: Annotated[
-        str,
-        Field(
-            examples=["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"],
-            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
-        ),
-    ]
+    mint: Annotated[str, Field(examples=["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"])]
     """
-    Coin address: a Solana mint or an EVM token (0x).
+    Coin address: a Solana mint or an EVM token (0x); with chain `hypercore`, the perp name such as `BTC`.
     """
-    chain: TokenChain | None = None
+    chain: MarketChain | None = None
     """
-    Chain of an EVM coin. Omit for Solana, or to let pump.fun infer it.
+    Chain of the coin: an EVM chain, or `hypercore` for a perp such as `BTC`. Omit for Solana, or to let pump.fun infer it.
     """
     to: Annotated[int | None, Field(ge=0)] = None
     """
     Unix time in ms of the newest trade. pump.fun honours it only while it pages the answer.
     """
-    cursor: Annotated[str | None, Field(max_length=200)] = None
+    cursor: Annotated[str | None, Field(pattern="^\\d{1,16}\\|\\d{1,40}\\|[A-Za-z0-9]{1,64}$")] = (
+        None
+    )
     """
     `page.nextCursor` from the previous page; omit for the first page.
     """
@@ -6534,6 +8206,10 @@ class Trade(BaseModel):
     surface: str | None = None
 
 
+class TradeAccount(BaseModel):
+    address: str
+
+
 class TradeQuote(BaseModel):
     id: str
     decimals: int | None = None
@@ -6541,56 +8217,6 @@ class TradeQuote(BaseModel):
 
 class Trader(BaseModel):
     address: str
-
-
-class TradesBatchEntry(BaseModel):
-    slotIndexId: str
-    tx: str
-    timestamp: str
-    userAddress: str
-    type: str
-    isBondingCurve: bool
-    priceUSD: str
-    priceSOL: str
-    amountUSD: str
-    amountSOL: str
-    baseAmount: str
-    quoteAmount: str
-
-
-class GetTradesBatchResponse(RootModel[dict[str, list[TradesBatchEntry]]]):
-    root: dict[str, list[TradesBatchEntry]]
-
-
-class TradesBatchParams(BaseModel):
-    mint: Annotated[
-        str,
-        Field(
-            examples=["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"],
-            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
-        ),
-    ]
-    """
-    Coin address: a Solana mint or an EVM token (0x).
-    """
-
-
-class TradesBatchRequest(BaseModel):
-    user_addresses: Annotated[
-        list[UserAddress],
-        Field(
-            examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]],
-            max_length=30,
-            min_length=1,
-        ),
-    ]
-    """
-    Wallet addresses (Solana or EVM) to fetch trades for, 1 to 30.
-    """
-    created_ts: Annotated[int, Field(examples=[1788122643000])]
-    """
-    Coin creation timestamp in milliseconds.
-    """
 
 
 class Transaction(BaseModel):
@@ -6737,6 +8363,22 @@ class Unrealized(BaseModel):
     amount_held: float
 
 
+class UnsweptFeeBucket(BaseModel):
+    account: str
+    usd: str | None = None
+    amount: TokenAmount
+    quote: QuoteToken
+    venue: str
+
+
+class UnsweptFeeCoin(BaseModel):
+    mint: str
+    totalUsd: str | None = None
+    bondingCurveSweepRequired: bool
+    poolSweepRequired: bool
+    buckets: list[UnsweptFeeBucket]
+
+
 class Update(BaseModel):
     id: str
     content: str
@@ -6783,8 +8425,56 @@ class UserAchievementsParams(BaseModel):
     """
 
 
-class UserAddress(RootModel[str]):
-    root: Annotated[str, Field(pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$")]
+class UserActivityCoin(BaseModel):
+    mint: str
+    name: str
+    symbol: str
+    chainId: int
+    image: str
+
+
+class UserActivityParams(BaseModel):
+    address: Annotated[
+        str,
+        Field(
+            examples=["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"],
+            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        ),
+    ]
+    """
+    Wallet address (Solana or EVM) or pump.fun user id (UUID).
+    """
+    types: Annotated[
+        list[ActivityType],
+        Field(examples=[["create", "fee_claim"]], max_length=2, min_length=1),
+    ]
+    """
+    Row kinds to return. Repeat the parameter for both.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=40)] = 20
+    """
+    Maximum rows to return.
+    """
+    cursor: Annotated[
+        str | None,
+        Field(pattern="^\\d{1,13}#(?:[1-9A-HJ-NP-Za-km-z]{32,100}|0x[0-9a-fA-F]{64})$"),
+    ] = None
+    """
+    `nextCursor` from the previous page; omit for the first page.
+    """
+
+
+class UserActivityRow(BaseModel):
+    tx: str
+    mint: str
+    amount: str
+    solValue: float | None
+    timestamp: str
+    walletAddress: str
+    counterparty: str | None
+    kind: str
+    feeKind: str | None
+    chainId: int
 
 
 class UserCalloutRepliesParams(BaseModel):
@@ -6996,7 +8686,12 @@ class UserRepostsParams(BaseModel):
     """
     Maximum reposts to return.
     """
-    cursor: str | None = None
+    cursor: Annotated[
+        str | None,
+        Field(
+            pattern="^\\d{1,20}:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        ),
+    ] = None
     """
     `nextCursor` from the previous page; omit for the first page.
     """
@@ -7027,7 +8722,12 @@ class UserTradesParams(BaseModel):
     """
     Only trades on this chain.
     """
-    cursor: str | None = None
+    cursor: Annotated[
+        str | None,
+        Field(
+            pattern="^\\d{1,20}:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        ),
+    ] = None
     """
     `nextCursor` from the previous page; omit for the first page.
     """
@@ -7221,6 +8921,15 @@ class WalletBalanceSummaryParams(BaseModel):
     """
 
 
+class WalletBalanceTotals(BaseModel):
+    totalValueUsd: float
+    nativeBalanceSol: float
+    perpCashUsd: float | None
+    solPriceUsd: float | None
+    unpriced: bool | None = None
+    unpricedCount: int | None = None
+
+
 class WalletBalancesParams(BaseModel):
     address: Annotated[
         str,
@@ -7246,6 +8955,37 @@ class WalletBalancesParams(BaseModel):
     """
 
 
+class WalletBalancesRequest(BaseModel):
+    wallets: Annotated[
+        list[Wallet],
+        Field(
+            examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]],
+            max_length=50,
+            min_length=1,
+        ),
+    ]
+    """
+    Solana wallet addresses, 1 to 50.
+    """
+    funding: bool | None = False
+    """
+    Also return each wallet's first SOL funding transfer.
+    """
+
+
+class WalletCardsParams(BaseModel):
+    address: Annotated[
+        str,
+        Field(
+            examples=["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"],
+            pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+        ),
+    ]
+    """
+    Solana wallet address. pump.fun refuses EVM wallets here.
+    """
+
+
 class WalletEntry(BaseModel):
     total_value_usd: float
     sol_price_usd: float | None = None
@@ -7255,6 +8995,15 @@ class WalletEntry(BaseModel):
     unpriced: bool | None = None
     unpriced_count: int | None = None
     first_tx_timestamp: int
+
+
+class WalletFunding(BaseModel):
+    funder: str
+    funderName: str | None
+    amountSol: float
+    fundedAt: int
+    signature: str
+    funderType: str | None
 
 
 class WalletListRequest(BaseModel):
@@ -7286,7 +9035,7 @@ class WalletPnlBatchParams(BaseModel):
 
 class WalletPnlBatchRequest(BaseModel):
     mints: Annotated[
-        list[Mint3],
+        list[Mint2],
         Field(
             examples=[["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"]],
             max_length=50,
@@ -7295,6 +9044,41 @@ class WalletPnlBatchRequest(BaseModel):
     ]
     """
     Solana mint addresses, 1 to 50. pump.fun refuses EVM tokens here.
+    """
+
+
+class WalletReplayParams(BaseModel):
+    address: Annotated[
+        str,
+        Field(
+            examples=["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"],
+            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
+        ),
+    ]
+    """
+    Wallet address, Solana or EVM (0x).
+    """
+    mint: Annotated[
+        str,
+        Field(
+            examples=["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"],
+            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
+        ),
+    ]
+    """
+    Coin address: a Solana mint, or an EVM token for an EVM wallet.
+    """
+    chain: TokenChain | None = None
+    """
+    Chain of the coin. Omit for Solana. When set, the wallet and the coin must both be addresses on that chain.
+    """
+    from_ms: Annotated[int | None, Field(ge=0)] = None
+    """
+    Window start, Unix time in ms. Set with `to_ms`, or neither for the whole span.
+    """
+    to_ms: Annotated[int | None, Field(ge=0)] = None
+    """
+    Window end, Unix time in ms. Set with `from_ms`.
     """
 
 
@@ -7363,7 +9147,7 @@ class WalletTradesParams(BaseModel):
     """
     Maximum trades to return.
     """
-    cursor: str | None = None
+    cursor: Annotated[str | None, Field(max_length=200)] = None
     """
     `nextCursor` from the previous page; omit for the first page.
     """
@@ -7388,9 +9172,12 @@ class WalletTransactionsParams(BaseModel):
     """
     Include EVM chains alongside Solana.
     """
-    cursor: str | None = None
+    cursor: Annotated[
+        str | None,
+        Field(pattern="^\\d{1,13}#(?:[1-9A-HJ-NP-Za-km-z]{32,100}|0x[0-9a-fA-F]{64})$"),
+    ] = None
     """
-    Cursor from a previous page.
+    `nextCursor` from the previous page; omit for the first page.
     """
 
 
@@ -7410,6 +9197,7 @@ class Winner(BaseModel):
     claimAmountAtomic: str | None = None
 
 
+ActivityTypeParam: TypeAlias = ActivityType | Literal["create", "fee_claim"]
 BalanceChainParam: TypeAlias = (
     BalanceChain
     | Literal[
@@ -7453,8 +9241,18 @@ BountySortParam: TypeAlias = (
 )
 CalloutSortParam: TypeAlias = CalloutSort | Literal["TIMESTAMP", "MULTIPLE"]
 CalloutWindowParam: TypeAlias = CalloutWindow | Literal["daily", "weekly", "monthly", "alltime"]
+CallsWindowParam: TypeAlias = CallsWindow | Literal["5m", "1h"]
 CandleResolutionParam: TypeAlias = (
     CandleResolution | Literal["1s", "15s", "30s", "1m", "5m", "15m", "1h", "4h", "1d"]
+)
+CardCategoryParam: TypeAlias = (
+    CardCategory
+    | Literal[
+        "pokemon", "one_piece", "sports", "watch", "riftbound", "dragon_ball", "yugioh", "other"
+    ]
+)
+CardListingSortParam: TypeAlias = (
+    CardListingSort | Literal["price_asc", "price_desc", "listed_at_desc"]
 )
 ClipTypeParam: TypeAlias = ClipType | Literal["COMPLETE", "HIGHLIGHT", "PREVIEW"]
 CoinBoardParam: TypeAlias = (
@@ -7478,6 +9276,7 @@ CoinSortParam: TypeAlias = (
 CoinSortDirectionParam: TypeAlias = CoinSortDirection | Literal["ASC", "DESC"]
 CreatorFeeIntervalParam: TypeAlias = CreatorFeeInterval | Literal["5m", "30m", "1d"]
 FeePeriodParam: TypeAlias = FeePeriod | Literal["1d", "7d", "30d"]
+FeeSeriesPeriodParam: TypeAlias = FeeSeriesPeriod | Literal["1d", "7d", "30d", "90d", "365d"]
 FeedChainParam: TypeAlias = (
     FeedChain
     | Literal[
@@ -7587,7 +9386,6 @@ MultichainTokenChainParam: TypeAlias = (
         "unichain",
     ]
 )
-NarrativeSourceParam: TypeAlias = NarrativeSource | Literal["trending", "movers", "new"]
 OrderDirectionParam: TypeAlias = OrderDirection | Literal["asc", "desc"]
 PerpSortParam: TypeAlias = (
     PerpSort | Literal["volume_24h", "open_interest", "funding_rate", "change_24h"]
@@ -7599,12 +9397,136 @@ PortfolioFilterParam: TypeAlias = PortfolioFilter | Literal["OPEN", "CLOSED", "A
 PortfolioPeriodParam: TypeAlias = PortfolioPeriod | Literal["1d", "1w", "1m", "all"]
 PortfolioSortParam: TypeAlias = PortfolioSort | Literal["POSITION_SIZE", "RECENCY", "PNL"]
 PositionsPeriodParam: TypeAlias = PositionsPeriod | Literal["daily", "weekly"]
+PredictionGroupParam: TypeAlias = (
+    PredictionGroup | Literal["popular", "game", "players", "halves", "quarters"]
+)
+PredictionSortParam: TypeAlias = PredictionSort | Literal["volume_24h", "change_24h"]
+PriceLevelBucketParam: TypeAlias = PriceLevelBucket | Literal[10, 25, 50, 100, 200, 500]
+PriceLevelKindParam: TypeAlias = (
+    PriceLevelKind | Literal["entry", "liquidation", "take_profit", "stop_loss", "limit"]
+)
 PriceMeasureParam: TypeAlias = (
     PriceMeasure | Literal["price_usd", "price_quote", "price_native", "market_cap_usd"]
+)
+RecommendationSurfaceParam: TypeAlias = (
+    RecommendationSurface | Literal["search_entry", "first_buy_picks"]
 )
 ReplyFilterParam: TypeAlias = ReplyFilter | Literal["ALL", "EXCLUDE_AUTHOR", "AUTHOR_ONLY"]
 ReplySortParam: TypeAlias = ReplySort | Literal["RECENCY", "POSITION", "PNL"]
 RollingWindowParam: TypeAlias = RollingWindow | Literal["1d", "1w", "1m"]
+SearchPlatformParam: TypeAlias = (
+    SearchPlatform
+    | Literal[
+        "bonk", "bags", "believe", "moonshot", "jup_studio", "basedpad", "hooked", "dbc", "raydium"
+    ]
+)
+SearchProgramParam: TypeAlias = (
+    SearchProgram
+    | Literal[
+        "pump",
+        "meteora_dbc",
+        "raydium_launchpad",
+        "raydium_launchpad_bonk",
+        "loadout",
+        "meme_fun",
+        "non_launchpad",
+        "stonkfun",
+        "floor",
+        "trench",
+        "four_meme",
+        "robinhood_launchpad",
+        "rooket",
+        "liquid_launch",
+        "flap",
+        "pons",
+        "dyorpump",
+        "lotus_launchpad",
+        "warp_launchpad",
+        "stock_factory",
+        "open_four",
+        "o1_launchpad",
+        "tidepool",
+        "calamari",
+        "sharc_launchpad",
+        "inkypump",
+        "tolly_launchpad",
+        "argus_launchpad",
+        "lift_launchpad",
+        "minara_launchpad",
+        "uniswap_liquidity_launcher",
+        "uniswap_cca",
+        "doppler",
+        "kumbaya_fire",
+        "abyss_launchpad",
+        "ignix",
+        "nadfun",
+        "printr",
+        "genius_launchpad",
+        "arena_launchpad",
+        "sei_curve",
+        "alt_fun",
+        "sunpump",
+        "virtuals",
+        "corepad",
+        "signal",
+        "uranus",
+        "blum",
+        "bcl",
+        "gaspump",
+        "memeslab",
+        "nearly_trade",
+        "meme_cooking",
+        "justhoot",
+        "launchy",
+        "ascend",
+        "starkovia",
+        "stark_industry",
+        "strkpump",
+        "strk_launch",
+        "slay",
+        "unruggable",
+        "metadao",
+        "floor_evm",
+        "elyspump",
+        "kalos",
+        "kleos",
+        "aka_fun",
+        "montra",
+        "ascend_evm",
+        "boxa",
+        "stockium",
+        "rons",
+        "obol",
+        "volta",
+        "quoted",
+        "eleos",
+        "perpme",
+        "elyxa",
+        "stands_social",
+        "hyperlogic",
+        "mesa",
+        "styxn",
+        "zyora",
+        "arkhampad",
+        "merklewood",
+        "elypad",
+        "boursely",
+        "tartarus",
+        "wormpad",
+        "hips",
+        "pangea",
+        "clanker",
+        "kinetiq_strategy",
+        "helios",
+        "evermor",
+        "nectar",
+        "elysium_machines",
+        "elyra_markets",
+        "elyspad",
+        "banger",
+        "wolfstreet",
+    ]
+)
 TokenChainParam: TypeAlias = (
     TokenChain
     | Literal[
