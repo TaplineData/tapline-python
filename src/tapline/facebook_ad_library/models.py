@@ -198,6 +198,10 @@ class FacebookAdCreative(BaseModel):
     """
     extra_links: list[str]
     branded_content: FacebookPage | None
+    creator_page: FacebookPage | None
+    """
+    The creator's page or Instagram account a partnership ad runs as; null when the ad runs as the advertiser.
+    """
     display_format: FacebookCode
     """
     Display format, such as `IMAGE`, `VIDEO` or `DCO`.
@@ -369,11 +373,11 @@ class FacebookAdText(BaseModel):
 
     title: str | None
     """
-    Ad title (headline).
+    Ad title (headline); the first card's when the ad has only a `{{product.name}}` placeholder or none.
     """
     body: str | None
     """
-    Ad text (body copy).
+    Ad text (body copy); the first card's when the ad has only a placeholder or none.
     """
     caption: str | None
     """
@@ -381,7 +385,7 @@ class FacebookAdText(BaseModel):
     """
     link_description: str | None
     """
-    Link description under the headline.
+    Link description under the headline; the first card's when the ad has only a placeholder or none.
     """
     extra_texts: list[str]
 
@@ -389,6 +393,10 @@ class FacebookAdText(BaseModel):
 class FacebookAdTransparency(BaseModel):
     ad_archive_id: str
     status: FacebookAdTransparencyStatus
+    advertiser: FacebookAdTransparencyAdvertiser | None
+    """
+    Advertiser: the page that runs the ad, with its entity type.
+    """
     payer_beneficiary: list[FacebookPayerBeneficiary]
     targets_eu: bool | None
     eu: FacebookRegionTransparency | None
@@ -398,6 +406,26 @@ class FacebookAdTransparency(BaseModel):
     financial_services: list[FacebookFinancialServicesDisclosure]
     verified_voice_types: list[FacebookCode]
     violation_types: list[str]
+
+
+class FacebookAdTransparencyAdvertiser(BaseModel):
+    """
+    The page that runs the ad: its about text, political spend, profile-page flag and cover photo.
+    """
+
+    spend: FacebookAdvertiserSpend
+    is_restricted: bool | None
+    page: FacebookPage
+    about: str | None
+    """
+    The page's about text.
+    """
+    is_profile_page: bool | None
+    """
+    Whether the page is shown as a profile.
+    """
+    is_delegate_page_with_linked_primary_profile: bool | None
+    cover_photo_url: str | None
 
 
 class FacebookAdTransparencyStatus(BaseModel):

@@ -272,7 +272,7 @@ class BirdeyeMarket(BaseModel):
     liquidity: float
     name: str
     source: str
-    volume24h: float | None
+    volume24h: float | None = None
 
 
 class BirdeyeNetWorthHistory(BaseModel):
@@ -431,6 +431,7 @@ class BirdeyePortfolioToken(BaseModel):
     logo_uri: str | None = None
     value: str | None = None
     jup_strict: bool | None = None
+    birdeye_strict: bool | None = None
 
 
 class BirdeyeTokenHolder(BaseModel):
@@ -461,6 +462,12 @@ class BirdeyeTokenHolder(BaseModel):
     lastTradeUnixTime: str | None = None
     isOnCurve: bool | None = None
     meta: BirdeyeTokenHolderMeta | None = None
+    realizedPnl: float | None = None
+    realizedPnlPercent: float | None = None
+    avgSellPrice: float | None = None
+    volumeSell: float | None = None
+    volumeSellUSD: float | None = None
+    txSellCount: str | None = None
 
 
 class BirdeyeTokenHolderFunding(BaseModel):
@@ -906,6 +913,12 @@ class BirdeyeTokenOverview(BaseModel):
     history8hLiquidity: float | None = None
     liquidityChange8hPercent: float | None = None
     platformId: str | None = None
+    history30dPrice: float | None = None
+    history7dPrice: float | None = None
+    priceChange30dPercent: float | None = None
+    priceChange7dPercent: float | None = None
+    uniqueWalletHistory12h: int | None = None
+    uniqueWalletHistory6h: int | None = None
 
 
 class BirdeyeTokenOverviewExtensions(BaseModel):
@@ -1419,6 +1432,7 @@ class BirdeyeWalletPortfolioPage(BaseModel):
     wallet: str
     currency: str
     total_value: str
+    token_count: int | None
     current_timestamp: str
     items: list[BirdeyePortfolioToken]
     pagination: BirdeyeCursorPagination

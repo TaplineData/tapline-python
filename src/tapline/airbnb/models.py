@@ -228,6 +228,17 @@ class Money(BaseModel):
     formatted: str | None
 
 
+class ParsedAutocompleteBoundingBox(BaseModel):
+    """
+    The place's map box; pass its corners to `/search` as ne_lat, ne_long, sw_lat and sw_long.
+    """
+
+    ne_lat: float | None
+    ne_lng: float | None
+    sw_lat: float | None
+    sw_lng: float | None
+
+
 class ParsedAutocompleteResponse(BaseModel):
     suggestions: list[ParsedAutocompleteSuggestion]
 
@@ -240,6 +251,8 @@ class ParsedAutocompleteSuggestion(BaseModel):
     display_name: str | None
     latitude: float | None
     longitude: float | None
+    country_code: str | None
+    bounding_box: ParsedAutocompleteBoundingBox | None
 
 
 class ParsedBreakdownItem(BaseModel):
@@ -279,6 +292,23 @@ class ParsedDetailsAmenity(BaseModel):
     subtitle: str | None
 
 
+class ParsedDetailsBusiness(BaseModel):
+    """
+    The legal details Airbnb shows for a host that offers the listing as a business.
+    """
+
+    name: str | None
+    email: str | None
+    phone: str | None
+    address: str | None
+    fields: list[ParsedDetailsBusinessField]
+
+
+class ParsedDetailsBusinessField(BaseModel):
+    label: str
+    value: str
+
+
 class ParsedDetailsCalendarInfo(BaseModel):
     localized_location: str | None
 
@@ -311,6 +341,18 @@ class ParsedDetailsHost(BaseModel):
     host_response_rate: int | None
     host_response_time: HostResponseTimeValue | None
     cohosts: list[ParsedDetailsPerson]
+    host_type: str | None
+    business: ParsedDetailsBusiness | None
+
+
+class ParsedDetailsHouseRule(BaseModel):
+    """
+    One house rule: `type` names the rule (pets, smoking_allowed, quiet_hours...), `title` and `description` say what it allows.
+    """
+
+    type: str | None
+    title: str | None
+    description: str | None
 
 
 class ParsedDetailsImage(BaseModel):
@@ -328,6 +370,17 @@ class ParsedDetailsLocation(BaseModel):
     lat: float | None
     lng: float | None
     address: str | None
+    is_exact: bool | None
+    details: list[ParsedDetailsLocationDetail] | None
+
+
+class ParsedDetailsLocationDetail(BaseModel):
+    """
+    A text block the host writes about the area, such as "Neighborhood highlights" or "Getting around".
+    """
+
+    title: str | None
+    text: str | None
 
 
 class ParsedDetailsPerson(BaseModel):
@@ -342,8 +395,18 @@ class ParsedDetailsPolicies(BaseModel):
     check_in_time: str | None
     check_in_end: str | None
     check_out_time: str | None
+    house_rules: list[ParsedDetailsHouseRule] | None
     safety_and_property: list[str]
     cancellation_policy: CancellationPolicyValue | None
+
+
+class ParsedDetailsRatingShare(BaseModel):
+    """
+    The share of reviews that gave the listing this many stars.
+    """
+
+    stars: int | None
+    percentage: float | None
 
 
 class ParsedDetailsRatingSummary(BaseModel):
@@ -351,6 +414,8 @@ class ParsedDetailsRatingSummary(BaseModel):
     overall_count: int | None
     is_guest_favorite: bool | None
     category_ratings: list[ParsedDetailsCategoryRating]
+    rating_distribution: list[ParsedDetailsRatingShare] | None
+    review_tags: list[ParsedDetailsReviewTag] | None
 
 
 class ParsedDetailsResponse(BaseModel):
@@ -384,12 +449,24 @@ class ParsedDetailsResponse(BaseModel):
     calendar_info: ParsedDetailsCalendarInfo | None = None
 
 
+class ParsedDetailsReviewTag(BaseModel):
+    """
+    A topic guests mention in reviews, with the number of reviews that mention it.
+    """
+
+    name: str | None
+    label: str | None
+    count: int | None
+
+
 class ParsedListing(BaseModel):
     room_id: str | None
     url: str | None
     name: str | None
     title: str | None
+    subtitle: str | None
     coordinates: ParsedCoordinates
+    neighborhood: str | None
     price: ParsedListingPrice
     rating: float | None
     review_count: int | None
@@ -415,12 +492,24 @@ class ParsedListingPrice(BaseModel):
     currency: str | None
     original: Money | None
     nights: int | None
+    line_items: list[ParsedPriceLineItem] | None
 
 
 class ParsedPagination(BaseModel):
     next_cursor: str | None
     previous_cursor: str | None
     page_cursors: list[str]
+
+
+class ParsedPriceLineItem(BaseModel):
+    """
+    One line of Airbnb's price details: the nightly rate times the nights, a fee, a tax, a discount (a negative amount) or the total.
+    """
+
+    label: str | None
+    amount: float | None
+    formatted: str | None
+    original: Money | None
 
 
 class ParsedPriceResponse(BaseModel):
@@ -435,6 +524,7 @@ class ParsedPriceResponse(BaseModel):
     message: str | None = None
     max_guest_capacity: int | None = None
     can_instant_book: bool | None = None
+    cancellation_terms: str | None
     pets_allowed: bool | None = None
     max_pet_count: int | None = None
     pet_disclaimer: str | None = None
@@ -447,11 +537,22 @@ class ParsedRateDetails(BaseModel):
     rate: Money | None
     base_price: Money | None
     discounts: list[ParsedRateDiscount]
+    fees: list[ParsedRateFee] | None
     final_price: Money | None
+    original_price: Money | None
 
 
 class ParsedRateDiscount(BaseModel):
     type: ParsedRateDiscountTypeValue
+    label: str | None
+    amount: Money
+
+
+class ParsedRateFee(BaseModel):
+    """
+    A charge Airbnb adds to the stay price, such as taxes, a cleaning fee or a service fee.
+    """
+
     label: str | None
     amount: Money
 
@@ -469,8 +570,12 @@ class ParsedReviewItem(BaseModel):
     reviewer_location: str | None
     reviewer_tenure: str | None
     reviewer_is_superhost: bool | None
+    stay_highlight: str | None
+    room_name: str | None
+    translated_comments: str | None
     review_photo_urls: list[str]
     response: str | None
+    response_localized_date: str | None
 
 
 class ParsedReviewsResponse(BaseModel):

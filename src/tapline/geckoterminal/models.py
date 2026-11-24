@@ -769,6 +769,7 @@ class PoolAttributesHistoricalDataEntry(BaseModel):
     buyers_count: int
     price_in_usd: str | None
     sellers_count: int
+    traders_count: int | None = None
     volume_in_usd: str
     buy_volume_in_usd: str | None = None
     sell_volume_in_usd: str | None = None
@@ -897,6 +898,7 @@ class PoolMetricAttributesHistoricalDataEntryEntry(BaseModel):
     buyers_count: int
     price_in_usd: str | None
     sellers_count: int
+    traders_count: int | None = None
     volume_in_usd: str
     buy_swaps_count: int
     sell_swaps_count: int
@@ -1176,11 +1178,14 @@ class RangeFilter(BaseModel):
 
 
 class RelatedPoolAttributes(BaseModel):
+    name: str | None = None
     address: str
     pool_fee: str | None
     token_id: str
     liquidity: str
     volume_in_usd_24h: str
+    price_in_usd_24h: float | None = None
+    price_percent_change_24h: str | None = None
 
 
 class RelatedPoolRelationships(BaseModel):
@@ -1548,6 +1553,7 @@ class TokenAttributes(BaseModel):
     circulating_supply: float | None = None
     supports_bubblemaps: bool | None = None
     supports_bubblemaps_v2: bool | None = None
+    insightx_bubblemaps_chain_id: str | None = None
     banner_image_url: str | None = None
     cto: str | None = None
     top_traders_enabled: bool | None = None

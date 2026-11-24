@@ -137,6 +137,10 @@ class GetProfileParams(BaseModel):
 
 class LinkedinCompanyEmployee(BaseModel):
     name: str
+    headline: str | None
+    """
+    The member's headline; LinkedIn shows guests it for the first member only.
+    """
     link: str
     image: str | None
 
@@ -250,6 +254,14 @@ class LinkedinCompanyPost(BaseModel):
     """
     Members and pages tagged in the text.
     """
+    hashtags: list[str]
+    """
+    The hashtags in the text, without the `#`.
+    """
+    links: list[str]
+    """
+    The web links in the text, such as `https://lnkd.in/...`.
+    """
     resharedPost: LinkedinResharedPost | None
     """
     The post this one quotes, when it reshares one with its own text.
@@ -271,6 +283,7 @@ class LinkedinCompanyPost(BaseModel):
     """
     The post's native video.
     """
+    document: LinkedinPostDocument | None
 
 
 class LinkedinCompanyPostsResponse(BaseModel):
@@ -286,6 +299,20 @@ class LinkedinCompanyPostsResponse(BaseModel):
     """
     Up to 10 posts, newest first.
     """
+
+
+class LinkedinCompanyProduct(BaseModel):
+    name: str
+    description: str | None
+    url: str | None
+    """
+    The product's LinkedIn page.
+    """
+    category: str | None
+    """
+    The product's LinkedIn category, such as `Sales Intelligence Software`.
+    """
+    image: str | None
 
 
 class LinkedinCompanyResponse(BaseModel):
@@ -375,6 +402,10 @@ class LinkedinCompanyResponse(BaseModel):
     employees: list[LinkedinCompanyEmployee]
     """
     The members LinkedIn features as working there.
+    """
+    products: list[LinkedinCompanyProduct]
+    """
+    The product pages LinkedIn lists for the company.
     """
     posts: list[LinkedinCompanyPost]
     """
@@ -681,6 +712,14 @@ class LinkedinPostResponse(BaseModel):
     """
     Members and pages tagged in the text.
     """
+    hashtags: list[str]
+    """
+    The hashtags in the text, without the `#`.
+    """
+    links: list[str]
+    """
+    The web links in the text, such as `https://lnkd.in/...`.
+    """
     resharedPost: LinkedinResharedPost | None
     """
     The post this one quotes, when it reshares one with its own text.
@@ -737,6 +776,14 @@ class LinkedinProfileActivity(BaseModel):
     """
     Members and pages tagged in the text.
     """
+    hashtags: list[str]
+    """
+    The hashtags in the text, without the `#`.
+    """
+    links: list[str]
+    """
+    The web links in the text, such as `https://lnkd.in/...`.
+    """
     resharedPost: LinkedinResharedPost | None
     """
     The post this one quotes, when it reshares one with its own text.
@@ -778,6 +825,10 @@ class LinkedinProfileCertification(BaseModel):
     date: str | None
     """
     The issue date as LinkedIn prints it, such as `May 2021`.
+    """
+    expiryDate: str | None
+    """
+    The expiry date as LinkedIn prints it, such as `Sep 2027`.
     """
     issuer: str | None
 
@@ -867,7 +918,7 @@ class LinkedinProfileResponse(BaseModel):
     """
     image: str | None
     """
-    The profile photo URL.
+    The profile photo URL; null when the member hides the photo from guests.
     """
     location: str | None
     followers: int | None

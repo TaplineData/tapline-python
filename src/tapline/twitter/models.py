@@ -205,6 +205,10 @@ class TwitterAssetPricePoint(BaseModel):
 class TwitterBioEntities(BaseModel):
     urls: list[TwitterUrlEntity] | None = None
     user_mentions: list[TwitterBioMention] | None = None
+    hashtags: list[TwitterTextEntity] | None
+    """
+    Bio hashtags: each hashtag in the bio, without the #; null when the bio has none.
+    """
 
 
 class TwitterBioMention(BaseModel):
@@ -288,6 +292,10 @@ class TwitterCommunityResponse(BaseModel):
     rules: list[TwitterCommunityRule] | None = None
     topic: str | None = None
     join_policy: str | None = None
+    join_question: str | None
+    """
+    Join question: the question the community asks people who join; empty when it asks none; null when X sends none.
+    """
     default_banner: TwitterCommunityImage | None = None
     custom_banner: TwitterCommunityImage | None = None
 
@@ -313,6 +321,14 @@ class TwitterEntities(BaseModel):
 class TwitterMedia(BaseModel):
     id: str | None = None
     source_post_id: str | None = None
+    title: str | None
+    """
+    Video title the author gave the media; null when none.
+    """
+    description: str | None
+    """
+    Video description the author gave the media; null when none.
+    """
     alt_text: str | None = None
     """
     Alt text the author wrote for the image.
@@ -356,6 +372,10 @@ class TwitterMedia(BaseModel):
 
 class TwitterMediaTag(BaseModel):
     user_id: str | None = None
+    handle: str | None
+    """
+    The tagged account's X handle; null when X sends none.
+    """
     name: str | None = None
     type: str | None = None
 
@@ -470,6 +490,10 @@ class TwitterPost(BaseModel):
     """
     Edited: the post has more than one version.
     """
+    is_translatable: bool | None
+    """
+    Is translatable: X offers a translation of the post; null where X does not say, as on timeline posts.
+    """
     is_paid_promotion: bool | None = None
     """
     Is paid promotion: the author marked the post as a paid promotion.
@@ -514,6 +538,10 @@ class TwitterProfileResponse(BaseModel):
     """
     Bio: the profile description.
     """
+    bio_language: str | None
+    """
+    Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none.
+    """
     url: str | None = None
     """
     Profile URL on x.com.
@@ -556,7 +584,11 @@ class TwitterProfileResponse(BaseModel):
     """
     business_affiliate_count: int | None = None
     """
-    Business affiliates count: accounts affiliated with this business account.
+    Business affiliates count: accounts affiliated with this business account; 0 when X lists none.
+    """
+    is_unavailable: Literal[False] | None = None
+    """
+    Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it.
     """
     is_protected: bool | None = None
     """
@@ -601,6 +633,10 @@ class TwitterProfileResponse(BaseModel):
     """
     bio_entities: TwitterBioEntities | None = None
     identity_label: TwitterUserLabel | None = None
+    is_automated: bool | None
+    """
+    Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot.
+    """
     verified_type: str | None = None
     """
     Verified type (account type): `Business` or `Government` for a gold or grey checkmark.
@@ -628,6 +664,10 @@ class TwitterProfileResponse(BaseModel):
     is_profile_translatable: bool | None = None
     """
     Profile translatable: X offers a translation of the bio.
+    """
+    profile_interstitial_type: str | None
+    """
+    Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata.
     """
     has_default_profile_image: bool | None = None
     """
@@ -787,6 +827,10 @@ class TwitterTweetResponse(BaseModel):
     """
     Edited: the post has more than one version.
     """
+    is_translatable: bool | None
+    """
+    Is translatable: X offers a translation of the post; null where X does not say, as on timeline posts.
+    """
     is_paid_promotion: bool | None = None
     """
     Is paid promotion: the author marked the post as a paid promotion.
@@ -845,6 +889,10 @@ class TwitterUser(BaseModel):
     """
     Bio: the profile description.
     """
+    bio_language: str | None
+    """
+    Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none.
+    """
     url: str | None = None
     """
     Profile URL on x.com.
@@ -887,7 +935,11 @@ class TwitterUser(BaseModel):
     """
     business_affiliate_count: int | None = None
     """
-    Business affiliates count: accounts affiliated with this business account.
+    Business affiliates count: accounts affiliated with this business account; 0 when X lists none.
+    """
+    is_unavailable: Literal[False] | None = None
+    """
+    Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it.
     """
     is_protected: bool | None = None
     """
@@ -932,6 +984,10 @@ class TwitterUser(BaseModel):
     """
     bio_entities: TwitterBioEntities | None = None
     identity_label: TwitterUserLabel | None = None
+    is_automated: bool | None
+    """
+    Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot.
+    """
     verified_type: str | None = None
     """
     Verified type (account type): `Business` or `Government` for a gold or grey checkmark.
@@ -959,6 +1015,10 @@ class TwitterUser(BaseModel):
     is_profile_translatable: bool | None = None
     """
     Profile translatable: X offers a translation of the bio.
+    """
+    profile_interstitial_type: str | None
+    """
+    Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata.
     """
     has_default_profile_image: bool | None = None
     """

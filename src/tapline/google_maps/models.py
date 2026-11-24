@@ -1402,11 +1402,19 @@ class GoogleMapsReview(BaseModel):
     """
     Published ago, such as `2 weeks ago`.
     """
+    visit_date: str | None
+    """
+    Month the reviewer visited, ISO 8601 year and month, such as `2026-11`.
+    """
     author: GoogleMapsContributorSummary | None
     place: GoogleMapsPlaceSummary | None
     details: list[GoogleMapsReviewDetail]
     owner_response: GoogleMapsReviewOwnerResponse | None
     source: GoogleMapsReviewSource | None
+    visit_label: str | None
+    """
+    Visit date as Google prints it, such as `Visited in November`.
+    """
     photos: list[GoogleMapsPhoto]
 
 
@@ -1428,6 +1436,10 @@ class GoogleMapsReviewDetail(BaseModel):
 
 class GoogleMapsReviewOwnerResponse(BaseModel):
     text: str | None
+    translated_text: str | None
+    """
+    The reply in the answer's language, when Google translates it.
+    """
     language: str | None
     report_url: str | None
     created_at: str | None

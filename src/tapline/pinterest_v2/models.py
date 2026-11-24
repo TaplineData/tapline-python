@@ -117,10 +117,26 @@ class PinterestV2Article(BaseModel):
 
 
 class PinterestV2AttributionData(BaseModel):
+    """
+    Who the pin's content comes from; a photo credit names the photographer in `author_name` and the site in `provider_name`.
+    """
+
     id: str | None = None
     name: str | None = None
     url: str | None = None
+    author_url: str | None
+    """
+    Profile page of the credited photographer or author.
+    """
+    author_name: str | None
+    """
+    Photographer or author the source credits.
+    """
     type: str | None = None
+    provider_name: str | None
+    """
+    Site or service that supplies the credited work.
+    """
     image_url: str | None = None
 
 

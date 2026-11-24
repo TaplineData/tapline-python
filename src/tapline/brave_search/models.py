@@ -594,7 +594,7 @@ class BraveSearchNewsPage(BaseModel):
 
 class BraveSearchNewsResult(BaseModel):
     """
-    One news article: title, snippet (description), link, publisher (source, site), how long ago it was published (age_label) and its thumbnail image.
+    One news article: title, snippet (description), link, publisher (source, site), publish date (published_at, age_label) and its thumbnail image.
     """
 
     title: str
@@ -611,6 +611,10 @@ class BraveSearchNewsResult(BaseModel):
     Article URL.
     """
     is_live: bool
+    published_at: str | None
+    """
+    Publish date, ISO 8601 UTC, read from age_label at fetch time: `3 hours ago` gives that time to the minute, `October 21, 2026` gives midnight UTC that day.
+    """
     age_label: str | None
     """
     Publish date as Brave prints it, such as `1 day ago`.
@@ -629,7 +633,7 @@ class BraveSearchNewsResult(BaseModel):
     """
     thumbnail: BraveSearchImage | None
     """
-    Article image (thumbnail).
+    Article image (thumbnail): the source image (url) and Brave's copy (proxied_url).
     """
 
 
@@ -2142,7 +2146,7 @@ class BraveSearchStandingsGroup(BaseModel):
 
 class BraveSearchSuggestion(BaseModel):
     """
-    One autocomplete suggestion: the completed query (text) and its type (query or entity); an entity also has a name, description, category and image.
+    One autocomplete suggestion: the completed query (text), its type (query or entity) and its relevance rank (position); an entity also has a name, description, category and image.
     """
 
     name: str | None = None
@@ -2166,6 +2170,10 @@ class BraveSearchSuggestion(BaseModel):
     Type: `query` or `entity`.
     """
     is_logo: bool | None = None
+    position: int
+    """
+    Relevance rank in Brave's list, from 1: the most relevant suggestion is 1.
+    """
     image_url: str | None = None
     """
     Entity image.

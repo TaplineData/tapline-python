@@ -425,31 +425,85 @@ class TikTokCollectionVideosResponse(BaseModel):
 
 
 class TikTokComment(BaseModel):
+    """
+    A comment on a video: its text, language, link, likes, reply count, status, posting time, commenter (`user`), mentions, first replies, labels and images.
+    """
+
     cid: str | None
+    """
+    Comment ID.
+    """
     aweme_id: str | None = None
+    """
+    Video ID: the video the comment is on.
+    """
     reply_id: str | None = None
     reply_to_reply_id: str | None = None
     thread_id: str | None = None
     reply_to_user_id: str | None = None
     reply_to_unique_id: str | None = None
     text: str | None = None
+    """
+    Text: the comment.
+    """
     comment_language: str | None = None
+    """
+    Language of the comment text.
+    """
     share_url: str | None = None
+    """
+    Comment link: TikTok's share link.
+    """
     digg_count: int | None = None
+    """
+    Likes: how many likes the comment has.
+    """
     reply_comment_total: int | None = None
+    """
+    Replies count: replies to the comment.
+    """
     status: int | None = None
+    """
+    Status: TikTok's comment status code.
+    """
     can_download_images: bool | None = None
     create_time: int | None = None
+    """
+    Posted at, in Unix seconds.
+    """
     user: TikTokUser | None = None
+    """
+    Commenter: the account that wrote the comment, with its handle, name, IDs, avatar and profile link.
+    """
     sticker: TikTokCommentSticker | None = None
     text_entities: list[TikTokTextEntity]
+    """
+    Mentions and emoji in the text, with their positions. Type 0 is a mentioned account (`user_id`, `sec_uid`).
+    """
     replies: list[TikTokComment] | None
+    """
+    Replies: the first replies TikTok shows under the comment.
+    """
     is_author_pinned: bool | None = None
     is_author_digged: bool | None = None
+    """
+    Liked by the creator: the video's creator liked it.
+    """
     is_translatable: bool | None = None
     thread_has_more: bool | None = None
     reply_to_nickname: str | None = None
+    is_by_video_author: bool | None
+    """
+    By the creator: the video's creator wrote the comment. Null when TikTok sends no labels.
+    """
+    labels: list[TikTokCommentLabel] | None
+    """
+    Labels: the tags TikTok shows on the comment, such as `Creator` and `Liked by creator`. Null when TikTok sends none.
+    """
     images: list[TikTokCommentImage] | None
+    """
+    Images: the pictures posted in the comment.
+    """
 
 
 class TikTokCommentImage(BaseModel):
@@ -458,11 +512,34 @@ class TikTokCommentImage(BaseModel):
     thumbnail: TikTokMediaResource | None = None
 
 
+class TikTokCommentLabel(BaseModel):
+    text: str | None
+    """
+    The label TikTok shows, for example `Creator` or `Liked by creator`.
+    """
+    type: int | None
+    """
+    TikTok's label code: 1 marks the video's creator and 20 a comment the creator liked.
+    """
+
+
 class TikTokCommentRepliesResponse(BaseModel):
     comments: list[TikTokComment]
+    """
+    The comments on this page, each with its commenter (`user`).
+    """
     total: int | None = None
+    """
+    Total comments on the video.
+    """
     cursor: int | None
+    """
+    Send as `cursor` for the next page. Null on the last page.
+    """
     has_more: bool
+    """
+    Another page exists.
+    """
 
 
 class TikTokCommentSticker(BaseModel):
@@ -474,9 +551,21 @@ class TikTokCommentSticker(BaseModel):
 
 class TikTokCommentsResponse(BaseModel):
     comments: list[TikTokComment]
+    """
+    The comments on this page, each with its commenter (`user`).
+    """
     total: int | None = None
+    """
+    Total comments on the video.
+    """
     cursor: int | None
+    """
+    Send as `cursor` for the next page. Null on the last page.
+    """
     has_more: bool
+    """
+    Another page exists.
+    """
 
 
 class TikTokContentRestrictions(BaseModel):
@@ -973,6 +1062,10 @@ class TikTokUser(BaseModel):
     """
     Website: the link in the bio.
     """
+    profile_url: str | None = None
+    """
+    Profile link: the account's TikTok page. Comment answers only.
+    """
     follower_count: int | None = None
     """
     Followers: how many accounts follow this one.
@@ -1066,6 +1159,10 @@ class TikTokUser(BaseModel):
     is_filtering_all_comments: bool | None = None
     is_ftc_account: bool | None = None
     is_virtual_ad_account: bool | None = None
+    predicted_age_group: str | None = None
+    """
+    TikTok's predicted age-group code for the account, as TikTok sends it; TikTok publishes no key for the codes. Comment answers only.
+    """
     signature_emails: list[str] | None = None
     avatar_thumb: TikTokMediaResource | None = None
     avatar_medium: TikTokMediaResource | None = None

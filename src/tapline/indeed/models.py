@@ -804,7 +804,7 @@ class IndeedJobGroup(BaseModel):
 
 class IndeedJobLocation(BaseModel):
     """
-    `county_*` is the second admin level and `admin3_*` the third (`GTL` Greater London). A remote job has `is_remote` true, its label `Remote`, and no city, address or coordinates.
+    `county_*` is the second admin level and `admin3_*` the third (`GTL` Greater London). A remote job has `is_remote` true, its label the site's word for remote (`Remote`, `Home Office`, `Télétravail`), and no city, address or coordinates.
     """
 
     label: str | None
