@@ -52,6 +52,10 @@ class ChannelResponse(BaseModel):
     country: str | None
     """Country from the channel's About panel, in English."""
 
+    has_business_email: bool | None
+    """Whether the channel lists a business contact email. YouTube shows the
+    address only to signed-in viewers. ``None`` on Tapline's fallback scraper."""
+
     thumbnail: str | None
     """URL of the preferred avatar, the first entry of ``thumbnails``."""
 
@@ -94,6 +98,10 @@ class ChannelVideosResponse(BaseModel):
     """Response of ``youtube.channel_videos``."""
 
     channel_id: str
+
+    channel_follower_count: int | None
+    """The channel's subscribers, rounded as YouTube shows them. ``None`` when
+    the channel hides its subscriber count."""
 
     returned_count: int
 

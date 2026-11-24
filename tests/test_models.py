@@ -19,6 +19,7 @@ from tapline.youtube import (
     ChannelResponse,
     ChannelVideoItem,
     ChannelVideosResponse,
+    ChapterItem,
     CommentsResponse,
     Ext,
     FormatItem,
@@ -32,6 +33,7 @@ from tapline.youtube import (
     SearchResponse,
     SearchResultType,
     SubtitleFormat,
+    SubtitleLanguages,
     SubtitleResponse,
     SubtitleTracksResponse,
     VideoListItem,
@@ -41,6 +43,7 @@ from tapline.youtube import (
 VIDEO_ID = "dQw4w9WgXcQ"
 CHANNEL_ID = "UCuAXFkgsw1L7xaCfnd5JJOw"
 THUMBNAIL = {"url": f"https://i.ytimg.com/vi/{VIDEO_ID}/hqdefault.jpg", "width": 480, "height": 360}
+CHANNEL_AVATAR = "https://yt3.ggpht.com/avatar=s88"
 
 SEARCH_RESULT = {
     "result_type": "video",
@@ -52,9 +55,11 @@ SEARCH_RESULT = {
     "published_time_text": "16 years ago",
     "channel": "Rick Astley",
     "channel_id": CHANNEL_ID,
+    "channel_handle": "@RickAstleyYT",
     "channel_url": f"https://www.youtube.com/channel/{CHANNEL_ID}",
     "thumbnail": THUMBNAIL["url"],
     "thumbnails": [THUMBNAIL],
+    "channel_thumbnail": CHANNEL_AVATAR,
     "description": None,
     "live_status": "not_live",
     "channel_is_verified": True,
@@ -85,6 +90,7 @@ CHANNEL = {
     "joined_date": "2006-10-24",
     "tags": ["music"],
     "country": "United Kingdom",
+    "has_business_email": True,
     "thumbnail": THUMBNAIL["url"],
     "thumbnails": [THUMBNAIL],
     "banner": "https://yt3.googleusercontent.com/banner=w2560",
@@ -95,6 +101,7 @@ CHANNEL = {
 
 CHANNEL_VIDEOS = {
     "channel_id": CHANNEL_ID,
+    "channel_follower_count": 4_600_000,
     "returned_count": 1,
     "videos": [
         {
@@ -174,10 +181,18 @@ SUBTITLE_TRACKS = {
 SUBTITLE_METADATA = {
     "video_id": VIDEO_ID,
     "title": "Rick Astley - Never Gonna Give You Up",
+    "description": "0:00 Intro\n0:42 Chorus",
+    "view_count": 1_600_000_000,
+    "tags": ["rick astley"],
     "channel": "Rick Astley",
     "channel_id": CHANNEL_ID,
     "duration": 212,
+    "chapters": [{"start_time": 0.0, "end_time": 42.0, "title": "Intro"}],
+    "thumbnail": THUMBNAIL["url"],
+    "thumbnails": [THUMBNAIL],
 }
+
+SUBTITLE_LANGUAGES = {"manual": ["en"], "auto": ["en", "pt-BR"]}
 
 SUBTITLES = {
     "transcript": "1\n00:00:01,040 --> 00:00:03,040\nWe're no strangers\n",
@@ -185,6 +200,7 @@ SUBTITLES = {
     "track_id": "en",
     "is_auto_generated": True,
     "metadata": SUBTITLE_METADATA,
+    "available_languages": SUBTITLE_LANGUAGES,
 }
 
 JSON3_TRANSCRIPT = {
@@ -204,6 +220,7 @@ JSON3_TRANSCRIPT = {
 
 COMMENTS = {
     "video_id": VIDEO_ID,
+    "total_count": 5_100,
     "returned_count": 1,
     "threads": [
         {
@@ -402,6 +419,29 @@ class TestEveryResponse:
 
         assert result.published_time_text == "16 years ago"
 
+    def test_a_search_result_names_its_channel_handle_and_picture(self) -> None:
+        result = SearchResponse.model_validate(SEARCH).results[0]
+
+        assert result.channel_handle == "@RickAstleyYT"
+        assert result.channel_thumbnail == CHANNEL_AVATAR
+
+    def test_a_channel_says_whether_it_lists_a_business_email(self) -> None:
+        assert ChannelResponse.model_validate(CHANNEL).has_business_email is True
+        hidden = ChannelResponse.model_validate({**CHANNEL, "has_business_email": None})
+
+        assert hidden.has_business_email is None
+
+    def test_a_channel_videos_page_carries_the_subscriber_count(self) -> None:
+        page = ChannelVideosResponse.model_validate(CHANNEL_VIDEOS)
+
+        assert page.channel_follower_count == 4_600_000
+
+    def test_a_comments_page_carries_the_video_comment_total(self) -> None:
+        comments = CommentsResponse.model_validate(COMMENTS)
+
+        assert comments.total_count == 5_100
+        assert comments.returned_count == 1
+
     def test_a_listing_entry_may_omit_its_duration(self) -> None:
         video = ChannelVideosResponse.model_validate(CHANNEL_VIDEOS).videos[0]
 
@@ -464,6 +504,34 @@ class TestSubtitleTranscript:
         assert response.is_auto_generated is True
         assert response.metadata.duration == 212
 
+    def test_a_transcript_lists_every_language_the_video_has(self) -> None:
+        response = SubtitleResponse.model_validate(SUBTITLES)
+
+        assert isinstance(response.available_languages, SubtitleLanguages)
+        assert response.available_languages.manual == ["en"]
+        assert response.available_languages.auto == ["en", "pt-BR"]
+
+    def test_a_transcript_carries_the_video_details(self) -> None:
+        metadata = SubtitleResponse.model_validate(SUBTITLES).metadata
+
+        assert metadata.view_count == 1_600_000_000
+        assert metadata.description == "0:00 Intro\n0:42 Chorus"
+        assert metadata.tags == ["rick astley"]
+        assert metadata.chapters is not None
+        assert isinstance(metadata.chapters[0], ChapterItem)
+        assert metadata.chapters[0].end_time == 42.0
+        assert metadata.thumbnail == THUMBNAIL["url"]
+        assert metadata.thumbnails is not None
+        assert metadata.thumbnails[0].width == 480
+
+    def test_a_transcript_of_an_untagged_unchaptered_video_has_null_details(self) -> None:
+        bare = {**SUBTITLE_METADATA, "tags": None, "chapters": None}
+
+        metadata = SubtitleResponse.model_validate({**SUBTITLES, "metadata": bare}).metadata
+
+        assert metadata.tags is None
+        assert metadata.chapters is None
+
     def test_a_transcript_names_the_track_it_was_served_from(self) -> None:
         response = SubtitleResponse.model_validate(
             {**SUBTITLES, "language": "en", "track_id": "en.uYU-mmqFLq8"}
@@ -480,6 +548,7 @@ class TestSubtitleTranscript:
                 "track_id": "en",
                 "is_auto_generated": True,
                 "metadata": SUBTITLE_METADATA,
+                "available_languages": SUBTITLE_LANGUAGES,
             }
         )
 

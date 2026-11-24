@@ -38,12 +38,20 @@ class SearchResultItem(BaseModel):
 
     channel_id: str | None
 
+    channel_handle: str | None
+    """The channel's handle, such as ``"@CodeWithHarry"``. ``None`` when the
+    result does not show it."""
+
     channel_url: str | None
 
     thumbnail: str | None
     """URL of the preferred thumbnail, the first entry of ``thumbnails``."""
 
     thumbnails: list[ThumbnailItem] | None
+
+    channel_thumbnail: str | None
+    """URL of the channel's profile picture. ``None`` when the result does not
+    show it."""
 
     description: str | None
 

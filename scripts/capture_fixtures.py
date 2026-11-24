@@ -3,10 +3,12 @@
 Requests go to the authenticated YouTube endpoints with ``TAPLINE_API_KEY``, so
 each capture spends credits. The keyless demo endpoints accept only the inputs
 the website offers, which these fixtures do not use. A fixture already
-captured from the API is never refetched::
+captured from the same API (``--base-url``, production by default) is never
+refetched::
 
     TAPLINE_API_KEY=… uv run python scripts/capture_fixtures.py            # everything missing
     TAPLINE_API_KEY=… uv run python scripts/capture_fixtures.py formats    # one fixture
+    TAPLINE_API_KEY=… uv run python scripts/capture_fixtures.py --base-url http://localhost:8590
 
 Requests go out through plain httpx. A fixture parsed by the models it exists
 to test would prove nothing.
@@ -261,17 +263,19 @@ def write_manifest(entries: dict[str, dict[str, str]]) -> None:
     MANIFEST.write_text(json.dumps(ordered, indent=2) + "\n")
 
 
-def already_captured(spec: Capture, manifest: Mapping[str, Mapping[str, str]]) -> bool:
-    """Whether this fixture is on disk *and* came from the API.
+def already_captured(
+    spec: Capture, manifest: Mapping[str, Mapping[str, str]], base_url: str
+) -> bool:
+    """Whether this fixture is on disk *and* came from ``base_url``.
 
-    A fixture recorded against another source is one this script never made,
+    A fixture recorded against another source is one this run did not make,
     so it is worth fetching now.
     """
     entry = manifest.get(spec.name)
-    return fixture_path(spec.name).exists() and entry is not None and entry["source"] == BASE_URL
+    return fixture_path(spec.name).exists() and entry is not None and entry["source"] == base_url
 
 
-def capture(client: httpx.Client, spec: Capture) -> dict[str, str]:
+def capture(client: httpx.Client, spec: Capture, base_url: str) -> dict[str, str]:
     """Fetch one payload and write it to disk, returning its manifest entry."""
     response = client.get(spec.path, params=dict(spec.params))
     response.raise_for_status()
@@ -281,7 +285,7 @@ def capture(client: httpx.Client, spec: Capture) -> dict[str, str]:
     return {
         "method": spec.method,
         "model": spec.model,
-        "source": BASE_URL,
+        "source": base_url,
         "url": str(response.request.url),
         "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
@@ -295,6 +299,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         choices=[spec.name for spec in CAPTURES],
         help="Fixtures to capture. Defaults to every one that is missing.",
     )
+    parser.add_argument(
+        "--base-url",
+        default=BASE_URL,
+        help="API to capture from, such as a local server running unreleased fields.",
+    )
     args = parser.parse_args(argv)
     api_key = os.environ.get("TAPLINE_API_KEY")
     if not api_key:
@@ -306,15 +315,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     manifest = load_manifest()
     failures: list[str] = []
 
-    with httpx.Client(base_url=BASE_URL, headers={"X-API-Key": api_key}, timeout=TIMEOUT) as client:
+    with httpx.Client(
+        base_url=args.base_url, headers={"X-API-Key": api_key}, timeout=TIMEOUT
+    ) as client:
         for spec in CAPTURES:
             if spec.name not in wanted:
                 continue
-            if already_captured(spec, manifest):
+            if already_captured(spec, manifest, args.base_url):
                 print(f"skip     {spec.name} (already captured)")
                 continue
             try:
-                manifest[spec.name] = capture(client, spec)
+                manifest[spec.name] = capture(client, spec, args.base_url)
             except httpx.HTTPStatusError as err:
                 failures.append(spec.name)
                 status, body = err.response.status_code, err.response.text[:200]

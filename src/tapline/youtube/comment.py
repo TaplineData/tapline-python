@@ -65,6 +65,10 @@ class CommentsResponse(BaseModel):
 
     video_id: str
 
+    total_count: int | None
+    """Comments on the video, replies included, as its comments header counts
+    them. ``None`` when the header shows no count."""
+
     returned_count: int
 
     threads: list[CommentThread]

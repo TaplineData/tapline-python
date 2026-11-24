@@ -1,29 +1,59 @@
 {
   "channel_id": "@veritasium",
+  "channel_follower_count": 21500000,
   "returned_count": 30,
   "videos": [
     {
-      "video_id": "KfODG5REyss",
-      "title": "I finally saw quantum mechanics with my own eyes... (It's spookier than I expected)",
-      "url": "https://www.youtube.com/watch?v=KfODG5REyss",
-      "duration": 3956,
-      "view_count": 18000000,
-      "published_time_text": "8 days ago",
+      "video_id": "uXuQF_PPg5U",
+      "title": "The Math Geniuses Who Hacked a Casino and Made Millions",
+      "url": "https://www.youtube.com/watch?v=uXuQF_PPg5U",
+      "duration": 2328,
+      "view_count": 4000000,
+      "published_time_text": "5 days ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/KfODG5REyss/hq720_custom_1.jpg?sqp=CJTJ2dcG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAfH2I-T3NIalKu_fotWP-WF15DMQ",
+      "thumbnail": "https://i.ytimg.com/vi/uXuQF_PPg5U/hq720_custom_3.jpg?sqp=COzbl9gG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBlToJ4nSPJiHuwqn9SdIH5vL3WQg",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/KfODG5REyss/hq720_custom_1.jpg?sqp=CJTJ2dcG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAfH2I-T3NIalKu_fotWP-WF15DMQ",
+          "url": "https://i.ytimg.com/vi/uXuQF_PPg5U/hq720_custom_3.jpg?sqp=COzbl9gG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBlToJ4nSPJiHuwqn9SdIH5vL3WQg",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/KfODG5REyss/hq720_custom_1.jpg?sqp=CJTJ2dcG-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC4jN50q6aZgNWFxeFg13RkelRx4Q",
+          "url": "https://i.ytimg.com/vi/uXuQF_PPg5U/hq720_custom_3.jpg?sqp=COzbl9gG-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAsvMkwjuGomIf_aUH4hSvMZGQOsQ",
+          "width": 720,
+          "height": 404
+        }
+      ],
+      "channel_thumbnail": "https://yt3.googleusercontent.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s900-c-k-c0x00ffffff-no-rj",
+      "live_status": null
+    },
+    {
+      "video_id": "KfODG5REyss",
+      "title": "I finally saw quantum physics with my own eyes... (It's spookier than I expected)",
+      "url": "https://www.youtube.com/watch?v=KfODG5REyss",
+      "duration": 3956,
+      "view_count": 21000000,
+      "published_time_text": "2 weeks ago",
+      "channel": "Veritasium",
+      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
+      "channel_url": "https://www.youtube.com/@veritasium",
+      "channel_is_verified": true,
+      "content_type": "videos",
+      "thumbnail": "https://i.ytimg.com/vi/KfODG5REyss/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLClPUFM6YmwBXgSnKsCAeYKFtDAqg&usqp=CBQ",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/KfODG5REyss/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLClPUFM6YmwBXgSnKsCAeYKFtDAqg&usqp=CBQ",
+          "width": 360,
+          "height": 202
+        },
+        {
+          "url": "https://i.ytimg.com/vi/KfODG5REyss/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDSuhyFfrR_fyvis4SZAwo_4-Vypg&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -36,23 +66,23 @@
       "title": "Relativity is so much weirder than we thought...",
       "url": "https://www.youtube.com/watch?v=eyZEqSPeMwg",
       "duration": 2068,
-      "view_count": 8100000,
-      "published_time_text": "2 weeks ago",
+      "view_count": 8600000,
+      "published_time_text": "1 month ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/eyZEqSPeMwg/hq720_custom_2.jpg?sqp=CJTJ2dcG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDQmwcsgTAffahktnyKJlNJO3g_XA",
+      "thumbnail": "https://i.ytimg.com/vi/eyZEqSPeMwg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDEffQD8-wWk6ft-3IwsDOf_ONhbg&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/eyZEqSPeMwg/hq720_custom_2.jpg?sqp=CJTJ2dcG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDQmwcsgTAffahktnyKJlNJO3g_XA",
+          "url": "https://i.ytimg.com/vi/eyZEqSPeMwg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDEffQD8-wWk6ft-3IwsDOf_ONhbg&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/eyZEqSPeMwg/hq720_custom_2.jpg?sqp=CJTJ2dcG-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC5wPjvAHyAu_a5OfRY0Ot7aaAYHw",
+          "url": "https://i.ytimg.com/vi/eyZEqSPeMwg/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCZFT16bJ97PRlCxaizbyf1tcSfvA&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -73,15 +103,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/NiCgcUTL9_Q/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBstnzhWm9beEYPO5wRbmtuIFUr5Q",
+      "thumbnail": "https://i.ytimg.com/vi/NiCgcUTL9_Q/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBstnzhWm9beEYPO5wRbmtuIFUr5Q&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/NiCgcUTL9_Q/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBstnzhWm9beEYPO5wRbmtuIFUr5Q",
+          "url": "https://i.ytimg.com/vi/NiCgcUTL9_Q/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBstnzhWm9beEYPO5wRbmtuIFUr5Q&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/NiCgcUTL9_Q/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAs6IuCKQye0E6zTu1bH0R3KArFQw",
+          "url": "https://i.ytimg.com/vi/NiCgcUTL9_Q/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAs6IuCKQye0E6zTu1bH0R3KArFQw&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -102,10 +132,10 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/ONAuUyml0yI/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDMbjDlxYZX5UKUw2JgewqL6JIu6A",
+      "thumbnail": "https://i.ytimg.com/vi/ONAuUyml0yI/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDMbjDlxYZX5UKUw2JgewqL6JIu6A&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/ONAuUyml0yI/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDMbjDlxYZX5UKUw2JgewqL6JIu6A",
+          "url": "https://i.ytimg.com/vi/ONAuUyml0yI/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDMbjDlxYZX5UKUw2JgewqL6JIu6A&usqp=CBQ",
           "width": 480,
           "height": 270
         }
@@ -118,23 +148,23 @@
       "title": "The Insane Real Engineering of the Nazi Enigma Machine",
       "url": "https://www.youtube.com/watch?v=JsBZOcqZerk",
       "duration": 2862,
-      "view_count": 21000000,
-      "published_time_text": "1 month ago",
+      "view_count": 22000000,
+      "published_time_text": "2 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/JsBZOcqZerk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBXXgbuNJUXQ4gtrDNMs3DDAtyYhA",
+      "thumbnail": "https://i.ytimg.com/vi/JsBZOcqZerk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBXXgbuNJUXQ4gtrDNMs3DDAtyYhA&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/JsBZOcqZerk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBXXgbuNJUXQ4gtrDNMs3DDAtyYhA",
+          "url": "https://i.ytimg.com/vi/JsBZOcqZerk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBXXgbuNJUXQ4gtrDNMs3DDAtyYhA&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/JsBZOcqZerk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCMjtsCk5_ilbTjEL5wkXVKKZlEZA",
+          "url": "https://i.ytimg.com/vi/JsBZOcqZerk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCMjtsCk5_ilbTjEL5wkXVKKZlEZA&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -148,22 +178,22 @@
       "url": "https://www.youtube.com/watch?v=J1WoNuemKOg",
       "duration": 1365,
       "view_count": 2800000,
-      "published_time_text": "2 months ago",
+      "published_time_text": "3 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/J1WoNuemKOg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDjztAjc9KEzWd4JsYQfIBqq40VUQ",
+      "thumbnail": "https://i.ytimg.com/vi/J1WoNuemKOg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDjztAjc9KEzWd4JsYQfIBqq40VUQ&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/J1WoNuemKOg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDjztAjc9KEzWd4JsYQfIBqq40VUQ",
+          "url": "https://i.ytimg.com/vi/J1WoNuemKOg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDjztAjc9KEzWd4JsYQfIBqq40VUQ&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/J1WoNuemKOg/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAZd0yr9VLSIiExSx8EhaHpkhj9Kg",
+          "url": "https://i.ytimg.com/vi/J1WoNuemKOg/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAZd0yr9VLSIiExSx8EhaHpkhj9Kg&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -176,7 +206,7 @@
       "title": "Is spider web really stronger than steel?",
       "url": "https://www.youtube.com/watch?v=wt4p2oalmRY",
       "duration": 1618,
-      "view_count": 9900000,
+      "view_count": 10000000,
       "published_time_text": "3 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
@@ -184,15 +214,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/wt4p2oalmRY/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBOpjLrqg9pOj1GEeyHl5fPbtgP6A",
+      "thumbnail": "https://i.ytimg.com/vi/wt4p2oalmRY/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBOpjLrqg9pOj1GEeyHl5fPbtgP6A&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/wt4p2oalmRY/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBOpjLrqg9pOj1GEeyHl5fPbtgP6A",
+          "url": "https://i.ytimg.com/vi/wt4p2oalmRY/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBOpjLrqg9pOj1GEeyHl5fPbtgP6A&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/wt4p2oalmRY/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLApZrSuO8_xfxEjXlMfGQZWE5rVOw",
+          "url": "https://i.ytimg.com/vi/wt4p2oalmRY/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLApZrSuO8_xfxEjXlMfGQZWE5rVOw&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -213,15 +243,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/tL9Lw250spc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBmONTbTQHuosfXKt03Nx535_6bcw",
+      "thumbnail": "https://i.ytimg.com/vi/tL9Lw250spc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBmONTbTQHuosfXKt03Nx535_6bcw&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/tL9Lw250spc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBmONTbTQHuosfXKt03Nx535_6bcw",
+          "url": "https://i.ytimg.com/vi/tL9Lw250spc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBmONTbTQHuosfXKt03Nx535_6bcw&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/tL9Lw250spc/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBe7K1HftY2H6haUK133ZyjEUMTHw",
+          "url": "https://i.ytimg.com/vi/tL9Lw250spc/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBe7K1HftY2H6haUK133ZyjEUMTHw&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -234,23 +264,23 @@
       "title": "The Scariest Chart in Electrical Engineering",
       "url": "https://www.youtube.com/watch?v=GK2pZ_oVU1o",
       "duration": 2384,
-      "view_count": 6800000,
-      "published_time_text": "3 months ago",
+      "view_count": 6900000,
+      "published_time_text": "4 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/GK2pZ_oVU1o/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCcDX5_ayeuQooy-EmAziTnfvcDAg",
+      "thumbnail": "https://i.ytimg.com/vi/GK2pZ_oVU1o/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCcDX5_ayeuQooy-EmAziTnfvcDAg&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/GK2pZ_oVU1o/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCcDX5_ayeuQooy-EmAziTnfvcDAg",
+          "url": "https://i.ytimg.com/vi/GK2pZ_oVU1o/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCcDX5_ayeuQooy-EmAziTnfvcDAg&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/GK2pZ_oVU1o/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA_cD2bu8aHdmc7YTwM-Tx0mmT6tw",
+          "url": "https://i.ytimg.com/vi/GK2pZ_oVU1o/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA_cD2bu8aHdmc7YTwM-Tx0mmT6tw&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -264,22 +294,22 @@
       "url": "https://www.youtube.com/watch?v=mvcesPWvUIc",
       "duration": 1402,
       "view_count": 2700000,
-      "published_time_text": "4 months ago",
+      "published_time_text": "5 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/mvcesPWvUIc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCo9yjRRr9BgP2r4AIvg0DnPRHCSQ",
+      "thumbnail": "https://i.ytimg.com/vi/mvcesPWvUIc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCo9yjRRr9BgP2r4AIvg0DnPRHCSQ&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/mvcesPWvUIc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCo9yjRRr9BgP2r4AIvg0DnPRHCSQ",
+          "url": "https://i.ytimg.com/vi/mvcesPWvUIc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCo9yjRRr9BgP2r4AIvg0DnPRHCSQ&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/mvcesPWvUIc/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA-f6S-VPQ81-hcq0hyJqWqumUxdQ",
+          "url": "https://i.ytimg.com/vi/mvcesPWvUIc/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA-f6S-VPQ81-hcq0hyJqWqumUxdQ&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -292,23 +322,23 @@
       "title": "We're 99.9% sure this pattern is true, but no one can prove it",
       "url": "https://www.youtube.com/watch?v=8HBDE-msUjw",
       "duration": 2490,
-      "view_count": 6700000,
-      "published_time_text": "4 months ago",
+      "view_count": 6800000,
+      "published_time_text": "5 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/8HBDE-msUjw/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAP1kKZoYJM4F08EknFPFn6mMecRw",
+      "thumbnail": "https://i.ytimg.com/vi/8HBDE-msUjw/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAP1kKZoYJM4F08EknFPFn6mMecRw&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/8HBDE-msUjw/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAP1kKZoYJM4F08EknFPFn6mMecRw",
+          "url": "https://i.ytimg.com/vi/8HBDE-msUjw/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAP1kKZoYJM4F08EknFPFn6mMecRw&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/8HBDE-msUjw/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCDvGkBIJN7lXl_IxyaAoRdcywtnA",
+          "url": "https://i.ytimg.com/vi/8HBDE-msUjw/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCDvGkBIJN7lXl_IxyaAoRdcywtnA&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -329,15 +359,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/tz23G_UXCGA/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCXWyw5uGVDvV_ISdLQc1fU2jYoAg",
+      "thumbnail": "https://i.ytimg.com/vi/tz23G_UXCGA/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCXWyw5uGVDvV_ISdLQc1fU2jYoAg&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/tz23G_UXCGA/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCXWyw5uGVDvV_ISdLQc1fU2jYoAg",
+          "url": "https://i.ytimg.com/vi/tz23G_UXCGA/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCXWyw5uGVDvV_ISdLQc1fU2jYoAg&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/tz23G_UXCGA/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLD-kgnacQF5Dq5EX1Sq6lGCXQjQ4g",
+          "url": "https://i.ytimg.com/vi/tz23G_UXCGA/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLD-kgnacQF5Dq5EX1Sq6lGCXQjQ4g&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -350,7 +380,7 @@
       "title": "Google Maps is unreasonably fast. Let me explain",
       "url": "https://www.youtube.com/watch?v=kS-CGkiPetQ",
       "duration": 1794,
-      "view_count": 8900000,
+      "view_count": 9000000,
       "published_time_text": "5 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
@@ -358,15 +388,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/kS-CGkiPetQ/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC2q4NZ9bYVL7GaphjmkA1UWr6d6Q",
+      "thumbnail": "https://i.ytimg.com/vi/kS-CGkiPetQ/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC2q4NZ9bYVL7GaphjmkA1UWr6d6Q&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/kS-CGkiPetQ/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC2q4NZ9bYVL7GaphjmkA1UWr6d6Q",
+          "url": "https://i.ytimg.com/vi/kS-CGkiPetQ/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC2q4NZ9bYVL7GaphjmkA1UWr6d6Q&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/kS-CGkiPetQ/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCjiJZlTrS9r3SY1uz_kAGRo3DvOw",
+          "url": "https://i.ytimg.com/vi/kS-CGkiPetQ/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCjiJZlTrS9r3SY1uz_kAGRo3DvOw&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -387,15 +417,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/SVTPv4sI_Jc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAUw4MnypXVQ4yRuDQWCvmh4R8_8A",
+      "thumbnail": "https://i.ytimg.com/vi/SVTPv4sI_Jc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAUw4MnypXVQ4yRuDQWCvmh4R8_8A&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/SVTPv4sI_Jc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAUw4MnypXVQ4yRuDQWCvmh4R8_8A",
+          "url": "https://i.ytimg.com/vi/SVTPv4sI_Jc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAUw4MnypXVQ4yRuDQWCvmh4R8_8A&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/SVTPv4sI_Jc/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLB36J_CEh5bKDOkmbnBpqhOZeGhpg",
+          "url": "https://i.ytimg.com/vi/SVTPv4sI_Jc/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLB36J_CEh5bKDOkmbnBpqhOZeGhpg&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -416,15 +446,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/ksn5yrsC3Wg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAgGAYwvGqfDX4j8REPI2DU1sEHwg",
+      "thumbnail": "https://i.ytimg.com/vi/ksn5yrsC3Wg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAgGAYwvGqfDX4j8REPI2DU1sEHwg&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/ksn5yrsC3Wg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAgGAYwvGqfDX4j8REPI2DU1sEHwg",
+          "url": "https://i.ytimg.com/vi/ksn5yrsC3Wg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAgGAYwvGqfDX4j8REPI2DU1sEHwg&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/ksn5yrsC3Wg/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCroLOrPF1fdkUbfyKuQJjAY_S5fQ",
+          "url": "https://i.ytimg.com/vi/ksn5yrsC3Wg/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCroLOrPF1fdkUbfyKuQJjAY_S5fQ&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -438,22 +468,22 @@
       "url": "https://www.youtube.com/watch?v=PPJ6NJkmDAo",
       "duration": 1544,
       "view_count": 9700000,
-      "published_time_text": "6 months ago",
+      "published_time_text": "7 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/PPJ6NJkmDAo/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDWHm8gxbLG5DfIDiPUVdgioyK0SQ",
+      "thumbnail": "https://i.ytimg.com/vi/PPJ6NJkmDAo/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDWHm8gxbLG5DfIDiPUVdgioyK0SQ&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/PPJ6NJkmDAo/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDWHm8gxbLG5DfIDiPUVdgioyK0SQ",
+          "url": "https://i.ytimg.com/vi/PPJ6NJkmDAo/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDWHm8gxbLG5DfIDiPUVdgioyK0SQ&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/PPJ6NJkmDAo/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBv2G7N51L9ZxhhMlMySFTRRv7uUQ",
+          "url": "https://i.ytimg.com/vi/PPJ6NJkmDAo/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBv2G7N51L9ZxhhMlMySFTRRv7uUQ&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -474,15 +504,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/jjp3WC8Unj8/hq720_custom_1.jpg?sqp=CJTJ2dcG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAjNLpzfyolcq6HAyJTRCHoNs3toQ",
+      "thumbnail": "https://i.ytimg.com/vi/jjp3WC8Unj8/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCq_pCPZKmOK_lEvkddNBZdmUzEfQ&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/jjp3WC8Unj8/hq720_custom_1.jpg?sqp=CJTJ2dcG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAjNLpzfyolcq6HAyJTRCHoNs3toQ",
+          "url": "https://i.ytimg.com/vi/jjp3WC8Unj8/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCq_pCPZKmOK_lEvkddNBZdmUzEfQ&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/jjp3WC8Unj8/hq720_custom_1.jpg?sqp=CJTJ2dcG-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBxB_hkyE698hRuPvyKBWI8ux_G2w",
+          "url": "https://i.ytimg.com/vi/jjp3WC8Unj8/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAwSOyLG9xhuMgAfdm-OI54XXbURw&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -495,7 +525,7 @@
       "title": "The Secret Spy Tech Inside Every Credit Card",
       "url": "https://www.youtube.com/watch?v=YSJY3DvnybE",
       "duration": 1723,
-      "view_count": 6100000,
+      "view_count": 6200000,
       "published_time_text": "7 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
@@ -503,15 +533,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/YSJY3DvnybE/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCfi5ju-iao0jXkjwvibgHzhdiWhg",
+      "thumbnail": "https://i.ytimg.com/vi/YSJY3DvnybE/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCfi5ju-iao0jXkjwvibgHzhdiWhg&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/YSJY3DvnybE/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCfi5ju-iao0jXkjwvibgHzhdiWhg",
+          "url": "https://i.ytimg.com/vi/YSJY3DvnybE/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCfi5ju-iao0jXkjwvibgHzhdiWhg&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/YSJY3DvnybE/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDY_2yetZ-Ocm8qPGLAAKdLfLUcYQ",
+          "url": "https://i.ytimg.com/vi/YSJY3DvnybE/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDY_2yetZ-Ocm8qPGLAAKdLfLUcYQ&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -525,22 +555,22 @@
       "url": "https://www.youtube.com/watch?v=9szhjhO9epA",
       "duration": 1245,
       "view_count": 9900000,
-      "published_time_text": "7 months ago",
+      "published_time_text": "8 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/9szhjhO9epA/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCmraiNXiANSjnj2a-y6iKvHx3Rrw",
+      "thumbnail": "https://i.ytimg.com/vi/9szhjhO9epA/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCmraiNXiANSjnj2a-y6iKvHx3Rrw&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/9szhjhO9epA/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCmraiNXiANSjnj2a-y6iKvHx3Rrw",
+          "url": "https://i.ytimg.com/vi/9szhjhO9epA/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCmraiNXiANSjnj2a-y6iKvHx3Rrw&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/9szhjhO9epA/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBFES3Fi2ZiPqBRj4rgSAk86VqLHA",
+          "url": "https://i.ytimg.com/vi/9szhjhO9epA/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBFES3Fi2ZiPqBRj4rgSAk86VqLHA&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -561,15 +591,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/Ol18JoeXlVI/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAsSeowXFIEBh_KcPvYNA8YFt4Cpw",
+      "thumbnail": "https://i.ytimg.com/vi/Ol18JoeXlVI/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAsSeowXFIEBh_KcPvYNA8YFt4Cpw&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/Ol18JoeXlVI/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAsSeowXFIEBh_KcPvYNA8YFt4Cpw",
+          "url": "https://i.ytimg.com/vi/Ol18JoeXlVI/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAsSeowXFIEBh_KcPvYNA8YFt4Cpw&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/Ol18JoeXlVI/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAbcRgzN_zejQzE5EcfgLKJ1pp8Qw",
+          "url": "https://i.ytimg.com/vi/Ol18JoeXlVI/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAbcRgzN_zejQzE5EcfgLKJ1pp8Qw&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -590,15 +620,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/aoag03mSuXQ/hq720_custom_2.jpg?sqp=CJTJ2dcG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAbxUUdk5z-B_NVfDOEMJqOVgyvdA",
+      "thumbnail": "https://i.ytimg.com/vi/aoag03mSuXQ/hq720_custom_1.jpg?sqp=COzbl9gG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBUdm5nGu8EUTSrK8AOd_xPhKWnpA",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/aoag03mSuXQ/hq720_custom_2.jpg?sqp=CJTJ2dcG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAbxUUdk5z-B_NVfDOEMJqOVgyvdA",
+          "url": "https://i.ytimg.com/vi/aoag03mSuXQ/hq720_custom_1.jpg?sqp=COzbl9gG-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBUdm5nGu8EUTSrK8AOd_xPhKWnpA",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/aoag03mSuXQ/hq720_custom_2.jpg?sqp=CJTJ2dcG-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDemddVA1dn76wV9nEr-J2r1bh35A",
+          "url": "https://i.ytimg.com/vi/aoag03mSuXQ/hq720_custom_1.jpg?sqp=COzbl9gG-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCJOtYWqCvh6u5vormdsAPrlPxpnQ",
           "width": 720,
           "height": 404
         }
@@ -612,22 +642,22 @@
       "url": "https://www.youtube.com/watch?v=cMx139eTxoc",
       "duration": 3286,
       "view_count": 11000000,
-      "published_time_text": "8 months ago",
+      "published_time_text": "9 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/cMx139eTxoc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBB076FcOXs9n8XRg3SmfMR7MMPMQ",
+      "thumbnail": "https://i.ytimg.com/vi/cMx139eTxoc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBB076FcOXs9n8XRg3SmfMR7MMPMQ&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/cMx139eTxoc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBB076FcOXs9n8XRg3SmfMR7MMPMQ",
+          "url": "https://i.ytimg.com/vi/cMx139eTxoc/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBB076FcOXs9n8XRg3SmfMR7MMPMQ&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/cMx139eTxoc/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLALRICXRcbrnNPPB84awo3OvLxtug",
+          "url": "https://i.ytimg.com/vi/cMx139eTxoc/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLALRICXRcbrnNPPB84awo3OvLxtug&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -648,15 +678,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/6HVYHNTDOFs/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAfzIJkvMjgTd18zJIuKb_3GfOf8g",
+      "thumbnail": "https://i.ytimg.com/vi/6HVYHNTDOFs/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAfzIJkvMjgTd18zJIuKb_3GfOf8g&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/6HVYHNTDOFs/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAfzIJkvMjgTd18zJIuKb_3GfOf8g",
+          "url": "https://i.ytimg.com/vi/6HVYHNTDOFs/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAfzIJkvMjgTd18zJIuKb_3GfOf8g&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/6HVYHNTDOFs/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDN9vzCdK1q54OQQltZSCW68lVEcQ",
+          "url": "https://i.ytimg.com/vi/6HVYHNTDOFs/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDN9vzCdK1q54OQQltZSCW68lVEcQ&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -666,10 +696,10 @@
     },
     {
       "video_id": "XKSjCOKDtpk",
-      "title": "Do we know how magnets work yet?",
+      "title": "Magnets Are Weirder Than You Think",
       "url": "https://www.youtube.com/watch?v=XKSjCOKDtpk",
       "duration": 2153,
-      "view_count": 10000000,
+      "view_count": 11000000,
       "published_time_text": "9 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
@@ -677,15 +707,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC_0RoYkXcXuZvd_4LCaXXxoDNCBQ",
+      "thumbnail": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC_0RoYkXcXuZvd_4LCaXXxoDNCBQ&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC_0RoYkXcXuZvd_4LCaXXxoDNCBQ",
+          "url": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC_0RoYkXcXuZvd_4LCaXXxoDNCBQ&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAtVly_RkRYRfGFVobJUwbNdQEsEQ",
+          "url": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAtVly_RkRYRfGFVobJUwbNdQEsEQ&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -699,22 +729,22 @@
       "url": "https://www.youtube.com/watch?v=P-4pbFcERnk",
       "duration": 1809,
       "view_count": 11000000,
-      "published_time_text": "9 months ago",
+      "published_time_text": "10 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCaP9PjfkfCQnheA7EbWTQ1hwsHAg",
+      "thumbnail": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCaP9PjfkfCQnheA7EbWTQ1hwsHAg&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCaP9PjfkfCQnheA7EbWTQ1hwsHAg",
+          "url": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCaP9PjfkfCQnheA7EbWTQ1hwsHAg&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCEEtxVfHWZhRm850LKhyicxyFmQQ",
+          "url": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCEEtxVfHWZhRm850LKhyicxyFmQQ&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -727,7 +757,7 @@
       "title": "The Closest Thing We Have to Alien Technology",
       "url": "https://www.youtube.com/watch?v=MiUHjLxm3V0",
       "duration": 3300,
-      "view_count": 66000000,
+      "view_count": 67000000,
       "published_time_text": "10 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
@@ -735,15 +765,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/MiUHjLxm3V0/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBgadl_oe5Aj63hEMaRv4p61SK-4g",
+      "thumbnail": "https://i.ytimg.com/vi/MiUHjLxm3V0/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBgadl_oe5Aj63hEMaRv4p61SK-4g&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/MiUHjLxm3V0/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBgadl_oe5Aj63hEMaRv4p61SK-4g",
+          "url": "https://i.ytimg.com/vi/MiUHjLxm3V0/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBgadl_oe5Aj63hEMaRv4p61SK-4g&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/MiUHjLxm3V0/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBk-Fap1QqnLjJDnLl4QPsmFfjKrA",
+          "url": "https://i.ytimg.com/vi/MiUHjLxm3V0/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBk-Fap1QqnLjJDnLl4QPsmFfjKrA&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -757,22 +787,22 @@
       "url": "https://www.youtube.com/watch?v=piHGnG4LsmQ",
       "duration": 1055,
       "view_count": 5100000,
-      "published_time_text": "10 months ago",
+      "published_time_text": "11 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/piHGnG4LsmQ/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCcatUe8VzowN34cidiKPOovwdYhQ",
+      "thumbnail": "https://i.ytimg.com/vi/piHGnG4LsmQ/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCcatUe8VzowN34cidiKPOovwdYhQ&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/piHGnG4LsmQ/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCcatUe8VzowN34cidiKPOovwdYhQ",
+          "url": "https://i.ytimg.com/vi/piHGnG4LsmQ/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCcatUe8VzowN34cidiKPOovwdYhQ&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/piHGnG4LsmQ/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBVLg6Hs3_GPfOWk4xVUcWp-GuGTw",
+          "url": "https://i.ytimg.com/vi/piHGnG4LsmQ/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBVLg6Hs3_GPfOWk4xVUcWp-GuGTw&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -786,22 +816,22 @@
       "url": "https://www.youtube.com/watch?v=NIk_0AW5hFU",
       "duration": 2656,
       "view_count": 17000000,
-      "published_time_text": "10 months ago",
+      "published_time_text": "11 months ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
       "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/NIk_0AW5hFU/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBi6anVmU_xa8o9W5VxzhQ4szagVA",
+      "thumbnail": "https://i.ytimg.com/vi/NIk_0AW5hFU/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBi6anVmU_xa8o9W5VxzhQ4szagVA&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/NIk_0AW5hFU/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBi6anVmU_xa8o9W5VxzhQ4szagVA",
+          "url": "https://i.ytimg.com/vi/NIk_0AW5hFU/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBi6anVmU_xa8o9W5VxzhQ4szagVA&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/NIk_0AW5hFU/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBYAkdlALF5GL9deOH-3hgMxnOekw",
+          "url": "https://i.ytimg.com/vi/NIk_0AW5hFU/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBYAkdlALF5GL9deOH-3hgMxnOekw&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -811,7 +841,7 @@
     },
     {
       "video_id": "Y-W-w8yNiKU",
-      "title": "Why is there antimatter?",
+      "title": "Why does antimatter exist?",
       "url": "https://www.youtube.com/watch?v=Y-W-w8yNiKU",
       "duration": 2123,
       "view_count": 10000000,
@@ -822,44 +852,15 @@
       "channel_url": "https://www.youtube.com/@veritasium",
       "channel_is_verified": true,
       "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/Y-W-w8yNiKU/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC5SuD1mUiThemufktCEWNjkhKyvg",
+      "thumbnail": "https://i.ytimg.com/vi/Y-W-w8yNiKU/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC5SuD1mUiThemufktCEWNjkhKyvg&usqp=CBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/Y-W-w8yNiKU/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC5SuD1mUiThemufktCEWNjkhKyvg",
+          "url": "https://i.ytimg.com/vi/Y-W-w8yNiKU/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC5SuD1mUiThemufktCEWNjkhKyvg&usqp=CBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/Y-W-w8yNiKU/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBr1efu8uxg4QQEv-aXumpRU9zsXQ",
-          "width": 720,
-          "height": 404
-        }
-      ],
-      "channel_thumbnail": "https://yt3.googleusercontent.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s900-c-k-c0x00ffffff-no-rj",
-      "live_status": null
-    },
-    {
-      "video_id": "HBluLfX2F_k",
-      "title": "You've (Likely) Been Playing The Game Of Life Wrong",
-      "url": "https://www.youtube.com/watch?v=HBluLfX2F_k",
-      "duration": 2713,
-      "view_count": 11000000,
-      "published_time_text": "11 months ago",
-      "channel": "Veritasium",
-      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
-      "channel_handle": "@veritasium",
-      "channel_url": "https://www.youtube.com/@veritasium",
-      "channel_is_verified": true,
-      "content_type": "videos",
-      "thumbnail": "https://i.ytimg.com/vi/HBluLfX2F_k/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDSve0u_7E7YySpwQxEhbJwJUICUg",
-      "thumbnails": [
-        {
-          "url": "https://i.ytimg.com/vi/HBluLfX2F_k/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDSve0u_7E7YySpwQxEhbJwJUICUg",
-          "width": 360,
-          "height": 202
-        },
-        {
-          "url": "https://i.ytimg.com/vi/HBluLfX2F_k/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA5aR3zOV6QYZNrDeAV14sLvlDHLg",
+          "url": "https://i.ytimg.com/vi/Y-W-w8yNiKU/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBr1efu8uxg4QQEv-aXumpRU9zsXQ&usqp=CBQ",
           "width": 720,
           "height": 404
         }
@@ -869,7 +870,7 @@
     }
   ],
   "pagination": {
-    "next_cursor": "eyJ2IjoxLCJjaGlkIjoiQHZlcml0YXNpdW0iLCJjdCI6InZpZGVvcyIsInQiOiI0cW1Gc2dMWkNSSVlWVU5JYm5sbVRYRnBVbEpITVhVdE1rMXpVMUZNWWxoQkdyd0pPR2RoUlVKNGNVSkNNM0l0UW1weU4wSm5iMnRPYlVrd1RucEZNVnB0VVhSTlJFRjNUVU13ZVZsdFVUSk1WMGw0VGtkTmRFNVVaM2xPUkVrMVdWZGFhMDR5VVRSRmRFRkhVVmRPVjA5R1dtdFdNMng2WVhwa1ptUnFXWGRhUmxab1VrWndkVnB0ZUV0TlJ6bElaR3RvUldFd1JtMVVTRUp0VVRGU1UxVkdUa2xpUmtWM1kyMXJNRmRyTVdGTk1sWXdVak5KTWxaV1VubGFNM0JEV0RCNGMxUlhlSHBVTUhoVllWaENSbGRyWkd0UmJHeElWVWhTY1ZkdVJuZE5NRlpOWlVSQ2NtRnFTbXBoTW5oVlRrY3hVRlZYZDNSa1dFSktWREIwUkZGWVVuZFhiVFZWWkZkNFVFMXFaRFZOTVhCUFZWWk9NVlpWU25GalZYUlBWR3BTVWxoNlFUQlNNREZ6VWtScmQyRldPVVphVldoTVVURmtOVlZWTVVsaVJFWjBVWHBTUlZKRVJsVlRiR041VmpGb2ExSnVRVFJoVm5CRlkyeGtXRlV6Um5KTlZrRjVUakp3TTFOdWJFdGtWMXAyV2xaR1UwNXRVa3hUYld4clRrZG9SbHByYzNoVFJrNVJVMWRrYUZGclJuUmhSR1I0VlVkb2JtUldRalZTTVhCTFlsUmFTbEpVWkVwWmEyaFJUVmRPY0dNd2FHaGtNMFpoV1RBMVMyUlZWbmhTTUVwSFRXNWFjRmt4Vm05a01FWXpXVmRTVG1OV09VSlpNVkpDVm01Vk5WVklXbUZTUmxKelRtdE9iMUZYV1RCa01WRjVWakpXZEZsWVJuTmxWV00xWTNwR2RWSnNielJVYkhCTldrWkplV1F4YUVoVVJUVlRVakJaTTJWR2JFVmxha3BvVlcwMGRFMUZPWFJrTVZWNVRURldiMkl5VlhsV01HeG9ZV3M1UzFkdGFGQmxSM1JJWkROV1UxbHJhekpUUjFKRFVraGFXRmxYU1hSalZrVjZUWHBPUjA1NlRuQmtlbEpZVVhwR05WSnNPWEZWTUd4eFYxUmFjR0l6V25aTlZ6RkRXVmRvV2xONlFscFBSMXBvVmpCS2RGZFhlRVJUUm05M1ZHMVNTVTFyYzNkUFJtZDBVM3BDUkdNd2IzZFNhMnhJWWtWd2NtVldVbHBPUkVsM1kxaGFWVmRyTlV4WU1FcHBXbGh3UjFOR1RsaGxhazB3WkcwNWNrNVZUVEpUZWtKU1lWaEplRkZWYkROV2Jsb3lVa014VWxWWWJGRlNWVWw2VG14WmVtUllaM2xYVm1SM1YwaE9hazB3U1RWUmVtUk9ZVmRrU21WVlZtMWxSV3hwVmxWU1MyTXpRbmRWTUdoVVZqRnNkMVpVWkV4VlIyaG1XV3hzVTFKcmRETk5TR3hYVGtNeFVscEliSFZoVm14UVRWWktUVmRzUm1GYWEwNVlVMGh3TW1SRmNIRlNSbTkzWVZWb1RscEdiM2RaVkdSUVlURk5NRlZGVms1VVNHdDRVbGM0ZDJSSE5XMVRiWEJ6WTJ0YVlWZEhVbTFOV0ZKV1RqSTVhRnBITlhSVVdFcE9VM3BTVm1GNlNrbFdhMHAwVjI1T1dHRkZhekpYYmxadVRWVkdlbFY2VmtaVk1EVndWV3M1YlUxVE1IcGxiVVpMV2pGb2IxZ3pSa05rTWxaUlVrWmtSRkZWZUV4VFJGWkNZVVJzTUdKWFVYZE9hbHBoVFdwc2JXSlhjRTVXVkZwbVlucHNNMlF5VGpOV1JYUXlWMFpvTmxwcldUTmtSV2g0VEZSYVJHUXliRE5UTUdSRFkza3hObVZXY0VOT2VsWkxXSHBHTlZKR1VuZFJiV2g1VTFkc1VtVnJVbXBrVlhoM1RXcG5kMVJyVlRKWU1XaEdUMVJHUkUxdVZUUk9SWGh1VkROYWVrMXRlRXBUU0U1SldtdE5lRlZXWnpKWFNFSktXV3RzY0ZwclVrSmtiR1F3VFVWRk1XRldaekJhYlhSUVlsVm9hbEpyTlRCTVdGcFBWREpvZDFJd1VqTlphMUV3VlZjd05XVllXbFJpUlRBd1Rta3habFZIVGxOTlZXTXdaRVJrUWt4VlNtaFVSbWcwVVd4UldVSkJKVE5FSlRORSIsIm4iOjMwLCJjaCI6eyJpZCI6IlVDSG55Zk1xaVJSRzF1LTJNc1NRTGJYQSIsIm5hbWUiOiJWZXJpdGFzaXVtIiwidXJsIjoiaHR0cHM6Ly93d3cueW91dHViZS5jb20vQHZlcml0YXNpdW0iLCJ2ZXJpZmllZCI6dHJ1ZSwidGh1bWJuYWlsIjoiaHR0cHM6Ly95dDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tLzd2Q2J2dENxdGpRM1lMZ3NKdDdZOTUyTVFWMXNCdmhsbFNDU3hIUDhfc1ZaZGNQQ0JySVRmaGtOMlJkeUN1d1Buc0J5cS0xR29BPXM5MDAtYy1rLWMweDAwZmZmZmZmLW5vLXJqIn19",
+    "next_cursor": "eyJ2IjoxLCJjaGlkIjoiQHZlcml0YXNpdW0iLCJjdCI6InZpZGVvcyIsInQiOiI0cW1Gc2dLNUN4SVlWVU5JYm5sbVRYRnBVbEpITVhVdE1rMXpVMUZNWWxoQkdwd0xPR2RoYzBOQ2NYQkRTSEZ0UTBSeGFrTkJiMnRPYlUxM1QwUkdhRTlVYTNSTlJFRjNUVU13ZVZwVVZteE1WMHBwVG5wSmRFNVVaM2xPUkVrMVdYcE5NRTVIVFRSRmRtZElVVmRPVjA5R1dtdFdiRnBGVXpJeGQyTnFUa1pOVjBvMlQwZGFWRkpwTVVWU1YwNWFXWHBHYTJGR1dsTlRNamx0VTJ0ME1WRnFaRU5UTUVwdlpHMVNkRll3V20xWGJrNXJWa2RSZVU5SVZtMVNTRTVYWWxVMVlWRldaM2RUUmxKTlZGaFdkRTlJVmt0TlIyd3dUa1ZrYzFKSGJERmtSMDU1WkZoRmVVOUlTbWhsUlU1RFZrWmFXRmxYYXpCU1JUbFBaRlZvV0dGVlJsSlJiVlpwVkZaR1IyRkdWbHBPYmxKRldsVmplRTVZUW1aaE1IaDJVMVpvU1ZkSGJHWk9SbWgxWXpCd1JtSkdWbkJUTUhNeFVqQTBkMWRyWkRKVFJuQjVWVEpvYjJGV1pGWldNV2QwVmpOa1NHRXhhR3hhTUVsMFRsWmFZV0pJWTNSWFJ6RnFXbnBTTkdOdFNuaGFSVkYzV1dwamVsWkhiRXBSZWtZellqTk5lVlpzUWt4amJURlFaRmhrYm1JeVVsTlVhekZHVWxVMVJGTllTWGxXYld4SlZERk9XVmRxWkRSaGEwcG9Uak5PTkZSclVreGFhMHByWldwc2RWUkVaRVZWYXpsaFZWVk9VRkZxVGpCYVYwcHZUVEI0VDJWclJUUlhWWEJSWTFkS2FXUldWa2xVU0d4WFdqTldiRTFVWTNkYWJHOHhZbTFTUzJSSE9WRk5NbWhQVjFaV2FtRlZPVmRTVjA1TlZVY3dORko2YUZaVVZFNVFWMnR3UTJWVlZsaGhXRTVTWkRBMGRGTlZNV3hXUmtFeFVsUk9jVll5U25GVVdIQk1WMFpHU1ZWc1FqWk1WVlo2VVZWd1IwNHpWbnBqTUZFeVUxZEtRMWxWZEdaaFZXY3dWVlZyTVZSWVRteFRNRFYwWVZWT1ExRlhXalJqTTJ3eFYxaG5OV0Y2UmpWaE0xcHlXbXBhUW1OdWFHcFJNMXBQVmpGa1VrNXJVa05hVldoMFkxVTFRMlF5TURGalYzY3pUbTFPVFdWSE5VSmpSVkl3VGtkWk5GUkZaRkprVjA0eVdrVk9kMU5GZEhoVGVsSjZWMjVrVmxwRk5YSmlWVFIzWkc1d2JsZFdVbXBoUjFKVFpHNVNXVk5yWjNwaGFteERUa2hSTTB4V1pETlRSVlpQV0RCYVdXRXdjRzlVUlZKeVVXNU9jV0V3ZUU5U2VrNVpXa1ZHZWxSdGVHRlJWazR5VWxkdk1sRlZhRkJoVjNjeFkwWTVRMDFGVm05VVdGWndWMWhrU0Zkc2FGWmFSVGwzVGxaTk1GRnVRVEpaYWtwWVdrVmpORnBGTVZCVFZVNUNUa1JzU1ZNd05XeFpWVzh5VjBkNGJXUjZRVE5qTTBKMVYxZHJkMWRVVWtKbFZscFlVMFpSTlZGdFNUQk9SMXB5VGtac1YxVkZXWGxrYWtVelYxVTFjRll6YXpKWk0wVjZUMGRHZWsxSE1EUmthbEpXVlVoYU1WRlZOSHBTUld4R1ZrZEdXVmRyZURWWlZtUlJWVVJzZVZkVlZraGhhMFUxVGtkc1ZXRlZNSGxYYkVweVRqRm9NbFV6YnpKVWF6RmhXVmQ0VkUxVVFtNWlSVkpRVG10V05tRkdjRFJUUmtGNVkwUktSbFJWTlVSVWJUbFZZVlpPZUZKclRreGtWbVJHVFRGQ1MyRXlXbkZhV0hCcFVURldVRTlJWkZkWFZUazFZMFJvVjJSV1pHNVNNV2d5VGtkS2JXTnNUbXBSYlhCdVl6RlNXbEV6V20xWFZFbDBWVEF4YzFJeU9YRk9WR1JQV1ZkU1UxTldSbTlsUjFZeVV6RkpNR013VG5kVlJFcHhUVWhHYUZaWGVESlZiVTVYVjIweGRGWXliRFZYUmtwdFdsaEdSbFpxVmpKYWJUbExVMnhDYVZkWE5VNWtWVnBwWVc1a1RFNVZWak5UTVUweFpXMVdjbFZ0TkRGVlZGVjZVV3haTVZOWGJGTlRSR1J3WTJ0d2JHUnVTa3hsYm1SS1YxZHpOV1ZXYkUxUFJHUnFaSHBCTTFKV2NFbE1WVVpYWVVkb2VGTnJVbmhsUjNRMVVXNU9kbVZ0VFhSU1JrNHdWbXMxUjFWNlp6TldhekI2VFZoa2MxVldaRzlYUkZreVVtMWFTVmt5Vm5GWk1Vb3hVekZ2TlZGV1RsaFRWV3hFWlZWMFVrNHpUbTVTVjBwNlZqSXhXVlZJVmsxWmJXeE5Ua1ZuZDFGWFNtWlRSVFYxVlVaYVNWcHVTakZrVmxKRFltdDBUV0Z0TVV4VGVURktWR3c1UWsxR1JuQldNblJGVjJzNVEyTnNhRE5UUldSNlkxaGthbE42YUVWaFJWcHdWMnQwTW1WcVVtaFViVGxEVEZVeGFscEhVa05qVld0WlFrRWxNMFFsTTBRJTNEIiwibiI6MzAsImNoIjp7ImlkIjoiVUNIbnlmTXFpUlJHMXUtMk1zU1FMYlhBIiwibmFtZSI6IlZlcml0YXNpdW0iLCJ1cmwiOiJodHRwczovL3d3dy55b3V0dWJlLmNvbS9AdmVyaXRhc2l1bSIsInZlcmlmaWVkIjp0cnVlLCJ0aHVtYm5haWwiOiJodHRwczovL3l0My5nb29nbGV1c2VyY29udGVudC5jb20vN3ZDYnZ0Q3F0alEzWUxnc0p0N1k5NTJNUVYxc0J2aGxsU0NTeEhQOF9zVlpkY1BDQnJJVGZoa04yUmR5Q3V3UG5zQnlxLTFHb0E9czkwMC1jLWstYzB4MDBmZmZmZmYtbm8tcmoiLCJzdWJzY3JpYmVycyI6IjIxLjVNIHN1YnNjcmliZXJzIn19",
     "completion": null
   }
 }

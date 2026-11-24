@@ -1,15 +1,16 @@
 {
   "video_id": "wt4p2oalmRY",
-  "returned_count": 10,
+  "total_count": 5988,
+  "returned_count": 20,
   "threads": [
     {
       "comment": {
         "comment_id": "Ugwl2cofVZZNYHwhqah4AaABAg",
         "text": "Head to https://hensonshaving.com/veritasium and use code ‘veritasium ’ to get 100 free blades with the purchase of a razor. Make sure to add both the razor and the blades to your cart for the code to take effect.",
-        "like_count": 393,
+        "like_count": 619,
         "dislike_count": null,
-        "timestamp": 1785691636,
-        "published_at": "2026-08-02T17:27:16Z",
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
         "is_pinned": true,
         "is_favorited": false,
         "author": "@veritasium",
@@ -26,10 +27,10 @@
       "comment": {
         "comment_id": "UgzBp_bk0_r2OrRsMed4AaABAg",
         "text": "In Spider-Man 2, Peter thought he had a mental block that prevented him from making webs but now we know someone knocked him out and milked him for his thread.",
-        "like_count": 8200,
+        "like_count": 17000,
         "dislike_count": null,
-        "timestamp": 1785691636,
-        "published_at": "2026-08-02T17:27:16Z",
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
         "is_pinned": false,
         "is_favorited": false,
         "author": "@TinglingPanda",
@@ -44,32 +45,12 @@
     },
     {
       "comment": {
-        "comment_id": "UgxLTs52jcYUbe2QD914AaABAg",
-        "text": "Didn’t think I was going to see spiders getting milked today",
-        "like_count": 7100,
-        "dislike_count": null,
-        "timestamp": 1785691636,
-        "published_at": "2026-08-02T17:27:16Z",
-        "is_pinned": false,
-        "is_favorited": false,
-        "author": "@thecuddlychristian",
-        "author_id": "UC2ekss1qiKV9Fj8_vGPxBmA",
-        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nwRWNerewsg00xlahmfhHDs__sIUCPbG_37msGfeE=s88-c-k-c0x00ffffff-no-rj",
-        "author_url": "https://www.youtube.com/@thecuddlychristian",
-        "author_is_verified": false,
-        "author_is_uploader": false,
-        "html": null
-      },
-      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVneExUczUyamNZVWJlMlFEOTE0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkNFRGUnpOVEpxWTFsVlltVXlVVVE1TVRSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozaE1WSE0xTW1waldWVmlaVEpSUkRreE5FRmhRVUpCWnclM0QlM0QifQ"
-    },
-    {
-      "comment": {
         "comment_id": "UgyrEYFDi5tAdX75qn54AaABAg",
         "text": "11:00 \nThey made spider goats, but ran into the same problem.\n*My brain said: Cannibalism?*",
-        "like_count": 2600,
+        "like_count": 4500,
         "dislike_count": null,
-        "timestamp": 1785778036,
-        "published_at": "2026-08-03T17:27:16Z",
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
         "is_pinned": false,
         "is_favorited": false,
         "author": "@garisonhayne668",
@@ -84,12 +65,52 @@
     },
     {
       "comment": {
+        "comment_id": "UgxLTs52jcYUbe2QD914AaABAg",
+        "text": "Didn’t think I was going to see spiders getting milked today",
+        "like_count": 13000,
+        "dislike_count": null,
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@thecuddlychristian",
+        "author_id": "UC2ekss1qiKV9Fj8_vGPxBmA",
+        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nwRWNerewsg00xlahmfhHDs__sIUCPbG_37msGfeE=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@thecuddlychristian",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVneExUczUyamNZVWJlMlFEOTE0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkNFRGUnpOVEpxWTFsVlltVXlVVVE1TVRSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozaE1WSE0xTW1waldWVmlaVEpSUkRreE5FRmhRVUpCWnclM0QlM0QifQ"
+    },
+    {
+      "comment": {
+        "comment_id": "Ugza3jrBiT_YYKK0_1B4AaABAg",
+        "text": "2:21 Never thought I would hear the term \"To milk spiders\"",
+        "like_count": 167,
+        "dislike_count": null,
+        "timestamp": 1790366975,
+        "published_at": "2026-09-25T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@thadeumartins2318",
+        "author_id": "UCnUd0S7AEjMeCmyxqr6VfNw",
+        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kz1bMUKxTrGOaHCkqDPtn7yAdtHDCYzyACcMDVzeidppg=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@thadeumartins2318",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVnemEzanJCaVRfWVlLSzBfMUI0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkNllUTnFja0pwVkY5WldVdExNRjh4UWpSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozcGhNMnB5UW1sVVgxbFpTMHN3WHpGQ05FRmhRVUpCWnclM0QlM0QifQ"
+    },
+    {
+      "comment": {
         "comment_id": "UgzC9opCMeghfH16_3d4AaABAg",
         "text": "Since the Private Equity acquisition, Derek only does the fun stuff and leaves the rest to his team. Love this for him 😂",
-        "like_count": 9800,
+        "like_count": 12000,
         "dislike_count": null,
-        "timestamp": 1785691636,
-        "published_at": "2026-08-02T17:27:16Z",
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
         "is_pinned": false,
         "is_favorited": false,
         "author": "@aratilishehe",
@@ -106,10 +127,10 @@
       "comment": {
         "comment_id": "UgxwpMqSBvB0V1bUKT54AaABAg",
         "text": "Spiders: Look what they need to mimic a fraction of our power",
-        "like_count": 1200,
+        "like_count": 3700,
         "dislike_count": null,
-        "timestamp": 1785778036,
-        "published_at": "2026-08-03T17:27:16Z",
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
         "is_pinned": false,
         "is_favorited": false,
         "author": "@MagicalDanny",
@@ -124,12 +145,52 @@
     },
     {
       "comment": {
+        "comment_id": "UgyVGMGdvUIfj3BFkdB4AaABAg",
+        "text": "\"A big rotating mechanism, custom made, to milk spiders\" is a hell of a sentence. 😂",
+        "like_count": 1800,
+        "dislike_count": null,
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@dudewhoah",
+        "author_id": "UCnpP_atTHnmtQ1UcySb-qJw",
+        "author_thumbnail": "https://yt3.ggpht.com/QKecv3T_Zr4hz16DJB6f3zIQAE9giyQSrJNy9suRoMCUz4NlQRLHhLdGV_DzEH1qiUIPkUjPAA=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@dudewhoah",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVneVZHTUdkdlVJZmozQkZrZEI0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkNVZrZE5SMlIyVlVsbWFqTkNSbXRrUWpSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozbFdSMDFIWkhaVlNXWnFNMEpHYTJSQ05FRmhRVUpCWnclM0QlM0QifQ"
+    },
+    {
+      "comment": {
+        "comment_id": "Ugw6k-nvm0ADXsXbZSd4AaABAg",
+        "text": "I remember when I found a black widow in my last house.  It had really strong web.. I also torched the entire house to rid of the spider.  Homeowners insurance agreed that's an acceptable response to eliminate spiders.",
+        "like_count": 134,
+        "dislike_count": null,
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@Mr_Ceiling_Fan",
+        "author_id": "UCcoMRzrfRpMM6J4MFxORaPA",
+        "author_thumbnail": "https://yt3.ggpht.com/wptFl0xTtht-XANrCYV1p6f-dEAX_3gOPSjfrrcYgxl-HcyrCsQZUNw6WxO5BM54rNR_E3-Rfg=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@Mr_Ceiling_Fan",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": null
+    },
+    {
+      "comment": {
         "comment_id": "Ugyw5GrOaxCyPoVjMF54AaABAg",
         "text": "0:14 First in the Bloodline to witness a FAAAH in a Veritasium Video",
-        "like_count": 2900,
+        "like_count": 4100,
         "dislike_count": null,
-        "timestamp": 1785691636,
-        "published_at": "2026-08-02T17:27:16Z",
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
         "is_pinned": false,
         "is_favorited": false,
         "author": "@Scayanite",
@@ -144,38 +205,58 @@
     },
     {
       "comment": {
-        "comment_id": "Ugwvv29WM66jBQ5-bYZ4AaABAg",
-        "text": "spider web is so insane we dont know how to make it, we have to milk it from a spider",
-        "like_count": 328,
+        "comment_id": "Ugx_JdAJRQiGDD40CqV4AaABAg",
+        "text": "Spiderman did it in a school lab! With a box of scraps!",
+        "like_count": 464,
         "dislike_count": null,
-        "timestamp": 1785864436,
-        "published_at": "2026-08-04T17:27:16Z",
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
         "is_pinned": false,
         "is_favorited": false,
-        "author": "@Yorishiriamori",
-        "author_id": "UCcUUIzpz4ME8wjCVA3sXCIg",
-        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kRC4P4w3CaJuBKsktjm3rZ1y8MfhLd-cZx_oe1xIZ8q5E=s88-c-k-c0x00ffffff-no-rj",
-        "author_url": "https://www.youtube.com/@Yorishiriamori",
+        "author": "@alexszczesnowicz7483",
+        "author_id": "UCnQ4NH6tT72U4MWJOWYJxyA",
+        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lRBYN0dcMiCc5altj8nu8iihqoeRqplCwmnBq6wlT-N1A=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@alexszczesnowicz7483",
         "author_is_verified": false,
         "author_is_uploader": false,
         "html": null
       },
-      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVnd3Z2MjlXTTY2akJRNS1iWVo0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkM2RuWXlPVmROTmpacVFsRTFMV0paV2pSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozZDJkakk1VjAwMk5tcENVVFV0WWxsYU5FRmhRVUpCWnclM0QlM0QifQ"
+      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVneF9KZEFKUlFpR0RENDBDcVY0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkNFgwcGtRVXBTVVdsSFJFUTBNRU54VmpSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozaGZTbVJCU2xKUmFVZEVSRFF3UTNGV05FRmhRVUpCWnclM0QlM0QifQ"
     },
     {
       "comment": {
-        "comment_id": "UgwaGpOe_4dYOvSLtHl4AaABAg",
-        "text": "0:52 How come you get out of the spider lab and not become spiderman?🥹",
-        "like_count": 19,
+        "comment_id": "UgxItPP_z0-YEKM7Met4AaABAg",
+        "text": "I bet this video was in archive for a couple weeks just so that it arrives together with Spiderman: Brand New Day",
+        "like_count": 2500,
         "dislike_count": null,
-        "timestamp": 1785950836,
-        "published_at": "2026-08-05T17:27:16Z",
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
         "is_pinned": false,
         "is_favorited": false,
-        "author": "@invaliduser12",
-        "author_id": "UCXYz_p3FYdzK7hEwidd33zg",
-        "author_thumbnail": "https://yt3.ggpht.com/2b0JGvDjvy2M3WVpnyySjv02b-WVh35NMVjLXn7vyi0P0DAx-xCiUT8khB0NjKpMFo69nyK0ow=s88-c-k-c0x00ffffff-no-rj",
-        "author_url": "https://www.youtube.com/@invaliduser12",
+        "author": "@Z1H3M",
+        "author_id": "UCLYPzfXd1wVZAw1LmIsTtxA",
+        "author_thumbnail": "https://yt3.ggpht.com/KIurjJu1uKmUWZvE8NRQP_sZ6Y6NHq8boDb0Bwfg5y7SaUba_4QX8BG1PkRNJLSQvgW7xO55KQ=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@Z1H3M",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVneEl0UFBfejAtWUVLTTdNZXQ0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkNFNYUlFVRjk2TUMxWlJVdE5OMDFsZERSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozaEpkRkJRWDNvd0xWbEZTMDAzVFdWME5FRmhRVUpCWnclM0QlM0QifQ"
+    },
+    {
+      "comment": {
+        "comment_id": "Ugwj8lXppBrg_oWLQY54AaABAg",
+        "text": "I watch one video talking about spiders and my entire homepage is full of them",
+        "like_count": 6,
+        "dislike_count": null,
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@Aspenyaw",
+        "author_id": "UC5i8SAkXxb79-XimsiWfYeQ",
+        "author_thumbnail": "https://yt3.ggpht.com/7jmDHK5NkWgvOalDgJgI-QDfcgi2vpx0NUlXSkMxzKNycOJgV9YHfCyf60Ov0uPmILYo6s23KQ=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@Aspenyaw",
         "author_is_verified": false,
         "author_is_uploader": false,
         "html": null
@@ -184,27 +265,147 @@
     },
     {
       "comment": {
-        "comment_id": "UgyVGMGdvUIfj3BFkdB4AaABAg",
-        "text": "\"A big rotating mechanism, custom made, to milk spiders\" is a hell of a sentence. 😂",
-        "like_count": 1000,
+        "comment_id": "Ugx6UFyOWOa7BZXQN5B4AaABAg",
+        "text": "Kid:      Mom, can we go watch Brand New Day ?\nMom:  We have Brand New Day at home.",
+        "like_count": 75,
         "dislike_count": null,
-        "timestamp": 1785778036,
-        "published_at": "2026-08-03T17:27:16Z",
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
         "is_pinned": false,
         "is_favorited": false,
-        "author": "@dudewhoah",
-        "author_id": "UCnpP_atTHnmtQ1UcySb-qJw",
-        "author_thumbnail": "https://yt3.ggpht.com/QKecv3T_Zr4hz16DJB6f3zIQAE9giyQSrJNy9suRoMCUz4NlQRLHhLdGV_DzEH1qiUIPkUjPAA=s88-c-k-c0x00ffffff-no-rj",
-        "author_url": "https://www.youtube.com/@dudewhoah",
+        "author": "@jimmyzhao2673",
+        "author_id": "UCYfv04NS-l0PmuH51t5PeAg",
+        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nULNeqmB8gLqpwNtWFrGaGn9KyIbjnF1uyyd8YdNU=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@jimmyzhao2673",
         "author_is_verified": false,
         "author_is_uploader": false,
         "html": null
       },
-      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVneVZHTUdkdlVJZmozQkZrZEI0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkNVZrZE5SMlIyVlVsbWFqTkNSbXRrUWpSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozbFdSMDFIWkhaVlNXWnFNMEpHYTJSQ05FRmhRVUpCWnclM0QlM0QifQ"
+      "replies_cursor": null
+    },
+    {
+      "comment": {
+        "comment_id": "UgzkNQww-2bP1EIGCyd4AaABAg",
+        "text": "11:14 \"they ran into the same problem”. My mind: goats are cannibals?! 😮",
+        "like_count": 1800,
+        "dislike_count": null,
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@DIW-Commentator",
+        "author_id": "UCFbXJN9dB3LJzulRlovoLVg",
+        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mBVNsGOPmaU5A11ntmIeNgKYqCDoujcui9IgUTGH76DIMXsWCfsYP1u5nTgQTXotUAtA=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@DIW-Commentator",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVnemtOUXd3LTJiUDFFSUdDeWQ0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkNmEwNVJkM2N0TW1KUU1VVkpSME41WkRSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozcHJUbEYzZHkweVlsQXhSVWxIUTNsa05FRmhRVUpCWnclM0QlM0QifQ"
+    },
+    {
+      "comment": {
+        "comment_id": "UgxHuIgWbgehiF3kOqF4AaABAg",
+        "text": "Never thought I’d see a spider getting violated today.",
+        "like_count": 84,
+        "dislike_count": null,
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@Eggvoid77",
+        "author_id": "UCz6gftIr9HoWhfuCbutMtfw",
+        "author_thumbnail": "https://yt3.ggpht.com/d2MHCWktrox3si7AS6HRvMLXP4hE_MP4Q_6P9JG4lUtjJohdN9eufWP0kyD_PMnrtnglB95EDQ=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@Eggvoid77",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": null
+    },
+    {
+      "comment": {
+        "comment_id": "UgxEk9EDbww7RSgJX3Z4AaABAg",
+        "text": "Every time they show the spider... ejecting the web, all I can think about is Web Weaver from The Boys",
+        "like_count": 2,
+        "dislike_count": null,
+        "timestamp": 1792958975,
+        "published_at": "2026-10-25T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@rjpittman4510",
+        "author_id": "UCd0mrw8QUgk2bdieW-isnnA",
+        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_n3J1Gu62uoIxWAeNXqBTt3rVZ6nvjCa94ZAKqieAnFOTf1=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@rjpittman4510",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": null
+    },
+    {
+      "comment": {
+        "comment_id": "Ugz7x5PloyjdU9OhnUx4AaABAg",
+        "text": "new spiderman movie ❌\nVeritasium video on spider silk ✅",
+        "like_count": 758,
+        "dislike_count": null,
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@ryanchong4372",
+        "author_id": "UCj-hHDty0QUCxKMSqRhyJyA",
+        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kCV6W4iPFtbDadkoE54zepx3FqdJtGfcNPIPFZfmlxHa4=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@ryanchong4372",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVnejd4NVBsb3lqZFU5T2huVXg0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkNk4zZzFVR3h2ZVdwa1ZUbFBhRzVWZURSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozbzNlRFZRYkc5NWFtUlZPVTlvYmxWNE5FRmhRVUpCWnclM0QlM0QifQ"
+    },
+    {
+      "comment": {
+        "comment_id": "UgxMfxh3zjRYY2FphdZ4AaABAg",
+        "text": "I'll never see Peter Parker in the same light ever again.\n\nIf he were real, the most economical way to employ him would be to feed him protein shake and milk him.",
+        "like_count": 1200,
+        "dislike_count": null,
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@Saru_irl",
+        "author_id": "UCJSulm8b8_rCmJOMDpUHQzw",
+        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lA7jr0LZvBQFLmBc7jijnVjyoazsJEdCveoYk4bFvSLqy3mJRIVzhAwp7IKIkTOUTl9A=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@Saru_irl",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVneE1meGgzempSWVkyRnBoZFo0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkNFRXWjRhRE42YWxKWldUSkdjR2hrV2pSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozaE5abmhvTTNwcVVsbFpNa1p3YUdSYU5FRmhRVUpCWnclM0QlM0QifQ"
+    },
+    {
+      "comment": {
+        "comment_id": "UgwLmAYQV75Dz83X-RJ4AaABAg",
+        "text": "that's why spider-man said web swinging alone wouldn't just cut it, you also need the proportional strength of a spider to do it.",
+        "like_count": 249,
+        "dislike_count": null,
+        "timestamp": 1787774975,
+        "published_at": "2026-08-26T20:09:35Z",
+        "is_pinned": false,
+        "is_favorited": false,
+        "author": "@edgeklinge6975",
+        "author_id": "UCP3Tp-0zoRDdznxB2_nEfIw",
+        "author_thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kitqKNKX5qXNLHE-vvl-TAj6WbMi4CdlNPFPTIl6s=s88-c-k-c0x00ffffff-no-rj",
+        "author_url": "https://www.youtube.com/@edgeklinge6975",
+        "author_is_verified": false,
+        "author_is_uploader": false,
+        "html": null
+      },
+      "replies_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsImNpZCI6IlVnd0xtQVlRVjc1RHo4M1gtUko0QWFBQkFnIiwidCI6IkVnMFNDM2QwTkhBeWIyRnNiVkpaR0FZeWd3RWFVQklhVldkM1RHMUJXVkZXTnpWRWVqZ3pXQzFTU2pSQllVRkNRV2NpQWdnQUtoaFZRMGh1ZVdaTmNXbFNVa2N4ZFMweVRYTlRVVXhpV0VFeUMzZDBOSEF5YjJGc2JWSlpRQUZJQ29JQkFnZ0JRaTlqYjIxdFpXNTBMWEpsY0d4cFpYTXRhWFJsYlMxVlozZE1iVUZaVVZZM05VUjZPRE5ZTFZKS05FRmhRVUpCWnclM0QlM0QifQ"
     }
   ],
   "pagination": {
-    "next_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsInNvcnQiOiJ0b3AiLCJ0IjoiRWcwU0MzZDBOSEF5YjJGc2JWSlpHQVl5X1FJSzB3Sm5aWFJmY21GdWEyVmtYM04wY21WaGJYTXRMVU54VlVKRFNVRkZSbEpsTXpCVVoyRnRaMFZMYkZGRlNUSkdPRkZuUVZGWlFubExTMEZZY3pKUGIzQlZPRWRyVGtSd1RWSmtVRkJVT1Zjek1sTkthazVrVTJadlRFRnZkRmhhUjA5UFQyZEZSVzVQYTFscVprZ3haakJVUlZaNVVHUmFjMjVSVkRWaGRXRm1UbEZmWW5nMVduZFpVMFprYkc4eVRYWkZaRFZVZUZoNFFuUm5SMlpRU2xsS1ZtNTZVVWQ1WDJ4S2NUUlJVMGRoT0hadlNWVlZTMlprVVdGeVkxSmZPRTFqU1hKUVIwRTJZMlJWUzBwRWNXNWZTRzVaWVhCWE0xTkxTR1JsU0hoaVYyODVSekZaVFZGcmFqQXdVbGwyYjAxQ2VFRlZSV2RqU1doVFFWRkNRbWRDUldkVlNXaHBRVmxCUWtsR1EwbHJaMGRCUVZOQ1VXbEpTVUpuUVVWblZVbHhRMEZaUVVKSlJrTk5RV2RIUVVGVFFuZHBTRWxDUVVKSFFVRlRRbmRwUlVsQ1FWVkhRVVZUUWxGcE4wbENaMEZWUVVFaUVTSUxkM1EwY0RKdllXeHRVbGt3QUhnQktCUkNFR052YlcxbGJuUnpMWE5sWTNScGIyNCUzRCIsIm4iOjIwLCJ0YyI6NDMwOH0",
+    "next_cursor": "eyJ2IjoxLCJ2aWQiOiJ3dDRwMm9hbG1SWSIsInNvcnQiOiJ0b3AiLCJ0IjoiRWcwU0MzZDBOSEF5YjJGc2JWSlpHQVl5Z1FNSzF3Sm5aWFJmY21GdWEyVmtYM04wY21WaGJYTXRMVU54V1VKRFNVRkZSbEpsTXpCVVoyRnRkMFZMYkdkRlNUSkdPRkZuUVZGWlFubExURUZrZFhkSFVWQnNjMVZzVEVodlFVdFBZblZDUkc1UmRURjZYMG8xYmtsbFFVUnhRVUphY1dwNVJEaHZUVzlmUlRsR1dVaE1XSEl6YVZkVVVFZFZWbkpCYTIxdFVGY3daVTF6V1VFMGJtUnpNVlZQYkVKNFVHaFFZbEJVWVVWdVdsOTFVM2hYVVhGc04xVkZNMlp3Wm1SMVdVbDVTVEkxUm01RFNXZHhWelF3ZVdOdFgySlFObEZRYkhWRGRFeGxaMkZuZURkbk5HeHVRMjUwZEVkeFZuUXdhV2d6V0doVllrWm9ZMDVzV2tFNFRtZFhVR0ZwU1dOSFFXdFJSa0pKUmtOSldXZEhRVUZUUWxGcGIwbENaMEZGWjFWSmFWTkJXVUZDU1VoRFNWRm5SVUpOV1VGU1NVWkRUVUZuUjBGQlUwSlJhVWxKUW1kQlJXZGpTV2hUUVZGQ1FtZENSV2RqU1doNVFWRkJVbWRCUldkVlNYVjVRVmxCUmtGQlYwRkZJaEVpQzNkME5IQXliMkZzYlZKWk1BQjRBU2dVUWhCamIyMXRaVzUwY3kxelpXTjBhVzl1IiwibiI6MjAsInRjIjo1OTg4fQ",
     "completion": null
   }
 }
