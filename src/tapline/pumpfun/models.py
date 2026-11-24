@@ -5579,6 +5579,7 @@ class QuoteCallout(BaseModel):
     coinImage: str | None
     coinMint: str
     coinName: str | None
+    images: list[CalloutImage] | None = None
     isVerified: bool
     marketCap: float | None
     mediaUrl: str | None

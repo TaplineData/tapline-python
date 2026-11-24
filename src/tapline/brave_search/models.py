@@ -2858,6 +2858,7 @@ class BraveSearchWebPageRichResultsItem(BaseModel):
     timezones: BraveSearchWebPageRichResultsItemTimezones | None
     colorpicker: BraveSearchWebPageRichResultsItemColorpicker | None
     football: BraveSearchWebPageRichResultsItemFootball | None = None
+    us_midterms: BraveSearchWebPageRichResultsItemUsMidterms | None = None
 
 
 class BraveSearchWebPageRichResultsItemAiAnswer(BaseModel):
@@ -3338,6 +3339,53 @@ class BraveSearchWebPageRichResultsItemUnixtimestamp(BaseModel):
 class BraveSearchWebPageRichResultsItemUnixtimestampConversion(BaseModel):
     intent_type: str
     input_ts: int
+
+
+class BraveSearchWebPageRichResultsItemUsMidterms(BaseModel):
+    source_url: str
+    updated_at: str | None
+    races: list[BraveSearchWebPageRichResultsItemUsMidtermsRace]
+    mode: str
+    stale: bool
+    source: str
+    chambers: list[BraveSearchWebPageRichResultsItemUsMidtermsChamber]
+    house_calls: dict[str, str]
+    house_leading: dict[str, str]
+
+
+class BraveSearchWebPageRichResultsItemUsMidtermsCandidate(BaseModel):
+    name: str
+    party: str | None
+    votes: int | None
+    pct: float | None
+    winner: bool
+    incumbent: bool
+
+
+class BraveSearchWebPageRichResultsItemUsMidtermsChamber(BaseModel):
+    total: int
+    office: str
+    majority: int
+    seats_up: int
+    won: dict[str, int]
+    not_up: dict[str, int]
+    uncalled: int
+    net: dict[str, int]
+
+
+class BraveSearchWebPageRichResultsItemUsMidtermsRace(BaseModel):
+    id: str
+    state: str
+    office: str
+    district: int | None = None
+    special: bool
+    candidates: list[BraveSearchWebPageRichResultsItemUsMidtermsCandidate]
+    pct_reporting: float | None
+    called: bool
+    runoff: bool
+    competitive: bool
+    polls_close_utc: str | None = None
+    held_by: str | None = None
 
 
 class BraveSearchWebPageRichResultsItemWeather(BaseModel):
