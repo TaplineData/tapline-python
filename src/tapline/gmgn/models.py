@@ -2102,6 +2102,7 @@ class NewPair(BaseModel):
     dexscr_boost_ts: int | None = None
     dexscr_update_link_ts: int | None = None
     telegram_dup: int | None = None
+    s_qsafe: str | None = None
 
 
 class NewPairBaseToken(BaseModel):
@@ -2142,13 +2143,18 @@ class NewPairBaseToken(BaseModel):
     social_links: NewPairSocialLinks
     renounced_mint: int
     renounced_freeze_account: int
-    renounced: int
+    renounced: int | None
     volume: str
     burn_status: str
     burn_ratio: str | None = None
-    is_honeypot: str
+    is_honeypot: str | None = None
     total_buy_tax: float | None = None
     total_sell_tax: float | None = None
+    tax_allocation: dict[str, Any] | None = None
+    holder_reward_fee_bps: int | None = None
+    bonus_category: list[str] | None = None
+    is_open_source: int | None = None
+    lockInfo: Any = None
     dexscr_ad: int
     dexscr_update_link: int
     cto_flag: int

@@ -2840,6 +2840,7 @@ class BraveSearchWebPageRichResultsItem(BaseModel):
     subtype: str
     provider: BraveSearchWebPageRichResultsItemProvider
     flights: BraveSearchUnobservedObject | None
+    flightstatus: BraveSearchUnobservedObject | None = None
     definitions: BraveSearchWebPageRichResultsItemDefinitions | None
     web3: BraveSearchWebPageRichResultsItemWeb3 | None
     stock: BraveSearchWebPageRichResultsItemStock | None
@@ -2960,6 +2961,7 @@ class BraveSearchWebPageRichResultsItemData(BaseModel):
     coin_id: str | None = None
     from_language: str | None = None
     to_language: str | None = None
+    names_language: bool | None = None
     lang: str | None = None
     answer: float | None = None
     duration_seconds: int | None = None
@@ -2969,6 +2971,7 @@ class BraveSearchWebPageRichResultsItemData(BaseModel):
     word: str | None = None
     non_altered_word: str | None = None
     type: str | None = None
+    from_query: bool | None = None
     phrase: str | None = None
     is_generic: bool | None = None
     subintent: str | None = None
@@ -3522,6 +3525,7 @@ class BraveSearchWebResult(BaseModel):
     software: BraveSearchWebResultSoftware | None
     content_type: str | None
     boosted: bool | None = None
+    untranslated_src: str | None = None
     organization: BraveSearchWebResultOrganization | None = None
     position: int
     """
@@ -3558,16 +3562,36 @@ class BraveSearchWebResultArticlePublisher(BaseModel):
 
 
 class BraveSearchWebResultBook(BaseModel):
+    """
+    A book: title, price, rating, publication date (date), authors and page count; Brave omits each part it does not know.
+    """
+
     title: str
-    rating: BraveSearchRating
+    price: BraveSearchWebResultBookPrice | None = None
+    rating: BraveSearchRating | None = None
+    date: str | None = None
+    """
+    Publication date as Brave sends it, such as `1925`.
+    """
+    date_as_sent: bool | float | str | BraveSearchUnobservedObject | None = None
     author: list[BraveSearchWebResultBookAuthorItem]
-    pages: int
+    pages: int | None = None
 
 
 class BraveSearchWebResultBookAuthorItem(BaseModel):
     name: str
-    url: str
+    url: str | None = None
     type: str
+
+
+class BraveSearchWebResultBookPrice(BaseModel):
+    price: BraveSearchWebResultBookPricePrice
+
+
+class BraveSearchWebResultBookPricePrice(BaseModel):
+    amount: float | None
+    amount_as_sent: bool | float | str | BraveSearchUnobservedObject | None = None
+    currency: str
 
 
 class BraveSearchWebResultCreativeWork(BaseModel):

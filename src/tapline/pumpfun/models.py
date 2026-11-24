@@ -903,6 +903,21 @@ class CalloutPerp(BaseModel):
     realizedUsd: float | None
 
 
+class CalloutPrediction(BaseModel):
+    conditionId: str
+    tokenId: str
+    outcome: str
+    outcomeIndex: int
+    calloutPx: float
+    sharesAtCallout: str
+    costUsdAtCallout: float
+    finalPx: float | None
+    closedAt: str | None
+    resolvedAt: str | None
+    status: str
+    combo: None
+
+
 class CalloutQuotesParams(BaseModel):
     callout_id: Annotated[
         str,
@@ -1127,7 +1142,7 @@ class ChainTradesParams(BaseModel):
     """
     wallets: Annotated[
         list[Wallet] | None,
-        Field(examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]], max_length=30),
+        Field(examples=[["0x278d858f05b94576c1e6f73285886876ff6ef8d2"]], max_length=30),
     ] = None
     """
     Keep trades by these wallets only (Solana or EVM), at most 30.
@@ -1622,7 +1637,13 @@ class Collectible(BaseModel):
     insuredAsOf: str | None
     buybackValueUsd: float | None
     buybackExpiresAt: str | None
-    listing: None
+    listing: CollectibleListing | None
+
+
+class CollectibleListing(BaseModel):
+    priceUsd: float
+    marketplace: str
+    listedAt: str
 
 
 class Competition(BaseModel):
@@ -3415,7 +3436,7 @@ class GetUserCalloutsResponseCallout(BaseModel):
     quotedCallout: None
     chain: str | None = None
     perp: CalloutPerp | None = None
-    prediction: Annotated[None, Field(None)] = None
+    prediction: CalloutPrediction | None = None
     assetClass: str | None = None
     collectible: Collectible | None = None
     tailBuyers: int | None = None
@@ -3452,8 +3473,10 @@ class GetUserCalloutsResponseCallout(BaseModel):
     v2BoostReasons: list[str] | None = None
     pinnedUpdate: Update | None = None
     sponsors: list[Any] | None = None
-    roundPlaces: list[Any] | None = None
+    roundPlaces: RoundPlaces | None = None
     evmChain: str | None = None
+    images: list[CalloutImage] | None = None
+    factCheck: FactCheck | None = None
 
 
 class GetUserCoinCalloutResponse(BaseModel):
@@ -3536,6 +3559,12 @@ class GetUserCreatedCoinsResponseCoin(BaseModel):
     is_charity: bool | None = None
     tokenized_agent: bool | None = None
     is_validated_mint: bool | None = None
+    price_usd: float | None = None
+    fdv_usd: float | None = None
+    volume_24h_usd: float | None = None
+    price_change_24h_bps: int | None = None
+    source: str | None = None
+    marked_timestamp: int | None = None
 
 
 class GetUserOverviewResponse(BaseModel):
@@ -3596,6 +3625,8 @@ class GetUserPortfolioResponsePosition(BaseModel):
     collectible: Collectible | None = None
     openedAt: str | None = None
     tradeCount: int | None = None
+    chain: str | None = None
+    perp: PortfolioPerpPosition | None = None
 
 
 class GetUserPositionsResponse(BaseModel):
@@ -4317,6 +4348,8 @@ class ListedCoin(BaseModel):
     cto_profile_image: str | None = None
     cto_username: str | None = None
     marked_timestamp: int | None = None
+    discord: str | None = None
+    operator_warning: OperatorWarning | None = None
 
 
 class ListedUser(BaseModel):
@@ -4437,7 +4470,7 @@ class LiveCoin(BaseModel):
 
 class LiveCoinMayhem(BaseModel):
     complete_reason: str | None = None
-    mode: str
+    mode: str | None = None
     state: str
     pause_reason: str | None = None
 
@@ -4688,6 +4721,13 @@ class MayhemCoin(BaseModel):
     cto_profile_image: str | None = None
     is_charity: bool | None = None
     marked_timestamp: int | None = None
+    price_usd: float | None = None
+    fdv_usd: float | None = None
+    volume_24h_usd: float | None = None
+    price_change_24h_bps: int | None = None
+    source: str | None = None
+    is_validated_mint: bool | None = None
+    exit_liquidity_risk: bool | None = None
 
 
 class MayhemCoinTopTradersParams(BaseModel):
@@ -4991,6 +5031,12 @@ class OnboardingSuggestionsParams(BaseModel):
     """
 
 
+class OperatorWarning(BaseModel):
+    severity: str
+    message: str
+    updated_at: str
+
+
 class Page(BaseModel):
     nextCursor: str | None
     to: int | None
@@ -5260,6 +5306,29 @@ class PoolToken(BaseModel):
     createdAt: int
 
 
+class PortfolioPerpPosition(BaseModel):
+    side: str
+    entryPx: float
+    markPx: float
+    liquidationPx: float
+    leverageBps: int
+    isCross: bool
+    marginUsed: float
+    equity: float
+    notional: float
+    fundingSinceOpen: float
+    fundingAllTime: float
+    realizedSinceOpen: float | None
+    roeBps: int
+    maxLeverage: int
+    dex: str | None
+    category: str
+    stateAsOf: str
+    openedAt: str
+    closedAt: str | None
+    lifecycleId: str
+
+
 class PortfolioSummaryCache(BaseModel):
     filledAtMs: int
     ttlSeconds: int
@@ -5343,7 +5412,7 @@ class PositionCallout(BaseModel):
     quotedCallout: None
     actingUserId: Annotated[None, Field(None)] = None
     actingUser: Annotated[None, Field(None)] = None
-    prediction: Annotated[None, Field(None)] = None
+    prediction: CalloutPrediction | None = None
     pinnedUpdate: Update | None = None
     authorIsDev: bool | None = None
     evmChain: str | None = None
@@ -5351,6 +5420,7 @@ class PositionCallout(BaseModel):
     mediaWaveform: list[int] | None = None
     images: list[CalloutImage] | None = None
     factCheck: FactCheck | None = None
+    stickerId: str | None = None
 
 
 class PositionCoin(BaseModel):
@@ -5364,6 +5434,7 @@ class PositionCoin(BaseModel):
     platform: str | None = None
     program: str | None = None
     collectible: Collectible | None = None
+    imageBackdrop: str | None = None
 
 
 class PositionQuote(BaseModel):
@@ -5445,6 +5516,7 @@ class Quote(BaseModel):
     isQuote: bool
     prediction: Annotated[None, Field(None)] = None
     authorIsDev: bool | None = None
+    images: list[CalloutImage] | None = None
 
 
 class QuoteCallout(BaseModel):
@@ -5544,6 +5616,7 @@ class Reply(BaseModel):
     prediction: Annotated[None, Field(None)] = None
     authorIsDev: bool | None = None
     resolvedAvatarDecoration: str | None = None
+    images: list[CalloutImage] | None = None
 
 
 class ReplyLikersParams(BaseModel):
@@ -5629,6 +5702,10 @@ class RepostCallout(BaseModel):
     symbol: str
     marketCap: float | None
     position: Position
+    evmChain: str | None = None
+    images: list[CalloutImage] | None = None
+    mediaTranscript: str | None = None
+    mediaWaveform: list[int] | None = None
 
 
 class RepostReposter(BaseModel):
@@ -5826,6 +5903,12 @@ class Rewardlegsusd(BaseModel):
     usdValue: float
     priceUsd: float
     priced: bool
+
+
+class RoundPlaces(BaseModel):
+    place4h: int | None
+    placeReached: int | None
+    rankedCallers: int
 
 
 class RoundRanks(BaseModel):
@@ -6575,8 +6658,8 @@ class Trade(BaseModel):
     pool: Pool | None
     trader: Trader | None
     baseAmount: Baseamount
-    quoteAmount: Baseamount
-    quote: TradeQuote
+    quoteAmount: Baseamount | None
+    quote: TradeQuote | None
     priceUsd: str | None
     priceQuote: str | None
     quotePriceUsd: str | None
@@ -6593,6 +6676,8 @@ class TradeQuote(BaseModel):
 
 class Trader(BaseModel):
     address: str
+    userId: str | None = None
+    username: str | None = None
 
 
 class Transaction(BaseModel):
@@ -6712,6 +6797,7 @@ class TrendingCoin(BaseModel):
     curve: TrendingCoinCurve | None = None
     is_validated_mint: bool | None = None
     marked_timestamp: int | None = None
+    exit_liquidity_risk: bool | None = None
 
 
 class TrendingCoinCurve(BaseModel):
@@ -6753,6 +6839,7 @@ class Update(BaseModel):
     repostCount: int
     viewCount: int | None = None
     images: list[CalloutImage] | None = None
+    stickerId: str | None = None
 
 
 class User(BaseModel):

@@ -586,7 +586,7 @@ class TwitterProfileResponse(BaseModel):
     """
     Business affiliates count: accounts affiliated with this business account; 0 when X lists none.
     """
-    is_unavailable: Literal[False] | None = None
+    is_unavailable: Literal[False]
     """
     Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it.
     """
@@ -937,7 +937,7 @@ class TwitterUser(BaseModel):
     """
     Business affiliates count: accounts affiliated with this business account; 0 when X lists none.
     """
-    is_unavailable: Literal[False] | None = None
+    is_unavailable: Literal[False]
     """
     Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it.
     """
