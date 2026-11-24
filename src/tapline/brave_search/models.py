@@ -476,7 +476,7 @@ class BraveSearchGoggleRules(BaseModel):
     boost: int
     downrank: int
     discard: int
-    default: str | None
+    default: str | None = None
 
 
 class BraveSearchIcon(BaseModel):
@@ -2868,6 +2868,46 @@ class BraveSearchWebPageRichResultsItemAiAnswer(BaseModel):
     trigger: bool
     possible: bool
     context: list[BraveSearchUnobservedObject]
+    cached: list[BraveSearchWebPageRichResultsItemAiAnswerCachedItem] | None = None
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItem(BaseModel):
+    """
+    One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `followups` and `enrichments`.
+    """
+
+    title: str | None = None
+    snippet: str | None = None
+    text: str | None = None
+    url: str | None = None
+    type: str
+    enrichments: BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments | None = None
+    followups: list[str] | None = None
+    delta: str | None = None
+    favicon_url: str | None = None
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments(BaseModel):
+    urls: list[str]
+    reference_urls: list[str]
+    context_urls: list[str]
+    entities: list[BraveSearchUnobservedObject]
+    raw_response: str
+    references: list[BraveSearchUnobservedObject]
+    qa: list[BraveSearchUnobservedObject]
+    context: list[BraveSearchUnobservedObject]
+    context_results: list[
+        BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsContextResultsItem
+    ]
+    images: list[BraveSearchUnobservedObject]
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsContextResultsItem(BaseModel):
+    title: str
+    description: str
+    url: str
+    hostname: str
+    favicon_url: str
 
 
 class BraveSearchWebPageRichResultsItemCalculator(BaseModel):

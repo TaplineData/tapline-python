@@ -915,7 +915,7 @@ class CalloutPrediction(BaseModel):
     closedAt: str | None
     resolvedAt: str | None
     status: str
-    combo: None
+    combo: PredictionCombo | None
 
 
 class CalloutQuotesParams(BaseModel):
@@ -5441,6 +5441,59 @@ class PositionQuote(BaseModel):
     callout: QuoteCallout
     parent: Reply | None
     reply: Reply
+
+
+class PredictionCombo(BaseModel):
+    legs: list[PredictionComboLeg]
+    volume24hUsd: str
+    volumeUsd: str
+    markPx: float
+
+
+class PredictionComboLeg(BaseModel):
+    conditionId: str
+    positionId: str
+    outcomeIndex: int
+    outcome: str
+    question: str
+    groupItemTitle: str
+    sportsMarketType: str
+    line: float | None
+    eventSlug: str
+    eventTitle: str
+    image: str
+    result: str
+    game: PredictionGame | None = None
+    price: float | None
+
+
+class PredictionGame(BaseModel):
+    status: str
+    startTime: str
+    period: str
+    clock: str
+    score: PredictionGameScore
+    home: PredictionGameTeam
+    away: PredictionGameTeam
+    league: str | None
+
+
+class PredictionGameScore(BaseModel):
+    home: int | None
+    away: int | None
+    raw: str
+
+
+class PredictionGameTeam(BaseModel):
+    id: str
+    name: str
+    abbreviation: str
+    league: str
+    logo: str
+    color: str
+    secondaryColor: str | None
+    tokenId: str
+    ordering: str
 
 
 class Prize(BaseModel):
