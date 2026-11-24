@@ -100,7 +100,9 @@ METHODS = [
 ]
 
 
-SUCCESS_UNAVAILABLE: dict[str, str] = {}
+SUCCESS_UNAVAILABLE = {
+    "get_contributor": "Google answers 400 to every contributor request since 2026-11, prod too",
+}
 
 
 def test_every_method_has_a_default_fixture() -> None:
