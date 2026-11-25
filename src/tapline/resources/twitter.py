@@ -162,7 +162,7 @@ class Twitter(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterTrendingResponse:
-        """Returns the 20 posts X shows logged-out visitors as trending today worldwide, in X's order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor. Costs 2 credits.
+        """Returns the 20 posts trending today worldwide for logged-out visitors, in ranked order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -324,7 +324,7 @@ class SyncTwitter(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterTrendingResponse:
-        """Returns the 20 posts X shows logged-out visitors as trending today worldwide, in X's order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor. Costs 2 credits.
+        """Returns the 20 posts trending today worldwide for logged-out visitors, in ranked order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
