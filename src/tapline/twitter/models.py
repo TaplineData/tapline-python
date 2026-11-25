@@ -126,6 +126,17 @@ class GetTweetParams(BaseModel):
     """
 
 
+class GetUserHighlightsParams(BaseModel):
+    handle: Annotated[str, Field(examples=["shivanipod"], pattern="^@?[A-Za-z0-9_]{1,15}$")]
+    """
+    X handle, with or without a leading @: 1 to 15 letters, digits or underscores. x.com's own page names (explore, home, search, ...) are rejected.
+    """
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_=+/-]{0,1024}$")] = ""
+    """
+    The `pagination.next_cursor` of the previous page, passed back unchanged. Leave it empty for the first page.
+    """
+
+
 class GetUserTweetsParams(BaseModel):
     handle: Annotated[str, Field(examples=["shivanipod"], pattern="^@?[A-Za-z0-9_]{1,15}$")]
     """
@@ -316,6 +327,18 @@ class TwitterEntities(BaseModel):
     user_mentions: list[TwitterUserMention] | None = None
     cashtags: list[TwitterCashtagEntity] | None = None
     smart_tags: list[TwitterSmartTag] | None = None
+
+
+class TwitterHighlightsPagination(BaseModel):
+    next_cursor: str | None
+    """
+    Pass back as `cursor` for the next page; null on the last page.
+    """
+
+
+class TwitterHighlightsResponse(BaseModel):
+    tweets: list[TwitterPost]
+    pagination: TwitterHighlightsPagination
 
 
 class TwitterMedia(BaseModel):
@@ -586,6 +609,22 @@ class TwitterProfileResponse(BaseModel):
     """
     Business affiliates count: accounts affiliated with this business account; 0 when X lists none.
     """
+    like_count: int | None
+    """
+    Likes: how many posts the account has liked; null when X's guest API did not answer in time.
+    """
+    listed_count: int | None
+    """
+    Listed count: how many public lists include the account; null when X's guest API did not answer in time.
+    """
+    fast_follower_count: int | None
+    """
+    Fast followers: followers X counts in its fast-follower tier; null when X's guest API did not answer in time.
+    """
+    normal_follower_count: int | None
+    """
+    Normal followers: followers outside X's fast-follower tier; null when X's guest API did not answer in time.
+    """
     is_unavailable: Literal[False]
     """
     Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it.
@@ -617,6 +656,14 @@ class TwitterProfileResponse(BaseModel):
     can_highlight_posts: bool | None = None
     """
     Can highlight posts: the account can add posts to a Highlights tab.
+    """
+    can_dm: bool | None
+    """
+    Can DM: anyone can send the account a direct message; null when X's guest API did not answer in time.
+    """
+    can_media_tag: bool | None
+    """
+    Can tag media: other accounts can tag the account in photos; null when X's guest API did not answer in time.
     """
     created_at: str | None = None
     """
@@ -665,9 +712,25 @@ class TwitterProfileResponse(BaseModel):
     """
     Profile translatable: X offers a translation of the bio.
     """
+    is_translator: bool | None
+    """
+    Is translator: the account is an X volunteer translator; null when X's guest API did not answer in time.
+    """
+    has_custom_timelines: bool | None
+    """
+    Has custom timelines: the account made custom timelines; null when X's guest API did not answer in time.
+    """
+    has_graduated_access: bool | None
+    """
+    Graduated access: X granted the account graduated access; null when X's guest API did not answer in time.
+    """
     profile_interstitial_type: str | None
     """
     Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata.
+    """
+    has_default_profile: bool | None
+    """
+    Default profile: the account keeps X's default theme and banner; null when X's guest API did not answer in time.
     """
     has_default_profile_image: bool | None = None
     """
@@ -719,6 +782,10 @@ class TwitterSmartTag(BaseModel):
 class TwitterTextEntity(BaseModel):
     text: str | None = None
     indices: list[int] | None = None
+
+
+class TwitterTrendingResponse(BaseModel):
+    tweets: list[TwitterPost]
 
 
 class TwitterTweetResponse(BaseModel):
@@ -937,6 +1004,22 @@ class TwitterUser(BaseModel):
     """
     Business affiliates count: accounts affiliated with this business account; 0 when X lists none.
     """
+    like_count: int | None
+    """
+    Likes: how many posts the account has liked; null when X's guest API did not answer in time.
+    """
+    listed_count: int | None
+    """
+    Listed count: how many public lists include the account; null when X's guest API did not answer in time.
+    """
+    fast_follower_count: int | None
+    """
+    Fast followers: followers X counts in its fast-follower tier; null when X's guest API did not answer in time.
+    """
+    normal_follower_count: int | None
+    """
+    Normal followers: followers outside X's fast-follower tier; null when X's guest API did not answer in time.
+    """
     is_unavailable: Literal[False]
     """
     Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it.
@@ -968,6 +1051,14 @@ class TwitterUser(BaseModel):
     can_highlight_posts: bool | None = None
     """
     Can highlight posts: the account can add posts to a Highlights tab.
+    """
+    can_dm: bool | None
+    """
+    Can DM: anyone can send the account a direct message; null when X's guest API did not answer in time.
+    """
+    can_media_tag: bool | None
+    """
+    Can tag media: other accounts can tag the account in photos; null when X's guest API did not answer in time.
     """
     created_at: str | None = None
     """
@@ -1016,9 +1107,25 @@ class TwitterUser(BaseModel):
     """
     Profile translatable: X offers a translation of the bio.
     """
+    is_translator: bool | None
+    """
+    Is translator: the account is an X volunteer translator; null when X's guest API did not answer in time.
+    """
+    has_custom_timelines: bool | None
+    """
+    Has custom timelines: the account made custom timelines; null when X's guest API did not answer in time.
+    """
+    has_graduated_access: bool | None
+    """
+    Graduated access: X granted the account graduated access; null when X's guest API did not answer in time.
+    """
     profile_interstitial_type: str | None
     """
     Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata.
+    """
+    has_default_profile: bool | None
+    """
+    Default profile: the account keeps X's default theme and banner; null when X's guest API did not answer in time.
     """
     has_default_profile_image: bool | None = None
     """
@@ -1076,4 +1183,5 @@ TwitterTweetResponsePostTypeValue: TypeAlias = Annotated[
 
 
 TwitterCommunityTweetsResponse.model_rebuild()
+TwitterHighlightsResponse.model_rebuild()
 TwitterPost.model_rebuild()
