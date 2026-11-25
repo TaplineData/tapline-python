@@ -167,6 +167,54 @@ class FacebookAdCard(BaseModel):
     moderation: FacebookAdModeration
 
 
+class FacebookAdCardWithTransparency(BaseModel):
+    """
+    One Ad Library ad with its transparency: reach estimate, gender and age split, beneficiary and payers, targeted or reached countries, and the advertiser's page entity type and profile-page flag.
+    """
+
+    ad_archive_id: str | None
+    """
+    Ad archive ID: the ad's Ad Library ID.
+    """
+    ad_id: str | None
+    text: FacebookAdText
+    """
+    Ad text: headline, body, caption and link description.
+    """
+    url: str | None
+    """
+    Ad Library URL of the ad.
+    """
+    page: FacebookPage
+    """
+    Advertiser: the page that runs the ad.
+    """
+    regulation: FacebookAdRegulation
+    collation: FacebookAdCollation
+    """
+    Collation ID and count: versions of one creative.
+    """
+    categories: list[FacebookCode]
+    """
+    Ad categories, such as political or housing.
+    """
+    disclaimer: FacebookAdDisclaimer
+    creative: FacebookAdCreative
+    """
+    Media and call to action: images, videos, cards, link and display format.
+    """
+    performance: FacebookAdPerformance
+    delivery: FacebookAdDelivery
+    """
+    Ad status, run dates and platforms.
+    """
+    moderation: FacebookAdModeration
+    transparency: FacebookAdTransparency | None
+    """
+    The ad's transparency, as `/ad-library/ads/{ad_id}/transparency` answers it; null when Facebook did not answer for this ad.
+    """
+
+
 class FacebookAdCarouselCard(BaseModel):
     """
     One carousel card: its own copy, link, call to action and image or video.
@@ -363,6 +411,15 @@ class FacebookAdSearchPage(BaseModel):
     """
 
     ads: list[FacebookAdCard]
+    pagination: FacebookCursorPagination
+
+
+class FacebookAdSearchPageWithTransparency(BaseModel):
+    """
+    One page of Ad Library ads, 10 ads per page, each with its transparency, and the cursor for the next page.
+    """
+
+    ads: list[FacebookAdCardWithTransparency]
     pagination: FacebookCursorPagination
 
 
@@ -975,6 +1032,64 @@ class ListAdVersionsParams(BaseModel):
 
 
 class SearchAdsParams(BaseModel):
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first page.
+    """
+    query: Annotated[
+        str | None,
+        Field(examples=["nike"], max_length=100, min_length=1, pattern="\\S"),
+    ] = None
+    """
+    Search text.
+    """
+    page_id: Annotated[str | None, Field(examples=["15087023444"], pattern="^\\d{1,20}$")] = None
+    """
+    Only this advertiser's ads: `advertisers[].page.page_id` from `/ad-library/advertisers/search`. Send this or `query`.
+    """
+    match: AdMatch | None = AdMatch.ANY_WORDS
+    """
+    Match any of the words or the exact phrase.
+    """
+    country: Annotated[str | None, Field(examples=["US"], pattern="^(?:[A-Z]{2}|ALL)$")] = "ALL"
+    """
+    ISO 3166-1 alpha-2 country, upper case, or `ALL`.
+    """
+    status: AdStatus | None = AdStatus.ACTIVE
+    """
+    Running, stopped or both.
+    """
+    ad_type: AdType | None = AdType.ALL
+    """
+    Ad category.
+    """
+    media_type: AdMediaType | None = AdMediaType.ALL
+    """
+    Creative format.
+    """
+    platforms: list[AdPlatform] | None = []
+    """
+    Only ads shown on these platforms; repeat the parameter for several.
+    """
+    languages: list[str] | None = []
+    """
+    Only ads in these ISO 639-1 languages, such as `en`; repeat for several.
+    """
+    delivered_after: date_aliased | None = None
+    """
+    Only ads shown on this day or later.
+    """
+    delivered_before: date_aliased | None = None
+    """
+    Only ads shown on this day or earlier.
+    """
+    sort: AdSort | None = AdSort.RELEVANCE
+    """
+    Result order.
+    """
+
+
+class SearchAdsWithTransparencyParams(BaseModel):
     cursor: str | None = ""
     """
     `pagination.next_cursor` from the previous page; empty for the first page.

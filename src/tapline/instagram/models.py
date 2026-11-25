@@ -514,6 +514,10 @@ class InstagramCommentsResponse(BaseModel):
     """
     Comments: up to 24 per page, each with its commenter.
     """
+    total_comment_count: int | None
+    """
+    Total comments: the post's comment count; null when Instagram does not send it in time.
+    """
     pagination: InstagramPagination
     """
     Next page: pass next_cursor as cursor while has_more is true.

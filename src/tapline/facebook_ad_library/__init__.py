@@ -26,6 +26,7 @@ from .models import (
     ErrorResponse,
     FacebookAd,
     FacebookAdCard,
+    FacebookAdCardWithTransparency,
     FacebookAdCarouselCard,
     FacebookAdCollation,
     FacebookAdCreative,
@@ -41,6 +42,7 @@ from .models import (
     FacebookAdReport,
     FacebookAdReportAdvertisersPage,
     FacebookAdSearchPage,
+    FacebookAdSearchPageWithTransparency,
     FacebookAdText,
     FacebookAdTransparency,
     FacebookAdTransparencyAdvertiser,
@@ -106,6 +108,7 @@ from .models import (
     ReportSort,
     ReportSortParam,
     SearchAdsParams,
+    SearchAdsWithTransparencyParams,
     SearchAdvertisersParams,
 )
 
@@ -128,6 +131,7 @@ __all__ = [
     "ErrorResponse",
     "FacebookAd",
     "FacebookAdCard",
+    "FacebookAdCardWithTransparency",
     "FacebookAdCarouselCard",
     "FacebookAdCollation",
     "FacebookAdCreative",
@@ -142,6 +146,7 @@ __all__ = [
     "FacebookAdReport",
     "FacebookAdReportAdvertisersPage",
     "FacebookAdSearchPage",
+    "FacebookAdSearchPageWithTransparency",
     "FacebookAdText",
     "FacebookAdTransparency",
     "FacebookAdTransparencyAdvertiser",
@@ -208,5 +213,6 @@ __all__ = [
     "ReportSort",
     "ReportSortParam",
     "SearchAdsParams",
+    "SearchAdsWithTransparencyParams",
     "SearchAdvertisersParams",
 ]
