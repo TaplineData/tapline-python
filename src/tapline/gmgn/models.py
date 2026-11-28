@@ -2102,6 +2102,7 @@ class NewPair(BaseModel):
     dexscr_boost_ts: int | None = None
     dexscr_update_link_ts: int | None = None
     telegram_dup: int | None = None
+    hidden_count: int | None = None
     s_qsafe: str | None = None
 
 
@@ -2150,11 +2151,11 @@ class NewPairBaseToken(BaseModel):
     is_honeypot: str | None = None
     total_buy_tax: float | None = None
     total_sell_tax: float | None = None
-    tax_allocation: dict[str, Any] | None = None
+    tax_allocation: NewPairTaxAllocation | None = None
     holder_reward_fee_bps: int | None = None
     bonus_category: list[str] | None = None
     is_open_source: int | None = None
-    lockInfo: Any = None
+    lockInfo: NewPairLockInfo | None = None
     dexscr_ad: int
     dexscr_update_link: int
     cto_flag: int
@@ -2186,10 +2187,48 @@ class NewPairBaseToken(BaseModel):
     sell_tax: str | None = None
 
 
+class NewPairLockInfo(BaseModel):
+    isLock: bool
+    lockTag: list[str]
+    lockPercent: float
+    leftLockPercent: float
+
+
 class NewPairSocialLinks(BaseModel):
     twitter_username: str | None = None
     website: str | None = None
     telegram: str | None = None
+
+
+class NewPairTaxAllocation(BaseModel):
+    type: str | None = None
+    marketing: float | None = None
+    market_address: str | None = None
+    marketing_recipients: list[NewPairTaxRecipient] | None = None
+    marketing_recipients_alias: NewPairTaxRecipientAlias | None = None
+    dividend: float | None = None
+    burn_rate: float | None = None
+    liquidity: float | None = None
+    dividend_tokens: list[TrendingTokenDividendToken] | None = None
+    is_vault: bool | None = None
+    vault_factory: str | None = None
+
+
+class NewPairTaxRecipient(BaseModel):
+    address: str
+    share: float
+    alias: NewPairTaxRecipientAlias | None = None
+    role: str | None = None
+    platform: str | None = None
+    platform_id: str | None = None
+    platform_username: str | None = None
+    designated_use: str | None = None
+
+
+class NewPairTaxRecipientAlias(BaseModel):
+    en: str
+    zhCN: str
+    zhTW: str | None = None
 
 
 class NewPairsParams(BaseModel):
