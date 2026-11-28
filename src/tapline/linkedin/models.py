@@ -448,6 +448,40 @@ class LinkedinJobCard(BaseModel):
     """
 
 
+class LinkedinJobCardWithDetails(BaseModel):
+    """
+    A search result with its job page: the card fields, then `details`.
+    """
+
+    id: str
+    """
+    Job ID.
+    """
+    url: str
+    """
+    Job URL.
+    """
+    title: str
+    company: LinkedinJobCompany
+    location: str | None
+    postedDate: str | None
+    """
+    Posted at: the date LinkedIn lists the job under, such as `2026-11-10`.
+    """
+    postedText: str | None
+    """
+    The posting age, such as `2 days ago`.
+    """
+    benefits: str | None
+    """
+    The card's insight line, such as `Actively Hiring` or `Be an early applicant`.
+    """
+    details: LinkedinJobResponse | None
+    """
+    The job's page as `/v1/linkedin/job` returns it; null when LinkedIn did not serve the page.
+    """
+
+
 class LinkedinJobCompany(BaseModel):
     name: str | None
     """
@@ -548,6 +582,14 @@ class LinkedinJobsSearchResponse(BaseModel):
     jobs: list[LinkedinJobCard]
     """
     Up to 10 jobs; pass `pagination.next_cursor` as `cursor` for the next 10, up to 1,000 jobs.
+    """
+    pagination: LinkedinCursorPagination
+
+
+class LinkedinJobsSearchWithDetailsResponse(BaseModel):
+    jobs: list[LinkedinJobCardWithDetails]
+    """
+    Up to 10 jobs, each with its job page; pass `pagination.next_cursor` as `cursor` for the next 10, up to 1,000 jobs.
     """
     pagination: LinkedinCursorPagination
 
@@ -1051,6 +1093,47 @@ class LinkedinSimilarProfile(BaseModel):
 
 
 class SearchJobsParams(BaseModel):
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
+    """
+    The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
+    """
+    keywords: Annotated[
+        str | None, Field(examples=["python developer"], max_length=200, min_length=1)
+    ] = None
+    """
+    Words to search job titles, companies and descriptions for. Omit to list every job in `location`.
+    """
+    location: Annotated[
+        str | None, Field(examples=["United States"], max_length=200, min_length=1)
+    ] = None
+    """
+    A place as LinkedIn names it: a country (`United States`), region or city (`Austin, Texas, United States`). Omitted, LinkedIn picks the country of our exit IP.
+    """
+    geo_id: Annotated[int | None, Field(examples=[103644278], ge=1, le=9999999999)] = None
+    """
+    LinkedIn's numeric geo id, the `geoId` in a LinkedIn jobs URL (`103644278` is the United States).
+    """
+    distance: Annotated[int | None, Field(ge=0, le=100)] = None
+    """
+    Radius in miles around a city `location`.
+    """
+    posted_within: PostedWithin | None = None
+    """
+    Only jobs posted within this window.
+    """
+    company_ids: Annotated[
+        str | None, Field(examples=["1586"], pattern="^\\d{1,12}(,\\d{1,12}){0,19}$")
+    ] = None
+    """
+    Comma-separated LinkedIn numeric company ids, up to 20 (the company `id` from `/v1/linkedin/company`).
+    """
+    easy_apply: bool | None = False
+    """
+    Only jobs that accept LinkedIn Easy Apply.
+    """
+
+
+class SearchJobsWithDetailsParams(BaseModel):
     cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
     """
     The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.

@@ -28,6 +28,7 @@ from .models import (
     LinkedinCompanyResponsePagetypeValue,
     LinkedinCursorPagination,
     LinkedinJobCard,
+    LinkedinJobCardWithDetails,
     LinkedinJobCompany,
     LinkedinJobPoster,
     LinkedinJobResponse,
@@ -36,6 +37,7 @@ from .models import (
     LinkedinJobsSearchCompletion,
     LinkedinJobsSearchCompletionValue,
     LinkedinJobsSearchResponse,
+    LinkedinJobsSearchWithDetailsResponse,
     LinkedinMoreArticle,
     LinkedinOrganizationRole,
     LinkedinPostAuthor,
@@ -70,6 +72,7 @@ from .models import (
     PublicError,
     PublicErrorValue,
     SearchJobsParams,
+    SearchJobsWithDetailsParams,
 )
 
 __all__ = [
@@ -93,6 +96,7 @@ __all__ = [
     "LinkedinCompanyResponsePagetypeValue",
     "LinkedinCursorPagination",
     "LinkedinJobCard",
+    "LinkedinJobCardWithDetails",
     "LinkedinJobCompany",
     "LinkedinJobPoster",
     "LinkedinJobResponse",
@@ -101,6 +105,7 @@ __all__ = [
     "LinkedinJobsSearchCompletion",
     "LinkedinJobsSearchCompletionValue",
     "LinkedinJobsSearchResponse",
+    "LinkedinJobsSearchWithDetailsResponse",
     "LinkedinMoreArticle",
     "LinkedinOrganizationRole",
     "LinkedinPostAuthor",
@@ -135,4 +140,5 @@ __all__ = [
     "PublicError",
     "PublicErrorValue",
     "SearchJobsParams",
+    "SearchJobsWithDetailsParams",
 ]

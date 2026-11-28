@@ -1489,10 +1489,18 @@ class GoogleMapsReviewTopic(BaseModel):
 
 class GoogleMapsReviewsPage(BaseModel):
     """
-    Up to `limit` reviews a page (1 to 60, default 20) in `sort` order; `pagination.next_cursor` asks for the next page. The place's overall rating and review count come from `/v1/google-maps/places/{feature_id}`.
+    Up to `limit` reviews a page (1 to 60, default 20) in `sort` order; `pagination.next_cursor` asks for the next page. `rating` and `review_count` are the place's own overall rating and total review count, null when Google does not send them in time.
     """
 
     reviews: list[GoogleMapsReview]
+    rating: float | None
+    """
+    The place's overall rating, 1 to 5.
+    """
+    review_count: int | None
+    """
+    The place's total review count.
+    """
     query: GoogleMapsReviewsQuery
     pagination: GoogleMapsCursorPagination
 

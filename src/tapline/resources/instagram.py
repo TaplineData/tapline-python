@@ -270,7 +270,7 @@ class Instagram(AsyncAPIResource):
         include_replies: Literal[False] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramCommentsResponse:
-        """Returns normalized comments. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true. Costs 1 credit.
+        """Returns normalized comments. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true. Costs 2 credits.
 
         Args:
             url: Instagram post or reel URL:
@@ -572,7 +572,7 @@ class SyncInstagram(SyncAPIResource):
         include_replies: Literal[False] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramCommentsResponse:
-        """Returns normalized comments. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true. Costs 1 credit.
+        """Returns normalized comments. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true. Costs 2 credits.
 
         Args:
             url: Instagram post or reel URL:
