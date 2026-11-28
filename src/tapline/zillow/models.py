@@ -1227,7 +1227,7 @@ class ZillowPropertyStaticMapSource(BaseModel):
 
 class ZillowPropertySummary(BaseModel):
     """
-    One home on a search page. `zestimate` and `rentZestimate` are Zillow's value and rent estimates, `daysOnZillow` the days on the market, `brokerName` the listing broker; `openHouseStartDate`, `openHouseEndDate`, `openHouseDescription` and `open_house_info` give the next open houses. Zillow's search page names no agent and no year built: `/v1/zillow/properties/{zpid}` has both.
+    One home on a search page. `zestimate` and `rentZestimate` are Zillow's value and rent estimates, `daysOnZillow` the days on the market, `brokerName` the listing broker; `openHouseStartDate`, `openHouseEndDate`, `openHouseDescription` and `open_house_info` give the next open houses. Zillow's search page names no agent and no year built: `/v1/zillow/properties/{zpid}` has both. `lastSoldPrice`, the last sale price, comes only with the comparables of `/v1/zillow/properties/{zpid}/records`.
     """
 
     zpid: str
@@ -1242,7 +1242,7 @@ class ZillowPropertySummary(BaseModel):
     price: int | None = None
     formattedPrice: str | None = None
     soldPrice: str | None = None
-    lastSoldPrice: int | None
+    lastSoldPrice: int | None = None
     zestimate: int | None = None
     rentZestimate: int | None = None
     priceChange: int | None = None

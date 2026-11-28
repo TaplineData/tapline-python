@@ -513,9 +513,9 @@ class TwitterPost(BaseModel):
     """
     Edited: the post has more than one version.
     """
-    is_translatable: bool | None
+    is_translatable: bool | None = None
     """
-    Is translatable: X offers a translation of the post; null where X does not say, as on timeline posts.
+    Is translatable: X offers a translation of the post; only where X says, as on the `/tweet` post.
     """
     is_paid_promotion: bool | None = None
     """
@@ -561,9 +561,9 @@ class TwitterProfileResponse(BaseModel):
     """
     Bio: the profile description.
     """
-    bio_language: str | None
+    bio_language: str | None = None
     """
-    Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none.
+    Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none; absent on community members and creator, which x.com sends without a profile.
     """
     url: str | None = None
     """
@@ -609,21 +609,21 @@ class TwitterProfileResponse(BaseModel):
     """
     Business affiliates count: accounts affiliated with this business account; 0 when X lists none.
     """
-    like_count: int | None
+    like_count: int | None = None
     """
-    Likes: how many posts the account has liked; null when X's guest API did not answer in time.
+    Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    listed_count: int | None
+    listed_count: int | None = None
     """
-    Listed count: how many public lists include the account; null when X's guest API did not answer in time.
+    Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    fast_follower_count: int | None
+    fast_follower_count: int | None = None
     """
-    Fast followers: followers X counts in its fast-follower tier; null when X's guest API did not answer in time.
+    Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    normal_follower_count: int | None
+    normal_follower_count: int | None = None
     """
-    Normal followers: followers outside X's fast-follower tier; null when X's guest API did not answer in time.
+    Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
     is_unavailable: Literal[False]
     """
@@ -657,13 +657,13 @@ class TwitterProfileResponse(BaseModel):
     """
     Can highlight posts: the account can add posts to a Highlights tab.
     """
-    can_dm: bool | None
+    can_dm: bool | None = None
     """
-    Can DM: anyone can send the account a direct message; null when X's guest API did not answer in time.
+    Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    can_media_tag: bool | None
+    can_media_tag: bool | None = None
     """
-    Can tag media: other accounts can tag the account in photos; null when X's guest API did not answer in time.
+    Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
     created_at: str | None = None
     """
@@ -680,9 +680,9 @@ class TwitterProfileResponse(BaseModel):
     """
     bio_entities: TwitterBioEntities | None = None
     identity_label: TwitterUserLabel | None = None
-    is_automated: bool | None
+    is_automated: bool | None = None
     """
-    Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot.
+    Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot; absent on community members and creator, which x.com sends without a profile.
     """
     verified_type: str | None = None
     """
@@ -712,25 +712,25 @@ class TwitterProfileResponse(BaseModel):
     """
     Profile translatable: X offers a translation of the bio.
     """
-    is_translator: bool | None
+    is_translator: bool | None = None
     """
-    Is translator: the account is an X volunteer translator; null when X's guest API did not answer in time.
+    Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    has_custom_timelines: bool | None
+    has_custom_timelines: bool | None = None
     """
-    Has custom timelines: the account made custom timelines; null when X's guest API did not answer in time.
+    Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    has_graduated_access: bool | None
+    has_graduated_access: bool | None = None
     """
-    Graduated access: X granted the account graduated access; null when X's guest API did not answer in time.
+    Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    profile_interstitial_type: str | None
+    profile_interstitial_type: str | None = None
     """
-    Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata.
+    Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata; absent on community members and creator, which x.com sends without a profile.
     """
-    has_default_profile: bool | None
+    has_default_profile: bool | None = None
     """
-    Default profile: the account keeps X's default theme and banner; null when X's guest API did not answer in time.
+    Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
     has_default_profile_image: bool | None = None
     """
@@ -894,9 +894,9 @@ class TwitterTweetResponse(BaseModel):
     """
     Edited: the post has more than one version.
     """
-    is_translatable: bool | None
+    is_translatable: bool | None = None
     """
-    Is translatable: X offers a translation of the post; null where X does not say, as on timeline posts.
+    Is translatable: X offers a translation of the post; only where X says, as on the `/tweet` post.
     """
     is_paid_promotion: bool | None = None
     """
@@ -956,9 +956,9 @@ class TwitterUser(BaseModel):
     """
     Bio: the profile description.
     """
-    bio_language: str | None
+    bio_language: str | None = None
     """
-    Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none.
+    Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none; absent on community members and creator, which x.com sends without a profile.
     """
     url: str | None = None
     """
@@ -1004,21 +1004,21 @@ class TwitterUser(BaseModel):
     """
     Business affiliates count: accounts affiliated with this business account; 0 when X lists none.
     """
-    like_count: int | None
+    like_count: int | None = None
     """
-    Likes: how many posts the account has liked; null when X's guest API did not answer in time.
+    Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    listed_count: int | None
+    listed_count: int | None = None
     """
-    Listed count: how many public lists include the account; null when X's guest API did not answer in time.
+    Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    fast_follower_count: int | None
+    fast_follower_count: int | None = None
     """
-    Fast followers: followers X counts in its fast-follower tier; null when X's guest API did not answer in time.
+    Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    normal_follower_count: int | None
+    normal_follower_count: int | None = None
     """
-    Normal followers: followers outside X's fast-follower tier; null when X's guest API did not answer in time.
+    Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
     is_unavailable: Literal[False]
     """
@@ -1052,13 +1052,13 @@ class TwitterUser(BaseModel):
     """
     Can highlight posts: the account can add posts to a Highlights tab.
     """
-    can_dm: bool | None
+    can_dm: bool | None = None
     """
-    Can DM: anyone can send the account a direct message; null when X's guest API did not answer in time.
+    Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    can_media_tag: bool | None
+    can_media_tag: bool | None = None
     """
-    Can tag media: other accounts can tag the account in photos; null when X's guest API did not answer in time.
+    Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
     created_at: str | None = None
     """
@@ -1075,9 +1075,9 @@ class TwitterUser(BaseModel):
     """
     bio_entities: TwitterBioEntities | None = None
     identity_label: TwitterUserLabel | None = None
-    is_automated: bool | None
+    is_automated: bool | None = None
     """
-    Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot.
+    Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot; absent on community members and creator, which x.com sends without a profile.
     """
     verified_type: str | None = None
     """
@@ -1107,25 +1107,25 @@ class TwitterUser(BaseModel):
     """
     Profile translatable: X offers a translation of the bio.
     """
-    is_translator: bool | None
+    is_translator: bool | None = None
     """
-    Is translator: the account is an X volunteer translator; null when X's guest API did not answer in time.
+    Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    has_custom_timelines: bool | None
+    has_custom_timelines: bool | None = None
     """
-    Has custom timelines: the account made custom timelines; null when X's guest API did not answer in time.
+    Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    has_graduated_access: bool | None
+    has_graduated_access: bool | None = None
     """
-    Graduated access: X granted the account graduated access; null when X's guest API did not answer in time.
+    Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
-    profile_interstitial_type: str | None
+    profile_interstitial_type: str | None = None
     """
-    Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata.
+    Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata; absent on community members and creator, which x.com sends without a profile.
     """
-    has_default_profile: bool | None
+    has_default_profile: bool | None = None
     """
-    Default profile: the account keeps X's default theme and banner; null when X's guest API did not answer in time.
+    Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time.
     """
     has_default_profile_image: bool | None = None
     """

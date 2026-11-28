@@ -211,7 +211,7 @@ class FacebookAdCardWithTransparency(BaseModel):
     moderation: FacebookAdModeration
     transparency: FacebookAdTransparency | None
     """
-    The ad's transparency, as `/ad-library/ads/{ad_id}/transparency` answers it; null when Facebook did not answer for this ad.
+    The ad's transparency, as `/ad-library/ads/{ad_id}/transparency` answers it; null when Facebook has no transparency for this ad.
     """
 
 
@@ -296,7 +296,7 @@ class FacebookAdDelivery(BaseModel):
     """
     end_at: str | None
     """
-    End date: when the ad stopped, or the last day seen running.
+    End date: when the ad stopped; null while it runs (see last_seen_at).
     """
     last_seen_at: str | None
     publisher_platforms: list[FacebookCode]

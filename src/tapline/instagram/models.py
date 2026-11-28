@@ -516,7 +516,7 @@ class InstagramCommentsResponse(BaseModel):
     """
     total_comment_count: int | None
     """
-    Total comments: the post's comment count; null when Instagram does not send it in time.
+    Total comments: the post's comment count; null when Instagram shows the post to logged-in viewers only.
     """
     pagination: InstagramPagination
     """

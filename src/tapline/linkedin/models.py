@@ -478,7 +478,7 @@ class LinkedinJobCardWithDetails(BaseModel):
     """
     details: LinkedinJobResponse | None
     """
-    The job's page as `/v1/linkedin/job` returns it; null when LinkedIn did not serve the page.
+    The job's page as `/v1/linkedin/job` returns it; null when LinkedIn has no page for the job.
     """
 
 
