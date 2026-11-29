@@ -532,18 +532,6 @@ class Baseamount(BaseModel):
     decimals: int
 
 
-class Bestcallout(BaseModel):
-    coinMint: str
-    multiple: float
-    calloutTimestamp: int
-
-
-class Bestrank(BaseModel):
-    periodLabel: str
-    periodType: int
-    rank: int
-
-
 class BoostFactor(BaseModel):
     reason: str
     multiplier: float
@@ -843,19 +831,6 @@ class CalloutImage(BaseModel):
     width: int
     height: int
     blurhash: str
-
-
-class CalloutLeaderboardStatsParams(BaseModel):
-    address: Annotated[
-        str,
-        Field(
-            examples=["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"],
-            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-        ),
-    ]
-    """
-    Wallet address (Solana or EVM) or pump.fun user id (UUID).
-    """
 
 
 class CalloutLikersParams(BaseModel):
@@ -2071,11 +2046,6 @@ class Finishe(BaseModel):
     periodStart: str
 
 
-class Firstappearance(BaseModel):
-    periodLabel: str
-    periodType: int
-
-
 class FollowSuggestionsParams(BaseModel):
     limit: Annotated[int | None, Field(ge=1, le=25)] = 5
     """
@@ -2326,17 +2296,6 @@ class GetBountyTopSpendersResponseItem(BaseModel):
     totalSpentUsd: float
     payoutCount: int
     lastPayedOutAt: str
-
-
-class GetCalloutLeaderboardStatsResponse(BaseModel):
-    userId: str
-    user_uuid: str
-    weekly: Weekly
-    monthly: Weekly
-    bestCallout: Bestcallout
-    snapshotAt: int
-    bestRank: Bestrank | None = None
-    firstAppearance: Firstappearance | None = None
 
 
 class GetCalloutLikersResponse(BaseModel):
@@ -2736,10 +2695,6 @@ class GetHomeFeedResponseCoin(BaseModel):
     positions: list[HomeFeedLegacyPosition] | None = None
 
 
-class GetHotCoinResponse(BaseModel):
-    hotCoin: None
-
-
 class GetInMemoryCoinResponse(BaseModel):
     mint: str
     chain: str
@@ -3039,22 +2994,6 @@ class GetNewCalloutsFeedResponseCoin(BaseModel):
     narrative: None
     position: CoinPosition
     followedHolders: None
-
-
-class GetOnboardingSuggestionsResponse(BaseModel):
-    entries: list[GetOnboardingSuggestionsResponseEntry]
-
-
-class GetOnboardingSuggestionsResponseEntry(BaseModel):
-    walletAddress: str
-    userId: str
-    resolvedAvatarDecoration: str | None = None
-    username: str
-    profileImage: str
-    isVerified: bool
-    verifiedBadgeVisible: bool
-    pnlUsd: float
-    followers: int
 
 
 class GetPayoutsLeaderboardResponse(BaseModel):
@@ -4203,15 +4142,6 @@ class Leaderboard(BaseModel):
     entries: list[Top]
 
 
-class LeaderboardTierStats(BaseModel):
-    appearances: int
-    currentStreak: int
-    longestStreak: int
-    firstPlaceFinishes: int
-    topThreeFinishes: int
-    averageRank: float | None = None
-
-
 class Legsbymint(BaseModel):
     mintAddress: str
     rewardVaultAddress: str
@@ -5021,13 +4951,6 @@ class NewCalloutsFeedParams(BaseModel):
     max_market_cap_usd: Annotated[float | None, Field(ge=0.0)] = None
     """
     Keep coins whose current market cap in USD is at most this.
-    """
-
-
-class OnboardingSuggestionsParams(BaseModel):
-    limit: Annotated[int | None, Field(ge=1, le=25)] = 10
-    """
-    Maximum traders to return.
     """
 
 
@@ -7544,12 +7467,6 @@ class WalletTransactionsParams(BaseModel):
     """
     Cursor from a previous page.
     """
-
-
-class Weekly(BaseModel):
-    top10: LeaderboardTierStats
-    top25: LeaderboardTierStats
-    top50: LeaderboardTierStats
 
 
 class Winner(BaseModel):

@@ -99,24 +99,6 @@
         "end_time": 19,
         "title": "End"
       }
-    ],
-    "thumbnail": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AG-AoAC8AGKAgwIABABGFUgWShlMA8=&rs=AOn4CLA9eLBatYv9WbkD4BbZ2Im-biSPTw",
-    "thumbnails": [
-      {
-        "url": "https://i.ytimg.com/vi/jNQXAC9IVRw/default.jpg?sqp=-oaymwEkCHgQWvKriqkDGvABAfgBvgKAAvABigIMCAAQARhVIFkoZTAP&rs=AOn4CLB-5-A5h4x6IVlsjqEO4ICRubt0MQ",
-        "width": 120,
-        "height": 90
-      },
-      {
-        "url": "https://i.ytimg.com/vi/jNQXAC9IVRw/mqdefault.jpg?sqp=-oaymwEmCMACELQB8quKqQMa8AEB-AG-AoAC8AGKAgwIABABGFUgWShlMA8=&rs=AOn4CLBRVpapZEM7Lkg18qfB9zqpZTRA8Q",
-        "width": 320,
-        "height": 180
-      },
-      {
-        "url": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AG-AoAC8AGKAgwIABABGFUgWShlMA8=&rs=AOn4CLA9eLBatYv9WbkD4BbZ2Im-biSPTw",
-        "width": 480,
-        "height": 360
-      }
     ]
   },
   "available_languages": {

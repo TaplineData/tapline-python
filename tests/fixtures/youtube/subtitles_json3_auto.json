@@ -1129,30 +1129,7 @@
     "channel": "Google for Developers",
     "channel_id": "UC_x5XG1OV2P6uZZ5FSM9Ttw",
     "duration": 55,
-    "chapters": null,
-    "thumbnail": "https://i.ytimg.com/vi/bo4ebVkhp28/sd2.jpg?sqp=-oaymwEoCIAFEOAD8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYZSBIKD4wDw==&rs=AOn4CLA2kucCbF9IufZFlK15QU7NTizktw",
-    "thumbnails": [
-      {
-        "url": "https://i.ytimg.com/vi/bo4ebVkhp28/2.jpg?sqp=-oaymwEmCHgQWvKriqkDHBgA8AEB-AG2CIACgA-KAgwIABABGGUgSCg-MA8=&rs=AOn4CLDElwLsBEMXOyueIqJOE6YTn-p3cA",
-        "width": 120,
-        "height": 90
-      },
-      {
-        "url": "https://i.ytimg.com/vi/bo4ebVkhp28/mq2.jpg?sqp=-oaymwEoCMACELQB8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYZSBIKD4wDw==&rs=AOn4CLDbCmDU375lIjRkCs2GWLCH9G7wyg",
-        "width": 320,
-        "height": 180
-      },
-      {
-        "url": "https://i.ytimg.com/vi/bo4ebVkhp28/hq2.jpg?sqp=-oaymwEoCOADEOgC8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYZSBIKD4wDw==&rs=AOn4CLBp0dtVRiHVL5jI14jsvrQxYJRO5w",
-        "width": 480,
-        "height": 360
-      },
-      {
-        "url": "https://i.ytimg.com/vi/bo4ebVkhp28/sd2.jpg?sqp=-oaymwEoCIAFEOAD8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYZSBIKD4wDw==&rs=AOn4CLA2kucCbF9IufZFlK15QU7NTizktw",
-        "width": 640,
-        "height": 480
-      }
-    ]
+    "chapters": null
   },
   "available_languages": {
     "manual": [

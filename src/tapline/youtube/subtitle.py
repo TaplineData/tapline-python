@@ -3,7 +3,6 @@ from __future__ import annotations
 from .._models import BaseModel
 from .json3 import Json3Transcript
 from .response_enums import SubtitleFormatValue
-from .thumbnail import ThumbnailItem
 from .video import ChapterItem
 
 __all__ = [
@@ -75,12 +74,6 @@ class SubtitleMetadata(BaseModel):
     chapters: list[ChapterItem] | None
     """Chapters the uploader listed in the description. ``None`` when it lists
     none."""
-
-    thumbnail: str | None
-    """URL of the video's thumbnail, largest size."""
-
-    thumbnails: list[ThumbnailItem] | None
-    """The video's thumbnail in each size."""
 
 
 class SubtitleLanguages(BaseModel):

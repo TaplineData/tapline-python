@@ -34,6 +34,7 @@ from tapline.youtube import (
     SearchResultType,
     SubtitleFormat,
     SubtitleLanguages,
+    SubtitleMetadata,
     SubtitleResponse,
     SubtitleTracksResponse,
     VideoListItem,
@@ -188,8 +189,6 @@ SUBTITLE_METADATA = {
     "channel_id": CHANNEL_ID,
     "duration": 212,
     "chapters": [{"start_time": 0.0, "end_time": 42.0, "title": "Intro"}],
-    "thumbnail": THUMBNAIL["url"],
-    "thumbnails": [THUMBNAIL],
 }
 
 SUBTITLE_LANGUAGES = {"manual": ["en"], "auto": ["en", "pt-BR"]}
@@ -520,9 +519,8 @@ class TestSubtitleTranscript:
         assert metadata.chapters is not None
         assert isinstance(metadata.chapters[0], ChapterItem)
         assert metadata.chapters[0].end_time == 42.0
-        assert metadata.thumbnail == THUMBNAIL["url"]
-        assert metadata.thumbnails is not None
-        assert metadata.thumbnails[0].width == 480
+        assert "thumbnail" not in SubtitleMetadata.model_fields
+        assert "thumbnails" not in SubtitleMetadata.model_fields
 
     def test_a_transcript_of_an_untagged_unchaptered_video_has_null_details(self) -> None:
         bare = {**SUBTITLE_METADATA, "tags": None, "chapters": None}
