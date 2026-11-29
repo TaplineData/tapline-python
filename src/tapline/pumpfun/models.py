@@ -1447,11 +1447,11 @@ class CoinPosition(BaseModel):
     amountHeld: float
     valueUsd: float | None
     pnlUsd: float | None
-    pnlPercentage: float | str | None
+    pnlPercentage: float | int | str | None
     realizedPnlUsd: float
     tokenPriceUsd: float | None
     costBasisAmount: float
-    costBasisUsd: float | str | None
+    costBasisUsd: float | int | str | None
     amountBoughtUsd: float | None
     amountBought: float | None
     callout: PositionCallout | None
