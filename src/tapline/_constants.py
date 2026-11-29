@@ -8,6 +8,7 @@ from ._version import __version__
 
 API_KEY_ENV_VAR = "TAPLINE_API_KEY"
 API_KEY_HEADER = "X-API-Key"
+CLIENT_HEADER = "X-Tapline-Client"
 REQUEST_ID_HEADER = "X-Request-ID"
 
 DEFAULT_BASE_URL = "https://api.tapline.sh"
@@ -31,3 +32,4 @@ MAX_RETRY_DELAY = 8.0
 MAX_HONORED_RETRY_AFTER = 60.0
 
 USER_AGENT = f"tapline-python/{__version__} (python/{platform.python_version()})"
+CLIENT_IDENTITY = f"python/{__version__}"

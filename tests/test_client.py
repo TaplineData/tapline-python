@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import inspect
+import re
 from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType
@@ -131,6 +132,25 @@ class TestHeaders:
         await engine.call("metadata", VIDEO_ID)
 
         assert api.request.headers["User-Agent"] == "my-app/2.0"
+
+    async def test_names_the_client_and_its_version(self, api: MockAPI, engine: Engine) -> None:
+        api.respond(ok())
+
+        await engine.call("metadata", VIDEO_ID)
+
+        sent = api.request.headers.get_list("X-Tapline-Client")
+        assert sent == [f"python/{tapline.__version__}"]
+        assert re.fullmatch(r"python/\d+\.\d+\.\d+", sent[0])
+
+    async def test_a_custom_client_header_replaces_ours(
+        self, api: MockAPI, make_engine: Callable[..., Engine]
+    ) -> None:
+        engine = make_engine(default_headers={"X-Tapline-Client": "my-app/1.0.0"}, max_retries=0)
+        api.respond(ok())
+
+        await engine.call("metadata", VIDEO_ID)
+
+        assert api.request.headers.get_list("X-Tapline-Client") == ["my-app/1.0.0"]
 
 
 class TestBaseURL:

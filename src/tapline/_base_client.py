@@ -62,6 +62,8 @@ from typing_extensions import Self, override
 from ._constants import (
     API_KEY_ENV_VAR,
     API_KEY_HEADER,
+    CLIENT_HEADER,
+    CLIENT_IDENTITY,
     DEFAULT_BASE_URL,
     DEFAULT_CONNECTION_LIMITS,
     DEFAULT_TIMEOUT,
@@ -355,6 +357,7 @@ class BaseClient(abc.ABC, Generic[_HttpxClientT]):
                 API_KEY_HEADER: self.api_key,
                 "Accept": "application/json",
                 "User-Agent": USER_AGENT,
+                CLIENT_HEADER: CLIENT_IDENTITY,
             }
         )
         # httpx.Headers matches names case-insensitively, as HTTP does, so a
