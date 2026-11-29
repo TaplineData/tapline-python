@@ -633,10 +633,6 @@ class ActiveCompetitionEntry(BaseModel):
     phase: str
 
 
-class Address(RootModel[str]):
-    root: Annotated[str, Field(pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$")]
-
-
 class Agentvolumeusd(BaseModel):
     field_24h: Annotated[float, Field(alias="24h")]
     field_7d: Annotated[float, Field(alias="7d")]
@@ -712,18 +708,6 @@ class Baninfo(BaseModel):
 class Baseamount(BaseModel):
     raw: str
     decimals: int
-
-
-class Bestcallout(BaseModel):
-    coinMint: str
-    multiple: float
-    calloutTimestamp: int
-
-
-class Bestrank(BaseModel):
-    periodLabel: str
-    periodType: int
-    rank: int
 
 
 class Bounty(BaseModel):
@@ -1012,19 +996,6 @@ class CalloutAuthor(BaseModel):
     userName: str
     profileImage: str
     accountKind: str
-
-
-class CalloutLeaderboardStatsParams(BaseModel):
-    address: Annotated[
-        str,
-        Field(
-            examples=["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"],
-            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-        ),
-    ]
-    """
-    Wallet address (Solana or EVM) or pump.fun user id (UUID).
-    """
 
 
 class CalloutLikersParams(BaseModel):
@@ -1415,6 +1386,13 @@ class ChainTradesParams(BaseModel):
     venue: TradeVenue | None = TradeVenue.ALL
     """
     `pump` keeps trades made through a pump.fun surface.
+    """
+    wallets: Annotated[
+        list[Wallet] | None,
+        Field(examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]], max_length=30),
+    ] = None
+    """
+    Keep trades by these wallets only (Solana or EVM), at most 30.
     """
 
 
@@ -1940,16 +1918,16 @@ class CoinsBatch(BaseModel):
     name: str
     symbol: str
     image_uri: str
-    metadata_uri: str
+    metadata_uri: str | None = None
     twitter: str
-    bonding_curve: str
-    associated_bonding_curve: str
+    bonding_curve: str | None = None
+    associated_bonding_curve: str | None = None
     creator: str
     created_timestamp: int
     complete: bool
     virtual_sol_reserves: int | None = None
     virtual_token_reserves: int | None = None
-    total_supply: int
+    total_supply: int | None = None
     website: str
     show_name: bool
     last_trade_timestamp: int | None = None
@@ -1957,7 +1935,7 @@ class CoinsBatch(BaseModel):
     nsfw: bool
     inverted: bool | None = None
     is_banned: bool
-    pump_swap_pool: str
+    pump_swap_pool: str | None = None
     real_sol_reserves: int | None = None
     real_token_reserves: int | None = None
     updated_at: int | None = None
@@ -1967,8 +1945,8 @@ class CoinsBatch(BaseModel):
     ath_market_cap: float
     ath_market_cap_timestamp: int
     hide_banner: bool
-    program: str
-    token_program: str
+    program: str | None = None
+    token_program: str | None = None
     quote_mint: str
     base_decimals: int
     quote_decimals: int
@@ -2006,6 +1984,8 @@ class CoinsBatch(BaseModel):
     source: str | None = None
     volume_24h_usd: float | None = None
     price_change_24h_bps: int | None = None
+    marked_timestamp: int | None = None
+    is_validated_mint: bool | None = None
 
 
 class CoinsBatchRequest(BaseModel):
@@ -2019,6 +1999,10 @@ class CoinsBatchRequest(BaseModel):
     include_nsfw: Annotated[bool | None, Field(deprecated=True)] = False
     """
     Has no effect: pump.fun returns flagged coins on this read either way.
+    """
+    chain: MultichainTokenChain | None = None
+    """
+    Look every mint up on this chain and leave out those not on it. Omit to let pump.fun pick each mint's chain.
     """
 
 
@@ -2626,11 +2610,6 @@ class Finishe(BaseModel):
     periodStart: str
 
 
-class Firstappearance(BaseModel):
-    periodLabel: str
-    periodType: int
-
-
 class FollowSuggestionsParams(BaseModel):
     limit: Annotated[int | None, Field(ge=1, le=25)] = 5
     """
@@ -2879,17 +2858,6 @@ class GetBountyTopSpendersResponseItem(BaseModel):
     totalSpentUsd: float
     payoutCount: int
     lastPayedOutAt: str
-
-
-class GetCalloutLeaderboardStatsResponse(BaseModel):
-    userId: str
-    user_uuid: str
-    weekly: Weekly
-    monthly: Weekly
-    bestCallout: Bestcallout
-    snapshotAt: int
-    bestRank: Bestrank | None = None
-    firstAppearance: Firstappearance | None = None
 
 
 class GetCalloutLikersResponse(BaseModel):
@@ -3334,10 +3302,6 @@ class GetHomeFeedResponseCoin(BaseModel):
     positions: list[HomeFeedLegacyPosition] | None = None
 
 
-class GetHotCoinResponse(BaseModel):
-    hotCoin: None
-
-
 class GetInMemoryCoinResponse(BaseModel):
     mint: str
     chain: str
@@ -3637,22 +3601,6 @@ class GetNewCalloutsFeedResponseCoin(BaseModel):
     narrative: None
     position: CoinPosition
     followedHolders: None
-
-
-class GetOnboardingSuggestionsResponse(BaseModel):
-    entries: list[GetOnboardingSuggestionsResponseEntry]
-
-
-class GetOnboardingSuggestionsResponseEntry(BaseModel):
-    walletAddress: str
-    userId: str
-    resolvedAvatarDecoration: str | None = None
-    username: str
-    profileImage: str
-    isVerified: bool
-    verifiedBadgeVisible: bool
-    pnlUsd: float
-    followers: int
 
 
 class GetPackMachinesResponse(BaseModel):
@@ -4004,10 +3952,6 @@ class GetTokenHolderCountResponse(BaseModel):
     holderCount: int
 
 
-class GetTokenMetadataBatchResponse(BaseModel):
-    tokens: list[MultichainToken]
-
-
 class GetTopTokenMintChainsResponse(BaseModel):
     mints: list[str]
     chains: dict[str, list[str]]
@@ -4157,6 +4101,7 @@ class GetUserCalloutsResponseCallout(BaseModel):
     authorIsDev: bool | None = None
     v2BoostFactors: list[Any] | None = None
     v2BoostReasons: list[Any] | None = None
+    evmChain: str | None = None
 
 
 class GetUserCoinCalloutResponse(BaseModel):
@@ -4895,15 +4840,6 @@ class Leaderboard(BaseModel):
     entries: list[Top]
 
 
-class LeaderboardTierStats(BaseModel):
-    appearances: int
-    currentStreak: int
-    longestStreak: int
-    firstPlaceFinishes: int
-    topThreeFinishes: int
-    averageRank: float | None = None
-
-
 class Legsbymint(BaseModel):
     mintAddress: str
     rewardVaultAddress: str
@@ -5606,50 +5542,6 @@ class MultiChainBreakdown(BaseModel):
     elysium: Solana | None = None
 
 
-class MultichainToken(BaseModel):
-    address: str
-    poolAddress: str | None
-    totalSupply: str | None
-    circulatingSupply: str | None
-    chain: str
-    name: str
-    symbol: str
-    decimals: int
-    imageUri: str | None
-    highResImageUri: str | None
-    bannerImageUri: str | None
-    videoUri: str | None
-    description: str | None
-    launchpad: str | None
-    launchpadProgram: str | None
-    twitter: str | None
-    telegram: str | None
-    discord: str | None
-    website: str | None
-    instagram: str | None
-    facebook: str | None
-    email: str | None
-    other: dict[str, str]
-    creatorAddress: str | None
-    createTransactionHash: str | None
-    createdAt: int | None
-    migrationCompleted: bool | None
-    migratedAt: int | None
-    migratedPoolAddress: str | None
-    nonMajorPoolSelected: bool | None
-    potentialScamReasons: list[Any] | None
-    isValidated: bool
-    operatorBypass: bool
-    operatorBlacklist: bool
-    operatorWarning: None
-    isHolderReward: bool | None = None
-    assetClass: str | None
-    issuer: str | None
-    canonicalStock: bool | None
-    underlyingSymbol: str | None
-    imageBackdrop: str | None = None
-
-
 class Nativeasset(BaseModel):
     chainId: str
     address: str
@@ -5767,13 +5659,6 @@ class NormalizedProfile(BaseModel):
     headerImageUrl: str
     resolvedAvatarDecoration: str | None
     generatedMedia: Generatedmedia | None
-
-
-class OnboardingSuggestionsParams(BaseModel):
-    limit: Annotated[int | None, Field(ge=1, le=25)] = 10
-    """
-    Maximum traders to return.
-    """
 
 
 class Pack(BaseModel):
@@ -6176,7 +6061,7 @@ class PoolStatsParams(BaseModel):
         ),
     ]
     """
-    Pool address: a base58 address on Solana; on an EVM chain a 0x pair address, or a 32-byte 0x pool id for Uniswap v4 pools. `poolAddress` on `/tokens/batch`.
+    Pool address: a base58 address on Solana; on an EVM chain a 0x pair address, or a 32-byte 0x pool id for Uniswap v4 pools.
     """
     token_address: Annotated[
         str | None,
@@ -6942,6 +6827,7 @@ class RepostCallout(BaseModel):
     symbol: str
     marketCap: float | None
     position: Position
+    evmChain: str | None = None
 
 
 class RepostReposter(BaseModel):
@@ -7030,11 +6916,11 @@ class ResultCoin(BaseModel):
     name: str
     symbol: str
     description: str | None = None
-    image_uri: str
-    metadata_uri: str
-    twitter: str
-    bonding_curve: str
-    associated_bonding_curve: str
+    image_uri: str | None = None
+    metadata_uri: str | None = None
+    twitter: str | None = None
+    bonding_curve: str | None = None
+    associated_bonding_curve: str | None = None
     creator: str
     created_timestamp: int
     complete: bool
@@ -7047,15 +6933,15 @@ class ResultCoin(BaseModel):
     """
     pump.fun stopped sending this in October 2026; absent from current answers.
     """
-    total_supply: int
-    website: str
+    total_supply: int | None = None
+    website: str | None = None
     show_name: bool
-    last_trade_timestamp: int
+    last_trade_timestamp: int | None = None
     market_cap: float | None = None
     nsfw: bool
     inverted: bool | None = None
     is_banned: bool
-    pump_swap_pool: str
+    pump_swap_pool: str | None = None
     real_sol_reserves: int | None = None
     """
     pump.fun stopped sending this in October 2026; absent from current answers.
@@ -7074,11 +6960,11 @@ class ResultCoin(BaseModel):
     pump.fun stopped sending this in October 2026; absent from current answers.
     """
     is_currently_live: bool
-    ath_market_cap: float
-    ath_market_cap_timestamp: int
+    ath_market_cap: float | None = None
+    ath_market_cap_timestamp: int | None = None
     hide_banner: bool
-    program: str
-    token_program: str
+    program: str | None = None
+    token_program: str | None = None
     quote_mint: str
     base_decimals: int
     quote_decimals: int
@@ -7090,8 +6976,8 @@ class ResultCoin(BaseModel):
     multichain_family: int
     protocol: str
     is_charity: bool | None = None
-    total_supply_str: str
-    market_cap_usd: float
+    total_supply_str: str | None = None
+    market_cap_usd: float | None = None
     virtual_quote_reserves: int | None = None
     """
     pump.fun stopped sending this in October 2026; absent from current answers.
@@ -7100,7 +6986,7 @@ class ResultCoin(BaseModel):
     """
     pump.fun stopped sending this in October 2026; absent from current answers.
     """
-    market_cap_quote: float
+    market_cap_quote: float | None = None
     canonical_pool_liquidity_usd: float | None = None
     boost_mode: str
     verified: bool
@@ -7109,9 +6995,9 @@ class ResultCoin(BaseModel):
     is_backfill: bool | None = None
     transfer_fee_bps: int | None = None
     transfer_hook_program: str | None = None
-    depth: int
+    depth: int | None = None
     security_verdict: SecurityVerdict | None = None
-    usd_market_cap: float
+    usd_market_cap: float | None = None
     telegram: str | None = None
 
 
@@ -7801,6 +7687,8 @@ class SimilarCoinResult(BaseModel):
     tokenized_agent: bool | None = None
     recommendation_id: str | None = None
     recommendation_rank: int | None = None
+    volume_24h_usd: float | None = None
+    price_change_24h_bps: int | None = None
 
 
 class SimilarCoinsParams(BaseModel):
@@ -8001,29 +7889,6 @@ class TokenMember(BaseModel):
     buySpendUsd: float
 
 
-class TokenMetadataBatchRequest(BaseModel):
-    addresses: Annotated[
-        list[Address],
-        Field(
-            examples=[
-                [
-                    "7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump",
-                    "0x07b3D902783c3C12b077508c3B5c00113d1291D0",
-                ]
-            ],
-            max_length=50,
-            min_length=1,
-        ),
-    ]
-    """
-    Token addresses (Solana mints or EVM tokens) on any mix of chains, 1 to 50. EVM addresses come back lowercased; addresses pump.fun cannot resolve are left out.
-    """
-    chain: MultichainTokenChain | None = None
-    """
-    Look every address up on this chain and leave out those not on it. Omit to let pump.fun pick each address's chain.
-    """
-
-
 class TokenizedStock(BaseModel):
     mint: str
     name: str
@@ -8195,8 +8060,8 @@ class Trade(BaseModel):
     pool: Pool | None
     trader: Trader | None
     baseAmount: Baseamount
-    quoteAmount: Baseamount
-    quote: TradeQuote
+    quoteAmount: Baseamount | None
+    quote: TradeQuote | None
     priceUsd: str | None
     priceQuote: str | None
     quotePriceUsd: str | None
@@ -8884,9 +8749,14 @@ class VideoFeedCoin(BaseModel):
     indexed_by_pump: bool | None = None
     is_backfill: bool | None = None
     tokenized_agent: bool | None = None
+    video_uri: str | None = None
 
 
 class Wallet(RootModel[str]):
+    root: Annotated[str, Field(pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$")]
+
+
+class Wallet1(RootModel[str]):
     root: Annotated[str, Field(pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$")]
 
 
@@ -8957,7 +8827,7 @@ class WalletBalancesParams(BaseModel):
 
 class WalletBalancesRequest(BaseModel):
     wallets: Annotated[
-        list[Wallet],
+        list[Wallet1],
         Field(
             examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]],
             max_length=50,
@@ -9008,7 +8878,7 @@ class WalletFunding(BaseModel):
 
 class WalletListRequest(BaseModel):
     wallets: Annotated[
-        list[Wallet],
+        list[Wallet1],
         Field(
             examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]],
             max_length=50,
@@ -9179,12 +9049,6 @@ class WalletTransactionsParams(BaseModel):
     """
     `nextCursor` from the previous page; omit for the first page.
     """
-
-
-class Weekly(BaseModel):
-    top10: LeaderboardTierStats
-    top25: LeaderboardTierStats
-    top50: LeaderboardTierStats
 
 
 class Winner(BaseModel):

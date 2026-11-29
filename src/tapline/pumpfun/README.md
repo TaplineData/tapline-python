@@ -31,19 +31,19 @@ Every method is on `tapline.pumpfun`. Each method's docstring and the API refere
 
 | Area | Methods |
 | --- | --- |
-| Coins | `coin`, `coins`, `coins_batch`, `coin_board`, `trending_coins`, `hot_coin`, `live_coins`, `similar_coins`, `coin_summary`, `coin_pools`, `coin_recommendations`, `major_coins`, `custom_pair_coins`, `quote_assets`, `stocks`, `top_token_mints`, `top_token_mint_chains`, `in_memory_coin`, `approved_creator`, `vanity_check` |
+| Coins | `coin`, `coins`, `coins_batch`, `coin_board`, `trending_coins`, `live_coins`, `similar_coins`, `coin_summary`, `coin_pools`, `coin_recommendations`, `major_coins`, `custom_pair_coins`, `quote_assets`, `stocks`, `top_token_mints`, `top_token_mint_chains`, `in_memory_coin`, `approved_creator`, `vanity_check` |
 | Coin trading and holders | `top_trader_trades`, `market_activity`, `market_activity_batch`, `token_holder_count`, `holder_stats`, `coin_holder_pnl`, `mint_positions`, `coin_top_callouts`, `coin_clips`, `clip_counts`, `coin_mayhem_state`, `mayhem_stats` |
-| Chain data | `chain_candles`, `chain_price_line`, `chain_trades`, `chain_top_holders`, `coin_fee_events`, `pool_stats`, `token_metadata_batch`, `sol_price`, `global_params` |
+| Chain data | `chain_candles`, `chain_price_line`, `chain_trades`, `chain_top_holders`, `coin_fee_events`, `pool_stats`, `sol_price`, `global_params` |
 | Boards and feeds | `movers_board`, `trending_board`, `home_feed`, `new_callouts_feed`, `new_callouts_count`, `video_feed`, `top_clips`, `clips_batch` |
 | Search | `search_coins`, `search_recent_coins`, `search_quote_facets`, `search_users`, `search_groups`, `resolve_identifiers`, `username_exists` |
 | Calls | `explore_calls`, `explore_calls_stats` |
 | Perps | `perps`, `perps_news`, `perp_price_levels` |
 | Predictions | `predictions`, `prediction_topics`, `prediction_event` |
 | Callouts | `callout`, `callout_likers`, `callout_quotes`, `callout_replies`, `callout_reposters`, `callout_tailers`, `reply_thread`, `reply_likers`, `reply_reposters` |
-| Users | `users`, `user`, `users_batch`, `user_overview`, `user_activity`, `user_badges`, `profile_pin`, `user_achievements`, `ban_status`, `user_created_coins`, `user_callouts`, `user_callout_replies`, `user_coin_callout`, `callout_stats`, `callout_leaderboard_stats`, `user_reposts`, `user_trades`, `user_positions`, `user_portfolio`, `portfolio_summary`, `portfolio_value_chart`, `perp_orders`, `perp_trades`, `followers`, `followers_count`, `search_followers`, `following`, `following_count`, `search_following`, `top_profiles`, `verified_profiles` |
+| Users | `users`, `user`, `users_batch`, `user_overview`, `user_activity`, `user_badges`, `profile_pin`, `user_achievements`, `ban_status`, `user_created_coins`, `user_callouts`, `user_callout_replies`, `user_coin_callout`, `callout_stats`, `user_reposts`, `user_trades`, `user_positions`, `user_portfolio`, `portfolio_summary`, `portfolio_value_chart`, `perp_orders`, `perp_trades`, `followers`, `followers_count`, `search_followers`, `following`, `following_count`, `search_following`, `top_profiles`, `verified_profiles` |
 | Wallets | `wallet_overview`, `wallet_balances`, `wallet_balance_summary`, `wallet_balances_batch`, `wallet_trades`, `wallet_transactions`, `wallet_pnl_batch`, `wallet_token_pnl`, `wallet_replay`, `wallet_screening`, `wallet_cards` |
 | Fees and revenue | `creator_fees`, `creator_unswept_fees`, `shareholder_fees`, `shareholder_fee_series`, `holder_rewards`, `referral_fees`, `swap_fee_rates`, `pump_token_revenue` |
-| Leaderboards and groups | `pnl_leaderboard`, `pnl_leaderboard_positions`, `payouts_leaderboard`, `group_pnl_leaderboard`, `group_members`, `group_members_pnl`, `follow_suggestions`, `onboarding_suggestions` |
+| Leaderboards and groups | `pnl_leaderboard`, `pnl_leaderboard_positions`, `payouts_leaderboard`, `group_pnl_leaderboard`, `group_members`, `group_members_pnl`, `follow_suggestions` |
 | Competitions and mayhem | `competitions`, `competition`, `competition_highlights`, `competition_entry`, `competition_entry_highlights`, `competition_entry_positions`, `mayhem_overview`, `mayhem_coins`, `mayhem_top_coins`, `mayhem_top_traders`, `mayhem_coin_top_traders` |
 | Bounties | `bounty_tasks`, `bounty_submissions`, `bounty_submission_count`, `bounty_feed_recent`, `bounty_feed_trending`, `bounty_recent_payouts`, `bounty_stats`, `bounty_top_coins`, `bounty_top_earners`, `bounty_top_spenders` |
 | Livestreams | `livestream`, `livestream_history`, `playlist_map` |
@@ -82,7 +82,7 @@ Pass `chain="hypercore"` and a perp name such as `"BTC"` to read Hyperliquid per
 
 - Each method's docstring says how it pages.
 - pump.fun leaves out fields it has no value for, so read optional fields as optional.
-- The API retired `coin_narratives` (use `coin_summary`), `coins_raw_batch` (use `coins_batch`) and `trades_batch` (use `wallet_trades` per wallet). They answer 410 and are not in this client.
+- The API retired `coin_narratives` (use `coin_summary`), `coins_raw_batch` (use `coins_batch`), `trades_batch` (use `chain_trades` with `wallets`), `token_metadata_batch` (use `coins_batch` with `chain`), `hot_coin` (use `trending_board`: entries with `ih` true are hot), `onboarding_suggestions` (use `follow_suggestions`) and `callout_leaderboard_stats` (use `callout_stats`). They answer 410 and are not in this client.
 
 ## Handle errors and check costs
 
