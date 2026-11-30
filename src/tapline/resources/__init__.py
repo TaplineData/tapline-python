@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from .account import Account, SyncAccount
 from .airbnb import Airbnb, SyncAirbnb
+from .bing import Bing, SyncBing
 from .birdeye import Birdeye, SyncBirdeye
 from .brave_search import BraveSearch, SyncBraveSearch
+from .duckduckgo import Duckduckgo, SyncDuckduckgo
 from .expedia import Expedia, SyncExpedia
 from .facebook import Facebook, SyncFacebook
 from .facebook_ad_library import FacebookAdLibrary, SyncFacebookAdLibrary
@@ -30,8 +32,10 @@ from .zillow import SyncZillow, Zillow
 __all__ = [
     "Account",
     "Airbnb",
+    "Bing",
     "Birdeye",
     "BraveSearch",
+    "Duckduckgo",
     "Expedia",
     "Facebook",
     "FacebookAdLibrary",
@@ -50,8 +54,10 @@ __all__ = [
     "Pumpfun",
     "SyncAccount",
     "SyncAirbnb",
+    "SyncBing",
     "SyncBirdeye",
     "SyncBraveSearch",
+    "SyncDuckduckgo",
     "SyncExpedia",
     "SyncFacebook",
     "SyncFacebookAdLibrary",

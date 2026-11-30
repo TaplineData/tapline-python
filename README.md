@@ -1,6 +1,6 @@
 # tapline
 
-Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, and Google Maps in Python.
+Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, and DuckDuckGo in Python.
 
 [![PyPI](https://img.shields.io/pypi/v/tapline)](https://pypi.org/project/tapline/)
 [![Python](https://img.shields.io/pypi/pyversions/tapline)](https://pypi.org/project/tapline/)
@@ -28,11 +28,13 @@ Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, Go
 | Zillow | Search homes for sale, for rent or recently sold, read a property, its price and tax records with schools and agents, its value history and comparables, and look up locations | [Zillow guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/zillow/README.md) |
 | Expedia | Search hotels and vacation homes, read hotel details, reviews and price calendars, price every room and rate plan, find things to do, and search flights with their fares and a fare calendar | [Expedia guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/expedia/README.md) |
 | Brave Search | Search the web, news, videos and images, get Brave's AI answers with their sources, find places, get driving and transit directions, and read sports standings, games and box scores | [Brave Search guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/brave_search/README.md) |
+| Bing | Search the web, images, videos, news and products, ask Copilot with its sources, read places and products with their reviews, and search hotel rates and flight fares | [Bing guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/bing/README.md) |
 | Indeed | Search job postings with pay, attributes and apply details on 62 country sites, read companies with their ratings and jobs, look up reported pay, and get search suggestions | [Indeed guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/indeed/README.md) |
 | Facebook Ad Library | Search the Ad Library by keyword or advertiser, read ads with their versions and who paid for them, look up advertisers and their audiences, and read the political and issue ads report | [Facebook Ad Library guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook_ad_library/README.md) |
 | Facebook Marketplace | Find Marketplace locations, search and browse listings around a point, read a listing with its seller, photos and videos, and map rentals | [Facebook Marketplace guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook_marketplace/README.md) |
 | Facebook | Turn facebook.com URLs into ids, read pages and profiles, posts, photos, videos, reels and comments, search videos and events, and read public groups | [Facebook guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook/README.md) |
 | Google Maps | Search places, read a place with its reviews, photos, owner posts and popular times, get directions and search suggestions, find the address at a point, and read contributors, shared lists, Street View panoramas, area traffic and weather | [Google Maps guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/google_maps/README.md) |
+| DuckDuckGo | Search the web, images, videos, news, shopping and places, get instant and AI answers, search Hacker News, and look up weather, currency and crypto rates, stocks and translations | [DuckDuckGo guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/duckduckgo/README.md) |
 
 One API key and credit balance work across every service above.
 
@@ -234,11 +236,13 @@ Use the [Tapline API reference](https://tapline.sh/docs?utm_source=python_client
 - [Zillow](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/zillow/README.md)
 - [Expedia](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/expedia/README.md)
 - [Brave Search](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/brave_search/README.md)
+- [Bing](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/bing/README.md)
 - [Indeed](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/indeed/README.md)
 - [Facebook Ad Library](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook_ad_library/README.md)
 - [Facebook Marketplace](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook_marketplace/README.md)
 - [Facebook](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook/README.md)
 - [Google Maps](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/google_maps/README.md)
+- [DuckDuckGo](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/duckduckgo/README.md)
 
 ## License
 
