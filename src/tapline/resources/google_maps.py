@@ -491,7 +491,7 @@ class GoogleMaps(AsyncAPIResource):
         sort: GoogleMapsReviewSortParam = "most_relevant",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleMapsReviewsPage:
-        """List a place's reviews. Costs 2 credits.
+        """List a place's reviews. Costs 3 credits.
 
         Args:
             feature_id: Google Maps feature id, `0x…:0x…`.
@@ -1001,7 +1001,7 @@ class SyncGoogleMaps(SyncAPIResource):
         sort: GoogleMapsReviewSortParam = "most_relevant",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleMapsReviewsPage:
-        """List a place's reviews. Costs 2 credits.
+        """List a place's reviews. Costs 3 credits.
 
         Args:
             feature_id: Google Maps feature id, `0x…:0x…`.

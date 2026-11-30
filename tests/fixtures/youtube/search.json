@@ -12,6 +12,7 @@
       "published_time_text": null,
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/@veritasium",
       "thumbnail": "//yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s88-c-k-c0x00ffffff-no-rj-mo",
       "thumbnails": [
@@ -26,65 +27,10 @@
           "height": 176
         }
       ],
-      "description": "An element of truth - videos about science, education, and anything else we find interesting.",
+      "channel_thumbnail": "//yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s88-c-k-c0x00ffffff-no-rj-mo",
+      "description": "An element of truth - videos about science, education, and anything else we find interesting. For all enquiries email us at ...",
       "live_status": null,
       "channel_is_verified": true
-    },
-    {
-      "result_type": "video",
-      "id": "XKSjCOKDtpk",
-      "title": "Do we know how magnets work yet?",
-      "url": "https://www.youtube.com/watch?v=XKSjCOKDtpk",
-      "duration": 2153,
-      "view_count": 10967194,
-      "published_time_text": "9mo ago",
-      "channel": "Veritasium",
-      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
-      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC_0RoYkXcXuZvd_4LCaXXxoDNCBQ",
-      "thumbnails": [
-        {
-          "url": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC_0RoYkXcXuZvd_4LCaXXxoDNCBQ",
-          "width": 360,
-          "height": 202
-        },
-        {
-          "url": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAtVly_RkRYRfGFVobJUwbNdQEsEQ",
-          "width": 720,
-          "height": 404
-        }
-      ],
-      "description": "What this strange quantum effect reveals about potentials. Sponsored by Planet Wild. Want to restore the planet's ecosystems and ...",
-      "live_status": null,
-      "channel_is_verified": true
-    },
-    {
-      "result_type": "channel",
-      "id": "UCnopJilYkHmuK-sdl07vkVg",
-      "title": "Veritasium em Português",
-      "url": "https://www.youtube.com/@VeritasiumPT",
-      "duration": null,
-      "view_count": null,
-      "published_time_text": null,
-      "channel": "Veritasium em Português",
-      "channel_id": "UCnopJilYkHmuK-sdl07vkVg",
-      "channel_url": "https://www.youtube.com/@VeritasiumPT",
-      "thumbnail": "//yt3.ggpht.com/XYVOuyuIUVBEzjDrMJnK-mEyb0SYnu8nBJt0cvplTpiJkUeaP3BVYjfvZwW3MX-bQIAn2QyyhA=s88-c-k-c0x00ffffff-no-rj-mo",
-      "thumbnails": [
-        {
-          "url": "//yt3.ggpht.com/XYVOuyuIUVBEzjDrMJnK-mEyb0SYnu8nBJt0cvplTpiJkUeaP3BVYjfvZwW3MX-bQIAn2QyyhA=s88-c-k-c0x00ffffff-no-rj-mo",
-          "width": 88,
-          "height": 88
-        },
-        {
-          "url": "//yt3.ggpht.com/XYVOuyuIUVBEzjDrMJnK-mEyb0SYnu8nBJt0cvplTpiJkUeaP3BVYjfvZwW3MX-bQIAn2QyyhA=s176-c-k-c0x00ffffff-no-rj-mo",
-          "width": 176,
-          "height": 176
-        }
-      ],
-      "description": "Um elemento de verdade — vídeos sobre ciência, educação e qualquer outra coisa que eu ache interessante. Este é o canal ...",
-      "live_status": null,
-      "channel_is_verified": null
     },
     {
       "result_type": "playlist",
@@ -96,6 +42,7 @@
       "published_time_text": null,
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": null,
       "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
       "thumbnail": "https://i.ytimg.com/vi/IV3dnLzthDA/hq720.jpg?sqp=-oaymwEXCOgCEMoBSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLA9NYzZhgaTF8srAYZCpGOMFXPNjw",
       "thumbnails": [
@@ -110,203 +57,38 @@
           "height": 404
         }
       ],
+      "channel_thumbnail": null,
       "description": null,
       "live_status": null,
       "channel_is_verified": null
     },
     {
       "result_type": "video",
-      "id": "E7uGvsT_nnM",
-      "title": "Why Apollo Astronauts Trained in Nuclear Bomb Craters",
-      "url": "https://www.youtube.com/watch?v=E7uGvsT_nnM",
-      "duration": 788,
-      "view_count": 9154166,
-      "published_time_text": "7y ago",
-      "channel": "Veritasium",
-      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
-      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/E7uGvsT_nnM/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCtTLszYQ9JALZwpIO0W9y09SW9xA",
-      "thumbnails": [
-        {
-          "url": "https://i.ytimg.com/vi/E7uGvsT_nnM/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCtTLszYQ9JALZwpIO0W9y09SW9xA",
-          "width": 360,
-          "height": 202
-        },
-        {
-          "url": "https://i.ytimg.com/vi/E7uGvsT_nnM/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC9f73LVDYVLk930DIuVScHVQHRtg",
-          "width": 720,
-          "height": 404
-        }
-      ],
-      "description": "Apollo astronauts trained in nuclear bomb craters at the Nevada National Security Site. But why?Thanks Audible! Start listening ...",
-      "live_status": null,
-      "channel_is_verified": true
-    },
-    {
-      "result_type": "video",
-      "id": "mScpHTIi-kM",
-      "title": "Once you understand game theory, you understand the world.",
-      "url": "https://www.youtube.com/watch?v=mScpHTIi-kM",
-      "duration": 1639,
-      "view_count": 27642314,
-      "published_time_text": "2y ago",
-      "channel": "Veritasium",
-      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
-      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/mScpHTIi-kM/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLALiElVmk14NPEO7bKf0XyDBT2ZwQ",
-      "thumbnails": [
-        {
-          "url": "https://i.ytimg.com/vi/mScpHTIi-kM/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLALiElVmk14NPEO7bKf0XyDBT2ZwQ",
-          "width": 360,
-          "height": 202
-        },
-        {
-          "url": "https://i.ytimg.com/vi/mScpHTIi-kM/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA-_Kwwo-krkdH0UbmChsytb5EhtQ",
-          "width": 720,
-          "height": 404
-        }
-      ],
-      "description": "This is a video about the most famous problem in Game Theory, the Prisoner's Dilemma. Head to https://brilliant.org/veritasium to ...",
-      "live_status": null,
-      "channel_is_verified": true
-    },
-    {
-      "result_type": "video",
-      "id": "5qYRfCnIITk",
-      "title": "Plato Got Vision Totally Wrong",
-      "url": "https://www.youtube.com/watch?v=5qYRfCnIITk",
-      "duration": 878,
-      "view_count": 143026,
-      "published_time_text": "7h ago",
-      "channel": "minutephysics and MinuteEarth",
-      "channel_id": null,
-      "channel_url": null,
-      "thumbnail": "https://i.ytimg.com/vi/5qYRfCnIITk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC6IngTgoyiJGqkbCOGm_rNMebKZw",
-      "thumbnails": [
-        {
-          "url": "https://i.ytimg.com/vi/5qYRfCnIITk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC6IngTgoyiJGqkbCOGm_rNMebKZw",
-          "width": 360,
-          "height": 202
-        },
-        {
-          "url": "https://i.ytimg.com/vi/5qYRfCnIITk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA0KJOkdQuJBz6sGA2o8qwz0dhOIg",
-          "width": 720,
-          "height": 404
-        }
-      ],
-      "description": "Sign up to get started with Brilliant for free here: https://brilliant.org/minutephysics. You'll also save 20% off an annual subscription.",
-      "live_status": null,
-      "channel_is_verified": null
-    },
-    {
-      "result_type": "video",
-      "id": "x32Zq-XvID4",
-      "title": "The Obviously True Theorem No One Can Prove",
-      "url": "https://www.youtube.com/watch?v=x32Zq-XvID4",
-      "duration": 2554,
-      "view_count": 9959685,
-      "published_time_text": "1y ago",
-      "channel": "Veritasium and fern",
-      "channel_id": null,
-      "channel_url": null,
-      "thumbnail": "https://i.ytimg.com/vi/x32Zq-XvID4/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBwZq-7sj1yo-7nIE4srX9MbX6Pig",
-      "thumbnails": [
-        {
-          "url": "https://i.ytimg.com/vi/x32Zq-XvID4/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBwZq-7sj1yo-7nIE4srX9MbX6Pig",
-          "width": 360,
-          "height": 202
-        },
-        {
-          "url": "https://i.ytimg.com/vi/x32Zq-XvID4/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDJRyxBBNqHzoJBAkCDPKlrbQpSQA",
-          "width": 720,
-          "height": 404
-        }
-      ],
-      "description": "This deceptively simple math problem has stumped mathematicians for almost 300 years! Head to ...",
-      "live_status": null,
-      "channel_is_verified": null
-    },
-    {
-      "result_type": "video",
-      "id": "P-4pbFcERnk",
-      "title": "What Happens If You Keep Slowing Down?",
-      "url": "https://www.youtube.com/watch?v=P-4pbFcERnk",
-      "duration": 1809,
-      "view_count": 11863345,
+      "id": "XKSjCOKDtpk",
+      "title": "Magnets Are Weirder Than You Think",
+      "url": "https://www.youtube.com/watch?v=XKSjCOKDtpk",
+      "duration": 2153,
+      "view_count": 11100697,
       "published_time_text": "9mo ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCaP9PjfkfCQnheA7EbWTQ1hwsHAg",
+      "thumbnail": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC_0RoYkXcXuZvd_4LCaXXxoDNCBQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCaP9PjfkfCQnheA7EbWTQ1hwsHAg",
+          "url": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC_0RoYkXcXuZvd_4LCaXXxoDNCBQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCEEtxVfHWZhRm850LKhyicxyFmQQ",
+          "url": "https://i.ytimg.com/vi/XKSjCOKDtpk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAtVly_RkRYRfGFVobJUwbNdQEsEQ",
           "width": 720,
           "height": 404
         }
       ],
-      "description": "What happens if you keep slowing down time? Sponsored by Hostinger - Make today your Day One and visit https://ve42.co/VE10.",
-      "live_status": null,
-      "channel_is_verified": true
-    },
-    {
-      "result_type": "video",
-      "id": "esQyYGezS7c",
-      "title": "The world depends on a collection of strange items. They're not cheap",
-      "url": "https://www.youtube.com/watch?v=esQyYGezS7c",
-      "duration": 1112,
-      "view_count": 12632222,
-      "published_time_text": "3y ago",
-      "channel": "Veritasium",
-      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
-      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/esQyYGezS7c/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAJNkAWLuXq2UoXAoNZEVRd3s2SnQ",
-      "thumbnails": [
-        {
-          "url": "https://i.ytimg.com/vi/esQyYGezS7c/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAJNkAWLuXq2UoXAoNZEVRd3s2SnQ",
-          "width": 360,
-          "height": 202
-        },
-        {
-          "url": "https://i.ytimg.com/vi/esQyYGezS7c/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDiShlQWNAY2grkV-uHPRSv_t_nsQ",
-          "width": 720,
-          "height": 404
-        }
-      ],
-      "description": "This government warehouse keeps our entire society up to standard. Part of this video was sponsored by Google Domains.",
-      "live_status": null,
-      "channel_is_verified": true
-    },
-    {
-      "result_type": "video",
-      "id": "JsBZOcqZerk",
-      "title": "The Insane Real Engineering of the Nazi Enigma Machine",
-      "url": "https://www.youtube.com/watch?v=JsBZOcqZerk",
-      "duration": 2862,
-      "view_count": 21954850,
-      "published_time_text": "1mo ago",
-      "channel": "Veritasium",
-      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
-      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/JsBZOcqZerk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBXXgbuNJUXQ4gtrDNMs3DDAtyYhA",
-      "thumbnails": [
-        {
-          "url": "https://i.ytimg.com/vi/JsBZOcqZerk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBXXgbuNJUXQ4gtrDNMs3DDAtyYhA",
-          "width": 360,
-          "height": 202
-        },
-        {
-          "url": "https://i.ytimg.com/vi/JsBZOcqZerk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCMjtsCk5_ilbTjEL5wkXVKKZlEZA",
-          "width": 720,
-          "height": 404
-        }
-      ],
-      "description": "How did Bletchley Park's codebreakers crack the \"unbreakable\" enigma? Sponsored by Incogni - use code veritasium at ...",
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "What this strange quantum effect reveals about potentials. Sponsored by Planet Wild. Want to restore the planet's ecosystems and ...",
       "live_status": null,
       "channel_is_verified": true
     },
@@ -316,10 +98,11 @@
       "title": "There Is Something Faster Than Light",
       "url": "https://www.youtube.com/watch?v=NIk_0AW5hFU",
       "duration": 2656,
-      "view_count": 17571718,
-      "published_time_text": "10mo ago",
+      "view_count": 17782032,
+      "published_time_text": "11mo ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
       "thumbnail": "https://i.ytimg.com/vi/NIk_0AW5hFU/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBi6anVmU_xa8o9W5VxzhQ4szagVA",
       "thumbnails": [
@@ -334,35 +117,178 @@
           "height": 404
         }
       ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
       "description": "How an argument between Einstein and Bohr changed quantum mechanics forever. Sponsored by NordVPN - Get exclusive ...",
       "live_status": null,
       "channel_is_verified": true
     },
     {
       "result_type": "video",
-      "id": "3LopI4YeC4I",
-      "title": "Why Being Delusional is a Superpower",
-      "url": "https://www.youtube.com/watch?v=3LopI4YeC4I",
-      "duration": 724,
-      "view_count": 15256395,
-      "published_time_text": "6y ago",
+      "id": "E7uGvsT_nnM",
+      "title": "Why Apollo Astronauts Trained in Nuclear Bomb Craters",
+      "url": "https://www.youtube.com/watch?v=E7uGvsT_nnM",
+      "duration": 788,
+      "view_count": 9180048,
+      "published_time_text": "7y ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/3LopI4YeC4I/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBS4Rw6kaoytVTGDpZA99rFZLDOFw",
+      "thumbnail": "https://i.ytimg.com/vi/E7uGvsT_nnM/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCtTLszYQ9JALZwpIO0W9y09SW9xA",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/3LopI4YeC4I/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBS4Rw6kaoytVTGDpZA99rFZLDOFw",
+          "url": "https://i.ytimg.com/vi/E7uGvsT_nnM/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCtTLszYQ9JALZwpIO0W9y09SW9xA",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/3LopI4YeC4I/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLD6v4q1lN-DRTN1tQHdKddMuZgccQ",
+          "url": "https://i.ytimg.com/vi/E7uGvsT_nnM/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC9f73LVDYVLk930DIuVScHVQHRtg",
           "width": 720,
           "height": 404
         }
       ],
-      "description": "In a competitive world, tiny advantages can make all the difference. Get 10% off Snatoms with code 'giveluck' in the US: ...",
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "Apollo astronauts trained in nuclear bomb craters at the Nevada National Security Site. But why?Thanks Audible! Start listening ...",
+      "live_status": null,
+      "channel_is_verified": true
+    },
+    {
+      "result_type": "playlist",
+      "id": "PLkahZjV5wKe9q3K-nk82kVD_pNfPZ140i",
+      "title": "Physics",
+      "url": "https://www.youtube.com/playlist?list=PLkahZjV5wKe9q3K-nk82kVD_pNfPZ140i",
+      "duration": null,
+      "view_count": null,
+      "published_time_text": null,
+      "channel": "Veritasium",
+      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": null,
+      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+      "thumbnail": "https://i.ytimg.com/vi/AF8d72mA41M/hq720.jpg?sqp=-oaymwEXCOgCEMoBSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAc5OAFi6Ca_21uV-9ohBXrbsemPw",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/AF8d72mA41M/hq720.jpg?sqp=-oaymwEXCOgCEMoBSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAc5OAFi6Ca_21uV-9ohBXrbsemPw",
+          "width": 360,
+          "height": 202
+        },
+        {
+          "url": "https://i.ytimg.com/vi/AF8d72mA41M/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCCkmECtcw8ESnfdh3LMAAIwGCzFQ",
+          "width": 720,
+          "height": 404
+        }
+      ],
+      "channel_thumbnail": null,
+      "description": null,
+      "live_status": null,
+      "channel_is_verified": null
+    },
+    {
+      "result_type": "video",
+      "id": "nmgFG7PUHfo",
+      "title": "The Most Underrated Algorithm",
+      "url": "https://www.youtube.com/watch?v=nmgFG7PUHfo",
+      "duration": 1593,
+      "view_count": 10873564,
+      "published_time_text": "4y ago",
+      "channel": "Veritasium",
+      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
+      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+      "thumbnail": "https://i.ytimg.com/vi/nmgFG7PUHfo/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLATnAvpjjXoY6TQzrPXIHhRgdY2Fg",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/nmgFG7PUHfo/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLATnAvpjjXoY6TQzrPXIHhRgdY2Fg",
+          "width": 480,
+          "height": 270
+        }
+      ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "The Fast Fourier Transform is used everywhere but it has a fascinating origin story that could have ended the nuclear arms race.",
+      "live_status": null,
+      "channel_is_verified": true
+    },
+    {
+      "result_type": "video",
+      "id": "P-4pbFcERnk",
+      "title": "What Happens If You Keep Slowing Down?",
+      "url": "https://www.youtube.com/watch?v=P-4pbFcERnk",
+      "duration": 1809,
+      "view_count": 11980874,
+      "published_time_text": "10mo ago",
+      "channel": "Veritasium",
+      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
+      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+      "thumbnail": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCaP9PjfkfCQnheA7EbWTQ1hwsHAg",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCaP9PjfkfCQnheA7EbWTQ1hwsHAg",
+          "width": 360,
+          "height": 202
+        },
+        {
+          "url": "https://i.ytimg.com/vi/P-4pbFcERnk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCEEtxVfHWZhRm850LKhyicxyFmQQ",
+          "width": 720,
+          "height": 404
+        }
+      ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "What happens if you keep slowing down time? Sponsored by Hostinger - Make today your Day One and visit https://ve42.co/VE10.",
+      "live_status": null,
+      "channel_is_verified": true
+    },
+    {
+      "result_type": "video",
+      "id": "TILjzuBGkRc",
+      "title": "The Science Behind Dogs' Incredible Sense Of Smell",
+      "url": "https://www.youtube.com/watch?v=TILjzuBGkRc",
+      "duration": 1308,
+      "view_count": 7511076,
+      "published_time_text": "3y ago",
+      "channel": "Veritasium",
+      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
+      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+      "thumbnail": "https://i.ytimg.com/vi/TILjzuBGkRc/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCzAH38q5PZoPwVwrt_5xcmkaIgow",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/TILjzuBGkRc/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCzAH38q5PZoPwVwrt_5xcmkaIgow",
+          "width": 480,
+          "height": 270
+        }
+      ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "In this lab, they use different flow visualization techniques to help detect contraband, residues, and develop trace particle ...",
+      "live_status": null,
+      "channel_is_verified": true
+    },
+    {
+      "result_type": "video",
+      "id": "ILgSesWMUEI",
+      "title": "The Closest We've Come to Destroying Humantiy",
+      "url": "https://www.youtube.com/watch?v=ILgSesWMUEI",
+      "duration": 1006,
+      "view_count": 5022437,
+      "published_time_text": "3y ago",
+      "channel": "Veritasium",
+      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
+      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+      "thumbnail": "https://i.ytimg.com/vi/ILgSesWMUEI/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLD47UlVE1W69i4ckow43IyeRBwfgA",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/ILgSesWMUEI/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLD47UlVE1W69i4ckow43IyeRBwfgA",
+          "width": 360,
+          "height": 202
+        },
+        {
+          "url": "https://i.ytimg.com/vi/ILgSesWMUEI/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCWnC-O5Q3rSgqCb4VuVOtbK2EjcA",
+          "width": 720,
+          "height": 404
+        }
+      ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "Earth has been closer to Nuclear War more times than you'd think. Head over to https://hensonshaving.com/veritasium and enter ...",
       "live_status": null,
       "channel_is_verified": true
     },
@@ -372,10 +298,11 @@
       "title": "Future Computers Will Be Radically Different (Analog Computing)",
       "url": "https://www.youtube.com/watch?v=GVsUOuSjvcg",
       "duration": 1302,
-      "view_count": 13205958,
+      "view_count": 13224171,
       "published_time_text": "4y ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
       "thumbnail": "https://i.ytimg.com/vi/GVsUOuSjvcg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAKGfNZX0T8iY8wTBJ1D66QFfPxzQ",
       "thumbnails": [
@@ -390,35 +317,128 @@
           "height": 404
         }
       ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
       "description": "Visit https://brilliant.org/Veritasium/ to get started learning STEM for free, and the first 200 people will get 20% off their annual ...",
       "live_status": null,
       "channel_is_verified": true
     },
     {
       "result_type": "video",
-      "id": "NiCgcUTL9_Q",
-      "title": "Fiber Optics are so much cooler than I thought",
-      "url": "https://www.youtube.com/watch?v=NiCgcUTL9_Q",
-      "duration": 2072,
-      "view_count": 16081774,
-      "published_time_text": "1mo ago",
-      "channel": "Veritasium",
-      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
-      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/NiCgcUTL9_Q/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBstnzhWm9beEYPO5wRbmtuIFUr5Q",
+      "id": "x32Zq-XvID4",
+      "title": "The Obviously True Theorem No One Can Prove",
+      "url": "https://www.youtube.com/watch?v=x32Zq-XvID4",
+      "duration": 2554,
+      "view_count": 10061045,
+      "published_time_text": "1y ago",
+      "channel": "Veritasium and fern",
+      "channel_id": null,
+      "channel_handle": null,
+      "channel_url": null,
+      "thumbnail": "https://i.ytimg.com/vi/x32Zq-XvID4/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBwZq-7sj1yo-7nIE4srX9MbX6Pig",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/NiCgcUTL9_Q/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBstnzhWm9beEYPO5wRbmtuIFUr5Q",
+          "url": "https://i.ytimg.com/vi/x32Zq-XvID4/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBwZq-7sj1yo-7nIE4srX9MbX6Pig",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/NiCgcUTL9_Q/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAs6IuCKQye0E6zTu1bH0R3KArFQw",
+          "url": "https://i.ytimg.com/vi/x32Zq-XvID4/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDJRyxBBNqHzoJBAkCDPKlrbQpSQA",
           "width": 720,
           "height": 404
         }
       ],
-      "description": "Why making glass fibers to send signals was almost impossible. Sponsored by Saily - Get an exclusive 15% discount on Saily ...",
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "This deceptively simple math problem has stumped mathematicians for almost 300 years! Head to ...",
+      "live_status": null,
+      "channel_is_verified": null
+    },
+    {
+      "result_type": "video",
+      "id": "mScpHTIi-kM",
+      "title": "Once you understand game theory, you understand the world.",
+      "url": "https://www.youtube.com/watch?v=mScpHTIi-kM",
+      "duration": 1639,
+      "view_count": 28090106,
+      "published_time_text": "2y ago",
+      "channel": "Veritasium",
+      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
+      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+      "thumbnail": "https://i.ytimg.com/vi/mScpHTIi-kM/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLALiElVmk14NPEO7bKf0XyDBT2ZwQ",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/mScpHTIi-kM/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLALiElVmk14NPEO7bKf0XyDBT2ZwQ",
+          "width": 360,
+          "height": 202
+        },
+        {
+          "url": "https://i.ytimg.com/vi/mScpHTIi-kM/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA-_Kwwo-krkdH0UbmChsytb5EhtQ",
+          "width": 720,
+          "height": 404
+        }
+      ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "This is a video about the most famous problem in Game Theory, the Prisoner's Dilemma. Head to https://brilliant.org/veritasium to ...",
+      "live_status": null,
+      "channel_is_verified": true
+    },
+    {
+      "result_type": "video",
+      "id": "vSNtifE0Z2Q",
+      "title": "How NASA Made The Indestructible Wheel",
+      "url": "https://www.youtube.com/watch?v=vSNtifE0Z2Q",
+      "duration": 1534,
+      "view_count": 18059456,
+      "published_time_text": "3y ago",
+      "channel": "Veritasium",
+      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
+      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+      "thumbnail": "https://i.ytimg.com/vi/vSNtifE0Z2Q/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBIgDPq0KWblcl_TwzeVLdrFk060Q",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/vSNtifE0Z2Q/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBIgDPq0KWblcl_TwzeVLdrFk060Q",
+          "width": 360,
+          "height": 202
+        },
+        {
+          "url": "https://i.ytimg.com/vi/vSNtifE0Z2Q/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCu-Va04sd-wOzGcz5E2-nmo9_STw",
+          "width": 720,
+          "height": 404
+        }
+      ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "NASA have made a wheel capable of withstanding tough Martian terrain, but just how indestructible is it? Head to ...",
+      "live_status": null,
+      "channel_is_verified": true
+    },
+    {
+      "result_type": "video",
+      "id": "qevIIQHrJZg",
+      "title": "This Unstoppable Robot Could Save Your Life",
+      "url": "https://www.youtube.com/watch?v=qevIIQHrJZg",
+      "duration": 870,
+      "view_count": 35651877,
+      "published_time_text": "5y ago",
+      "channel": "Veritasium",
+      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
+      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+      "thumbnail": "https://i.ytimg.com/vi/qevIIQHrJZg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCqsvxKbnXeVuo9f7NGTsz9cLDNgg",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/qevIIQHrJZg/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCqsvxKbnXeVuo9f7NGTsz9cLDNgg",
+          "width": 360,
+          "height": 202
+        },
+        {
+          "url": "https://i.ytimg.com/vi/qevIIQHrJZg/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLATq2FSbrGpJBXGlukcjMLxNfTNGg",
+          "width": 720,
+          "height": 404
+        }
+      ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "This robot has applications to archaeology, space exploration, and search and rescue — with a simple elegant design inspired by ...",
       "live_status": null,
       "channel_is_verified": true
     },
@@ -428,10 +448,11 @@
       "title": "The Most Powerful Computers You've Never Heard Of",
       "url": "https://www.youtube.com/watch?v=IgF3OX8nT0w",
       "duration": 1213,
-      "view_count": 13748126,
+      "view_count": 13779735,
       "published_time_text": "4y ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
       "thumbnail": "https://i.ytimg.com/vi/IgF3OX8nT0w/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBoDhhyiMOfJ2-Zg_f3TYAShh-Zhw",
       "thumbnails": [
@@ -446,91 +467,68 @@
           "height": 404
         }
       ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
       "description": "Analog computers were the most powerful computers for thousands of years, relegated to obscurity by the digital revolution.",
       "live_status": null,
       "channel_is_verified": true
     },
     {
       "result_type": "video",
-      "id": "GK2pZ_oVU1o",
-      "title": "The Scariest Chart in Electrical Engineering",
-      "url": "https://www.youtube.com/watch?v=GK2pZ_oVU1o",
-      "duration": 2384,
-      "view_count": 6855959,
-      "published_time_text": "3mo ago",
+      "id": "OxGsU8oIWjY",
+      "title": "How An Infinite Hotel Ran Out Of Room",
+      "url": "https://www.youtube.com/watch?v=OxGsU8oIWjY",
+      "duration": 367,
+      "view_count": 38569329,
+      "published_time_text": "5y ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/GK2pZ_oVU1o/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCcDX5_ayeuQooy-EmAziTnfvcDAg",
+      "thumbnail": "https://i.ytimg.com/vi/OxGsU8oIWjY/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA93htPuWsQ8fDqpmCXjpWrVT6oew",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/GK2pZ_oVU1o/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCcDX5_ayeuQooy-EmAziTnfvcDAg",
+          "url": "https://i.ytimg.com/vi/OxGsU8oIWjY/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA93htPuWsQ8fDqpmCXjpWrVT6oew",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/GK2pZ_oVU1o/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA_cD2bu8aHdmc7YTwM-Tx0mmT6tw",
+          "url": "https://i.ytimg.com/vi/OxGsU8oIWjY/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCbQUdeA7QRoo3fVVURKD-LHqY28Q",
           "width": 720,
           "height": 404
         }
       ],
-      "description": "Why is the Smith Chart one of the scariest charts in electrical engineering? Sponsored by Incogni - use code veritasium at ...",
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "If there's a hotel with infinite rooms, could it ever be completely full? Could you run out of space to put everyone? The surprising ...",
       "live_status": null,
       "channel_is_verified": true
     },
     {
       "result_type": "video",
-      "id": "qJZ1Ez28C-A",
-      "title": "The Strangest Implication of Quantum Mechanics",
-      "url": "https://www.youtube.com/watch?v=qJZ1Ez28C-A",
-      "duration": 1981,
-      "view_count": 20782091,
-      "published_time_text": "1y ago",
-      "channel": "Veritasium",
-      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
-      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/qJZ1Ez28C-A/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA3EmFEuqWlalK6cG6btji8b6Ogkw",
-      "thumbnails": [
-        {
-          "url": "https://i.ytimg.com/vi/qJZ1Ez28C-A/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA3EmFEuqWlalK6cG6btji8b6Ogkw",
-          "width": 360,
-          "height": 202
-        },
-        {
-          "url": "https://i.ytimg.com/vi/qJZ1Ez28C-A/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAG-YXEH5K_tROn3eLugu4tgYkWQQ",
-          "width": 720,
-          "height": 404
-        }
-      ],
-      "description": "Does light take all possible paths at the same time? Get exclusive NordVPN deal here ➵ https://NordVPN.com/veritasium It's ...",
-      "live_status": null,
-      "channel_is_verified": true
-    },
-    {
-      "result_type": "video",
-      "id": "5eW6Eagr9XA",
-      "title": "The Expert Myth",
-      "url": "https://www.youtube.com/watch?v=5eW6Eagr9XA",
-      "duration": 1079,
-      "view_count": 16053316,
+      "id": "esQyYGezS7c",
+      "title": "The world depends on a collection of strange items. They're not cheap",
+      "url": "https://www.youtube.com/watch?v=esQyYGezS7c",
+      "duration": 1112,
+      "view_count": 12658268,
       "published_time_text": "4y ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
-      "thumbnail": "https://i.ytimg.com/vi/5eW6Eagr9XA/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBLqVinlifvk2fhMs6-rHb0t8rAaA",
+      "thumbnail": "https://i.ytimg.com/vi/esQyYGezS7c/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAJNkAWLuXq2UoXAoNZEVRd3s2SnQ",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/5eW6Eagr9XA/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBLqVinlifvk2fhMs6-rHb0t8rAaA",
+          "url": "https://i.ytimg.com/vi/esQyYGezS7c/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAJNkAWLuXq2UoXAoNZEVRd3s2SnQ",
           "width": 360,
           "height": 202
         },
         {
-          "url": "https://i.ytimg.com/vi/5eW6Eagr9XA/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC3afUBgvJQjnbAoE-svGK8QXLe9g",
+          "url": "https://i.ytimg.com/vi/esQyYGezS7c/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDiShlQWNAY2grkV-uHPRSv_t_nsQ",
           "width": 720,
           "height": 404
         }
       ],
-      "description": "Which experts have real expertise? This video is sponsored by Brilliant. The first 200 people to sign up via ...",
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "This government warehouse keeps our entire society up to standard. Part of this video was sponsored by Google Domains.",
       "live_status": null,
       "channel_is_verified": true
     },
@@ -540,10 +538,11 @@
       "title": "The Most Controversial Idea In Biology",
       "url": "https://www.youtube.com/watch?v=XX7PdJIGiCw",
       "duration": 1730,
-      "view_count": 9217643,
+      "view_count": 9257252,
       "published_time_text": "1y ago",
       "channel": "Veritasium",
       "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
       "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
       "thumbnail": "https://i.ytimg.com/vi/XX7PdJIGiCw/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBKiNNW9skbcRJcj3AWOO7xRe6mVw",
       "thumbnails": [
@@ -558,13 +557,44 @@
           "height": 404
         }
       ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
       "description": "Most people don't fully understand evolution. Sponsored by Hostinger - visit https://ve42.co/hostingern8n and use the code ...",
+      "live_status": null,
+      "channel_is_verified": true
+    },
+    {
+      "result_type": "video",
+      "id": "ovJcsL7vyrk",
+      "title": "This equation will change how you see the world (the logistic map)",
+      "url": "https://www.youtube.com/watch?v=ovJcsL7vyrk",
+      "duration": 1119,
+      "view_count": 17133606,
+      "published_time_text": "6y ago",
+      "channel": "Veritasium",
+      "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+      "channel_handle": "@veritasium",
+      "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+      "thumbnail": "https://i.ytimg.com/vi/ovJcsL7vyrk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBgMa-aWumFs_Q4NebOTKTyuO4Pzw",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/ovJcsL7vyrk/hq720.jpg?sqp=-oaymwEnCOgCEMoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBgMa-aWumFs_Q4NebOTKTyuO4Pzw",
+          "width": 360,
+          "height": 202
+        },
+        {
+          "url": "https://i.ytimg.com/vi/ovJcsL7vyrk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLD5YDpfWS1kagw_rnhVUVHTLe3rWA",
+          "width": 720,
+          "height": 404
+        }
+      ],
+      "channel_thumbnail": "https://yt3.ggpht.com/7vCbvtCqtjQ3YLgsJt7Y952MQV1sBvhllSCSxHP8_sVZdcPCBrITfhkN2RdyCuwPnsByq-1GoA=s68-c-k-c0x00ffffff-no-rj",
+      "description": "The logistic map connects fluid convection, neuron firing, the Mandelbrot set and so much more. Fasthosts Techie Test ...",
       "live_status": null,
       "channel_is_verified": true
     }
   ],
   "pagination": {
-    "next_cursor": "eyJ2IjoxLCJxIjoidmVyaXRhc2l1bSIsImMiOm51bGwsImYiOnsic29ydCI6InJlbGV2YW5jZSIsInVwbG9hZF9kYXRlIjpudWxsLCJzZWFyY2hfdHlwZSI6bnVsbCwiZHVyYXRpb24iOm51bGwsImZlYXR1cmVzIjpbXX0sInQiOiJFdVFERWdwMlpYSnBkR0Z6YVhWdEd0SURVMEpUUTBGU2FGWlJNR2gxWlZkYVRtTlhiRk5WYTJONFpGTXdlVlJZVGxSVlZYaHBWMFZIUTBGUmRGbFRNVTV4VVRBNVRGSklVbmRoTkVsQ1IwWldSR0p0T1hkVGJXeHpWMWQwU1dKWVZreE1XRTVyWWtSQk0yUnRkRmRhTkVsQ1NXeENUV0V5Um05WGJYQlhUbGhrVEZwV09WcGhRekF6Vm10YWVWVkVSbWxsUlhCUVpFZDBWMlZ0VW5oYVZVdERRVkYwUms0elZraGtiazVWV0RJMWRWUlpTVUpETWpGVVdUTkNTVlpGYkhCTVYzUk9aMmRGVEU1WVJscFZiVnBFWW10c1NsWkhkVU5CVVhRMFRYcEtZV05UTVZsa2EyeEZUa2xKUWtNeFFYUk9TRUpwVW0xT1JsVnROWEpuWjBWTVdsaE9VbVZXYkVoYVdIQlVUakpQUTBGUmRFdGpNRXBoVkRKT2VGZHRWbmxoTkVsQ1F6QTFTbUV4T0hkUlZtTXhZVVZhVm1kblJVeE5NSGgyWTBWck1GZFhWa1JPUlcxRFFWRjBTRlp1VGxaVU0xWlVZVzVhYWxvMFNVSkRNRFZ3VVRKa2FsWldVazFQVmpsU1oyZEZURk5YWkVkTk1EbFpUMGMxVlUxSVpVTkJVWFJJVTNwS2QxZHNPWFpXYkZWNFlqUkpRa016Umt0WGFrWkdaV3BKTkZGNU1VSm5aMFZNVGxkV1dFNXJWbWhhTTBrMVYwVkhRMEZSZEZsWFJHUlJXa1Z3U2xJeWJFUmtOMGxDUW1kdlJVTkNaMUZCZFc5Q1FrRm5RMFZDYXlVelJLQUNCQmlCNE9nWUlndHpaV0Z5WTJndFptVmxaQSUzRCUzRCJ9",
+    "next_cursor": "eyJ2IjoxLCJxIjoidmVyaXRhc2l1bSIsImMiOm51bGwsImYiOnsic29ydCI6InJlbGV2YW5jZSIsInVwbG9hZF9kYXRlIjpudWxsLCJzZWFyY2hfdHlwZSI6bnVsbCwiZHVyYXRpb24iOm51bGwsImZlYXR1cmVzIjpbXX0sInQiOiJFdTRERWdwMlpYSnBkR0Z6YVhWdEd0d0RVMEpUUTBGU2FGWlJNR2gxWlZkYVRtTlhiRk5WYTJONFpGTXdlVlJZVGxSVlZYaHBWMFZIUTBGVFNsRlVSM1JvWVVad2NWWnFWak5UTWxabVYxZG5kRTR4V2tkamJFRjRXVzVvUzFRelVuSldibkJyWTFkV1EyZG5SVXhYUlhSVVlXdE9VRk13VWpCalIzVkRRVkYwVDFOWGRHWk5SVVpZVGxkb1IxWlpTVUpETUZVelpGVmtNbU14VW1aaWJUVk9aMmRGYVZWRmVISlpWMmhoWVd4Wk1XUXdkR3hQV0VWNlUza3hkV0Y2WjNsaE1WcEZXRE5DVDFwc1FtRk5WRkYzWVZsSlFrTXlOWFJhTUZwSVRqRkNWbE5IV25ablowVk1WVU13TUdOSFNrZFpNRlpUWW0xMVEwRlJkRlZUVlhoeFpXNVdRMUl5ZEZOWk5FbENRekJzVFZveFRteGpNV1JPVmxWV1NtZG5SVXhTTVZwNlZsVTVNVlV5Y0RKWk1tVkRRVkYwTkUxNlNtRmpVekZaWkd0c1JVNUpTVUpETWpGVVdUTkNTVlpGYkhCTVYzUk9aMmRGVEdSc1RrOWtSMnh0VWxSQ1lVMXNSME5CVVhSNFdsaGFTbE5XUmtsamEzQmhXalJKUWtNd2JHNVNhazVRVjBSb2RWWkVRak5uWjBWTVZETm9TR014VlRSaU1HeFlZV3h0UTBGUmRHeGpNVVkxVjFWa2JHVnNUVE5aTkVsQ1F6Rm9XVTR4UW10VGEyeElZVlZPTTJkblJVeGlNMXBMV1ROT1RVNHpXalZqYlhWNVFWRlpTMEpCWjFwRlFVeHhRVkZSU1VGb1FWcWdBZ1FZZ2VEb0dDSUxjMlZoY21Ob0xXWmxaV1ElM0QifQ",
     "completion": null
   }
 }

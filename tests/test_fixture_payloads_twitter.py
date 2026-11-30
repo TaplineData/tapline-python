@@ -19,7 +19,9 @@ from conftest import extras
 from tapline.twitter import (
     TwitterCommunityResponse,
     TwitterCommunityTweetsResponse,
+    TwitterHighlightsResponse,
     TwitterProfileResponse,
+    TwitterTrendingResponse,
     TwitterTweetResponse,
     TwitterUserTweetsResponse,
 )
@@ -47,10 +49,20 @@ RESPONSES: dict[str, type[Any]] = {
     "get_community": TwitterCommunityResponse,
     "get_community_tweets": TwitterCommunityTweetsResponse,
     "get_profile": TwitterProfileResponse,
+    "get_trending": TwitterTrendingResponse,
     "get_tweet": TwitterTweetResponse,
+    "get_user_highlights": TwitterHighlightsResponse,
     "get_user_tweets": TwitterUserTweetsResponse,
 }
-METHODS = ["get_community", "get_community_tweets", "get_profile", "get_tweet", "get_user_tweets"]
+METHODS = [
+    "get_community",
+    "get_community_tweets",
+    "get_profile",
+    "get_trending",
+    "get_tweet",
+    "get_user_highlights",
+    "get_user_tweets",
+]
 
 
 SUCCESS_UNAVAILABLE: dict[str, str] = {}

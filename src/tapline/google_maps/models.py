@@ -1402,11 +1402,19 @@ class GoogleMapsReview(BaseModel):
     """
     Published ago, such as `2 weeks ago`.
     """
+    visit_date: str | None
+    """
+    Month the reviewer visited, ISO 8601 year and month, such as `2026-11`.
+    """
     author: GoogleMapsContributorSummary | None
     place: GoogleMapsPlaceSummary | None
     details: list[GoogleMapsReviewDetail]
     owner_response: GoogleMapsReviewOwnerResponse | None
     source: GoogleMapsReviewSource | None
+    visit_label: str | None
+    """
+    Visit date as Google prints it, such as `Visited in November`.
+    """
     photos: list[GoogleMapsPhoto]
 
 
@@ -1428,6 +1436,10 @@ class GoogleMapsReviewDetail(BaseModel):
 
 class GoogleMapsReviewOwnerResponse(BaseModel):
     text: str | None
+    translated_text: str | None
+    """
+    The reply in the answer's language, when Google translates it.
+    """
     language: str | None
     report_url: str | None
     created_at: str | None
@@ -1477,10 +1489,18 @@ class GoogleMapsReviewTopic(BaseModel):
 
 class GoogleMapsReviewsPage(BaseModel):
     """
-    Up to `limit` reviews a page (1 to 60, default 20) in `sort` order; `pagination.next_cursor` asks for the next page. The place's overall rating and review count come from `/v1/google-maps/places/{feature_id}`.
+    Up to `limit` reviews a page (1 to 60, default 20) in `sort` order; `pagination.next_cursor` asks for the next page. `rating` and `review_count` are the place's own overall rating and total review count, null when Google has no such place.
     """
 
     reviews: list[GoogleMapsReview]
+    rating: float | None
+    """
+    The place's overall rating, 1 to 5.
+    """
+    review_count: int | None
+    """
+    The place's total review count.
+    """
     query: GoogleMapsReviewsQuery
     pagination: GoogleMapsCursorPagination
 

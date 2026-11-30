@@ -21,6 +21,7 @@ from tapline.facebook_ad_library import (
     FacebookAdReport,
     FacebookAdReportAdvertisersPage,
     FacebookAdSearchPage,
+    FacebookAdSearchPageWithTransparency,
     FacebookAdTransparency,
     FacebookAdVersionsPage,
     FacebookAdvertiser,
@@ -49,6 +50,7 @@ def cases(negative: bool) -> list[str]:
 
 RESPONSES: dict[str, type[Any]] = {
     "search_ads": FacebookAdSearchPage,
+    "search_ads_with_transparency": FacebookAdSearchPageWithTransparency,
     "get_ad": FacebookAd,
     "get_ad_transparency": FacebookAdTransparency,
     "search_advertisers": FacebookAdvertiserSuggestions,
@@ -60,6 +62,7 @@ RESPONSES: dict[str, type[Any]] = {
 }
 METHODS = [
     "search_ads",
+    "search_ads_with_transparency",
     "get_ad",
     "get_ad_transparency",
     "search_advertisers",

@@ -476,7 +476,7 @@ class BraveSearchGoggleRules(BaseModel):
     boost: int
     downrank: int
     discard: int
-    default: str | None
+    default: str | None = None
 
 
 class BraveSearchIcon(BaseModel):
@@ -594,7 +594,7 @@ class BraveSearchNewsPage(BaseModel):
 
 class BraveSearchNewsResult(BaseModel):
     """
-    One news article: title, snippet (description), link, publisher (source, site), how long ago it was published (age_label) and its thumbnail image.
+    One news article: title, snippet (description), link, publisher (source, site), publish date (published_at, age_label) and its thumbnail image.
     """
 
     title: str
@@ -611,6 +611,10 @@ class BraveSearchNewsResult(BaseModel):
     Article URL.
     """
     is_live: bool
+    published_at: str | None
+    """
+    Publish date, ISO 8601 UTC, read from age_label at fetch time: `3 hours ago` gives that time to the minute, `October 21, 2026` gives midnight UTC that day.
+    """
     age_label: str | None
     """
     Publish date as Brave prints it, such as `1 day ago`.
@@ -629,7 +633,7 @@ class BraveSearchNewsResult(BaseModel):
     """
     thumbnail: BraveSearchImage | None
     """
-    Article image (thumbnail).
+    Article image (thumbnail): the source image (url) and Brave's copy (proxied_url).
     """
 
 
@@ -1208,6 +1212,7 @@ class BraveSearchSportsFixture(BaseModel):
     bulletins: BraveSearchUnobservedObject | None = None
     sport: str
     type: str
+    video: BraveSearchSportsFixtureVideo | None = None
 
 
 class BraveSearchSportsFixtureEventsItem(BaseModel):
@@ -2064,6 +2069,13 @@ class BraveSearchSportsFixtureTeamsHome(BaseModel):
     logo_url: str
 
 
+class BraveSearchSportsFixtureVideo(BaseModel):
+    url: str
+    duration_seconds: int | None
+    type: str
+    thumbnail: str | None
+
+
 class BraveSearchSportsGames(BaseModel):
     games: list[BraveSearchGame]
     team: BraveSearchTeam | None = None
@@ -2142,7 +2154,7 @@ class BraveSearchStandingsGroup(BaseModel):
 
 class BraveSearchSuggestion(BaseModel):
     """
-    One autocomplete suggestion: the completed query (text) and its type (query or entity); an entity also has a name, description, category and image.
+    One autocomplete suggestion: the completed query (text), its type (query or entity) and its relevance rank (position); an entity also has a name, description, category and image.
     """
 
     name: str | None = None
@@ -2166,6 +2178,10 @@ class BraveSearchSuggestion(BaseModel):
     Type: `query` or `entity`.
     """
     is_logo: bool | None = None
+    position: int
+    """
+    Relevance rank in Brave's list, from 1: the most relevant suggestion is 1.
+    """
     image_url: str | None = None
     """
     Entity image.
@@ -2832,6 +2848,7 @@ class BraveSearchWebPageRichResultsItem(BaseModel):
     subtype: str
     provider: BraveSearchWebPageRichResultsItemProvider
     flights: BraveSearchUnobservedObject | None
+    flightstatus: BraveSearchUnobservedObject | None = None
     definitions: BraveSearchWebPageRichResultsItemDefinitions | None
     web3: BraveSearchWebPageRichResultsItemWeb3 | None
     stock: BraveSearchWebPageRichResultsItemStock | None
@@ -2849,6 +2866,7 @@ class BraveSearchWebPageRichResultsItem(BaseModel):
     timezones: BraveSearchWebPageRichResultsItemTimezones | None
     colorpicker: BraveSearchWebPageRichResultsItemColorpicker | None
     football: BraveSearchWebPageRichResultsItemFootball | None = None
+    us_midterms: BraveSearchWebPageRichResultsItemUsMidterms | None = None
 
 
 class BraveSearchWebPageRichResultsItemAiAnswer(BaseModel):
@@ -2859,6 +2877,46 @@ class BraveSearchWebPageRichResultsItemAiAnswer(BaseModel):
     trigger: bool
     possible: bool
     context: list[BraveSearchUnobservedObject]
+    cached: list[BraveSearchWebPageRichResultsItemAiAnswerCachedItem] | None = None
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItem(BaseModel):
+    """
+    One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `followups` and `enrichments`.
+    """
+
+    title: str | None = None
+    snippet: str | None = None
+    text: str | None = None
+    url: str | None = None
+    type: str
+    enrichments: BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments | None = None
+    followups: list[str] | None = None
+    delta: str | None = None
+    favicon_url: str | None = None
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments(BaseModel):
+    urls: list[str]
+    reference_urls: list[str]
+    context_urls: list[str]
+    entities: list[BraveSearchUnobservedObject]
+    raw_response: str
+    references: list[BraveSearchUnobservedObject]
+    qa: list[BraveSearchUnobservedObject]
+    context: list[BraveSearchUnobservedObject]
+    context_results: list[
+        BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsContextResultsItem
+    ]
+    images: list[BraveSearchUnobservedObject]
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsContextResultsItem(BaseModel):
+    title: str
+    description: str
+    url: str
+    hostname: str
+    favicon_url: str
 
 
 class BraveSearchWebPageRichResultsItemCalculator(BaseModel):
@@ -2952,6 +3010,7 @@ class BraveSearchWebPageRichResultsItemData(BaseModel):
     coin_id: str | None = None
     from_language: str | None = None
     to_language: str | None = None
+    names_language: bool | None = None
     lang: str | None = None
     answer: float | None = None
     duration_seconds: int | None = None
@@ -2961,6 +3020,7 @@ class BraveSearchWebPageRichResultsItemData(BaseModel):
     word: str | None = None
     non_altered_word: str | None = None
     type: str | None = None
+    from_query: bool | None = None
     phrase: str | None = None
     is_generic: bool | None = None
     subintent: str | None = None
@@ -3289,6 +3349,53 @@ class BraveSearchWebPageRichResultsItemUnixtimestampConversion(BaseModel):
     input_ts: int
 
 
+class BraveSearchWebPageRichResultsItemUsMidterms(BaseModel):
+    source_url: str
+    updated_at: str | None
+    races: list[BraveSearchWebPageRichResultsItemUsMidtermsRace]
+    mode: str
+    stale: bool
+    source: str
+    chambers: list[BraveSearchWebPageRichResultsItemUsMidtermsChamber]
+    house_calls: dict[str, str]
+    house_leading: dict[str, str]
+
+
+class BraveSearchWebPageRichResultsItemUsMidtermsCandidate(BaseModel):
+    name: str
+    party: str | None
+    votes: int | None
+    pct: float | None
+    winner: bool
+    incumbent: bool
+
+
+class BraveSearchWebPageRichResultsItemUsMidtermsChamber(BaseModel):
+    total: int
+    office: str
+    majority: int
+    seats_up: int
+    won: dict[str, int]
+    not_up: dict[str, int]
+    uncalled: int
+    net: dict[str, int]
+
+
+class BraveSearchWebPageRichResultsItemUsMidtermsRace(BaseModel):
+    id: str
+    state: str
+    office: str
+    district: int | None = None
+    special: bool
+    candidates: list[BraveSearchWebPageRichResultsItemUsMidtermsCandidate]
+    pct_reporting: float | None
+    called: bool
+    runoff: bool
+    competitive: bool
+    polls_close_utc: str | None = None
+    held_by: str | None = None
+
+
 class BraveSearchWebPageRichResultsItemWeather(BaseModel):
     location: BraveSearchWebPageRichResultsItemWeatherLocation
     current_time_iso: str
@@ -3514,6 +3621,7 @@ class BraveSearchWebResult(BaseModel):
     software: BraveSearchWebResultSoftware | None
     content_type: str | None
     boosted: bool | None = None
+    untranslated_src: str | None = None
     organization: BraveSearchWebResultOrganization | None = None
     position: int
     """
@@ -3550,16 +3658,36 @@ class BraveSearchWebResultArticlePublisher(BaseModel):
 
 
 class BraveSearchWebResultBook(BaseModel):
+    """
+    A book: title, price, rating, publication date (date), authors and page count; Brave omits each part it does not know.
+    """
+
     title: str
-    rating: BraveSearchRating
+    price: BraveSearchWebResultBookPrice | None = None
+    rating: BraveSearchRating | None = None
+    date: str | None = None
+    """
+    Publication date as Brave sends it, such as `1925`.
+    """
+    date_as_sent: bool | float | str | BraveSearchUnobservedObject | None = None
     author: list[BraveSearchWebResultBookAuthorItem]
-    pages: int
+    pages: int | None = None
 
 
 class BraveSearchWebResultBookAuthorItem(BaseModel):
     name: str
-    url: str
+    url: str | None = None
     type: str
+
+
+class BraveSearchWebResultBookPrice(BaseModel):
+    price: BraveSearchWebResultBookPricePrice
+
+
+class BraveSearchWebResultBookPricePrice(BaseModel):
+    amount: float | None
+    amount_as_sent: bool | float | str | BraveSearchUnobservedObject | None = None
+    currency: str
 
 
 class BraveSearchWebResultCreativeWork(BaseModel):

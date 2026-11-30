@@ -421,6 +421,8 @@ class DevCreatedToken(BaseModel):
     token_ath_mc: str
     coin_creator_fee: float
     coin_creator_fee_token_address: str
+    coin_creator_fee_claimable: float | None = None
+    coin_creator_fee_token_symbol: str | None = None
     total_fee: str
 
 
@@ -1145,6 +1147,7 @@ class GetTokenCommunityMessagesData(BaseModel):
     has_more: bool
     top_message: TokenCommunityMessage | None = None
     declaration_level: str
+    sort: str | None = None
 
 
 class GetTokenCommunityMessagesResponse(BaseModel):
@@ -1473,6 +1476,11 @@ class GetTokenWalletTagsStatData(BaseModel):
     top_wallets: int
     following_wallets: int
     bundler_wallets: int
+    axiom_wallets: int | None = None
+    fomo_wallets: int | None = None
+    gmgn_wallets: int | None = None
+    pumpfun_wallets: int | None = None
+    dex_bot_wallets: int | None = None
 
 
 class GetTokenWalletTagsStatResponse(BaseModel):
@@ -1794,6 +1802,7 @@ class LaunchpadTaxTip(BaseModel):
 class LaunchpadTaxTipsConfigs(BaseModel):
     tips: list[LaunchpadTaxTip]
     icons: list[Any]
+    iconLabels: dict[str, dict[str, str]] | None = None
 
 
 class LiquidityHistory(BaseModel):
@@ -2093,6 +2102,8 @@ class NewPair(BaseModel):
     dexscr_boost_ts: int | None = None
     dexscr_update_link_ts: int | None = None
     telegram_dup: int | None = None
+    hidden_count: int | None = None
+    s_qsafe: str | None = None
 
 
 class NewPairBaseToken(BaseModel):
@@ -2133,11 +2144,18 @@ class NewPairBaseToken(BaseModel):
     social_links: NewPairSocialLinks
     renounced_mint: int
     renounced_freeze_account: int
-    renounced: int
+    renounced: int | None
     volume: str
     burn_status: str
     burn_ratio: str | None = None
-    is_honeypot: str
+    is_honeypot: str | None = None
+    total_buy_tax: float | None = None
+    total_sell_tax: float | None = None
+    tax_allocation: NewPairTaxAllocation | None = None
+    holder_reward_fee_bps: int | None = None
+    bonus_category: list[str] | None = None
+    is_open_source: int | None = None
+    lockInfo: NewPairLockInfo | None = None
     dexscr_ad: int
     dexscr_update_link: int
     cto_flag: int
@@ -2169,10 +2187,48 @@ class NewPairBaseToken(BaseModel):
     sell_tax: str | None = None
 
 
+class NewPairLockInfo(BaseModel):
+    isLock: bool
+    lockTag: list[str]
+    lockPercent: float
+    leftLockPercent: float
+
+
 class NewPairSocialLinks(BaseModel):
     twitter_username: str | None = None
     website: str | None = None
     telegram: str | None = None
+
+
+class NewPairTaxAllocation(BaseModel):
+    type: str | None = None
+    marketing: float | None = None
+    market_address: str | None = None
+    marketing_recipients: list[NewPairTaxRecipient] | None = None
+    marketing_recipients_alias: NewPairTaxRecipientAlias | None = None
+    dividend: float | None = None
+    burn_rate: float | None = None
+    liquidity: float | None = None
+    dividend_tokens: list[TrendingTokenDividendToken] | None = None
+    is_vault: bool | None = None
+    vault_factory: str | None = None
+
+
+class NewPairTaxRecipient(BaseModel):
+    address: str
+    share: float
+    alias: NewPairTaxRecipientAlias | None = None
+    role: str | None = None
+    platform: str | None = None
+    platform_id: str | None = None
+    platform_username: str | None = None
+    designated_use: str | None = None
+
+
+class NewPairTaxRecipientAlias(BaseModel):
+    en: str
+    zhCN: str
+    zhTW: str | None = None
 
 
 class NewPairsParams(BaseModel):
@@ -2209,6 +2265,7 @@ class PoolFeeInfo(BaseModel):
     meteora_virtual_curve_fee_config: Any
     meteora_damm_v2_base_fee_config: Any
     fee_params: Any
+    creator_fee_bps: int | None = None
 
 
 class PoolFeeInfoParams(BaseModel):
@@ -2530,6 +2587,10 @@ class TagCounts(BaseModel):
     bluechip_owner_count: int
     bundler_count: int
     sniper_count: int
+    fomo_count: int | None = None
+    gmgn_count: int | None = None
+    pumpfun_count: int | None = None
+    axiom_count: int | None = None
 
 
 class TokenAiNarrativeParams(BaseModel):
@@ -2628,6 +2689,8 @@ class TokenCommunityMessage(BaseModel):
     history_sold_fee: str | None = None
     history_transfer_out_fee: str | None = None
     display_content: str | None = None
+    caller_follower_count: int | None = None
+    call_mc: str | None = None
 
 
 class TokenCommunityMessagesParams(BaseModel):
@@ -2678,6 +2741,7 @@ class TokenFeePool(BaseModel):
     meteora_virtual_curve_fee_config: Any
     meteora_damm_v2_base_fee_config: Any
     fee_params: list[str] | None
+    creator_fee_bps: int | None = None
 
 
 class TokenFeeSecurity(BaseModel):
@@ -3224,6 +3288,14 @@ class TopCaller(BaseModel):
     profile_image_url: str | None = None
     username: str | None = None
     profile_username: str | None = None
+    clan: TopCallerClan | None = None
+
+
+class TopCallerClan(BaseModel):
+    clan_id: str
+    name: str
+    avatar_url: str
+    is_captain: bool
 
 
 class TopCallerToken(BaseModel):
@@ -3360,6 +3432,8 @@ class TrendingToken(BaseModel):
     pcp1m: float
     pcp5m: float
     pcp1h: float
+    pcp6h: float | None = None
+    pcp24h: float | None = None
     v: float
     lq: float
     mc: float
@@ -3443,6 +3517,22 @@ class TrendingToken(BaseModel):
     s_or: int | None = None
     lkp: float | None = None
     s_qsafe: str | None = None
+    s_tbt: float | None = None
+    s_tst: float | None = None
+    s_tal: TrendingTokenDividend | None = None
+    bc: list[str] | None = None
+    hrf_bps: int | None = None
+
+
+class TrendingTokenDividend(BaseModel):
+    dividend: int
+    dividend_tokens: list[TrendingTokenDividendToken]
+
+
+class TrendingTokenDividendToken(BaseModel):
+    address: str
+    share: float
+    distribution_type: str
 
 
 class TrendingTokensRequest(BaseModel):
@@ -3457,6 +3547,7 @@ class TwitchKolChannel(BaseModel):
 
 
 class WalletActivityEvent(BaseModel):
+    id: str | None = None
     wallet: str
     chain: str
     tx_hash: str
@@ -3598,6 +3689,7 @@ class WalletTagRank(BaseModel):
     top_renamed: int | None = None
     wash_trader: int | None = None
     arbitrager: int | None = None
+    fomo: int | None = None
 
 
 class WalletTagsStatParams(BaseModel):

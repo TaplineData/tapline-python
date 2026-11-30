@@ -159,6 +159,18 @@ class AnalyticsStock(BaseModel):
     coins: int | None = None
 
 
+class AnalyticsTraderCount(BaseModel):
+    timestamp: int | None = None
+    traders: int | None = None
+
+
+class AnalyticsTraders(BaseModel):
+    windows: dict[str, Any] | None = None
+    through: int | None = None
+    days: list[AnalyticsTraderCount] | None = None
+    hours: list[AnalyticsTraderCount] | None = None
+
+
 class AnalyticsVersionEarnings(BaseModel):
     protocolUsd: float | None = None
     creatorUsd: float | None = None
@@ -402,6 +414,7 @@ class GetAnalyticsResponse(BaseModel):
     leaders: AnalyticsLeaders | None = None
     milestones: list[AnalyticsMilestone] | None = None
     allPools: bool | None = None
+    traders: AnalyticsTraders | None = None
 
 
 class GetCreatorHoldingsResponse(BaseModel):
@@ -532,6 +545,8 @@ class GetMarketBurnedParams(BaseModel):
 class GetMarketBurnedResponse(BaseModel):
     token: str | None = None
     burnedWei: str | None = None
+    supplyWei: str | None = None
+    circulatingWei: str | None = None
 
 
 class GetMarketChartParams(BaseModel):
@@ -591,10 +606,15 @@ class GetMarketParams(BaseModel):
 class GetMarketResponse(BaseModel):
     token: str | None = None
     pool: str | None = None
+    name: str | None = None
+    symbol: str | None = None
     priceEth: float | None = None
     priceUsd: float | None = None
     marketCapUsd: float | None = None
     volume24hUsd: float | None = None
+    realMcapUsd: float | None = None
+    tradeCount: int | None = None
+    lastTradeAt: str | None = None
 
 
 class GetMarketTipParams(BaseModel):
@@ -728,6 +748,7 @@ class GetV2DistributorParams(BaseModel):
 class GetV2DistributorResponse(BaseModel):
     state: str | None = None
     distributor: str | None = None
+    distributorFactory: str | None = None
     unallocatedQuote: str | None = None
     unallocatedCoin: str | None = None
     epochCount: int | None = None
@@ -808,6 +829,8 @@ class GetWalletPositionsResponse(BaseModel):
 
 class Graduation(BaseModel):
     token: str | None = None
+    name: str | None = None
+    symbol: str | None = None
     graduatedAt: str | None = None
 
 
@@ -817,6 +840,7 @@ class Launch(BaseModel):
     token: str | None = None
     deployer: str | None = None
     pool: str | None = None
+    curve: str | None = None
     pairToken: str | None = None
     blockNumber: int | None = None
     launchedAt: str | None = None
@@ -824,22 +848,52 @@ class Launch(BaseModel):
     symbol: str | None = None
     logo: str | None = None
     description: str | None = None
+    socials: LaunchSocials | None = None
     priceUsd: float | None = None
+    priceQuote: float | None = None
     marketCapUsd: float | None = None
+    marketCapQuote: float | None = None
     volume24hUsd: float | None = None
+    raisedUsd: float | None = None
+    tradeCount: int | None = None
+    totalSupply: float | None = None
+    circulatingSupply: float | None = None
     graduated: bool | None = None
     graduatedAt: str | None = None
+    lastTradeAt: str | None = None
     graduationProgressPct: float | None = None
     pairedPrincipalEth: float | None = None
     graduationThresholdEth: float | None = None
     realMcapUsd: float | None = None
     burnedPct: float | None = None
+    creatorTaxBps: int | None = None
+    buybackEnabled: bool | None = None
+    buybackLockedPct: float | None = None
+    fees: LaunchFees | None = None
     quoteAsset: QuoteAsset | None = None
+
+
+class LaunchFees(BaseModel):
+    recipient: str | None = None
+    creatorRecipient: str | None = None
+    distributor: str | None = None
+    payouts: int | None = None
+    distributedQuote: float | None = None
+    distributedTokens: float | None = None
+    lastPayoutAt: str | None = None
 
 
 class LaunchPage(BaseModel):
     items: list[Launch] | None = None
     nextCursor: str | None = None
+
+
+class LaunchSocials(BaseModel):
+    twitter: str | None = None
+    telegram: str | None = None
+    website: str | None = None
+    discord: str | None = None
+    farcaster: str | None = None
 
 
 class ListCtoMigrationsResponse(BaseModel):
@@ -934,7 +988,9 @@ class LiveMarket(BaseModel):
     pool: str | None = None
     priceUsd: float | None = None
     marketCapUsd: float | None = None
+    tradeCount: int | None = None
     graduated: bool | None = None
+    lastTradeAt: str | None = None
     graduationProgressPct: float | None = None
     pairedPrincipalEth: float | None = None
     graduationThresholdEth: float | None = None
@@ -942,6 +998,9 @@ class LiveMarket(BaseModel):
 
 class MarketChartPoint(BaseModel):
     t: int | None = None
+    openEth: float | None = None
+    highEth: float | None = None
+    lowEth: float | None = None
     priceEth: float | None = None
     volumeEth: float | None = None
     tradeCount: int | None = None
@@ -951,15 +1010,19 @@ class MarketHolder(BaseModel):
     address: str | None = None
     balance: str | None = None
     percentage: float | None = None
+    label: str | None = None
 
 
 class MarketTrade(BaseModel):
+    id: str | None = None
     side: str | None = None
     timestamp: int | None = None
     transactionHash: str | None = None
     recipient: str | None = None
     tokenAmount: float | None = None
     ethAmount: float | None = None
+    priceEth: float | None = None
+    venue: str | None = None
 
 
 class MigrationSchedule(BaseModel):
@@ -1039,6 +1102,9 @@ class TokenSocials(BaseModel):
 
 class V2ChartPoint(BaseModel):
     t: int | None = None
+    open: float | None = None
+    high: float | None = None
+    low: float | None = None
     price: float | None = None
     volumeQuote: float | None = None
     tradeCount: int | None = None
@@ -1048,6 +1114,7 @@ class V2Holder(BaseModel):
     address: str | None = None
     balance: str | None = None
     percentage: float | None = None
+    label: str | None = None
 
 
 class V2Trade(BaseModel):
@@ -1056,6 +1123,7 @@ class V2Trade(BaseModel):
     side: str | None = None
     tokenAmount: float | None = None
     quoteAmount: float | None = None
+    price: float | None = None
     account: str | None = None
     transactionHash: str | None = None
     timestamp: int | None = None

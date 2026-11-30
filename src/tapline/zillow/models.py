@@ -937,12 +937,13 @@ class ZillowPropertyPropertyTourOptions(BaseModel):
 
 class ZillowPropertyRecords(BaseModel):
     """
-    The home's full record. `price` is the list price, `zestimate` and `rentZestimate` Zillow's value and rent estimates, `priceHistory` the listing and sale events, `lastSoldPrice` the last sale; `taxHistory`, `propertyTaxRate`, `resoFacts.taxAnnualAmount` and `resoFacts.taxAssessedValue` the taxes; `parcelId` the parcel ID, `county` the county, `neighborhoodRegion` the neighborhood; `hoaFee` the HOA fee, due at the interval `resoFacts.hoaFee` names; `daysOnZillow` the days on the market and `resoFacts.onMarketDate` the listing date; `attributionInfo` the listing agent, broker and MLS ID; `schools` the schools; `nearbyHomes` the nearby homes; `resoFacts` the facts and features, year built included; `thumb` the main photo.
+    The home's full record. `price` is the list price, `zestimate` and `rentZestimate` Zillow's value and rent estimates, `priceHistory` the listing and sale events, `lastSoldPrice` the last sale; `taxHistory`, `propertyTaxRate`, `resoFacts.taxAnnualAmount` and `resoFacts.taxAssessedValue` the taxes; `parcelId` the parcel ID, `county` the county, `neighborhoodRegion` the neighborhood; `hoaFee` the HOA fee, due at the interval `resoFacts.hoaFee` names; `daysOnZillow` the days on the market and `resoFacts.onMarketDate` the listing date; `attributionInfo` the listing agent, broker and MLS ID and `listed_by` the agent's and broker's contact card; `schools` the schools; `nearbyHomes` the nearby homes and `comparables` the recent sales Zillow values the home against; `resoFacts` the facts and features, year built included; `home_insights` Zillow's short feature tags; `thumb` the main photo.
     """
 
     zpid: str
     parcelId: str | None = None
     description: str | None = None
+    hdpUrl: str | None
     price: int | None = None
     priceHistory: list[ZillowPropertyPriceHistory]
     lastSoldPrice: int | None
@@ -954,8 +955,12 @@ class ZillowPropertyRecords(BaseModel):
     attributionInfo: ZillowRecordsAttributionInfo
     schools: list[ZillowSchool]
     nearbyHomes: list[ZillowPropertySummary] | None
+    comparables: list[ZillowPropertySummary] | None
     resoFacts: ZillowSchoolAssignmentFacts | None
     parentRegion: ZillowPropertyParentRegion | None = None
+    listed_by: list[ZillowListedBy] | None
+    contingentListingType: str | None
+    home_insights: list[str] | None
     homeType: str | None = None
     address: ZillowRecordsAddress | None = None
     streetAddress: str | None = None
@@ -1222,12 +1227,13 @@ class ZillowPropertyStaticMapSource(BaseModel):
 
 class ZillowPropertySummary(BaseModel):
     """
-    One home on a search page. `zestimate` and `rentZestimate` are Zillow's value and rent estimates, `daysOnZillow` the days on the market, `brokerName` the listing broker; `openHouseStartDate`, `openHouseEndDate`, `openHouseDescription` and `open_house_info` give the next open houses. Zillow's search page names no agent and no year built: `/v1/zillow/properties/{zpid}` has both.
+    One home on a search page. `zestimate` and `rentZestimate` are Zillow's value and rent estimates, `daysOnZillow` the days on the market, `brokerName` the listing broker; `openHouseStartDate`, `openHouseEndDate`, `openHouseDescription` and `open_house_info` give the next open houses. Zillow's search page names no agent and no year built: `/v1/zillow/properties/{zpid}` has both. `lastSoldPrice`, the last sale price, comes only with the comparables of `/v1/zillow/properties/{zpid}/records`.
     """
 
     zpid: str
     palsId: str | None = None
     providerListingID: str | None = None
+    mlsId: str | None
     lotId: str | None = None
     openHouseDescription: str | None = None
     hdpUrl: str | None = None
@@ -1236,6 +1242,7 @@ class ZillowPropertySummary(BaseModel):
     price: int | None = None
     formattedPrice: str | None = None
     soldPrice: str | None = None
+    lastSoldPrice: int | None = None
     zestimate: int | None = None
     rentZestimate: int | None = None
     priceChange: int | None = None

@@ -3,8 +3,10 @@ from __future__ import annotations
 from .._models import BaseModel
 from .json3 import Json3Transcript
 from .response_enums import SubtitleFormatValue
+from .video import ChapterItem
 
 __all__ = [
+    "SubtitleLanguages",
     "SubtitleMetadata",
     "SubtitleResponse",
     "SubtitleTrackItem",
@@ -54,12 +56,34 @@ class SubtitleMetadata(BaseModel):
 
     title: str | None
 
+    description: str | None
+    """The video's full description text."""
+
+    view_count: int | None
+
+    tags: list[str] | None
+    """Keywords the uploader set on the video. ``None`` when it has none."""
+
     channel: str | None
 
     channel_id: str | None
 
     duration: int | None
     """Seconds."""
+
+    chapters: list[ChapterItem] | None
+    """Chapters the uploader listed in the description. ``None`` when it lists
+    none."""
+
+
+class SubtitleLanguages(BaseModel):
+    """Every subtitle language a video has, by track kind."""
+
+    manual: list[str]
+    """Language codes of the uploader's tracks."""
+
+    auto: list[str]
+    """Language codes of YouTube's auto-generated tracks."""
 
 
 class SubtitleResponse(BaseModel):
@@ -85,3 +109,5 @@ class SubtitleResponse(BaseModel):
     """Whether the served track was machine-generated."""
 
     metadata: SubtitleMetadata
+
+    available_languages: SubtitleLanguages

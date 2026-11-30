@@ -167,6 +167,54 @@ class FacebookAdCard(BaseModel):
     moderation: FacebookAdModeration
 
 
+class FacebookAdCardWithTransparency(BaseModel):
+    """
+    One Ad Library ad with its transparency: reach estimate, gender and age split, beneficiary and payers, targeted or reached countries, and the advertiser's page entity type and profile-page flag.
+    """
+
+    ad_archive_id: str | None
+    """
+    Ad archive ID: the ad's Ad Library ID.
+    """
+    ad_id: str | None
+    text: FacebookAdText
+    """
+    Ad text: headline, body, caption and link description.
+    """
+    url: str | None
+    """
+    Ad Library URL of the ad.
+    """
+    page: FacebookPage
+    """
+    Advertiser: the page that runs the ad.
+    """
+    regulation: FacebookAdRegulation
+    collation: FacebookAdCollation
+    """
+    Collation ID and count: versions of one creative.
+    """
+    categories: list[FacebookCode]
+    """
+    Ad categories, such as political or housing.
+    """
+    disclaimer: FacebookAdDisclaimer
+    creative: FacebookAdCreative
+    """
+    Media and call to action: images, videos, cards, link and display format.
+    """
+    performance: FacebookAdPerformance
+    delivery: FacebookAdDelivery
+    """
+    Ad status, run dates and platforms.
+    """
+    moderation: FacebookAdModeration
+    transparency: FacebookAdTransparency | None
+    """
+    The ad's transparency, as `/ad-library/ads/{ad_id}/transparency` answers it; null when Facebook has no transparency for this ad.
+    """
+
+
 class FacebookAdCarouselCard(BaseModel):
     """
     One carousel card: its own copy, link, call to action and image or video.
@@ -198,6 +246,10 @@ class FacebookAdCreative(BaseModel):
     """
     extra_links: list[str]
     branded_content: FacebookPage | None
+    creator_page: FacebookPage | None
+    """
+    The creator's page or Instagram account a partnership ad runs as; null when the ad runs as the advertiser.
+    """
     display_format: FacebookCode
     """
     Display format, such as `IMAGE`, `VIDEO` or `DCO`.
@@ -244,7 +296,7 @@ class FacebookAdDelivery(BaseModel):
     """
     end_at: str | None
     """
-    End date: when the ad stopped, or the last day seen running.
+    End date: when the ad stopped; null while it runs (see last_seen_at).
     """
     last_seen_at: str | None
     publisher_platforms: list[FacebookCode]
@@ -362,6 +414,15 @@ class FacebookAdSearchPage(BaseModel):
     pagination: FacebookCursorPagination
 
 
+class FacebookAdSearchPageWithTransparency(BaseModel):
+    """
+    One page of Ad Library ads, 10 ads per page, each with its transparency, and the cursor for the next page.
+    """
+
+    ads: list[FacebookAdCardWithTransparency]
+    pagination: FacebookCursorPagination
+
+
 class FacebookAdText(BaseModel):
     """
     The ad's copy: headline (title), ad text (body), link caption and link description.
@@ -369,11 +430,11 @@ class FacebookAdText(BaseModel):
 
     title: str | None
     """
-    Ad title (headline).
+    Ad title (headline); the first card's when the ad has only a `{{product.name}}` placeholder or none.
     """
     body: str | None
     """
-    Ad text (body copy).
+    Ad text (body copy); the first card's when the ad has only a placeholder or none.
     """
     caption: str | None
     """
@@ -381,7 +442,7 @@ class FacebookAdText(BaseModel):
     """
     link_description: str | None
     """
-    Link description under the headline.
+    Link description under the headline; the first card's when the ad has only a placeholder or none.
     """
     extra_texts: list[str]
 
@@ -389,6 +450,10 @@ class FacebookAdText(BaseModel):
 class FacebookAdTransparency(BaseModel):
     ad_archive_id: str
     status: FacebookAdTransparencyStatus
+    advertiser: FacebookAdTransparencyAdvertiser | None
+    """
+    Advertiser: the page that runs the ad, with its entity type.
+    """
     payer_beneficiary: list[FacebookPayerBeneficiary]
     targets_eu: bool | None
     eu: FacebookRegionTransparency | None
@@ -398,6 +463,26 @@ class FacebookAdTransparency(BaseModel):
     financial_services: list[FacebookFinancialServicesDisclosure]
     verified_voice_types: list[FacebookCode]
     violation_types: list[str]
+
+
+class FacebookAdTransparencyAdvertiser(BaseModel):
+    """
+    The page that runs the ad: its about text, political spend, profile-page flag and cover photo.
+    """
+
+    spend: FacebookAdvertiserSpend
+    is_restricted: bool | None
+    page: FacebookPage
+    about: str | None
+    """
+    The page's about text.
+    """
+    is_profile_page: bool | None
+    """
+    Whether the page is shown as a profile.
+    """
+    is_delegate_page_with_linked_primary_profile: bool | None
+    cover_photo_url: str | None
 
 
 class FacebookAdTransparencyStatus(BaseModel):
@@ -947,6 +1032,64 @@ class ListAdVersionsParams(BaseModel):
 
 
 class SearchAdsParams(BaseModel):
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first page.
+    """
+    query: Annotated[
+        str | None,
+        Field(examples=["nike"], max_length=100, min_length=1, pattern="\\S"),
+    ] = None
+    """
+    Search text.
+    """
+    page_id: Annotated[str | None, Field(examples=["15087023444"], pattern="^\\d{1,20}$")] = None
+    """
+    Only this advertiser's ads: `advertisers[].page.page_id` from `/ad-library/advertisers/search`. Send this or `query`.
+    """
+    match: AdMatch | None = AdMatch.ANY_WORDS
+    """
+    Match any of the words or the exact phrase.
+    """
+    country: Annotated[str | None, Field(examples=["US"], pattern="^(?:[A-Z]{2}|ALL)$")] = "ALL"
+    """
+    ISO 3166-1 alpha-2 country, upper case, or `ALL`.
+    """
+    status: AdStatus | None = AdStatus.ACTIVE
+    """
+    Running, stopped or both.
+    """
+    ad_type: AdType | None = AdType.ALL
+    """
+    Ad category.
+    """
+    media_type: AdMediaType | None = AdMediaType.ALL
+    """
+    Creative format.
+    """
+    platforms: list[AdPlatform] | None = []
+    """
+    Only ads shown on these platforms; repeat the parameter for several.
+    """
+    languages: list[str] | None = []
+    """
+    Only ads in these ISO 639-1 languages, such as `en`; repeat for several.
+    """
+    delivered_after: date_aliased | None = None
+    """
+    Only ads shown on this day or later.
+    """
+    delivered_before: date_aliased | None = None
+    """
+    Only ads shown on this day or earlier.
+    """
+    sort: AdSort | None = AdSort.RELEVANCE
+    """
+    Result order.
+    """
+
+
+class SearchAdsWithTransparencyParams(BaseModel):
     cursor: str | None = ""
     """
     `pagination.next_cursor` from the previous page; empty for the first page.

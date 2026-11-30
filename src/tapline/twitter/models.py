@@ -126,6 +126,17 @@ class GetTweetParams(BaseModel):
     """
 
 
+class GetUserHighlightsParams(BaseModel):
+    handle: Annotated[str, Field(examples=["shivanipod"], pattern="^@?[A-Za-z0-9_]{1,15}$")]
+    """
+    X handle, with or without a leading @: 1 to 15 letters, digits or underscores. x.com's own page names (explore, home, search, ...) are rejected.
+    """
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_=+/-]{0,1024}$")] = ""
+    """
+    The `pagination.next_cursor` of the previous page, passed back unchanged. Leave it empty for the first page.
+    """
+
+
 class GetUserTweetsParams(BaseModel):
     handle: Annotated[str, Field(examples=["shivanipod"], pattern="^@?[A-Za-z0-9_]{1,15}$")]
     """
@@ -205,6 +216,10 @@ class TwitterAssetPricePoint(BaseModel):
 class TwitterBioEntities(BaseModel):
     urls: list[TwitterUrlEntity] | None = None
     user_mentions: list[TwitterBioMention] | None = None
+    hashtags: list[TwitterTextEntity] | None
+    """
+    Bio hashtags: each hashtag in the bio, without the #; null when the bio has none.
+    """
 
 
 class TwitterBioMention(BaseModel):
@@ -288,6 +303,10 @@ class TwitterCommunityResponse(BaseModel):
     rules: list[TwitterCommunityRule] | None = None
     topic: str | None = None
     join_policy: str | None = None
+    join_question: str | None
+    """
+    Join question: the question the community asks people who join; empty when it asks none; null when X sends none.
+    """
     default_banner: TwitterCommunityImage | None = None
     custom_banner: TwitterCommunityImage | None = None
 
@@ -310,9 +329,29 @@ class TwitterEntities(BaseModel):
     smart_tags: list[TwitterSmartTag] | None = None
 
 
+class TwitterHighlightsPagination(BaseModel):
+    next_cursor: str | None
+    """
+    Pass back as `cursor` for the next page; null on the last page.
+    """
+
+
+class TwitterHighlightsResponse(BaseModel):
+    tweets: list[TwitterPost]
+    pagination: TwitterHighlightsPagination
+
+
 class TwitterMedia(BaseModel):
     id: str | None = None
     source_post_id: str | None = None
+    title: str | None
+    """
+    Video title the author gave the media; null when none.
+    """
+    description: str | None
+    """
+    Video description the author gave the media; null when none.
+    """
     alt_text: str | None = None
     """
     Alt text the author wrote for the image.
@@ -356,6 +395,10 @@ class TwitterMedia(BaseModel):
 
 class TwitterMediaTag(BaseModel):
     user_id: str | None = None
+    handle: str | None
+    """
+    The tagged account's X handle; null when X sends none.
+    """
     name: str | None = None
     type: str | None = None
 
@@ -470,6 +513,10 @@ class TwitterPost(BaseModel):
     """
     Edited: the post has more than one version.
     """
+    is_translatable: bool | None = None
+    """
+    Is translatable: X offers a translation of the post; only where X says, as on the `/tweet` post.
+    """
     is_paid_promotion: bool | None = None
     """
     Is paid promotion: the author marked the post as a paid promotion.
@@ -514,6 +561,10 @@ class TwitterProfileResponse(BaseModel):
     """
     Bio: the profile description.
     """
+    bio_language: str | None = None
+    """
+    Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none; absent on community members and creator, which x.com sends without a profile.
+    """
     url: str | None = None
     """
     Profile URL on x.com.
@@ -556,7 +607,27 @@ class TwitterProfileResponse(BaseModel):
     """
     business_affiliate_count: int | None = None
     """
-    Business affiliates count: accounts affiliated with this business account.
+    Business affiliates count: accounts affiliated with this business account; 0 when X lists none.
+    """
+    like_count: int | None = None
+    """
+    Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    listed_count: int | None = None
+    """
+    Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    fast_follower_count: int | None = None
+    """
+    Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    normal_follower_count: int | None = None
+    """
+    Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    is_unavailable: Literal[False]
+    """
+    Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it.
     """
     is_protected: bool | None = None
     """
@@ -586,6 +657,14 @@ class TwitterProfileResponse(BaseModel):
     """
     Can highlight posts: the account can add posts to a Highlights tab.
     """
+    can_dm: bool | None = None
+    """
+    Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    can_media_tag: bool | None = None
+    """
+    Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
     created_at: str | None = None
     """
     Account created: when the account joined X, ISO 8601 UTC.
@@ -601,6 +680,10 @@ class TwitterProfileResponse(BaseModel):
     """
     bio_entities: TwitterBioEntities | None = None
     identity_label: TwitterUserLabel | None = None
+    is_automated: bool | None = None
+    """
+    Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot; absent on community members and creator, which x.com sends without a profile.
+    """
     verified_type: str | None = None
     """
     Verified type (account type): `Business` or `Government` for a gold or grey checkmark.
@@ -628,6 +711,26 @@ class TwitterProfileResponse(BaseModel):
     is_profile_translatable: bool | None = None
     """
     Profile translatable: X offers a translation of the bio.
+    """
+    is_translator: bool | None = None
+    """
+    Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    has_custom_timelines: bool | None = None
+    """
+    Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    has_graduated_access: bool | None = None
+    """
+    Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    profile_interstitial_type: str | None = None
+    """
+    Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata; absent on community members and creator, which x.com sends without a profile.
+    """
+    has_default_profile: bool | None = None
+    """
+    Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
     """
     has_default_profile_image: bool | None = None
     """
@@ -679,6 +782,10 @@ class TwitterSmartTag(BaseModel):
 class TwitterTextEntity(BaseModel):
     text: str | None = None
     indices: list[int] | None = None
+
+
+class TwitterTrendingResponse(BaseModel):
+    tweets: list[TwitterPost]
 
 
 class TwitterTweetResponse(BaseModel):
@@ -787,6 +894,10 @@ class TwitterTweetResponse(BaseModel):
     """
     Edited: the post has more than one version.
     """
+    is_translatable: bool | None = None
+    """
+    Is translatable: X offers a translation of the post; only where X says, as on the `/tweet` post.
+    """
     is_paid_promotion: bool | None = None
     """
     Is paid promotion: the author marked the post as a paid promotion.
@@ -845,6 +956,10 @@ class TwitterUser(BaseModel):
     """
     Bio: the profile description.
     """
+    bio_language: str | None = None
+    """
+    Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none; absent on community members and creator, which x.com sends without a profile.
+    """
     url: str | None = None
     """
     Profile URL on x.com.
@@ -887,7 +1002,27 @@ class TwitterUser(BaseModel):
     """
     business_affiliate_count: int | None = None
     """
-    Business affiliates count: accounts affiliated with this business account.
+    Business affiliates count: accounts affiliated with this business account; 0 when X lists none.
+    """
+    like_count: int | None = None
+    """
+    Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    listed_count: int | None = None
+    """
+    Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    fast_follower_count: int | None = None
+    """
+    Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    normal_follower_count: int | None = None
+    """
+    Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    is_unavailable: Literal[False]
+    """
+    Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it.
     """
     is_protected: bool | None = None
     """
@@ -917,6 +1052,14 @@ class TwitterUser(BaseModel):
     """
     Can highlight posts: the account can add posts to a Highlights tab.
     """
+    can_dm: bool | None = None
+    """
+    Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    can_media_tag: bool | None = None
+    """
+    Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
     created_at: str | None = None
     """
     Account created: when the account joined X, ISO 8601 UTC.
@@ -932,6 +1075,10 @@ class TwitterUser(BaseModel):
     """
     bio_entities: TwitterBioEntities | None = None
     identity_label: TwitterUserLabel | None = None
+    is_automated: bool | None = None
+    """
+    Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot; absent on community members and creator, which x.com sends without a profile.
+    """
     verified_type: str | None = None
     """
     Verified type (account type): `Business` or `Government` for a gold or grey checkmark.
@@ -959,6 +1106,26 @@ class TwitterUser(BaseModel):
     is_profile_translatable: bool | None = None
     """
     Profile translatable: X offers a translation of the bio.
+    """
+    is_translator: bool | None = None
+    """
+    Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    has_custom_timelines: bool | None = None
+    """
+    Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    has_graduated_access: bool | None = None
+    """
+    Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
+    """
+    profile_interstitial_type: str | None = None
+    """
+    Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata; absent on community members and creator, which x.com sends without a profile.
+    """
+    has_default_profile: bool | None = None
+    """
+    Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none.
     """
     has_default_profile_image: bool | None = None
     """
@@ -1016,4 +1183,5 @@ TwitterTweetResponsePostTypeValue: TypeAlias = Annotated[
 
 
 TwitterCommunityTweetsResponse.model_rebuild()
+TwitterHighlightsResponse.model_rebuild()
 TwitterPost.model_rebuild()

@@ -1114,8 +1114,49 @@
   "metadata": {
     "video_id": "bo4ebVkhp28",
     "title": "Voice Agent observability with LangSmith 🌟",
+    "description": "Caroline di Vittorio, Engineer at LangChain, builds a voice agent with the Google ADK and the Gemini Live model, then sets up tracing in LangSmith to see exactly what the agent is doing under the hood. Gemini Live is Google's native audio model. It's speech-to-speech, taking audio directly as input and producing audio as output without transcribing to text, which keeps latency low and makes the agent's voice sound natural and emotive.\n\nWhat's covered: building a terminal-based weather assistant with two tools, defining the LangSmith Google ADK plugin, registering it on the runner, recording user and agent audio so the trace captures only what the user actually heard, and reading the full trace in LangSmith, including audio playback, transcripts, tool calls, interruption events, and token-level cost breakdowns.\n\nGet started with the Gemini Live API. Grab an API key in Google AI Studio and start building.\n\nResources:\n\nGemini Live API docs →  https://goo.gle/4hNqR0H \nGoogle ADK docs →  https://goo.gle/4wc2rSf \nLangSmith docs →  https://goo.gle/4xH0A9l  \n\nSubscribe to Google for Developers → https://goo.gle/developers  \n\nWhat are you building with Gemini Live? Drop it in the comments.\n\nSpeaker: Caroline di Vittorio, \nProducts Mentioned:  Google AI, Gemini",
+    "view_count": 6466,
+    "tags": [
+      "Google",
+      "developers",
+      "pr_pr: AI DevRel (fka Core ML);",
+      "Purpose: Learn;",
+      "Campaign:;",
+      "Video Type:G4D SV: Educational ;",
+      "ct: AIG;",
+      "gds:N/A;"
+    ],
     "channel": "Google for Developers",
     "channel_id": "UC_x5XG1OV2P6uZZ5FSM9Ttw",
-    "duration": 55
+    "duration": 55,
+    "chapters": null
+  },
+  "available_languages": {
+    "manual": [
+      "en"
+    ],
+    "auto": [
+      "ar",
+      "bn",
+      "de-DE",
+      "en",
+      "es-US",
+      "fr-FR",
+      "hi",
+      "id",
+      "it",
+      "iw",
+      "ja",
+      "ko",
+      "ml",
+      "nl-NL",
+      "pa",
+      "pl",
+      "pt-BR",
+      "ru",
+      "ta",
+      "te",
+      "uk"
+    ]
   }
 }

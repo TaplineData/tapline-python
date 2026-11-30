@@ -272,7 +272,7 @@ class BirdeyeMarket(BaseModel):
     liquidity: float
     name: str
     source: str
-    volume24h: float | None
+    volume24h: float | None = None
 
 
 class BirdeyeNetWorthHistory(BaseModel):
@@ -431,6 +431,7 @@ class BirdeyePortfolioToken(BaseModel):
     logo_uri: str | None = None
     value: str | None = None
     jup_strict: bool | None = None
+    birdeye_strict: bool | None = None
 
 
 class BirdeyeTokenHolder(BaseModel):
@@ -461,6 +462,12 @@ class BirdeyeTokenHolder(BaseModel):
     lastTradeUnixTime: str | None = None
     isOnCurve: bool | None = None
     meta: BirdeyeTokenHolderMeta | None = None
+    realizedPnl: float | None = None
+    realizedPnlPercent: float | None = None
+    avgSellPrice: float | None = None
+    volumeSell: float | None = None
+    volumeSellUSD: float | None = None
+    txSellCount: str | None = None
 
 
 class BirdeyeTokenHolderFunding(BaseModel):
@@ -508,299 +515,299 @@ class BirdeyeTokenMarkets(BaseModel):
 
 class BirdeyeTokenOverview(BaseModel):
     field_id: Annotated[str | None, Field(alias="_id")] = None
-    address: str
+    address: str | None = None
     buy12h: int | None = None
     buy12hChangePercent: float | None = None
-    buy1h: int
-    buy1hChangePercent: float | None
-    buy24h: int
-    buy24hChangePercent: float | None
-    buy2h: int
-    buy2hChangePercent: float | None
-    buy30m: int
-    buy30mChangePercent: float | None
-    buy4h: int
-    buy4hChangePercent: float | None
+    buy1h: int | None = None
+    buy1hChangePercent: float | None = None
+    buy24h: int | None = None
+    buy24hChangePercent: float | None = None
+    buy2h: int | None = None
+    buy2hChangePercent: float | None = None
+    buy30m: int | None = None
+    buy30mChangePercent: float | None = None
+    buy4h: int | None = None
+    buy4hChangePercent: float | None = None
     buy6h: int | None = None
     buy6hChangePercent: float | None = None
-    buy8h: int
-    buy8hChangePercent: float | None
+    buy8h: int | None = None
+    buy8hChangePercent: float | None = None
     buyHistory12h: int | None = None
-    buyHistory1h: int
-    buyHistory24h: int
-    buyHistory2h: int
-    buyHistory30m: int
-    buyHistory4h: int
+    buyHistory1h: int | None = None
+    buyHistory24h: int | None = None
+    buyHistory2h: int | None = None
+    buyHistory30m: int | None = None
+    buyHistory4h: int | None = None
     buyHistory6h: int | None = None
-    buyHistory8h: int
+    buyHistory8h: int | None = None
     circulatingSupply: float | None = None
-    createdAt: str
-    decimals: int
-    extensions: BirdeyeTokenOverviewExtensions | None
+    createdAt: str | None = None
+    decimals: int | None = None
+    extensions: BirdeyeTokenOverviewExtensions | None = None
     history12hPrice: float | None = None
-    history1hPrice: float | None
-    history24hPrice: float | None
-    history2hPrice: float | None
-    history30mPrice: float | None
-    history4hPrice: float | None
+    history1hPrice: float | None = None
+    history24hPrice: float | None = None
+    history2hPrice: float | None = None
+    history30mPrice: float | None = None
+    history4hPrice: float | None = None
     history6hPrice: float | None = None
-    history8hPrice: float | None
-    holder: int | None
-    lastTradeHumanTime: str
-    lastTradeUnixTime: int
-    liquidity: float
-    logoURI: str | None
-    mc: float
-    name: str
-    numberMarkers: int
+    history8hPrice: float | None = None
+    holder: int | None = None
+    lastTradeHumanTime: str | None = None
+    lastTradeUnixTime: int | None = None
+    liquidity: float | None = None
+    logoURI: str | None = None
+    mc: float | None = None
+    name: str | None = None
+    numberMarkers: int | None = None
     price: float
     priceChange12hPercent: float | None = None
-    priceChange1hPercent: float | None
-    priceChange24hPercent: float | None
-    priceChange2hPercent: float | None
-    priceChange30mPercent: float | None
-    priceChange4hPercent: float | None
+    priceChange1hPercent: float | None = None
+    priceChange24hPercent: float | None = None
+    priceChange2hPercent: float | None = None
+    priceChange30mPercent: float | None = None
+    priceChange4hPercent: float | None = None
     priceChange6hPercent: float | None = None
-    priceChange8hPercent: float | None
-    realMc: float | None
+    priceChange8hPercent: float | None = None
+    realMc: float | None = None
     securityScore: str | None = None
     sell12h: int | None = None
     sell12hChangePercent: float | None = None
-    sell1h: int
-    sell1hChangePercent: float | None
-    sell24h: int
-    sell24hChangePercent: float | None
-    sell2h: int
-    sell2hChangePercent: float | None
-    sell30m: int
-    sell30mChangePercent: float | None
-    sell4h: int
-    sell4hChangePercent: float | None
+    sell1h: int | None = None
+    sell1hChangePercent: float | None = None
+    sell24h: int | None = None
+    sell24hChangePercent: float | None = None
+    sell2h: int | None = None
+    sell2hChangePercent: float | None = None
+    sell30m: int | None = None
+    sell30mChangePercent: float | None = None
+    sell4h: int | None = None
+    sell4hChangePercent: float | None = None
     sell6h: int | None = None
     sell6hChangePercent: float | None = None
-    sell8h: int
-    sell8hChangePercent: float | None
+    sell8h: int | None = None
+    sell8hChangePercent: float | None = None
     sellHistory12h: int | None = None
-    sellHistory1h: int
-    sellHistory24h: int
-    sellHistory2h: int
-    sellHistory30m: int
-    sellHistory4h: int
+    sellHistory1h: int | None = None
+    sellHistory24h: int | None = None
+    sellHistory2h: int | None = None
+    sellHistory30m: int | None = None
+    sellHistory4h: int | None = None
     sellHistory6h: int | None = None
-    sellHistory8h: int
-    supply: float
-    symbol: str
+    sellHistory8h: int | None = None
+    supply: float | None = None
+    symbol: str | None = None
     trade12h: int | None = None
     trade12hChangePercent: float | None = None
-    trade1h: int
-    trade1hChangePercent: float | None
-    trade24h: int
-    trade24hChangePercent: float | None
-    trade2h: int
-    trade2hChangePercent: float | None
-    trade30m: int
-    trade30mChangePercent: float | None
-    trade4h: int
-    trade4hChangePercent: float | None
+    trade1h: int | None = None
+    trade1hChangePercent: float | None = None
+    trade24h: int | None = None
+    trade24hChangePercent: float | None = None
+    trade2h: int | None = None
+    trade2hChangePercent: float | None = None
+    trade30m: int | None = None
+    trade30mChangePercent: float | None = None
+    trade4h: int | None = None
+    trade4hChangePercent: float | None = None
     trade6h: int | None = None
     trade6hChangePercent: float | None = None
-    trade8h: int
-    trade8hChangePercent: float | None
+    trade8h: int | None = None
+    trade8hChangePercent: float | None = None
     tradeHistory12h: int | None = None
-    tradeHistory1h: int
-    tradeHistory24h: int
-    tradeHistory2h: int
-    tradeHistory30m: int
-    tradeHistory4h: int
+    tradeHistory1h: int | None = None
+    tradeHistory24h: int | None = None
+    tradeHistory2h: int | None = None
+    tradeHistory30m: int | None = None
+    tradeHistory4h: int | None = None
     tradeHistory6h: int | None = None
-    tradeHistory8h: int
+    tradeHistory8h: int | None = None
     trendNo24h: str | None = None
     uniqueView12h: int | None = None
     uniqueView12hChangePercent: float | None = None
-    uniqueView1h: int
-    uniqueView1hChangePercent: float | None
-    uniqueView24h: int
-    uniqueView24hChangePercent: float | None
-    uniqueView2h: int
-    uniqueView2hChangePercent: float | None
-    uniqueView30m: int
-    uniqueView30mChangePercent: float | None
-    uniqueView4h: int
-    uniqueView4hChangePercent: float | None
+    uniqueView1h: int | None = None
+    uniqueView1hChangePercent: float | None = None
+    uniqueView24h: int | None = None
+    uniqueView24hChangePercent: float | None = None
+    uniqueView2h: int | None = None
+    uniqueView2hChangePercent: float | None = None
+    uniqueView30m: int | None = None
+    uniqueView30mChangePercent: float | None = None
+    uniqueView4h: int | None = None
+    uniqueView4hChangePercent: float | None = None
     uniqueView6h: int | None = None
     uniqueView6hChangePercent: float | None = None
-    uniqueView8h: int
-    uniqueView8hChangePercent: float | None
+    uniqueView8h: int | None = None
+    uniqueView8hChangePercent: float | None = None
     uniqueViewHistory12h: int | None = None
-    uniqueViewHistory1h: int
-    uniqueViewHistory24h: int
-    uniqueViewHistory2h: int
-    uniqueViewHistory30m: int
-    uniqueViewHistory4h: int
+    uniqueViewHistory1h: int | None = None
+    uniqueViewHistory24h: int | None = None
+    uniqueViewHistory2h: int | None = None
+    uniqueViewHistory30m: int | None = None
+    uniqueViewHistory4h: int | None = None
     uniqueViewHistory6h: int | None = None
-    uniqueViewHistory8h: int
+    uniqueViewHistory8h: int | None = None
     uniqueWallet12h: int | None = None
     uniqueWallet12hChangePercent: float | None = None
-    uniqueWallet1h: int | None
-    uniqueWallet1hChangePercent: float | None
-    uniqueWallet24h: int | None
-    uniqueWallet24hChangePercent: float | None
-    uniqueWallet2h: int | None
-    uniqueWallet2hChangePercent: float | None
-    uniqueWallet30m: int | None
-    uniqueWallet30mChangePercent: float | None
-    uniqueWallet4h: int | None
-    uniqueWallet4hChangePercent: float | None
+    uniqueWallet1h: int | None = None
+    uniqueWallet1hChangePercent: float | None = None
+    uniqueWallet24h: int | None = None
+    uniqueWallet24hChangePercent: float | None = None
+    uniqueWallet2h: int | None = None
+    uniqueWallet2hChangePercent: float | None = None
+    uniqueWallet30m: int | None = None
+    uniqueWallet30mChangePercent: float | None = None
+    uniqueWallet4h: int | None = None
+    uniqueWallet4hChangePercent: float | None = None
     uniqueWallet6h: int | None = None
     uniqueWallet6hChangePercent: float | None = None
-    uniqueWallet8h: int | None
-    uniqueWallet8hChangePercent: float | None
+    uniqueWallet8h: int | None = None
+    uniqueWallet8hChangePercent: float | None = None
     updatedAt: str | None = None
     v12h: float | None = None
     v12hChangePercent: float | None = None
     v12hUSD: float | None = None
-    v1h: float
-    v1hChangePercent: float | None
-    v1hUSD: float
-    v24h: float
-    v24hChangePercent: float | None
-    v24hUSD: float
-    v2h: float
-    v2hChangePercent: float | None
-    v2hUSD: float
-    v30m: float
-    v30mChangePercent: float | None
-    v30mUSD: float
-    v4h: float
-    v4hChangePercent: float | None
-    v4hUSD: float
+    v1h: float | None = None
+    v1hChangePercent: float | None = None
+    v1hUSD: float | None = None
+    v24h: float | None = None
+    v24hChangePercent: float | None = None
+    v24hUSD: float | None = None
+    v2h: float | None = None
+    v2hChangePercent: float | None = None
+    v2hUSD: float | None = None
+    v30m: float | None = None
+    v30mChangePercent: float | None = None
+    v30mUSD: float | None = None
+    v4h: float | None = None
+    v4hChangePercent: float | None = None
+    v4hUSD: float | None = None
     v6h: float | None = None
     v6hChangePercent: float | None = None
     v6hUSD: float | None = None
-    v8h: float
-    v8hChangePercent: float | None
-    v8hUSD: float
+    v8h: float | None = None
+    v8hChangePercent: float | None = None
+    v8hUSD: float | None = None
     vBuy12h: float | None = None
     vBuy12hChangePercent: float | None = None
     vBuy12hUSD: float | None = None
-    vBuy1h: float | None
-    vBuy1hChangePercent: float | None
-    vBuy1hUSD: float | None
-    vBuy24h: float | None
-    vBuy24hChangePercent: float | None
-    vBuy24hUSD: float | None
-    vBuy2h: float | None
-    vBuy2hChangePercent: float | None
-    vBuy2hUSD: float | None
-    vBuy30m: float | None
-    vBuy30mChangePercent: float | None
-    vBuy30mUSD: float | None
-    vBuy4h: float | None
-    vBuy4hChangePercent: float | None
-    vBuy4hUSD: float | None
+    vBuy1h: float | None = None
+    vBuy1hChangePercent: float | None = None
+    vBuy1hUSD: float | None = None
+    vBuy24h: float | None = None
+    vBuy24hChangePercent: float | None = None
+    vBuy24hUSD: float | None = None
+    vBuy2h: float | None = None
+    vBuy2hChangePercent: float | None = None
+    vBuy2hUSD: float | None = None
+    vBuy30m: float | None = None
+    vBuy30mChangePercent: float | None = None
+    vBuy30mUSD: float | None = None
+    vBuy4h: float | None = None
+    vBuy4hChangePercent: float | None = None
+    vBuy4hUSD: float | None = None
     vBuy6h: float | None = None
     vBuy6hChangePercent: float | None = None
     vBuy6hUSD: float | None = None
-    vBuy8h: float | None
-    vBuy8hChangePercent: float | None
-    vBuy8hUSD: float | None
+    vBuy8h: float | None = None
+    vBuy8hChangePercent: float | None = None
+    vBuy8hUSD: float | None = None
     vBuyHistory12h: float | None = None
     vBuyHistory12hUSD: float | None = None
-    vBuyHistory1h: float | None
-    vBuyHistory1hUSD: float | None
-    vBuyHistory24h: float | None
-    vBuyHistory24hUSD: float | None
-    vBuyHistory2h: float | None
-    vBuyHistory2hUSD: float | None
-    vBuyHistory30m: float | None
-    vBuyHistory30mUSD: float | None
-    vBuyHistory4h: float | None
-    vBuyHistory4hUSD: float | None
+    vBuyHistory1h: float | None = None
+    vBuyHistory1hUSD: float | None = None
+    vBuyHistory24h: float | None = None
+    vBuyHistory24hUSD: float | None = None
+    vBuyHistory2h: float | None = None
+    vBuyHistory2hUSD: float | None = None
+    vBuyHistory30m: float | None = None
+    vBuyHistory30mUSD: float | None = None
+    vBuyHistory4h: float | None = None
+    vBuyHistory4hUSD: float | None = None
     vBuyHistory6h: float | None = None
     vBuyHistory6hUSD: float | None = None
-    vBuyHistory8h: float | None
-    vBuyHistory8hUSD: float | None
+    vBuyHistory8h: float | None = None
+    vBuyHistory8hUSD: float | None = None
     vHistory12h: float | None = None
     vHistory12hUSD: float | None = None
-    vHistory1h: float
-    vHistory1hUSD: float
-    vHistory24h: float
-    vHistory24hUSD: float
-    vHistory2h: float
-    vHistory2hUSD: float
-    vHistory30m: float
-    vHistory30mUSD: float
-    vHistory4h: float
-    vHistory4hUSD: float
+    vHistory1h: float | None = None
+    vHistory1hUSD: float | None = None
+    vHistory24h: float | None = None
+    vHistory24hUSD: float | None = None
+    vHistory2h: float | None = None
+    vHistory2hUSD: float | None = None
+    vHistory30m: float | None = None
+    vHistory30mUSD: float | None = None
+    vHistory4h: float | None = None
+    vHistory4hUSD: float | None = None
     vHistory6h: float | None = None
     vHistory6hUSD: float | None = None
-    vHistory8h: float
-    vHistory8hUSD: float
+    vHistory8h: float | None = None
+    vHistory8hUSD: float | None = None
     vSell12h: float | None = None
     vSell12hChangePercent: float | None = None
     vSell12hUSD: float | None = None
-    vSell1h: float | None
-    vSell1hChangePercent: float | None
-    vSell1hUSD: float | None
-    vSell24h: float | None
-    vSell24hChangePercent: float | None
-    vSell24hUSD: float | None
-    vSell2h: float | None
-    vSell2hChangePercent: float | None
-    vSell2hUSD: float | None
-    vSell30m: float | None
-    vSell30mChangePercent: float | None
-    vSell30mUSD: float | None
-    vSell4h: float | None
-    vSell4hChangePercent: float | None
-    vSell4hUSD: float | None
+    vSell1h: float | None = None
+    vSell1hChangePercent: float | None = None
+    vSell1hUSD: float | None = None
+    vSell24h: float | None = None
+    vSell24hChangePercent: float | None = None
+    vSell24hUSD: float | None = None
+    vSell2h: float | None = None
+    vSell2hChangePercent: float | None = None
+    vSell2hUSD: float | None = None
+    vSell30m: float | None = None
+    vSell30mChangePercent: float | None = None
+    vSell30mUSD: float | None = None
+    vSell4h: float | None = None
+    vSell4hChangePercent: float | None = None
+    vSell4hUSD: float | None = None
     vSell6h: float | None = None
     vSell6hChangePercent: float | None = None
     vSell6hUSD: float | None = None
-    vSell8h: float | None
-    vSell8hChangePercent: float | None
-    vSell8hUSD: float | None
+    vSell8h: float | None = None
+    vSell8hChangePercent: float | None = None
+    vSell8hUSD: float | None = None
     vSellHistory12h: float | None = None
     vSellHistory12hUSD: float | None = None
-    vSellHistory1h: float | None
-    vSellHistory1hUSD: float | None
-    vSellHistory24h: float | None
-    vSellHistory24hUSD: float | None
-    vSellHistory2h: float | None
-    vSellHistory2hUSD: float | None
-    vSellHistory30m: float | None
-    vSellHistory30mUSD: float | None
-    vSellHistory4h: float | None
-    vSellHistory4hUSD: float | None
+    vSellHistory1h: float | None = None
+    vSellHistory1hUSD: float | None = None
+    vSellHistory24h: float | None = None
+    vSellHistory24hUSD: float | None = None
+    vSellHistory2h: float | None = None
+    vSellHistory2hUSD: float | None = None
+    vSellHistory30m: float | None = None
+    vSellHistory30mUSD: float | None = None
+    vSellHistory4h: float | None = None
+    vSellHistory4hUSD: float | None = None
     vSellHistory6h: float | None = None
     vSellHistory6hUSD: float | None = None
-    vSellHistory8h: float | None
-    vSellHistory8hUSD: float | None
+    vSellHistory8h: float | None = None
+    vSellHistory8hUSD: float | None = None
     view12h: int | None = None
     view12hChangePercent: float | None = None
-    view1h: int
-    view1hChangePercent: float | None
-    view24h: int
-    view24hChangePercent: float | None
-    view2h: int
-    view2hChangePercent: float | None
-    view30m: int
-    view30mChangePercent: float | None
-    view4h: int
-    view4hChangePercent: float | None
+    view1h: int | None = None
+    view1hChangePercent: float | None = None
+    view24h: int | None = None
+    view24hChangePercent: float | None = None
+    view2h: int | None = None
+    view2hChangePercent: float | None = None
+    view30m: int | None = None
+    view30mChangePercent: float | None = None
+    view4h: int | None = None
+    view4hChangePercent: float | None = None
     view6h: int | None = None
     view6hChangePercent: float | None = None
-    view8h: int
-    view8hChangePercent: float | None
+    view8h: int | None = None
+    view8hChangePercent: float | None = None
     viewHistory12h: int | None = None
-    viewHistory1h: int
-    viewHistory24h: int
-    viewHistory2h: int
-    viewHistory30m: int
-    viewHistory4h: int
+    viewHistory1h: int | None = None
+    viewHistory24h: int | None = None
+    viewHistory2h: int | None = None
+    viewHistory30m: int | None = None
+    viewHistory4h: int | None = None
     viewHistory6h: int | None = None
-    viewHistory8h: int
-    watch: int | None
+    viewHistory8h: int | None = None
+    watch: int | None = None
     daysOver100M: int | None = None
     lastMcCheck: str | None = None
     buy1m: int | None = None
@@ -866,27 +873,27 @@ class BirdeyeTokenOverview(BaseModel):
     vBuy30mUSDChangePercent: float | None = None
     vSell30mUSDChangePercent: float | None = None
     v30mUSDChangePercent: float | None = None
-    uniqueWalletHistory30m: int | None
+    uniqueWalletHistory30m: int | None = None
     vBuy1hUSDChangePercent: float | None = None
     vSell1hUSDChangePercent: float | None = None
     v1hUSDChangePercent: float | None = None
-    uniqueWalletHistory1h: int | None
+    uniqueWalletHistory1h: int | None = None
     vBuy2hUSDChangePercent: float | None = None
     vSell2hUSDChangePercent: float | None = None
     v2hUSDChangePercent: float | None = None
-    uniqueWalletHistory2h: int | None
+    uniqueWalletHistory2h: int | None = None
     vBuy4hUSDChangePercent: float | None = None
     vSell4hUSDChangePercent: float | None = None
     v4hUSDChangePercent: float | None = None
-    uniqueWalletHistory4h: int | None
+    uniqueWalletHistory4h: int | None = None
     vBuy8hUSDChangePercent: float | None = None
     vSell8hUSDChangePercent: float | None = None
     v8hUSDChangePercent: float | None = None
-    uniqueWalletHistory8h: int | None
+    uniqueWalletHistory8h: int | None = None
     vBuy24hUSDChangePercent: float | None = None
     vSell24hUSDChangePercent: float | None = None
     v24hUSDChangePercent: float | None = None
-    uniqueWalletHistory24h: int | None
+    uniqueWalletHistory24h: int | None = None
     activeHours24h: int | None = None
     history1mPrice: float | None = None
     priceChange1mPercent: float | None = None
@@ -906,6 +913,12 @@ class BirdeyeTokenOverview(BaseModel):
     history8hLiquidity: float | None = None
     liquidityChange8hPercent: float | None = None
     platformId: str | None = None
+    history30dPrice: float | None = None
+    history7dPrice: float | None = None
+    priceChange30dPercent: float | None = None
+    priceChange7dPercent: float | None = None
+    uniqueWalletHistory12h: int | None = None
+    uniqueWalletHistory6h: int | None = None
 
 
 class BirdeyeTokenOverviewExtensions(BaseModel):
@@ -1419,6 +1432,7 @@ class BirdeyeWalletPortfolioPage(BaseModel):
     wallet: str
     currency: str
     total_value: str
+    token_count: int | None
     current_timestamp: str
     items: list[BirdeyePortfolioToken]
     pagination: BirdeyeCursorPagination

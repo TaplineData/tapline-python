@@ -581,7 +581,7 @@ class Tiktok(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokCommentsResponse:
-        """Comments on a video, 20 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. Costs 1 credit.
+        """Comments on a video, up to 50 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. Costs 1 credit.
 
         Args:
             url: A TikTok video or photo post URL:
@@ -999,7 +999,7 @@ class SyncTiktok(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokCommentsResponse:
-        """Comments on a video, 20 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. Costs 1 credit.
+        """Comments on a video, up to 50 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. Costs 1 credit.
 
         Args:
             url: A TikTok video or photo post URL:

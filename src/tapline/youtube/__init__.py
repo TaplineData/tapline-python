@@ -73,6 +73,7 @@ from .response_enums import (
 )
 from .search import SearchResponse, SearchResultItem
 from .subtitle import (
+    SubtitleLanguages,
     SubtitleMetadata,
     SubtitleResponse,
     SubtitleTrackItem,
@@ -132,6 +133,7 @@ __all__ = [
     "SubtitleFormat",
     "SubtitleFormatParam",
     "SubtitleFormatValue",
+    "SubtitleLanguages",
     "SubtitleMetadata",
     "SubtitleResponse",
     "SubtitleSource",

@@ -441,23 +441,87 @@ class InstagramCaption(BaseModel):
 
 
 class InstagramComment(BaseModel):
+    """
+    An Instagram comment: its text, likes, time, link, hashtags, mentions, GIF and its commenter (author).
+    """
+
     id: str
+    """
+    Comment ID.
+    """
     parent_comment_id: str | None = None
     text: str
+    """
+    Text of the comment; empty for a GIF alone.
+    """
     url: str
+    """
+    Comment link.
+    """
     like_count: int | None = None
+    """
+    Likes on the comment.
+    """
     reply_count: int | None = None
+    """
+    Replies count; logged-out Instagram does not send it, so it is null.
+    """
     restriction_reason: str | None = None
     created_at: str | None = None
+    """
+    Posted at: when the comment was written.
+    """
     author: InstagramUser | None = None
+    """
+    Commenter: the author's user ID, username, profile picture and verified flag.
+    """
     hashtags: list[str] | None = None
+    """
+    Hashtags written in the comment.
+    """
     mentions: list[str] | None = None
+    """
+    Mentions: the usernames the comment tags.
+    """
     has_translation: bool | None = None
+    gif_media: InstagramCommentGif | None = None
+    """
+    Media: the GIF the comment carries; null for a text comment.
+    """
+
+
+class InstagramCommentGif(BaseModel):
+    """
+    A GIF attached to a comment.
+    """
+
+    id: str
+    """
+    GIF ID.
+    """
+    url: str | None = None
+    """
+    The GIF file on Instagram's own CDN.
+    """
 
 
 class InstagramCommentsResponse(BaseModel):
+    """
+    A page of a post's comments, newest first, each with its commenter in `author`.
+    """
+
     comments: list[InstagramComment]
+    """
+    Comments: up to 24 per page, each with its commenter.
+    """
+    total_comment_count: int | None
+    """
+    Total comments: the post's comment count; null when Instagram shows the post to logged-in viewers only.
+    """
     pagination: InstagramPagination
+    """
+    Next page: pass next_cursor as cursor while has_more is true.
+    """
 
 
 class InstagramDescription(BaseModel):
@@ -928,6 +992,10 @@ class InstagramStory(BaseModel):
     expires_at: str | None = None
     owner: InstagramUser | None = None
     collaborators: list[InstagramUser] | None = None
+    reshared_post_author: InstagramUser | None = None
+    """
+    The account whose post the story reshares; null for a story that reshares nothing.
+    """
     audio: InstagramAudio | None = None
     mentions: list[InstagramStoryMention] | None = None
     attributions: list[InstagramAttribution] | None = None

@@ -13,9 +13,9 @@
     "http://discord.gg/MKBHD"
   ],
   "facebook_profile_id": null,
-  "channel_follower_count": 21400000,
-  "video_count": 1866,
-  "view_count": 5894735997,
+  "channel_follower_count": 21500000,
+  "video_count": 1868,
+  "view_count": 5915397400,
   "is_verified": true,
   "joined_date": "2008-03-21",
   "tags": [
@@ -25,6 +25,7 @@
     "Brownlee"
   ],
   "country": "United States",
+  "has_business_email": true,
   "thumbnail": "https://yt3.googleusercontent.com/qu4TmIaYUlS41-dJ9gZ7DUR3nilvmB5_11i6OKSdvNnBNiyOusZP1bMN6ICnuxtjFBb6ioKgRQ=s900-c-k-c0x00ffffff-no-rj",
   "thumbnails": [
     {
@@ -33,7 +34,7 @@
       "height": 900
     },
     {
-      "url": "https://yt3.googleusercontent.com/qu4TmIaYUlS41-dJ9gZ7DUR3nilvmB5_11i6OKSdvNnBNiyOusZP1bMN6ICnuxtjFBb6ioKgRQ=s200-c-k-c0x00ffffff-no-rj?days_since_epoch=20770",
+      "url": "https://yt3.googleusercontent.com/qu4TmIaYUlS41-dJ9gZ7DUR3nilvmB5_11i6OKSdvNnBNiyOusZP1bMN6ICnuxtjFBb6ioKgRQ=s200-c-k-c0x00ffffff-no-rj?days_since_epoch=20781",
       "width": 200,
       "height": 200
     }
