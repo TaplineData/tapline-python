@@ -2070,6 +2070,7 @@ class BraveSearchSportsFixtureTeamsHome(BaseModel):
 
 
 class BraveSearchSportsFixtureVideo(BaseModel):
+    title: str | None = None
     url: str
     duration_seconds: int | None
     type: str
