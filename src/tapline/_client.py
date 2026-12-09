@@ -6,7 +6,7 @@ called: every endpoint fetches from its upstream site live, so a caller almost
 always wants several in flight at once. Each client carries ``account``, for
 the key's credit balance, and one namespace per service (``airbnb``,
 ``bing``, ``birdeye``, ``brave_search``, ``duckduckgo``, ``expedia``, ``facebook``,
-``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gmgn``,
+``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gemini``, ``gmgn``,
 ``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pinterest``,
 ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``, ``zillow``),
 all sharing its API key, connection pool and retry policy.
@@ -33,6 +33,7 @@ from .resources import (
     FacebookAdLibrary,
     FacebookMarketplace,
     Geckoterminal,
+    Gemini,
     Gmgn,
     GoogleMaps,
     Goplus,
@@ -55,6 +56,7 @@ from .resources import (
     SyncFacebookAdLibrary,
     SyncFacebookMarketplace,
     SyncGeckoterminal,
+    SyncGemini,
     SyncGmgn,
     SyncGoogleMaps,
     SyncGoplus,
@@ -123,6 +125,9 @@ class TaplineClient(AsyncAPIClient):
 
     geckoterminal: Geckoterminal
     """The GeckoTerminal endpoints."""
+
+    gemini: Gemini
+    """The Gemini endpoints."""
 
     expedia: Expedia
     """The Expedia endpoints."""
@@ -233,6 +238,7 @@ class TaplineClient(AsyncAPIClient):
         self.brave_search = BraveSearch(self)
         self.duckduckgo = Duckduckgo(self)
         self.geckoterminal = Geckoterminal(self)
+        self.gemini = Gemini(self)
         self.expedia = Expedia(self)
         self.facebook = Facebook(self)
         self.facebook_ad_library = FacebookAdLibrary(self)
@@ -291,6 +297,9 @@ class SyncTaplineClient(SyncAPIClient):
 
     geckoterminal: SyncGeckoterminal
     """The GeckoTerminal endpoints."""
+
+    gemini: SyncGemini
+    """The Gemini endpoints."""
 
     expedia: SyncExpedia
     """The Expedia endpoints."""
@@ -401,6 +410,7 @@ class SyncTaplineClient(SyncAPIClient):
         self.brave_search = SyncBraveSearch(self)
         self.duckduckgo = SyncDuckduckgo(self)
         self.geckoterminal = SyncGeckoterminal(self)
+        self.gemini = SyncGemini(self)
         self.expedia = SyncExpedia(self)
         self.facebook = SyncFacebook(self)
         self.facebook_ad_library = SyncFacebookAdLibrary(self)
