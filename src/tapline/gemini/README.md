@@ -29,7 +29,7 @@ The async `TaplineClient` accepts the same `api_key=` argument. If you omit it, 
 
 | Method | What it does | Inputs | Credits |
 | --- | --- | --- | --- |
-| `answer` | Ask Gemini a question and get its answer with the sources it cites | `prompt`, optional `country` and `retry_on_refusal` | 2 |
+| `answer` | Ask Gemini a question and get its answer with the sources it cites | `prompt`, optional `country` and `retry_on_refusal` | 5 |
 
 ## Ask a question
 

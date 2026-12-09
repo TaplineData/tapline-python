@@ -50,7 +50,7 @@ class Gemini(AsyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> GeminiAnswer:
-        """Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 2 credits.
+        """Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 5 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
@@ -89,7 +89,7 @@ class SyncGemini(SyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> GeminiAnswer:
-        """Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 2 credits.
+        """Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 5 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
