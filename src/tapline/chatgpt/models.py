@@ -126,6 +126,10 @@ class ChatGPTAnswer(BaseModel):
     """
     The tables in `markdown`, as rows.
     """
+    check_url: str
+    """
+    Link that opens ChatGPT with the prompt filled in, to check the answer by hand. Not a share link: guest chats cannot be shared.
+    """
     cited_sources: list[ChatGPTAnswerSource]
     retrieved_sources: list[ChatGPTAnswerSource]
     """

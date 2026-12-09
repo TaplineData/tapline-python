@@ -404,8 +404,8 @@ class Bing(AsyncAPIResource):
 
         Args:
             limit: Number of images.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             offset: Days back from today to start at.
             timeout: Overrides the client's timeout for this request.
 
@@ -544,18 +544,20 @@ class Bing(AsyncAPIResource):
         type: BingImageTypeParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingImagesPage:
-        """Search images. Queries with `site:` are refused with 422 and not charged. Costs 5 credits.
+        """Search images. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 5 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+            query: Search text. `site:`, `+`, `( )` groups and operators Bing
+                doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1
+                only.
             color: Dominant colour.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             freshness: Only images from the past day, week, month or year.
             layout: Aspect ratio.
             license: Usage license.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             people: Images of people.
             safe_search: Adult-content filter.
             size: Image size.
@@ -593,8 +595,8 @@ class Bing(AsyncAPIResource):
 
         Args:
             image_url: Public URL of the image to search with.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -610,14 +612,16 @@ class Bing(AsyncAPIResource):
         market: BingNewsSearchMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingNewsPage:
-        """Search news articles. Queries with `site:` are refused with 422 and not charged. Costs 5 credits.
+        """Search news articles. Costs 5 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
+                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
+                only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
-            market: Bing market, e.g. `en-us`; news search is served in these
-                markets.
+            market: Bing market, e.g. `en-us`, any letter case; news search is
+                served in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -635,14 +639,16 @@ class Bing(AsyncAPIResource):
         market: BingNewsSearchMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingNewsArticles:
-        """Search news articles and read each one's full text from its publisher. Queries with `site:` are refused with 422 and not charged. Costs 7 credits per 1 results.
+        """Search news articles and read each one's full text from its publisher. Costs 7 credits per 1 results.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
+                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
+                only.
             limit: How many of the first page's articles to read in full; only
                 articles whose text is read are charged.
-            market: Bing market, e.g. `en-us`; news search is served in these
-                markets.
+            market: Bing market, e.g. `en-us`, any letter case; news search is
+                served in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -663,8 +669,8 @@ class Bing(AsyncAPIResource):
 
         Args:
             category: News section.
-            market: Bing market, e.g. `en-us`; news sections are served in these
-                markets.
+            market: Bing market, e.g. `en-us`, any letter case; news sections are
+                served in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -681,8 +687,8 @@ class Bing(AsyncAPIResource):
         """List today's top news stories. Costs 2 credits.
 
         Args:
-            market: Bing market, e.g. `en-us`; top stories are served in these
-                markets.
+            market: Bing market, e.g. `en-us`, any letter case; top stories are
+                served in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -761,16 +767,17 @@ class Bing(AsyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingWebPage:
-        """Search the web. Queries with `site:` or `inurl:` are refused with 422 and not charged. Costs 4 credits.
+        """Search the web. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 4 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` and
-                `inurl:` get a 422.
+            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
+                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+                (`-term`, `NOT`, `-site:`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. It lasts 30 minutes; send it with the same query and filters.
             freshness: Only pages from the past day, week or month.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -800,11 +807,12 @@ class Bing(AsyncAPIResource):
         """Get every section excerpt of the encyclopedia articles a web search expands. Costs 10 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` and
-                `inurl:` get a 422.
+            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
+                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+                (`-term`, `NOT`, `-site:`) apply to page 1 only.
             freshness: Only pages from the past day, week or month.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -830,11 +838,12 @@ class Bing(AsyncAPIResource):
         """Get the questions people also ask about a web search, each with its answer. Costs 8 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` and
-                `inurl:` get a 422.
+            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
+                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+                (`-term`, `NOT`, `-site:`) apply to page 1 only.
             freshness: Only pages from the past day, week or month.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -856,14 +865,16 @@ class Bing(AsyncAPIResource):
         market: BingShoppingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingShoppingPage:
-        """Search products with prices and sellers. Costs 3 credits.
+        """Search products with prices and sellers. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 3 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; its phone results
-                don't always apply `site:`.
+            query: Search text. `site:`, `+`, `( )` groups and operators Bing
+                doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1
+                only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
-            market: Bing market, e.g. `en-us`; shopping is served in these markets.
+            market: Bing market, e.g. `en-us`, any letter case; shopping is served
+                in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -889,8 +900,8 @@ class Bing(AsyncAPIResource):
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -914,8 +925,8 @@ class Bing(AsyncAPIResource):
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -941,8 +952,8 @@ class Bing(AsyncAPIResource):
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -961,8 +972,8 @@ class Bing(AsyncAPIResource):
         """List trending products. Costs 2 credits.
 
         Args:
-            market: Bing market, e.g. `en-us`; trending products are served in these
-                markets.
+            market: Bing market, e.g. `en-us`, any letter case; trending products
+                are served in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -980,10 +991,9 @@ class Bing(AsyncAPIResource):
         """Autocomplete search text. Costs 1 credit.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; its phone results
-                don't always apply `site:`.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            query: Search text.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1005,16 +1015,18 @@ class Bing(AsyncAPIResource):
         source: BingVideoSourceParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingVideosPage:
-        """Search videos. Queries with `site:` are refused with 422 and not charged. Costs 5 credits.
+        """Search videos. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 5 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups and
+                operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`,
+                `-site:`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             duration: Short (under 5 min), medium (5 to 20) or long.
             freshness: Only videos from the past day, week, month or year.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             price: Free or paid videos.
             resolution: Minimum resolution.
             safe_search: Adult-content filter.
@@ -1047,12 +1059,14 @@ class Bing(AsyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingShortsPage:
-        """Search short vertical videos. Queries with `site:` are refused with 422 and not charged. Costs 2 credits.
+        """Search short vertical videos. Costs 2 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` gets a 422.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
+                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
+                only.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -1105,8 +1119,8 @@ class SyncBing(SyncAPIResource):
 
         Args:
             limit: Number of images.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             offset: Days back from today to start at.
             timeout: Overrides the client's timeout for this request.
 
@@ -1243,18 +1257,20 @@ class SyncBing(SyncAPIResource):
         type: BingImageTypeParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingImagesPage:
-        """Search images. Queries with `site:` are refused with 422 and not charged. Costs 5 credits.
+        """Search images. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 5 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+            query: Search text. `site:`, `+`, `( )` groups and operators Bing
+                doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1
+                only.
             color: Dominant colour.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             freshness: Only images from the past day, week, month or year.
             layout: Aspect ratio.
             license: Usage license.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             people: Images of people.
             safe_search: Adult-content filter.
             size: Image size.
@@ -1292,8 +1308,8 @@ class SyncBing(SyncAPIResource):
 
         Args:
             image_url: Public URL of the image to search with.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1309,14 +1325,16 @@ class SyncBing(SyncAPIResource):
         market: BingNewsSearchMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingNewsPage:
-        """Search news articles. Queries with `site:` are refused with 422 and not charged. Costs 5 credits.
+        """Search news articles. Costs 5 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
+                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
+                only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
-            market: Bing market, e.g. `en-us`; news search is served in these
-                markets.
+            market: Bing market, e.g. `en-us`, any letter case; news search is
+                served in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1332,14 +1350,16 @@ class SyncBing(SyncAPIResource):
         market: BingNewsSearchMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingNewsArticles:
-        """Search news articles and read each one's full text from its publisher. Queries with `site:` are refused with 422 and not charged. Costs 7 credits per 1 results.
+        """Search news articles and read each one's full text from its publisher. Costs 7 credits per 1 results.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
+                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
+                only.
             limit: How many of the first page's articles to read in full; only
                 articles whose text is read are charged.
-            market: Bing market, e.g. `en-us`; news search is served in these
-                markets.
+            market: Bing market, e.g. `en-us`, any letter case; news search is
+                served in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1358,8 +1378,8 @@ class SyncBing(SyncAPIResource):
 
         Args:
             category: News section.
-            market: Bing market, e.g. `en-us`; news sections are served in these
-                markets.
+            market: Bing market, e.g. `en-us`, any letter case; news sections are
+                served in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1376,8 +1396,8 @@ class SyncBing(SyncAPIResource):
         """List today's top news stories. Costs 2 credits.
 
         Args:
-            market: Bing market, e.g. `en-us`; top stories are served in these
-                markets.
+            market: Bing market, e.g. `en-us`, any letter case; top stories are
+                served in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1456,16 +1476,17 @@ class SyncBing(SyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingWebPage:
-        """Search the web. Queries with `site:` or `inurl:` are refused with 422 and not charged. Costs 4 credits.
+        """Search the web. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 4 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` and
-                `inurl:` get a 422.
+            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
+                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+                (`-term`, `NOT`, `-site:`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. It lasts 30 minutes; send it with the same query and filters.
             freshness: Only pages from the past day, week or month.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -1495,11 +1516,12 @@ class SyncBing(SyncAPIResource):
         """Get every section excerpt of the encyclopedia articles a web search expands. Costs 10 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` and
-                `inurl:` get a 422.
+            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
+                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+                (`-term`, `NOT`, `-site:`) apply to page 1 only.
             freshness: Only pages from the past day, week or month.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -1525,11 +1547,12 @@ class SyncBing(SyncAPIResource):
         """Get the questions people also ask about a web search, each with its answer. Costs 8 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` and
-                `inurl:` get a 422.
+            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
+                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+                (`-term`, `NOT`, `-site:`) apply to page 1 only.
             freshness: Only pages from the past day, week or month.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -1551,14 +1574,16 @@ class SyncBing(SyncAPIResource):
         market: BingShoppingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingShoppingPage:
-        """Search products with prices and sellers. Costs 3 credits.
+        """Search products with prices and sellers. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 3 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; its phone results
-                don't always apply `site:`.
+            query: Search text. `site:`, `+`, `( )` groups and operators Bing
+                doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1
+                only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
-            market: Bing market, e.g. `en-us`; shopping is served in these markets.
+            market: Bing market, e.g. `en-us`, any letter case; shopping is served
+                in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1584,8 +1609,8 @@ class SyncBing(SyncAPIResource):
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1609,8 +1634,8 @@ class SyncBing(SyncAPIResource):
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1636,8 +1661,8 @@ class SyncBing(SyncAPIResource):
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1654,8 +1679,8 @@ class SyncBing(SyncAPIResource):
         """List trending products. Costs 2 credits.
 
         Args:
-            market: Bing market, e.g. `en-us`; trending products are served in these
-                markets.
+            market: Bing market, e.g. `en-us`, any letter case; trending products
+                are served in these markets.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1673,10 +1698,9 @@ class SyncBing(SyncAPIResource):
         """Autocomplete search text. Costs 1 credit.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; its phone results
-                don't always apply `site:`.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            query: Search text.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1698,16 +1722,18 @@ class SyncBing(SyncAPIResource):
         source: BingVideoSourceParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingVideosPage:
-        """Search videos. Queries with `site:` are refused with 422 and not charged. Costs 5 credits.
+        """Search videos. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 5 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups and
+                operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`,
+                `-site:`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             duration: Short (under 5 min), medium (5 to 20) or long.
             freshness: Only videos from the past day, week, month or year.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             price: Free or paid videos.
             resolution: Minimum resolution.
             safe_search: Adult-content filter.
@@ -1740,12 +1766,14 @@ class SyncBing(SyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingShortsPage:
-        """Search short vertical videos. Queries with `site:` are refused with 422 and not charged. Costs 2 credits.
+        """Search short vertical videos. Costs 2 credits.
 
         Args:
-            query: Search text. Bing applies quotes and `-term`; `site:` gets a 422.
-            market: Language and country of the results, e.g. `en-us`, `de-de`; Bing
-                searches from a location in that country.
+            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
+                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
+                only.
+            market: Language and country of the results, e.g. `en-us`, `de-de`, any
+                letter case; Bing searches from a location in that country.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
