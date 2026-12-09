@@ -53,7 +53,7 @@ An answer takes 10 to 30 seconds, and a failed answer can take up to about 90 se
 - Tables, steps, images, videos, finance cards and follow-up questions have their own fields. A field Gemini did not send is an empty list or `null`.
 - `country` sets where Gemini thinks you are (`location`). Write the prompt in the language you want the answer in.
 - Keys shared with the other AI-answer APIs that Gemini never fills, such as `usage` and `products`, are always `null` or empty.
-- `is_refused` is true when Gemini sent a canned refusal in place of an answer. Pass `retry_on_refusal=True` to ask once more. Each answered attempt is charged.
+- `is_refused` is true when Gemini sent a canned refusal or declined to make an image for a signed-out user. Pass `retry_on_refusal=True` to ask once more after a canned refusal; an image decline is never retried. Each answered attempt is charged.
 
 ## Handle errors and check costs
 

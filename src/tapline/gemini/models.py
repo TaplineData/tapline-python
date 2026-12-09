@@ -186,11 +186,11 @@ class GeminiAnswer(BaseModel):
     finance_cards: list[GeminiAnswerFinanceCard]
     is_image_generation_refused: bool
     """
-    Gemini's own decline flag, set on some canned refusals and on images it cannot make for a signed-out user. Use `is_refused` to find every canned refusal.
+    Gemini's own decline flag, set on some canned refusals and when it cannot make an image for a signed-out user. `is_refused` is true for both.
     """
     is_refused: bool
     """
-    True when Gemini sent a canned refusal in place of an answer. Send `retry_on_refusal=true` to ask once more.
+    True when Gemini sent a canned refusal or declined to make an image for a signed-out user. Set `retry_on_refusal` to ask once more after a canned refusal; an image decline is never retried.
     """
     web_search_used: bool
     generated_at: str
@@ -407,18 +407,6 @@ class GeminiAnswerLocation(BaseModel):
     The code in words, e.g. "your internet address"; null for an unknown code.
     """
     map_image_url: str | None
-
-
-class GeminiAnswerPayloadValues(BaseModel):
-    unlabeled_reply_14: bool | None
-    unlabeled_reply_23: bool | None
-    unlabeled_reply_43: bool | None
-    unlabeled_reply_46: int | None
-    unlabeled_reply_57: bool | None
-    unlabeled_reply_58: int | None
-    unlabeled_reply_59: int | None
-    unlabeled_reply_63: int | None
-    unlabeled_answer_8: int | None
 
 
 class GeminiAnswerPricePoint(BaseModel):
@@ -648,14 +636,26 @@ class GeminiAnswerUnlabeledFlags(BaseModel):
     """
     Flag Gemini sends beside the location line.
     """
-    cited_source_values: list[GeminiAnswerSourceCode]
+    cited_source_codes: list[GeminiAnswerSourceCode]
     """
     Gemini's number on each cited source (9 or 0 seen), with the source URL.
     """
-    payload_values: GeminiAnswerPayloadValues
+    unlabeled_payload_flags: GeminiAnswerUnlabeledPayloadFlags
     """
     Answer-level values Gemini sends, named by their place in its reply.
     """
+
+
+class GeminiAnswerUnlabeledPayloadFlags(BaseModel):
+    unlabeled_reply_14: bool | None
+    unlabeled_reply_23: bool | None
+    unlabeled_reply_43: bool | None
+    unlabeled_reply_46: int | None
+    unlabeled_reply_57: bool | None
+    unlabeled_reply_58: int | None
+    unlabeled_reply_59: int | None
+    unlabeled_reply_63: int | None
+    unlabeled_answer_8: int | None
 
 
 class GeminiAnswerUsage(BaseModel):

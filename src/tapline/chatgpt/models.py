@@ -13,40 +13,40 @@ from tapline._models import PREFER_ENUM, BaseModel
 
 
 class ChatGPTCountry(str, Enum):
-    US = "us"
-    GB = "gb"
-    CA = "ca"
-    AU = "au"
-    NZ = "nz"
-    IE = "ie"
-    DE = "de"
-    AT = "at"
-    CH = "ch"
-    FR = "fr"
-    BE = "be"
-    NL = "nl"
-    ES = "es"
-    PT = "pt"
-    IT = "it"
-    SE = "se"
-    NO = "no"
-    DK = "dk"
-    FI = "fi"
-    PL = "pl"
-    BR = "br"
-    MX = "mx"
+    AE = "ae"
     AR = "ar"
+    AT = "at"
+    AU = "au"
+    BE = "be"
+    BR = "br"
+    CA = "ca"
+    CH = "ch"
     CL = "cl"
     CO = "co"
+    DE = "de"
+    DK = "dk"
+    ES = "es"
+    FI = "fi"
+    FR = "fr"
+    GB = "gb"
+    ID = "id"
+    IE = "ie"
     IN = "in"
+    IT = "it"
     JP = "jp"
     KR = "kr"
-    SG = "sg"
-    PH = "ph"
+    MX = "mx"
     MY = "my"
-    ID = "id"
+    NL = "nl"
+    NO = "no"
+    NZ = "nz"
+    PH = "ph"
+    PL = "pl"
+    PT = "pt"
+    SE = "se"
+    SG = "sg"
+    US = "us"
     ZA = "za"
-    AE = "ae"
 
 
 class PublicError(str, Enum):
@@ -173,7 +173,7 @@ class ChatGPTAnswer(BaseModel):
     """
     is_refused: bool
     """
-    True when ChatGPT's moderation blocked the answer, so the ChatGPT app hides it. The text is still returned. Send `retry_on_refusal=true` to ask once more.
+    True when ChatGPT's moderation blocked the answer, so the ChatGPT app hides it. The text is still returned. Set `retry_on_refusal` to ask once more.
     """
     web_search_used: bool
     generated_at: str
@@ -414,18 +414,39 @@ class ChatGPTAnswerLocalBusiness(BaseModel):
     ChatGPT's data feed for the place.
     """
     attributes: str | None
+    """
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
+    """
     reviews: str | None
+    """
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
+    """
     review_highlights: str | None
+    """
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
+    """
     reservation_providers: str | None
+    """
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
+    """
     service_providers: str | None
+    """
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
+    """
     hours: list[ChatGPTAnswerOpeningHours]
     special_hours: list[ChatGPTAnswerSpecialHours]
     next_open_hour: ChatGPTAnswerOpeningHours | None
     image_url: str | None
     image_urls: list[str]
     thumbnail_urls: list[str]
-    provider_images: list[str] | None
-    selected_images: list[str] | None
+    provider_images: str | None
+    """
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
+    """
+    selected_images: str | None
+    """
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
+    """
 
 
 class ChatGPTAnswerOffer(BaseModel):
@@ -532,15 +553,15 @@ class ChatGPTAnswerProduct(BaseModel):
     reviews_count: int | None
     rating_grouped_citation: str | None
     """
-    Null in every sample so far.
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
     """
     price_history: str | None
     """
-    Null in every sample so far.
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
     """
     popularity_metadata: str | None
     """
-    Null in every sample so far.
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
     """
     is_try_on_eligible: bool | None
     """
@@ -550,20 +571,20 @@ class ChatGPTAnswerProduct(BaseModel):
     offers: list[ChatGPTAnswerOffer]
     merchant_badges: str | None
     """
-    Null in every sample so far.
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
     """
     featured_tag: str | None
     specs: str | None
     """
-    Null in every sample so far.
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
     """
     consumer_safety: str | None
     """
-    Null in every sample so far.
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
     """
     variants: str | None
     """
-    Null in every sample so far.
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
     """
     thumbnail_url: str | None
     image_urls: list[str]
@@ -736,6 +757,9 @@ class ChatGPTAnswerWeatherForecast(BaseModel):
     hourly: list[ChatGPTAnswerWeatherReading]
     severe: list[str]
     historical: str | None
+    """
+    Null in every sample so far; JSON text when ChatGPT sends a structure.
+    """
     utc_offset_seconds: float | None
 
 
@@ -790,40 +814,40 @@ class ErrorResponse(BaseModel):
 ChatGPTCountryParam: TypeAlias = (
     ChatGPTCountry
     | Literal[
-        "us",
-        "gb",
-        "ca",
-        "au",
-        "nz",
-        "ie",
-        "de",
-        "at",
-        "ch",
-        "fr",
-        "be",
-        "nl",
-        "es",
-        "pt",
-        "it",
-        "se",
-        "no",
-        "dk",
-        "fi",
-        "pl",
-        "br",
-        "mx",
+        "ae",
         "ar",
+        "at",
+        "au",
+        "be",
+        "br",
+        "ca",
+        "ch",
         "cl",
         "co",
+        "de",
+        "dk",
+        "es",
+        "fi",
+        "fr",
+        "gb",
+        "id",
+        "ie",
         "in",
+        "it",
         "jp",
         "kr",
-        "sg",
-        "ph",
+        "mx",
         "my",
-        "id",
+        "nl",
+        "no",
+        "nz",
+        "ph",
+        "pl",
+        "pt",
+        "se",
+        "sg",
+        "us",
         "za",
-        "ae",
     ]
 )
 PublicErrorValue: TypeAlias = Annotated[PublicError | str, PREFER_ENUM]
