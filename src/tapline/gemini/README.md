@@ -44,7 +44,7 @@ for question in answer.follow_up_questions:
     print(question)
 ```
 
-An answer takes about 10 seconds. On the async `TaplineClient`, send several at once with `asyncio.gather`.
+An answer takes 10 to 30 seconds, and a failed answer can take up to about 90 seconds, so set `max_retries` low (for example `max_retries=0`). `answer` waits up to 120 seconds; pass `timeout=` to change it. On the async `TaplineClient`, send several at once with `asyncio.gather`.
 
 ## Read the response
 

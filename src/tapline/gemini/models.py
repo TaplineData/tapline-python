@@ -242,11 +242,11 @@ class GeminiAnswerCitation(BaseModel):
     """
     start_index: int
     """
-    Start of `matched_text` in `markdown`, counted in characters.
+    Start of `matched_text` in `markdown`, counted in Unicode code points.
     """
     end_index: int
     """
-    End of `matched_text` in `markdown`, counted in characters.
+    End of `matched_text` in `markdown`, counted in Unicode code points.
     """
 
 
@@ -402,15 +402,15 @@ class GeminiAnswerLocation(BaseModel):
 
 
 class GeminiAnswerPayloadValues(BaseModel):
-    reply_14: bool | None
-    reply_23: bool | None
-    reply_43: bool | None
-    reply_46: int | None
-    reply_57: bool | None
-    reply_58: int | None
-    reply_59: int | None
-    reply_63: int | None
-    answer_8: int | None
+    unlabeled_reply_14: bool | None
+    unlabeled_reply_23: bool | None
+    unlabeled_reply_43: bool | None
+    unlabeled_reply_46: int | None
+    unlabeled_reply_57: bool | None
+    unlabeled_reply_58: int | None
+    unlabeled_reply_59: int | None
+    unlabeled_reply_63: int | None
+    unlabeled_answer_8: int | None
 
 
 class GeminiAnswerPricePoint(BaseModel):
@@ -548,9 +548,12 @@ class GeminiAnswerSource(BaseModel):
     """
 
 
-class GeminiAnswerSourceValue(BaseModel):
+class GeminiAnswerSourceCode(BaseModel):
     url: str | None
-    value: int | None
+    unlabeled_code: int | None
+    """
+    Gemini's unlabeled number for the source, as sent.
+    """
 
 
 class GeminiAnswerStep(BaseModel):
@@ -575,11 +578,11 @@ class GeminiAnswerTermDefinition(BaseModel):
     definition: str
     start_index: int
     """
-    Start of `term` in `markdown`.
+    Start of `term` in `markdown`, counted in Unicode code points.
     """
     end_index: int
     """
-    End of `term` in `markdown`.
+    End of `term` in `markdown`, counted in Unicode code points.
     """
 
 
@@ -637,7 +640,7 @@ class GeminiAnswerUnlabeledFlags(BaseModel):
     """
     Flag Gemini sends beside the location line.
     """
-    cited_source_values: list[GeminiAnswerSourceValue]
+    cited_source_values: list[GeminiAnswerSourceCode]
     """
     Gemini's number on each cited source (9 or 0 seen), with the source URL.
     """

@@ -9,7 +9,7 @@ resources call the same builder, so the twins differ only in ``await``.
 from __future__ import annotations
 
 from .._resource import AsyncAPIResource, Request, SyncAPIResource
-from .._types import NotGiven, Timeout, not_given
+from .._types import NotGiven, Timeout
 from ..gemini import (
     GeminiAnswer,
     GeminiCountryParam,
@@ -41,14 +41,15 @@ class Gemini(AsyncAPIResource):
         *,
         prompt: str,
         country: GeminiCountryParam = "us",
-        timeout: float | Timeout | NotGiven | None = not_given,
+        timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> GeminiAnswer:
         """Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 2 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
             country: Country to ask from, any letter case, such as `us`.
-            timeout: Overrides the client's timeout for this request.
+            timeout: Overrides the 120-second timeout this method uses instead of
+                the client's.
 
         Returns:
             A :class:`~tapline.gemini.GeminiAnswer`.
@@ -73,14 +74,15 @@ class SyncGemini(SyncAPIResource):
         *,
         prompt: str,
         country: GeminiCountryParam = "us",
-        timeout: float | Timeout | NotGiven | None = not_given,
+        timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> GeminiAnswer:
         """Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 2 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
             country: Country to ask from, any letter case, such as `us`.
-            timeout: Overrides the client's timeout for this request.
+            timeout: Overrides the 120-second timeout this method uses instead of
+                the client's.
 
         Returns:
             A :class:`~tapline.gemini.GeminiAnswer`.
