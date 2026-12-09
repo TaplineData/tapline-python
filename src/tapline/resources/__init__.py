@@ -7,6 +7,7 @@ from .airbnb import Airbnb, SyncAirbnb
 from .bing import Bing, SyncBing
 from .birdeye import Birdeye, SyncBirdeye
 from .brave_search import BraveSearch, SyncBraveSearch
+from .chatgpt import Chatgpt, SyncChatgpt
 from .duckduckgo import Duckduckgo, SyncDuckduckgo
 from .expedia import Expedia, SyncExpedia
 from .facebook import Facebook, SyncFacebook
@@ -36,6 +37,7 @@ __all__ = [
     "Bing",
     "Birdeye",
     "BraveSearch",
+    "Chatgpt",
     "Duckduckgo",
     "Expedia",
     "Facebook",
@@ -59,6 +61,7 @@ __all__ = [
     "SyncBing",
     "SyncBirdeye",
     "SyncBraveSearch",
+    "SyncChatgpt",
     "SyncDuckduckgo",
     "SyncExpedia",
     "SyncFacebook",

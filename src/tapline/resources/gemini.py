@@ -20,8 +20,14 @@ __all__ = ["Gemini", "SyncGemini"]
 _PREFIX = "/v1/gemini"
 
 
-def _answer(*, prompt: str, country: GeminiCountryParam = "us") -> Request[GeminiAnswer]:
-    return Request(_PREFIX + "/answer", GeminiAnswer, {"prompt": prompt, "country": country})
+def _answer(
+    *, prompt: str, country: GeminiCountryParam = "us", retry_on_refusal: bool = False
+) -> Request[GeminiAnswer]:
+    return Request(
+        _PREFIX + "/answer",
+        GeminiAnswer,
+        {"prompt": prompt, "country": country, "retry_on_refusal": retry_on_refusal},
+    )
 
 
 class Gemini(AsyncAPIResource):
@@ -41,6 +47,7 @@ class Gemini(AsyncAPIResource):
         *,
         prompt: str,
         country: GeminiCountryParam = "us",
+        retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> GeminiAnswer:
         """Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 2 credits.
@@ -48,13 +55,18 @@ class Gemini(AsyncAPIResource):
         Args:
             prompt: The question to ask, up to 1,500 characters.
             country: Country to ask from, any letter case, such as `us`.
+            retry_on_refusal: Ask once more when Gemini refuses the prompt. Each
+                answered attempt is charged, so a retried refusal costs twice.
             timeout: Overrides the 120-second timeout this method uses instead of
                 the client's.
 
         Returns:
             A :class:`~tapline.gemini.GeminiAnswer`.
         """
-        return await self._send(_answer(prompt=prompt, country=country), timeout=timeout)
+        return await self._send(
+            _answer(prompt=prompt, country=country, retry_on_refusal=retry_on_refusal),
+            timeout=timeout,
+        )
 
 
 class SyncGemini(SyncAPIResource):
@@ -74,6 +86,7 @@ class SyncGemini(SyncAPIResource):
         *,
         prompt: str,
         country: GeminiCountryParam = "us",
+        retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> GeminiAnswer:
         """Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 2 credits.
@@ -81,10 +94,15 @@ class SyncGemini(SyncAPIResource):
         Args:
             prompt: The question to ask, up to 1,500 characters.
             country: Country to ask from, any letter case, such as `us`.
+            retry_on_refusal: Ask once more when Gemini refuses the prompt. Each
+                answered attempt is charged, so a retried refusal costs twice.
             timeout: Overrides the 120-second timeout this method uses instead of
                 the client's.
 
         Returns:
             A :class:`~tapline.gemini.GeminiAnswer`.
         """
-        return self._send(_answer(prompt=prompt, country=country), timeout=timeout)
+        return self._send(
+            _answer(prompt=prompt, country=country, retry_on_refusal=retry_on_refusal),
+            timeout=timeout,
+        )

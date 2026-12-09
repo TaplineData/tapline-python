@@ -5,7 +5,7 @@ Async is the unprefixed name because that is how the API is expected to be
 called: every endpoint fetches from its upstream site live, so a caller almost
 always wants several in flight at once. Each client carries ``account``, for
 the key's credit balance, and one namespace per service (``airbnb``,
-``bing``, ``birdeye``, ``brave_search``, ``duckduckgo``, ``expedia``, ``facebook``,
+``bing``, ``birdeye``, ``brave_search``, ``chatgpt``, ``duckduckgo``, ``expedia``, ``facebook``,
 ``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gemini``, ``gmgn``,
 ``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pinterest``,
 ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``, ``zillow``),
@@ -27,6 +27,7 @@ from .resources import (
     Bing,
     Birdeye,
     BraveSearch,
+    Chatgpt,
     Duckduckgo,
     Expedia,
     Facebook,
@@ -50,6 +51,7 @@ from .resources import (
     SyncBing,
     SyncBirdeye,
     SyncBraveSearch,
+    SyncChatgpt,
     SyncDuckduckgo,
     SyncExpedia,
     SyncFacebook,
@@ -119,6 +121,9 @@ class TaplineClient(AsyncAPIClient):
 
     brave_search: BraveSearch
     """The Brave Search endpoints."""
+
+    chatgpt: Chatgpt
+    """The ChatGPT endpoints."""
 
     duckduckgo: Duckduckgo
     """The DuckDuckGo endpoints."""
@@ -236,6 +241,7 @@ class TaplineClient(AsyncAPIClient):
         self.bing = Bing(self)
         self.birdeye = Birdeye(self)
         self.brave_search = BraveSearch(self)
+        self.chatgpt = Chatgpt(self)
         self.duckduckgo = Duckduckgo(self)
         self.geckoterminal = Geckoterminal(self)
         self.gemini = Gemini(self)
@@ -291,6 +297,9 @@ class SyncTaplineClient(SyncAPIClient):
 
     brave_search: SyncBraveSearch
     """The Brave Search endpoints."""
+
+    chatgpt: SyncChatgpt
+    """The ChatGPT endpoints."""
 
     duckduckgo: SyncDuckduckgo
     """The DuckDuckGo endpoints."""
@@ -408,6 +417,7 @@ class SyncTaplineClient(SyncAPIClient):
         self.bing = SyncBing(self)
         self.birdeye = SyncBirdeye(self)
         self.brave_search = SyncBraveSearch(self)
+        self.chatgpt = SyncChatgpt(self)
         self.duckduckgo = SyncDuckduckgo(self)
         self.geckoterminal = SyncGeckoterminal(self)
         self.gemini = SyncGemini(self)

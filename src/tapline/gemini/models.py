@@ -91,6 +91,10 @@ class AnswerParams(BaseModel):
     """
     Country to ask from, any letter case, such as `us`.
     """
+    retry_on_refusal: bool | None = False
+    """
+    Ask once more when Gemini refuses the prompt. Each answered attempt is charged, so a retried refusal costs twice.
+    """
 
 
 class ErrorDetail(BaseModel):
@@ -182,7 +186,11 @@ class GeminiAnswer(BaseModel):
     finance_cards: list[GeminiAnswerFinanceCard]
     is_image_generation_refused: bool
     """
-    True when Gemini declined to make an image for a signed-out user.
+    Gemini's own decline flag, set on some canned refusals and on images it cannot make for a signed-out user. Use `is_refused` to find every canned refusal.
+    """
+    is_refused: bool
+    """
+    True when Gemini sent a canned refusal in place of an answer. Send `retry_on_refusal=true` to ask once more.
     """
     web_search_used: bool
     generated_at: str
