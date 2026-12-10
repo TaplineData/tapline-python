@@ -57,6 +57,16 @@ class InstagramMediaType(str, Enum):
     VIDEO = "video"
 
 
+class InstagramPostSearchType(str, Enum):
+    """
+    Which Instagram links a post search keeps: /reel/ links, /p/ links or both.
+    """
+
+    REEL = "reel"
+    POST = "post"
+    ALL = "all"
+
+
 class InstagramPostType(str, Enum):
     IMAGE = "image"
     VIDEO = "video"
@@ -67,6 +77,11 @@ class InstagramProfileResponseRecentPostsStatus(str, Enum):
     AVAILABLE = "available"
     PRIVATE = "private"
     UNAVAILABLE = "unavailable"
+
+
+class InstagramSearchPostType(str, Enum):
+    REEL = "reel"
+    POST = "post"
 
 
 class InstagramUserSearchCountry(str, Enum):
@@ -818,6 +833,20 @@ class InstagramPostResponse(BaseModel):
     comments_preview_pagination: InstagramPagination | None = None
 
 
+class InstagramPostSearchPagination(BaseModel):
+    next_cursor: str | None
+    has_more: bool
+
+
+class InstagramPostSearchResponse(BaseModel):
+    posts: list[InstagramSearchPost]
+    """
+    About 30 reels or posts, most relevant first, each once.
+    """
+    query: str
+    pagination: InstagramPostSearchPagination
+
+
 class InstagramProfile(BaseModel):
     """
     An Instagram account: bio, bio links, Facebook link, follower, following and post counts, verification, category, business contact (public_email, public_phone_number, biography_emails), address, account flags and profile pictures.
@@ -1013,6 +1042,56 @@ class InstagramRestrictions(BaseModel):
     media_unavailable_reason: str | None = None
     deleted_reason: int | None = None
     integrity_review_decision: str | None = None
+
+
+class InstagramSearchPost(BaseModel):
+    """
+    A public Instagram reel or post web search found, keyed as /v1/instagram/post keys it.
+    """
+
+    shortcode: str
+    caption: InstagramSearchPostCaption | None
+    url: str
+    """
+    The post URL; `/v1/instagram/post` reads it in full.
+    """
+    metrics: InstagramSearchPostMetrics
+    taken_at: str | None
+    """
+    Day posted, `YYYY-MM-DD`, when the search result shows it.
+    """
+    author: InstagramSearchPostAuthor
+    type: InstagramSearchPostTypeValue
+    """
+    `reel` for a /reel/ or /tv/ link, `post` for a /p/ link; a /p/ link can hold a video.
+    """
+
+
+class InstagramSearchPostAuthor(BaseModel):
+    handle: str | None
+    """
+    Username, without the @.
+    """
+    name: str | None
+    """
+    Display name.
+    """
+
+
+class InstagramSearchPostCaption(BaseModel):
+    text: str
+    """
+    Caption start, as far as the search result shows it.
+    """
+
+
+class InstagramSearchPostMetrics(BaseModel):
+    """
+    Counts when the page was indexed; most results don't show them.
+    """
+
+    like_count: int | None
+    comment_count: int | None
 
 
 class InstagramSearchUser(BaseModel):
@@ -1228,6 +1307,27 @@ class InstagramVideo(BaseModel):
     quality_code: int | None = None
 
 
+class SearchInstagramPostsParams(BaseModel):
+    query: Annotated[
+        str, Field(examples=["baku food"], max_length=300, min_length=1, pattern="\\S")
+    ]
+    """
+    Words to find in public Instagram reel and post captions, such as a topic and a city. Quotes and `-term` work.
+    """
+    type: InstagramPostSearchType | None = InstagramPostSearchType.ALL
+    """
+    `reel` for /reel/ links, `post` for /p/ links, `all` for both.
+    """
+    country: InstagramUserSearchCountry | None = InstagramUserSearchCountry.US
+    """
+    Country to search from, any letter case.
+    """
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, country and type.
+    """
+
+
 class SearchInstagramUsersParams(BaseModel):
     query: Annotated[
         str,
@@ -1242,7 +1342,7 @@ class SearchInstagramUsersParams(BaseModel):
     """
     cursor: str | None = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country.
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, country and type.
     """
 
 
@@ -1259,6 +1359,7 @@ class SearchPopularParams(BaseModel):
     """
 
 
+InstagramPostSearchTypeParam: TypeAlias = InstagramPostSearchType | Literal["reel", "post", "all"]
 InstagramUserSearchCountryParam: TypeAlias = (
     InstagramUserSearchCountry
     | Literal[
@@ -1307,4 +1408,5 @@ InstagramPostTypeValue: TypeAlias = Annotated[InstagramPostType | str, PREFER_EN
 InstagramProfileResponseRecentPostsStatusValue: TypeAlias = Annotated[
     InstagramProfileResponseRecentPostsStatus | str, PREFER_ENUM
 ]
+InstagramSearchPostTypeValue: TypeAlias = Annotated[InstagramSearchPostType | str, PREFER_ENUM]
 PublicErrorValue: TypeAlias = Annotated[PublicError | str, PREFER_ENUM]
