@@ -17,11 +17,15 @@ import pytest
 
 from conftest import extras
 from tapline.linkedin import (
+    BraveSearchLinkedinPostsPage,
+    LinkedinAdResponse,
+    LinkedinAdsSearchResponse,
     LinkedinCompanyPostsResponse,
     LinkedinCompanyResponse,
     LinkedinJobResponse,
     LinkedinJobsSearchResponse,
     LinkedinJobsSearchWithDetailsResponse,
+    LinkedinPeopleSearchResponse,
     LinkedinPostResponse,
     LinkedinPostTranscriptResponse,
     LinkedinProfileResponse,
@@ -47,23 +51,31 @@ def cases(negative: bool) -> list[str]:
 
 
 RESPONSES: dict[str, type[Any]] = {
+    "get_ad": LinkedinAdResponse,
+    "search_ads": LinkedinAdsSearchResponse,
     "get_company": LinkedinCompanyResponse,
     "get_company_posts": LinkedinCompanyPostsResponse,
     "get_job": LinkedinJobResponse,
     "search_jobs": LinkedinJobsSearchResponse,
     "search_jobs_with_details": LinkedinJobsSearchWithDetailsResponse,
+    "search_linkedin_people": LinkedinPeopleSearchResponse,
     "get_post": LinkedinPostResponse,
     "get_post_transcript": LinkedinPostTranscriptResponse,
+    "search_linkedin_posts": BraveSearchLinkedinPostsPage,
     "get_profile": LinkedinProfileResponse,
 }
 METHODS = [
+    "get_ad",
+    "search_ads",
     "get_company",
     "get_company_posts",
     "get_job",
     "search_jobs",
     "search_jobs_with_details",
+    "search_linkedin_people",
     "get_post",
     "get_post_transcript",
+    "search_linkedin_posts",
     "get_profile",
 ]
 

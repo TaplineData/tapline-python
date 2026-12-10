@@ -1,6 +1,6 @@
 # Instagram with the Tapline Python SDK
 
-Use the Instagram client to read public profiles, posts, reels, comments, highlights, audio pages, popular topics, profile embeds, and post counts. Profiles, posts and `pagination` have the same shape on every route that returns them. Ids are strings, timestamps are ISO 8601, and durations are in seconds.
+Use the Instagram client to read public profiles, posts, reels, comments, highlights, audio pages, popular topics, account search, profile embeds, and post counts. Profiles, posts and `pagination` have the same shape on every route that returns them. Ids are strings, timestamps are ISO 8601, and durations are in seconds.
 
 [Package guide](../../../README.md) · [Instagram API reference](https://tapline.sh/docs?utm_source=python_client&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=instagram_readme#/instagram)
 
@@ -37,6 +37,7 @@ Both `SyncTaplineClient` and the async `TaplineClient` read `TAPLINE_API_KEY`. Y
 | `get_highlight_detail` | `id` | 1 |
 | `get_audio_reels` | `audio_id`, `cursor` | 1 |
 | `search_popular` | `query`, `cursor` | 3 |
+| `search_instagram_users` | `query`, `country`, `cursor` | 7 |
 | `get_embed` | `handle` | 1 |
 
 `get_basic_profile` takes `user_id` and sends it as the `userId` query parameter the endpoint expects.

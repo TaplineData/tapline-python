@@ -29,6 +29,7 @@ from tapline.instagram import (
     InstagramProfileResponse,
     InstagramUserPostsResponse,
     InstagramUserReelsResponse,
+    InstagramUserSearchResponse,
 )
 
 FIXTURES = (
@@ -58,6 +59,7 @@ RESPONSES: dict[str, type[Any]] = {
     "get_profile": InstagramProfileResponse,
     "get_post_count": InstagramPostCountResponse,
     "search_popular": InstagramPopularSearchResponse,
+    "search_instagram_users": InstagramUserSearchResponse,
     "get_embed": InstagramEmbedResponse,
     "get_highlight_detail": InstagramHighlightDetailResponse,
     "get_highlights": InstagramHighlightsResponse,
@@ -72,6 +74,7 @@ METHODS = [
     "get_profile",
     "get_post_count",
     "search_popular",
+    "search_instagram_users",
     "get_embed",
     "get_highlight_detail",
     "get_highlights",

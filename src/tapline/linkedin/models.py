@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+from datetime import date as date_aliased
 from enum import Enum
 from typing import Annotated, Any, Literal, TypeAlias
 
@@ -12,10 +13,40 @@ from pydantic import Field
 from tapline._models import PREFER_ENUM, BaseModel
 
 
+class BraveSearchCursorCompletion(str, Enum):
+    EXHAUSTED = "exhausted"
+    DEPTH_LIMIT = "depth_limit"
+
+
+class BraveSearchFreshness(str, Enum):
+    ANY = "any"
+    PAST_DAY = "past_day"
+    PAST_WEEK = "past_week"
+    PAST_MONTH = "past_month"
+    PAST_YEAR = "past_year"
+
+
+class LinkedinAdDateRange(str, Enum):
+    LAST_30_DAYS = "last_30_days"
+    CURRENT_MONTH = "current_month"
+    CURRENT_YEAR = "current_year"
+    LAST_YEAR = "last_year"
+
+
+class LinkedinAdSearchCompletion(str, Enum):
+    EXHAUSTED = "exhausted"
+
+
 class LinkedinCompanyResponsePagetype(str, Enum):
     COMPANY = "company"
     SCHOOL = "school"
     SHOWCASE = "showcase"
+
+
+class LinkedinJobApplyType(str, Enum):
+    EASY_APPLY = "easy_apply"
+    EXTERNAL = "external"
+    UNKNOWN = "unknown"
 
 
 class LinkedinJobResponseJobstate(str, Enum):
@@ -26,6 +57,49 @@ class LinkedinJobResponseJobstate(str, Enum):
 class LinkedinJobsSearchCompletion(str, Enum):
     EXHAUSTED = "exhausted"
     DEPTH_LIMIT = "depth_limit"
+
+
+class LinkedinPeopleSearchCompletion(str, Enum):
+    EXHAUSTED = "exhausted"
+
+
+class LinkedinPeopleSearchCountry(str, Enum):
+    """
+    Countries both Bing and DuckDuckGo can search from.
+    """
+
+    AR = "ar"
+    AT = "at"
+    AU = "au"
+    BE = "be"
+    BR = "br"
+    CA = "ca"
+    CH = "ch"
+    CL = "cl"
+    CN = "cn"
+    DE = "de"
+    DK = "dk"
+    ES = "es"
+    FI = "fi"
+    FR = "fr"
+    GB = "gb"
+    HK = "hk"
+    IE = "ie"
+    IN = "in"
+    IT = "it"
+    JP = "jp"
+    KR = "kr"
+    MX = "mx"
+    NL = "nl"
+    NO = "no"
+    NZ = "nz"
+    PH = "ph"
+    PT = "pt"
+    RU = "ru"
+    SE = "se"
+    SG = "sg"
+    TW = "tw"
+    US = "us"
 
 
 class PostedWithin(str, Enum):
@@ -60,6 +134,63 @@ class PublicError(str, Enum):
     TURNSTILE_UNAVAILABLE = "turnstile_unavailable"
 
 
+class BraveSearchCursorPagination(BaseModel):
+    next_cursor: str | None
+    completion: BraveSearchCursorCompletionValue | None
+
+
+class BraveSearchLinkedinPost(BaseModel):
+    """
+    A public LinkedIn post Brave indexed: link, author, date, title and snippet.
+    """
+
+    activityId: str | None
+    """
+    The id in the post URL's `activity-<id>`.
+    """
+    title: str | None
+    """
+    The page title LinkedIn gives the post.
+    """
+    description: str | None
+    """
+    The part of the post text that matched.
+    """
+    url: str
+    """
+    The post's LinkedIn URL; `/v1/linkedin/post` reads it in full.
+    """
+    publishedAt: str | None
+    """
+    When the post was published, ISO 8601.
+    """
+    author: BraveSearchLinkedinPostAuthor
+    image: str | None
+    video: BraveSearchLinkedinPostVideo | None
+
+
+class BraveSearchLinkedinPostAuthor(BaseModel):
+    name: str | None
+    url: str | None
+    """
+    The author's LinkedIn profile or page.
+    """
+    image: str | None
+
+
+class BraveSearchLinkedinPostVideo(BaseModel):
+    durationSeconds: int | None
+    thumbnail: str | None
+
+
+class BraveSearchLinkedinPostsPage(BaseModel):
+    posts: list[BraveSearchLinkedinPost]
+    """
+    Up to 20 posts, most relevant first.
+    """
+    pagination: BraveSearchCursorPagination
+
+
 class ErrorDetail(BaseModel):
     type: str | None = None
     loc: list[str | int] | None = None
@@ -75,6 +206,13 @@ class ErrorResponse(BaseModel):
     domain: str | None = None
     details: list[ErrorDetail] | None = None
     upgrade_url: str | None = None
+
+
+class GetAdParams(BaseModel):
+    url: Annotated[str, Field(examples=["https://www.linkedin.com/ad-library/detail/1708450456"])]
+    """
+    A LinkedIn Ad Library ad URL, `https://www.linkedin.com/ad-library/detail/<id>`; the `url` of an `/ads/search` result works.
+    """
 
 
 class GetCompanyParams(BaseModel):
@@ -133,6 +271,257 @@ class GetProfileParams(BaseModel):
     """
     A LinkedIn profile URL, `https://www.linkedin.com/in/<username>/`, on www, a country subdomain (`uk.linkedin.com`) or the bare host, with or without `https://`. Query strings and trailing path segments are ignored.
     """
+
+
+class LinkedinAdAdvertiser(BaseModel):
+    name: str | None
+    id: str | None
+    """
+    The advertiser's numeric LinkedIn company id; detail pages only, null for member advertisers.
+    """
+    url: str | None
+    """
+    The advertiser's LinkedIn page; detail pages only.
+    """
+    logo: str | None
+    """
+    The advertiser's logo, when the advertiser posted the ad.
+    """
+
+
+class LinkedinAdArticle(BaseModel):
+    title: str | None
+    subtitle: str | None
+
+
+class LinkedinAdCard(BaseModel):
+    id: str
+    """
+    Ad ID.
+    """
+    url: str
+    """
+    The ad's Ad Library page.
+    """
+    advertiser: LinkedinAdAdvertiser
+    adType: str | None
+    """
+    The format as LinkedIn names it, such as `Video Ad` or `Single Image Ad`.
+    """
+    creativeType: str | None
+    """
+    LinkedIn's creative code, such as `SPONSORED_VIDEO`.
+    """
+    commentary: str | None
+    """
+    The ad's post text; search results cut it to about 150 characters.
+    """
+    headline: str | None
+    image: str | None
+    """
+    The main image: the single image, event banner or article cover.
+    """
+    poster: LinkedinAdPoster | None
+    """
+    Thought-leader ads: the member whose post is promoted.
+    """
+    video: LinkedinAdVideo | None
+    carousel: list[LinkedinAdCarouselCard]
+    """
+    Carousel ads: the cards in order, else empty.
+    """
+    document: LinkedinAdDocument | None
+    event: LinkedinAdEvent | None
+    article: LinkedinAdArticle | None
+
+
+class LinkedinAdCarouselCard(BaseModel):
+    title: str | None
+    image: str | None
+
+
+class LinkedinAdCountryImpressions(BaseModel):
+    country: str
+    percent: int | None
+    """
+    Share of impressions; null when LinkedIn prints `less than 1%`.
+    """
+    percentText: str
+    """
+    As LinkedIn prints it, such as `94%` or `less than 1%`.
+    """
+
+
+class LinkedinAdDocument(BaseModel):
+    title: str | None
+    previewText: str | None
+    """
+    Such as `Preview 2 of 14 pages`.
+    """
+    pageImages: list[str]
+    """
+    Images of the document's preview pages.
+    """
+    manifestUrl: str | None
+    """
+    The document's page manifest; detail pages only.
+    """
+
+
+class LinkedinAdEvent(BaseModel):
+    name: str | None
+    startsAt: str | None
+    """
+    As LinkedIn prints it, such as `December 3, 2026, 4:25 PM UTC`.
+    """
+    organizer: str | None
+    """
+    Such as `Event by Salesforce`.
+    """
+    location: str | None
+    """
+    Such as `Online`.
+    """
+
+
+class LinkedinAdImpressions(BaseModel):
+    total: str | None
+    """
+    An estimated range, such as `10k-20k`.
+    """
+    byCountry: list[LinkedinAdCountryImpressions]
+
+
+class LinkedinAdPoster(BaseModel):
+    """
+    The member whose post a thought-leader ad promotes.
+    """
+
+    name: str | None
+    headline: str | None
+    url: str | None
+    """
+    The member's profile; detail pages only.
+    """
+    image: str | None
+
+
+class LinkedinAdResponse(BaseModel):
+    """
+    An ad's Ad Library page: the search card fields, then the call to action, run dates, impressions and targeting.
+    """
+
+    id: str
+    """
+    Ad ID.
+    """
+    url: str
+    """
+    The ad's Ad Library page.
+    """
+    advertiser: LinkedinAdAdvertiser
+    adType: str | None
+    """
+    The format as LinkedIn names it, such as `Video Ad` or `Single Image Ad`.
+    """
+    creativeType: str | None
+    """
+    LinkedIn's creative code, such as `SPONSORED_VIDEO`.
+    """
+    commentary: str | None
+    """
+    The ad's post text; search results cut it to about 150 characters.
+    """
+    headline: str | None
+    image: str | None
+    """
+    The main image: the single image, event banner or article cover.
+    """
+    poster: LinkedinAdPoster | None
+    """
+    Thought-leader ads: the member whose post is promoted.
+    """
+    video: LinkedinAdVideo | None
+    carousel: list[LinkedinAdCarouselCard]
+    """
+    Carousel ads: the cards in order, else empty.
+    """
+    document: LinkedinAdDocument | None
+    event: LinkedinAdEvent | None
+    article: LinkedinAdArticle | None
+    cta: str | None
+    """
+    The button text, such as `Learn more`.
+    """
+    destinationUrl: str | None
+    """
+    Where the ad links to, without LinkedIn's tracking.
+    """
+    paidBy: str | None
+    startDate: str | None
+    """
+    First day the ad ran, `YYYY-MM-DD`.
+    """
+    endDate: str | None
+    """
+    Last day the ad ran, `YYYY-MM-DD`.
+    """
+    impressions: LinkedinAdImpressions | None
+    """
+    Null when LinkedIn shows no impression data for the ad.
+    """
+    targeting: LinkedinAdTargeting
+
+
+class LinkedinAdSearchPagination(BaseModel):
+    next_cursor: str | None
+    completion: LinkedinAdSearchCompletionValue | None
+
+
+class LinkedinAdTargeting(BaseModel):
+    language: str | None
+    """
+    Such as `Targeting includes English`.
+    """
+    location: str | None
+    """
+    Such as `Targeting includes Netherlands`.
+    """
+    parameters: list[LinkedinAdTargetingParameter]
+
+
+class LinkedinAdTargetingParameter(BaseModel):
+    name: str
+    """
+    Such as `Job` or `Company`.
+    """
+    targeted: bool
+    excluded: bool
+
+
+class LinkedinAdVideo(BaseModel):
+    poster: str | None
+    """
+    The video's cover image.
+    """
+    sources: list[LinkedinAdVideoSource]
+    """
+    Playable files by bitrate; detail pages only, else empty.
+    """
+
+
+class LinkedinAdVideoSource(BaseModel):
+    url: str
+    type: str | None
+    bitrate: int | None
+
+
+class LinkedinAdsSearchResponse(BaseModel):
+    ads: list[LinkedinAdCard]
+    """
+    Up to 24 ads, newest first; pass `pagination.next_cursor` as `cursor` for the next page.
+    """
+    pagination: LinkedinAdSearchPagination
 
 
 class LinkedinCompanyEmployee(BaseModel):
@@ -568,6 +957,14 @@ class LinkedinJobResponse(BaseModel):
     """
     Whether the job takes LinkedIn Easy Apply; null when the page shows no apply button.
     """
+    applyType: LinkedinJobApplyTypeValue
+    """
+    `easy_apply` for LinkedIn Easy Apply, `external` for an apply button that leaves LinkedIn, `unknown` when the page shows no apply button.
+    """
+    externalApplyUrl: str | None
+    """
+    The employer's apply page an `external` job sends applicants to; null when LinkedIn's logged-out page does not print it.
+    """
     jobState: LinkedinJobResponseJobstateValue
     """
     `closed` when LinkedIn shows `No longer accepting applications`.
@@ -621,6 +1018,61 @@ class LinkedinOrganizationRole(BaseModel):
     description: str | None
     startDate: int | str | None
     endDate: int | str | None
+
+
+class LinkedinPeopleSearchPagination(BaseModel):
+    next_cursor: str | None
+    completion: LinkedinPeopleSearchCompletionValue | None
+
+
+class LinkedinPeopleSearchProfile(BaseModel):
+    """
+    A public LinkedIn profile web search found, with what the result showed of it, keyed as /v1/linkedin/profile keys it.
+    """
+
+    url: str
+    """
+    The profile URL; `/v1/linkedin/profile` reads it in full.
+    """
+    publicIdentifier: str
+    """
+    The profile URL's `/in/<id>` part.
+    """
+    name: str | None
+    headline: str | None
+    """
+    The headline, cut where the search result cuts it.
+    """
+    location: str | None
+    followers: int | None
+    """
+    The follower count.
+    """
+    connections: str | None
+    """
+    The connection count as LinkedIn prints it, such as `500+`.
+    """
+    description: str | None
+    """
+    The search result's text about the person.
+    """
+    company: str | None
+    """
+    The current employer.
+    """
+    school: str | None
+    """
+    A school the profile lists.
+    """
+
+
+class LinkedinPeopleSearchResponse(BaseModel):
+    people: list[LinkedinPeopleSearchProfile]
+    """
+    About 15 people, most relevant first, each once.
+    """
+    query: str
+    pagination: LinkedinPeopleSearchPagination
 
 
 class LinkedinPostAuthor(BaseModel):
@@ -1092,6 +1544,48 @@ class LinkedinSimilarProfile(BaseModel):
     image: str | None
 
 
+class SearchAdsParams(BaseModel):
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
+    """
+    The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
+    """
+    advertiser: Annotated[
+        str | None, Field(examples=["microsoft"], max_length=200, min_length=1)
+    ] = None
+    """
+    The advertiser's name as LinkedIn shows it; LinkedIn matches pages whose name contains it.
+    """
+    keyword: Annotated[
+        str | None, Field(examples=["cloud security"], max_length=200, min_length=1)
+    ] = None
+    """
+    A word or phrase in the ad.
+    """
+    payer: Annotated[str | None, Field(max_length=200, min_length=1)] = None
+    """
+    The name on the ad's `Paid for by` line.
+    """
+    countries: Annotated[
+        str | None,
+        Field(examples=["US,GB"], pattern="^[A-Za-z]{2}(,[A-Za-z]{2}){0,49}$"),
+    ] = None
+    """
+    Comma-separated ISO country codes, up to 50: only ads shown in these countries.
+    """
+    date_range: LinkedinAdDateRange | None = None
+    """
+    Only ads that ran in this window.
+    """
+    start_date: date_aliased | None = None
+    """
+    Start of a custom range, `YYYY-MM-DD`, within the past year; send with `end_date`.
+    """
+    end_date: date_aliased | None = None
+    """
+    End of a custom range, `YYYY-MM-DD`, before today; send with `start_date`.
+    """
+
+
 class SearchJobsParams(BaseModel):
     cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
     """
@@ -1174,16 +1668,109 @@ class SearchJobsWithDetailsParams(BaseModel):
     """
 
 
+class SearchLinkedinPeopleParams(BaseModel):
+    query: Annotated[
+        str,
+        Field(
+            examples=["head of data fintech london"],
+            max_length=300,
+            min_length=1,
+            pattern="\\S",
+        ),
+    ]
+    """
+    Words to find in public LinkedIn profiles, such as a role, an industry and a city. Quotes and `-term` work; operators such as `site:` don't.
+    """
+    country: LinkedinPeopleSearchCountry | None = LinkedinPeopleSearchCountry.US
+    """
+    Country to search from, any letter case; local searches find more people from that country.
+    """
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country.
+    """
+
+
+class SearchLinkedinPostsParams(BaseModel):
+    query: Annotated[
+        str, Field(examples=["ai agents"], max_length=400, min_length=1, pattern="\\S")
+    ]
+    """
+    Words to find in public LinkedIn posts. Quotes and `-term` work; `site:` and `intitle:`-style operators don't.
+    """
+    date_posted: BraveSearchFreshness | None = BraveSearchFreshness.ANY
+    """
+    Only posts from the past day, week, month or year. Few posts from the past month are indexed.
+    """
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same filters. Brave serves 6 pages on `/search` and 2 on `/news` and `/videos`.
+    """
+
+
+BraveSearchFreshnessParam: TypeAlias = (
+    BraveSearchFreshness | Literal["any", "past_day", "past_week", "past_month", "past_year"]
+)
+LinkedinAdDateRangeParam: TypeAlias = (
+    LinkedinAdDateRange | Literal["last_30_days", "current_month", "current_year", "last_year"]
+)
+LinkedinPeopleSearchCountryParam: TypeAlias = (
+    LinkedinPeopleSearchCountry
+    | Literal[
+        "ar",
+        "at",
+        "au",
+        "be",
+        "br",
+        "ca",
+        "ch",
+        "cl",
+        "cn",
+        "de",
+        "dk",
+        "es",
+        "fi",
+        "fr",
+        "gb",
+        "hk",
+        "ie",
+        "in",
+        "it",
+        "jp",
+        "kr",
+        "mx",
+        "nl",
+        "no",
+        "nz",
+        "ph",
+        "pt",
+        "ru",
+        "se",
+        "sg",
+        "tw",
+        "us",
+    ]
+)
 PostedWithinParam: TypeAlias = (
     PostedWithin | Literal["past_hour", "past_24_hours", "past_week", "past_month"]
 )
+BraveSearchCursorCompletionValue: TypeAlias = Annotated[
+    BraveSearchCursorCompletion | str, PREFER_ENUM
+]
+LinkedinAdSearchCompletionValue: TypeAlias = Annotated[
+    LinkedinAdSearchCompletion | str, PREFER_ENUM
+]
 LinkedinCompanyResponsePagetypeValue: TypeAlias = Annotated[
     LinkedinCompanyResponsePagetype | str, PREFER_ENUM
 ]
+LinkedinJobApplyTypeValue: TypeAlias = Annotated[LinkedinJobApplyType | str, PREFER_ENUM]
 LinkedinJobResponseJobstateValue: TypeAlias = Annotated[
     LinkedinJobResponseJobstate | str, PREFER_ENUM
 ]
 LinkedinJobsSearchCompletionValue: TypeAlias = Annotated[
     LinkedinJobsSearchCompletion | str, PREFER_ENUM
+]
+LinkedinPeopleSearchCompletionValue: TypeAlias = Annotated[
+    LinkedinPeopleSearchCompletion | str, PREFER_ENUM
 ]
 PublicErrorValue: TypeAlias = Annotated[PublicError | str, PREFER_ENUM]
