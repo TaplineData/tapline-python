@@ -3030,17 +3030,21 @@ class BraveSearchWebPageRichResultsItemAiAnswer(BaseModel):
 
 class BraveSearchWebPageRichResultsItemAiAnswerCachedItem(BaseModel):
     """
-    One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `followups` and `enrichments`.
+    One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `inline_entity` (name, conversation), `augment_with_news` (query, tool_use), `followups` and `enrichments`.
     """
 
     title: str | None = None
+    name: str | None = None
     snippet: str | None = None
     text: str | None = None
     url: str | None = None
+    tool_use: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUse | None = None
     type: str
     enrichments: BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments | None = None
     followups: list[str] | None = None
     delta: str | None = None
+    conversation: str | None = None
+    query: str | None = None
     favicon_url: str | None = None
 
 
@@ -3065,6 +3069,26 @@ class BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsContextResul
     url: str
     hostname: str
     favicon_url: str
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUse(BaseModel):
+    id: str
+    name: str
+    type: str
+    arguments: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseArguments
+    signed_params: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseSignedParams
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseArguments(BaseModel):
+    q: str
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseSignedParams(BaseModel):
+    conversation: str
+    index: int
+    q: str
+    sig: str
+    nonce: str
 
 
 class BraveSearchWebPageRichResultsItemCalculator(BaseModel):
