@@ -891,6 +891,10 @@ class BingCashbackOffer(BaseModel):
 
 
 class BingCopilotAnswer(BaseModel):
+    conversation_id: str
+    """
+    Copilot's id for the conversation the question opened.
+    """
     answer_id: str | None
     """
     Always null: Bing's answer stream carries no answer id.
@@ -901,6 +905,14 @@ class BingCopilotAnswer(BaseModel):
     Bing's label for the kind of question, when it classifies it.
     """
     markdown: str | None
+    text: str | None
+    """
+    The answer as plain text, without markdown.
+    """
+    tables: list[BingCopilotTable]
+    """
+    Tables in the answer, cell text as written.
+    """
     intent_description: str | None
     """
     Bing's description of that kind, when it classifies the question.
@@ -919,12 +931,65 @@ class BingCopilotAnswer(BaseModel):
     """
     Always empty: Bing's answer stream lists only the cited sources.
     """
+    images: list[BingCopilotImage]
+    """
+    Always empty: Copilot's answer stream shows no images.
+    """
     search_queries: list[str]
     """
     Always empty: Bing's answer stream does not list the searches Copilot ran.
     """
+    follow_up_questions: list[str]
+    """
+    Always empty: Copilot's answer stream offers no follow-ups.
+    """
+    web_search_used: bool | None
+    """
+    Always null: Copilot does not say whether it searched.
+    """
+    generated_at: str | None
+    """
+    Always null: Copilot sends no answer time.
+    """
+    model: str | None
+    """
+    Always null: Copilot does not name its model.
+    """
+    engine: str
     query: BingCopilotQuery
     pipeline_steps: list[BingCopilotPipelineStep]
+
+
+class BingCopilotCitation(BaseModel):
+    span_id: str | None
+    matched_text: str
+    snippet: str | None
+    highlight_url: str | None
+    start_index: int
+    """
+    Start of `matched_text` in `markdown`, counted in Unicode code points.
+    """
+    end_index: int
+    """
+    End of `matched_text` in `markdown`, counted in Unicode code points.
+    """
+
+
+class BingCopilotImage(BaseModel):
+    ref_ids: list[str]
+    title: str | None
+    site_name: str | None
+    caption: str | None
+    carousel_caption: str | None
+    search_query: str | None
+    page_url: str | None
+    width: int | None
+    height: int | None
+    image_url: str | None
+    original_image_url: str | None
+    thumbnail_url: str | None
+    thumbnail_width: int | None
+    thumbnail_height: int | None
 
 
 class BingCopilotPipelineStep(BaseModel):
@@ -939,20 +1004,78 @@ class BingCopilotPipelineStep(BaseModel):
 
 class BingCopilotQuery(BaseModel):
     text: str | None
+    country: str
+    """
+    Country Bing is asked from; always `us`.
+    """
 
 
 class BingCopilotSource(BaseModel):
+    position: int
+    """
+    1-based place of the source in its list.
+    """
     citation_number: int | None
     """
     The number the answer shows for a cited source; null on retrieved ones.
     """
+    ref_id: str | None
+    """
+    Always null: Bing gives sources no id.
+    """
     title: str | None
+    citation_label: str | None
+    """
+    Always null on Bing Copilot.
+    """
     snippet: str | None
     url: str | None
     site_name: str | None
     domain: str | None
+    domain_in_answer: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    attribution: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    attribution_in_answer: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    is_cited: bool
+    published_at: str | None
+    """
+    Always null: Bing sends no publication date.
+    """
+    published_at_in_answer: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    citations: list[BingCopilotCitation]
+    """
+    Always empty: the blocks that cite a source list its `citation_number` in `blocks[].citation_numbers`.
+    """
+    source_type: str | None
+    """
+    Always null: Bing gives sources no type.
+    """
+    result_type: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    thumbnail_source: str | None
+    """
+    Always null on Bing Copilot.
+    """
     favicon_url: str | None
     thumbnail_url: str | None
+
+
+class BingCopilotTable(BaseModel):
+    headers: list[str]
+    rows: list[list[str]]
 
 
 class BingCursorPagination(BaseModel):
