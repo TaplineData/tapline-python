@@ -194,10 +194,30 @@ class BraveSearchAggregateScore(BaseModel):
 class BraveSearchAiAnswer(BaseModel):
     conversation_id: str
     markdown: str
+    text: str
+    """
+    The answer as plain text, without markdown.
+    """
+    tables: list[BraveSearchAiAnswerTable]
+    """
+    Tables in the answer, cell text as written.
+    """
     urls: list[str]
     entities: list[BraveSearchUnobservedObject]
     blocks: list[BraveSearchAiAnswerBlock]
     sources: list[BraveSearchAiAnswerSource]
+    cited_sources: list[BraveSearchAiAnswerCitedSource]
+    """
+    `sources` in the shared AI-answer source shape.
+    """
+    retrieved_sources: list[BraveSearchAiAnswerCitedSource]
+    """
+    Always empty: Brave lists only the sources it read.
+    """
+    search_queries: list[str]
+    """
+    Always empty: Brave does not send the searches it ran.
+    """
     follow_up_questions: list[str]
     references: list[BraveSearchUnobservedObject]
     qa: list[BraveSearchUnobservedObject]
@@ -209,6 +229,24 @@ class BraveSearchAiAnswer(BaseModel):
     usage: BraveSearchAiAnswerUsage | None
     other_events: list[BraveSearchAiAnswerOtherEvent]
     images: list[BraveSearchUnobservedObject]
+    is_refused: bool | None
+    """
+    Always null: Brave sends no refusal flag.
+    """
+    web_search_used: bool | None
+    """
+    Always null: Brave does not say whether it searched.
+    """
+    generated_at: str
+    """
+    When the answer was received, ISO 8601 UTC; Brave sends no answer time.
+    """
+    model: str | None
+    """
+    Always null: Brave does not name its model.
+    """
+    engine: str
+    query: BraveSearchAiAnswerQuery
 
 
 class BraveSearchAiAnswerBlock(BaseModel):
@@ -234,6 +272,84 @@ class BraveSearchAiAnswerCitation(BaseModel):
     favicon_url: str
 
 
+class BraveSearchAiAnswerCitedSource(BaseModel):
+    position: int
+    """
+    1-based place of the source in its list.
+    """
+    citation_number: int | None
+    """
+    Always null: Brave's answer shows no `[n]` marks.
+    """
+    ref_id: str | None
+    """
+    Always null: Brave gives sources no id.
+    """
+    title: str | None
+    site_name: str | None
+    """
+    Always null on Brave.
+    """
+    citation_label: str | None
+    """
+    Always null on Brave.
+    """
+    snippet: str | None
+    """
+    The source text Brave read, as sent.
+    """
+    url: str | None
+    domain: str | None
+    """
+    Host of `url`, as written in the URL.
+    """
+    domain_in_answer: str | None
+    """
+    Always null on Brave.
+    """
+    attribution: str | None
+    """
+    Always null on Brave.
+    """
+    attribution_in_answer: str | None
+    """
+    Always null on Brave.
+    """
+    is_cited: bool
+    """
+    True when a block of the answer cites the source (`blocks[].citations[].source_index`).
+    """
+    published_at: str | None
+    """
+    Always null: Brave sends no publication date.
+    """
+    published_at_in_answer: str | None
+    """
+    Always null on Brave.
+    """
+    citations: list[BraveSearchAiAnswerSourceCitation]
+    """
+    Always empty: Brave links no passage to a source here; each block's citations are in `blocks[].citations`.
+    """
+    source_type: str | None
+    """
+    Always null: Brave gives sources no type.
+    """
+    result_type: str | None
+    """
+    Always null on Brave.
+    """
+    thumbnail_source: str | None
+    """
+    Always null on Brave.
+    """
+    favicon_url: str | None
+    thumbnail_url: str | None
+    """
+    Always null: Brave sends only a favicon.
+    """
+
+
 class BraveSearchAiAnswerOtherEvent(BaseModel):
     """
     A non-text stream event that cannot be attached to an answer block.
@@ -247,6 +363,17 @@ class BraveSearchAiAnswerOtherEvent(BaseModel):
     sig: str | None = None
 
 
+class BraveSearchAiAnswerQuery(BaseModel):
+    text: str | None
+    """
+    Always null: the answer stream does not repeat the question; the search's `ai_answer.question` has it.
+    """
+    country: str | None
+    """
+    Always null on Brave.
+    """
+
+
 class BraveSearchAiAnswerSource(BaseModel):
     title: str
     description: str
@@ -254,6 +381,26 @@ class BraveSearchAiAnswerSource(BaseModel):
     url: str
     hostname: str
     favicon_url: str
+
+
+class BraveSearchAiAnswerSourceCitation(BaseModel):
+    span_id: str | None
+    matched_text: str
+    snippet: str | None
+    highlight_url: str | None
+    start_index: int
+    """
+    Start of `matched_text` in `markdown`, counted in Unicode code points.
+    """
+    end_index: int
+    """
+    End of `matched_text` in `markdown`, counted in Unicode code points.
+    """
+
+
+class BraveSearchAiAnswerTable(BaseModel):
+    headers: list[str]
+    rows: list[list[str]]
 
 
 class BraveSearchAiAnswerToolCallsItem(BaseModel):
@@ -2883,17 +3030,21 @@ class BraveSearchWebPageRichResultsItemAiAnswer(BaseModel):
 
 class BraveSearchWebPageRichResultsItemAiAnswerCachedItem(BaseModel):
     """
-    One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `followups` and `enrichments`.
+    One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `inline_entity` (name, conversation), `augment_with_news` (query, tool_use), `followups` and `enrichments`.
     """
 
     title: str | None = None
+    name: str | None = None
     snippet: str | None = None
     text: str | None = None
     url: str | None = None
+    tool_use: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUse | None = None
     type: str
     enrichments: BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments | None = None
     followups: list[str] | None = None
     delta: str | None = None
+    conversation: str | None = None
+    query: str | None = None
     favicon_url: str | None = None
 
 
@@ -2918,6 +3069,26 @@ class BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsContextResul
     url: str
     hostname: str
     favicon_url: str
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUse(BaseModel):
+    id: str
+    name: str
+    type: str
+    arguments: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseArguments
+    signed_params: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseSignedParams
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseArguments(BaseModel):
+    q: str
+
+
+class BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseSignedParams(BaseModel):
+    conversation: str
+    index: int
+    q: str
+    sig: str
+    nonce: str
 
 
 class BraveSearchWebPageRichResultsItemCalculator(BaseModel):
@@ -4171,7 +4342,7 @@ class ListSportsGamesParams(BaseModel):
 class ListSuggestionsParams(BaseModel):
     query: Annotated[str, Field(examples=["openai"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Operators such as `site:`, quotes and `-term` work; `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
+    Search text with Brave's operators: `site:`, quotes, `+`/`-`, `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`); `intitle:` is refused.
     """
 
 
@@ -4200,11 +4371,11 @@ class SearchGogglesParams(BaseModel):
 class SearchImagesParams(BaseModel):
     query: Annotated[str, Field(examples=["openai"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Operators such as `site:`, quotes and `-term` work; `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
+    Search text with Brave's operators: `site:`, quotes, `+`/`-`, `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`); `intitle:` is refused.
     """
     country: BraveSearchCountry | None = BraveSearchCountry.US
     """
-    Country to search from.
+    Country to search from, any letter case.
     """
     safe_search: BraveSearchSafeSearch | None = BraveSearchSafeSearch.MODERATE
     """
@@ -4219,11 +4390,11 @@ class SearchNewsParams(BaseModel):
     """
     query: Annotated[str, Field(examples=["openai"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Operators such as `site:`, quotes and `-term` work; `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
+    Search text with Brave's operators: `site:`, quotes, `+`/`-`, `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`); `intitle:` is refused.
     """
     country: BraveSearchCountry | None = BraveSearchCountry.US
     """
-    Country to search from.
+    Country to search from, any letter case.
     """
     safe_search: BraveSearchSafeSearch | None = BraveSearchSafeSearch.MODERATE
     """
@@ -4243,7 +4414,7 @@ class SearchNewsParams(BaseModel):
     """
     search_language: BraveSearchLanguage | None = BraveSearchLanguage.EN
     """
-    Language to rank results toward; it moves results mostly outside `country=us`.
+    Language to rank results toward, any letter case; it moves results mostly outside `country=us`.
     """
 
 
@@ -4270,11 +4441,11 @@ class SearchParams(BaseModel):
     """
     query: Annotated[str, Field(examples=["openai"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Operators such as `site:`, quotes and `-term` work; `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
+    Search text with Brave's operators: `site:`, quotes, `+`/`-`, `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`); `intitle:` is refused.
     """
     country: BraveSearchCountry | None = BraveSearchCountry.US
     """
-    Country to search from.
+    Country to search from, any letter case.
     """
     safe_search: BraveSearchSafeSearch | None = BraveSearchSafeSearch.MODERATE
     """
@@ -4294,7 +4465,7 @@ class SearchParams(BaseModel):
     """
     search_language: BraveSearchLanguage | None = BraveSearchLanguage.EN
     """
-    Language to rank results toward; it moves results mostly outside `country=us`.
+    Language to rank results toward, any letter case; it moves results mostly outside `country=us`.
     """
 
 
@@ -4320,11 +4491,11 @@ class SearchVideosParams(BaseModel):
     """
     query: Annotated[str, Field(examples=["openai"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Operators such as `site:`, quotes and `-term` work; `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
+    Search text with Brave's operators: `site:`, quotes, `+`/`-`, `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`); `intitle:` is refused.
     """
     country: BraveSearchCountry | None = BraveSearchCountry.US
     """
-    Country to search from.
+    Country to search from, any letter case.
     """
     safe_search: BraveSearchSafeSearch | None = BraveSearchSafeSearch.MODERATE
     """
@@ -4336,7 +4507,7 @@ class SearchVideosParams(BaseModel):
     """
     search_language: BraveSearchLanguage | None = BraveSearchLanguage.EN
     """
-    Language to rank results toward; it moves results mostly outside `country=us`.
+    Language to rank results toward, any letter case; it moves results mostly outside `country=us`.
     """
 
 

@@ -625,13 +625,15 @@ class PublicError(str, Enum):
 
 
 class ArticleSectionsParams(BaseModel):
-    query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
+    query: Annotated[
+        str, Field(examples=["typescript"], max_length=400, min_length=1, pattern="\\S")
+    ]
     """
-    Search text. Bing applies quotes and `-term`; `site:` and `inurl:` get a 422.
+    Search text. `site:` runs as `domain:`; `+`, `( )` groups, `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
     safe_search: BingSafeSearch | None = BingSafeSearch.MODERATE
     """
@@ -809,7 +811,7 @@ class BingAnsweredQuestion(BaseModel):
 class BingArticleSection(BaseModel):
     title: str | None
     """
-    The section tab ("Life and career").
+    The section title ("Life and career"); null for the article's lead above its sections.
     """
     text: str | None
     """
@@ -832,7 +834,7 @@ class BingArticleSections(BaseModel):
 class BingArticleSectionsPage(BaseModel):
     results: list[BingArticleSections]
     """
-    Each expanded article on the page (Wikipedia) with every section tab Bing offers.
+    Each expanded article on the page (Wikipedia, Britannica, ...) with its lead and every section Bing shows.
     """
     query: BingWebQuery
 
@@ -889,9 +891,13 @@ class BingCashbackOffer(BaseModel):
 
 
 class BingCopilotAnswer(BaseModel):
+    conversation_id: str
+    """
+    Copilot's id for the conversation the question opened.
+    """
     answer_id: str | None
     """
-    Bing's id for this answer (`processingServerQueryId`); no route takes it back.
+    Always null: Bing's answer stream carries no answer id.
     """
     title: str | None
     intent_title: str | None
@@ -899,26 +905,103 @@ class BingCopilotAnswer(BaseModel):
     Bing's label for the kind of question, when it classifies it.
     """
     markdown: str | None
+    text: str | None
+    """
+    The answer as plain text, without markdown.
+    """
+    tables: list[BingCopilotTable]
+    """
+    Tables in the answer, cell text as written.
+    """
     intent_description: str | None
     """
     Bing's description of that kind, when it classifies the question.
     """
     blocks: list[BingAnswerBlock]
     is_offensive: bool | None
+    is_refused: bool
+    """
+    True when Copilot opens its answer by declining the question ("I can't help with …"). The text is still returned.
+    """
     cited_sources: list[BingCopilotSource]
     """
     The numbered sources Bing's answer strip cites. Copilot's own text can still say it used no web results; the strip is Bing's, not the model's.
     """
     retrieved_sources: list[BingCopilotSource]
     """
-    Every page Bing's search step retrieved for the question; a cited one carries its `citation_number`.
+    Always empty: Bing's answer stream lists only the cited sources.
+    """
+    images: list[BingCopilotImage]
+    """
+    Always empty: Copilot's answer stream shows no images.
     """
     search_queries: list[str]
     """
-    Extra searches Copilot ran for the answer; empty when it ran none.
+    Always empty: Bing's answer stream does not list the searches Copilot ran.
     """
+    follow_up_questions: list[str]
+    """
+    Always empty: Copilot's answer stream offers no follow-ups.
+    """
+    web_search_used: bool | None
+    """
+    Always null: Copilot does not say whether it searched.
+    """
+    generated_at: str
+    """
+    When the answer was received, ISO 8601 UTC; Copilot sends no answer time.
+    """
+    model: str | None
+    """
+    Always null: Copilot does not name its model.
+    """
+    engine: str
     query: BingCopilotQuery
     pipeline_steps: list[BingCopilotPipelineStep]
+
+
+class BingCopilotCitation(BaseModel):
+    span_id: str | None
+    """
+    Always null: Bing gives passages no id.
+    """
+    matched_text: str
+    """
+    The passage that cites the source, as it reads in `markdown`.
+    """
+    snippet: str | None
+    """
+    Always null: Bing quotes no source text.
+    """
+    highlight_url: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    start_index: int
+    """
+    Start of `matched_text` in `markdown`, counted in Unicode code points.
+    """
+    end_index: int
+    """
+    End of `matched_text` in `markdown`, counted in Unicode code points.
+    """
+
+
+class BingCopilotImage(BaseModel):
+    ref_ids: list[str]
+    title: str | None
+    site_name: str | None
+    caption: str | None
+    carousel_caption: str | None
+    search_query: str | None
+    page_url: str | None
+    width: int | None
+    height: int | None
+    image_url: str | None
+    original_image_url: str | None
+    thumbnail_url: str | None
+    thumbnail_width: int | None
+    thumbnail_height: int | None
 
 
 class BingCopilotPipelineStep(BaseModel):
@@ -933,20 +1016,81 @@ class BingCopilotPipelineStep(BaseModel):
 
 class BingCopilotQuery(BaseModel):
     text: str | None
+    country: str
+    """
+    Country Bing is asked from; always `us`.
+    """
 
 
 class BingCopilotSource(BaseModel):
+    position: int
+    """
+    1-based place of the source in its list.
+    """
     citation_number: int | None
     """
     The number the answer shows for a cited source; null on retrieved ones.
     """
+    ref_id: str | None
+    """
+    Always null: Bing gives sources no id.
+    """
     title: str | None
+    citation_label: str | None
+    """
+    Always null on Bing Copilot.
+    """
     snippet: str | None
     url: str | None
     site_name: str | None
     domain: str | None
+    domain_in_answer: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    attribution: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    attribution_in_answer: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    is_cited: bool
+    """
+    True when a passage of the answer cites the source.
+    """
+    published_at: str | None
+    """
+    Always null: Bing sends no publication date.
+    """
+    published_at_in_answer: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    citations: list[BingCopilotCitation]
+    """
+    Each passage that cites the source: a paragraph, heading, list item or table, as it reads in `markdown`.
+    """
+    source_type: str | None
+    """
+    Always null: Bing gives sources no type.
+    """
+    result_type: str | None
+    """
+    Always null on Bing Copilot.
+    """
+    thumbnail_source: str | None
+    """
+    Always null on Bing Copilot.
+    """
     favicon_url: str | None
     thumbnail_url: str | None
+
+
+class BingCopilotTable(BaseModel):
+    headers: list[str]
+    rows: list[list[str]]
 
 
 class BingCursorPagination(BaseModel):
@@ -2894,7 +3038,7 @@ class CopilotParams(BaseModel):
 class DailyImagesParams(BaseModel):
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
     offset: Annotated[int | None, Field(ge=0, le=7)] = 0
     """
@@ -2975,11 +3119,11 @@ class FlightSearchParams(BaseModel):
 class NewsArticlesParams(BaseModel):
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+    Search text. `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingNewsSearchMarket | None = BingNewsSearchMarket.EN_US
     """
-    Bing market, e.g. `en-us`; news search is served in these markets.
+    Bing market, e.g. `en-us`, any letter case; news search is served in these markets.
     """
     limit: Annotated[int | None, Field(ge=1, le=10)] = 1
     """
@@ -2994,7 +3138,7 @@ class NewsCategoryParams(BaseModel):
     """
     market: BingNewsSectionMarket | None = BingNewsSectionMarket.EN_US
     """
-    Bing market, e.g. `en-us`; news sections are served in these markets.
+    Bing market, e.g. `en-us`, any letter case; news sections are served in these markets.
     """
 
 
@@ -3041,7 +3185,7 @@ class ProductDescriptionParams(BaseModel):
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
 
 
@@ -3056,7 +3200,7 @@ class ProductParams(BaseModel):
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
 
 
@@ -3071,18 +3215,26 @@ class ProductRatingsParams(BaseModel):
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
 
 
 class RelatedQuestionsParams(BaseModel):
-    query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
+    query: Annotated[
+        str,
+        Field(
+            examples=["how many steps a day should i walk"],
+            max_length=400,
+            min_length=1,
+            pattern="\\S",
+        ),
+    ]
     """
-    Search text. Bing applies quotes and `-term`; `site:` and `inurl:` get a 422.
+    Search text. `site:` runs as `domain:`; `+`, `( )` groups, `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
     safe_search: BingSafeSearch | None = BingSafeSearch.MODERATE
     """
@@ -3124,11 +3276,11 @@ class SearchImagesParams(BaseModel):
     """
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+    Search text. `site:`, `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
     safe_search: BingSafeSearch | None = BingSafeSearch.MODERATE
     """
@@ -3167,11 +3319,11 @@ class SearchImagesParams(BaseModel):
 class SearchNewsParams(BaseModel):
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+    Search text. `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingNewsSearchMarket | None = BingNewsSearchMarket.EN_US
     """
-    Bing market, e.g. `en-us`; news search is served in these markets.
+    Bing market, e.g. `en-us`, any letter case; news search is served in these markets.
     """
     cursor: Annotated[str | None, Field(max_length=64)] = ""
     """
@@ -3186,11 +3338,11 @@ class SearchParams(BaseModel):
     """
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Bing applies quotes and `-term`; `site:` and `inurl:` get a 422.
+    Search text. `site:` runs as `domain:`; `+`, `( )` groups, `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
     safe_search: BingSafeSearch | None = BingSafeSearch.MODERATE
     """
@@ -3217,13 +3369,13 @@ class SearchPlacesParams(BaseModel):
 
 
 class SearchShoppingParams(BaseModel):
-    query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
+    query: Annotated[str, Field(examples=["laptop"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Bing applies quotes and `-term`; its phone results don't always apply `site:`.
+    Search text. `site:`, `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1 only.
     """
     market: BingShoppingMarket | None = BingShoppingMarket.EN_US
     """
-    Bing market, e.g. `en-us`; shopping is served in these markets.
+    Bing market, e.g. `en-us`, any letter case; shopping is served in these markets.
     """
     cursor: Annotated[str | None, Field(max_length=64)] = ""
     """
@@ -3234,11 +3386,11 @@ class SearchShoppingParams(BaseModel):
 class SearchShortsParams(BaseModel):
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+    Search text. `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
     safe_search: BingSafeSearch | None = BingSafeSearch.MODERATE
     """
@@ -3253,11 +3405,11 @@ class SearchVideosParams(BaseModel):
     """
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Bing applies quotes and `-term`; `site:` gets a 422.
+    Search text. `site:` runs as `domain:`; `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
     safe_search: BingSafeSearch | None = BingSafeSearch.MODERATE
     """
@@ -3288,25 +3440,25 @@ class SearchVideosParams(BaseModel):
 class SuggestionsParams(BaseModel):
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. Bing applies quotes and `-term`; its phone results don't always apply `site:`.
+    Search text.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
 
 
 class TopStoriesParams(BaseModel):
     market: BingTopStoriesMarket | None = BingTopStoriesMarket.EN_US
     """
-    Bing market, e.g. `en-us`; top stories are served in these markets.
+    Bing market, e.g. `en-us`, any letter case; top stories are served in these markets.
     """
 
 
 class TrendingProductsParams(BaseModel):
     market: BingTrendingMarket | None = BingTrendingMarket.EN_US
     """
-    Bing market, e.g. `en-us`; trending products are served in these markets.
+    Bing market, e.g. `en-us`, any letter case; trending products are served in these markets.
     """
 
 
@@ -3326,7 +3478,7 @@ class VisualSearchParams(BaseModel):
     """
     market: BingMarket | None = BingMarket.EN_US
     """
-    Language and country of the results, e.g. `en-us`, `de-de`; Bing searches from a location in that country.
+    Language and country of the results, e.g. `en-us`, `de-de`, any letter case; Bing searches from a location in that country.
     """
 
 

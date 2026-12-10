@@ -425,14 +425,16 @@ class Duckduckgo(AsyncAPIResource):
         """Search images, up to 100 per page. Costs 2 credits.
 
         Args:
-            query: Search text; quoted phrases work.
+            query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
+                operators and `!bangs` are refused.
             color: Dominant colour, or colour versus monochrome.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             freshness: Only images from the past day, week, month or year.
             layout: Aspect ratio.
             license: Usage rights; `creative_commons` is any CC licence.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter; this vertical has no stricter level
                 than `moderate`.
             size: Image size.
@@ -495,12 +497,14 @@ class Duckduckgo(AsyncAPIResource):
         """Search news articles, up to 30 per page. Costs 1 credit.
 
         Args:
-            query: Search text; quoted phrases work.
+            query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
+                operators and `!bangs` are refused.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             freshness: Only articles from the past day, week or month; needs
                 `source=you`.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter; this vertical has no stricter level
                 than `moderate`.
             source: News index to search.
@@ -535,12 +539,14 @@ class Duckduckgo(AsyncAPIResource):
         """Search news articles and read each one's full text from its publisher. Costs 3 credits per 1 results.
 
         Args:
-            query: Search text; quoted phrases work.
+            query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
+                operators and `!bangs` are refused.
             freshness: Only articles from the past day, week or month; needs
                 `source=you`.
             limit: How many of the top results to read in full, at most 5; only
                 articles whose text is read are charged.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter; this vertical has no stricter level
                 than `moderate`.
             source: News index to search.
@@ -615,14 +621,15 @@ class Duckduckgo(AsyncAPIResource):
         """Search the web. Costs 2 credits.
 
         Args:
-            query: Search text; `-term` works. Quoted phrases and operators such as
-                `site:` and `intitle:` are refused.
+            query: Search text; quotes, `-word`, `site:`, `filetype:` and `!safeon`
+                work; other operators and `!bangs` are refused.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             date_from: Start of a date range, `YYYY-MM-DD`; send with `date_to`.
             date_to: End of a date range, `YYYY-MM-DD`; send with `date_from`.
             freshness: Only pages from the past day, week, month or year.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -660,12 +667,13 @@ class Duckduckgo(AsyncAPIResource):
         Args:
             latitude: Latitude.
             longitude: Longitude.
-            query: Search text; `-term` works. Quoted phrases and operators such as
-                `site:` and `intitle:` are refused.
+            query: Search text; quotes, `-word`, `site:`, `filetype:` and `!safeon`
+                work; other operators and `!bangs` are refused.
             date_from: Start of a date range, `YYYY-MM-DD`; send with `date_to`.
             date_to: End of a date range, `YYYY-MM-DD`; send with `date_from`.
             freshness: Only pages from the past day, week, month or year.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -696,7 +704,7 @@ class Duckduckgo(AsyncAPIResource):
         """Search products on sale. Each filter and sort option carries a cursor that applies it. Costs 2 credits.
 
         Args:
-            query: Product to search for.
+            query: Product to search for; `!bangs` are refused.
             cursor: `pagination.next_cursor`, or a filter, sort or explore option's
                 `cursor`; empty for the first page. Send it with the query it
                 searches: an explore cursor searches its own `text`.
@@ -786,7 +794,8 @@ class Duckduckgo(AsyncAPIResource):
 
         Args:
             query: Start of a search to complete.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -829,12 +838,14 @@ class Duckduckgo(AsyncAPIResource):
         """Search videos, up to 60 per page. Costs 1 credit.
 
         Args:
-            query: Search text; quoted phrases work.
+            query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
+                operators and `!bangs` are refused.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             duration: Video length.
             freshness: Only results from the past day, week or month.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter; this vertical has no stricter level
                 than `moderate`.
             timeout: Overrides the client's timeout for this request.
@@ -984,14 +995,16 @@ class SyncDuckduckgo(SyncAPIResource):
         """Search images, up to 100 per page. Costs 2 credits.
 
         Args:
-            query: Search text; quoted phrases work.
+            query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
+                operators and `!bangs` are refused.
             color: Dominant colour, or colour versus monochrome.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             freshness: Only images from the past day, week, month or year.
             layout: Aspect ratio.
             license: Usage rights; `creative_commons` is any CC licence.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter; this vertical has no stricter level
                 than `moderate`.
             size: Image size.
@@ -1054,12 +1067,14 @@ class SyncDuckduckgo(SyncAPIResource):
         """Search news articles, up to 30 per page. Costs 1 credit.
 
         Args:
-            query: Search text; quoted phrases work.
+            query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
+                operators and `!bangs` are refused.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             freshness: Only articles from the past day, week or month; needs
                 `source=you`.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter; this vertical has no stricter level
                 than `moderate`.
             source: News index to search.
@@ -1094,12 +1109,14 @@ class SyncDuckduckgo(SyncAPIResource):
         """Search news articles and read each one's full text from its publisher. Costs 3 credits per 1 results.
 
         Args:
-            query: Search text; quoted phrases work.
+            query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
+                operators and `!bangs` are refused.
             freshness: Only articles from the past day, week or month; needs
                 `source=you`.
             limit: How many of the top results to read in full, at most 5; only
                 articles whose text is read are charged.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter; this vertical has no stricter level
                 than `moderate`.
             source: News index to search.
@@ -1174,14 +1191,15 @@ class SyncDuckduckgo(SyncAPIResource):
         """Search the web. Costs 2 credits.
 
         Args:
-            query: Search text; `-term` works. Quoted phrases and operators such as
-                `site:` and `intitle:` are refused.
+            query: Search text; quotes, `-word`, `site:`, `filetype:` and `!safeon`
+                work; other operators and `!bangs` are refused.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             date_from: Start of a date range, `YYYY-MM-DD`; send with `date_to`.
             date_to: End of a date range, `YYYY-MM-DD`; send with `date_from`.
             freshness: Only pages from the past day, week, month or year.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -1219,12 +1237,13 @@ class SyncDuckduckgo(SyncAPIResource):
         Args:
             latitude: Latitude.
             longitude: Longitude.
-            query: Search text; `-term` works. Quoted phrases and operators such as
-                `site:` and `intitle:` are refused.
+            query: Search text; quotes, `-word`, `site:`, `filetype:` and `!safeon`
+                work; other operators and `!bangs` are refused.
             date_from: Start of a date range, `YYYY-MM-DD`; send with `date_to`.
             date_to: End of a date range, `YYYY-MM-DD`; send with `date_from`.
             freshness: Only pages from the past day, week, month or year.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -1255,7 +1274,7 @@ class SyncDuckduckgo(SyncAPIResource):
         """Search products on sale. Each filter and sort option carries a cursor that applies it. Costs 2 credits.
 
         Args:
-            query: Product to search for.
+            query: Product to search for; `!bangs` are refused.
             cursor: `pagination.next_cursor`, or a filter, sort or explore option's
                 `cursor`; empty for the first page. Send it with the query it
                 searches: an explore cursor searches its own `text`.
@@ -1345,7 +1364,8 @@ class SyncDuckduckgo(SyncAPIResource):
 
         Args:
             query: Start of a search to complete.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1388,12 +1408,14 @@ class SyncDuckduckgo(SyncAPIResource):
         """Search videos, up to 60 per page. Costs 1 credit.
 
         Args:
-            query: Search text; quoted phrases work.
+            query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
+                operators and `!bangs` are refused.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             duration: Video length.
             freshness: Only results from the past day, week or month.
-            region: Region to search from; `wt-wt` searches every region.
+            region: Region to search from, any letter case; `wt-wt` searches every
+                region.
             safe_search: Adult-content filter; this vertical has no stricter level
                 than `moderate`.
             timeout: Overrides the client's timeout for this request.

@@ -5,8 +5,8 @@ Async is the unprefixed name because that is how the API is expected to be
 called: every endpoint fetches from its upstream site live, so a caller almost
 always wants several in flight at once. Each client carries ``account``, for
 the key's credit balance, and one namespace per service (``airbnb``,
-``bing``, ``birdeye``, ``brave_search``, ``duckduckgo``, ``expedia``, ``facebook``,
-``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gmgn``,
+``bing``, ``birdeye``, ``brave_search``, ``chatgpt``, ``duckduckgo``, ``expedia``, ``facebook``,
+``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gemini``, ``gmgn``,
 ``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pinterest``,
 ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``, ``zillow``),
 all sharing its API key, connection pool and retry policy.
@@ -27,12 +27,14 @@ from .resources import (
     Bing,
     Birdeye,
     BraveSearch,
+    Chatgpt,
     Duckduckgo,
     Expedia,
     Facebook,
     FacebookAdLibrary,
     FacebookMarketplace,
     Geckoterminal,
+    Gemini,
     Gmgn,
     GoogleMaps,
     Goplus,
@@ -49,12 +51,14 @@ from .resources import (
     SyncBing,
     SyncBirdeye,
     SyncBraveSearch,
+    SyncChatgpt,
     SyncDuckduckgo,
     SyncExpedia,
     SyncFacebook,
     SyncFacebookAdLibrary,
     SyncFacebookMarketplace,
     SyncGeckoterminal,
+    SyncGemini,
     SyncGmgn,
     SyncGoogleMaps,
     SyncGoplus,
@@ -118,11 +122,17 @@ class TaplineClient(AsyncAPIClient):
     brave_search: BraveSearch
     """The Brave Search endpoints."""
 
+    chatgpt: Chatgpt
+    """The ChatGPT endpoints."""
+
     duckduckgo: Duckduckgo
     """The DuckDuckGo endpoints."""
 
     geckoterminal: Geckoterminal
     """The GeckoTerminal endpoints."""
+
+    gemini: Gemini
+    """The Gemini endpoints."""
 
     expedia: Expedia
     """The Expedia endpoints."""
@@ -231,8 +241,10 @@ class TaplineClient(AsyncAPIClient):
         self.bing = Bing(self)
         self.birdeye = Birdeye(self)
         self.brave_search = BraveSearch(self)
+        self.chatgpt = Chatgpt(self)
         self.duckduckgo = Duckduckgo(self)
         self.geckoterminal = Geckoterminal(self)
+        self.gemini = Gemini(self)
         self.expedia = Expedia(self)
         self.facebook = Facebook(self)
         self.facebook_ad_library = FacebookAdLibrary(self)
@@ -286,11 +298,17 @@ class SyncTaplineClient(SyncAPIClient):
     brave_search: SyncBraveSearch
     """The Brave Search endpoints."""
 
+    chatgpt: SyncChatgpt
+    """The ChatGPT endpoints."""
+
     duckduckgo: SyncDuckduckgo
     """The DuckDuckGo endpoints."""
 
     geckoterminal: SyncGeckoterminal
     """The GeckoTerminal endpoints."""
+
+    gemini: SyncGemini
+    """The Gemini endpoints."""
 
     expedia: SyncExpedia
     """The Expedia endpoints."""
@@ -399,8 +417,10 @@ class SyncTaplineClient(SyncAPIClient):
         self.bing = SyncBing(self)
         self.birdeye = SyncBirdeye(self)
         self.brave_search = SyncBraveSearch(self)
+        self.chatgpt = SyncChatgpt(self)
         self.duckduckgo = SyncDuckduckgo(self)
         self.geckoterminal = SyncGeckoterminal(self)
+        self.gemini = SyncGemini(self)
         self.expedia = SyncExpedia(self)
         self.facebook = SyncFacebook(self)
         self.facebook_ad_library = SyncFacebookAdLibrary(self)

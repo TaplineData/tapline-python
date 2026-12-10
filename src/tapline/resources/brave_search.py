@@ -469,9 +469,10 @@ class BraveSearch(AsyncAPIResource):
         """Search images: up to 200 in one page. Costs 5 credits.
 
         Args:
-            query: Search text. Operators such as `site:`, quotes and `-term` work;
-                `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
-            country: Country to search from.
+            query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
+                `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`);
+                `intitle:` is refused.
+            country: Country to search from, any letter case.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -516,9 +517,10 @@ class BraveSearch(AsyncAPIResource):
         """Search news articles: up to 50 per page. Results carry a relative age, not a timestamp; the source sends none. Costs 5 credits.
 
         Args:
-            query: Search text. Operators such as `site:`, quotes and `-term` work;
-                `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
-            country: Country to search from.
+            query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
+                `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`);
+                `intitle:` is refused.
+            country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same filters. Brave serves 6 pages on
                 `/search` and 2 on `/news` and `/videos`.
@@ -528,8 +530,8 @@ class BraveSearch(AsyncAPIResource):
                 `date_from`.
             freshness: Only pages from the past day, week, month or year.
             safe_search: Adult-content filter.
-            search_language: Language to rank results toward; it moves results
-                mostly outside `country=us`.
+            search_language: Language to rank results toward, any letter case; it
+                moves results mostly outside `country=us`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -650,9 +652,10 @@ class BraveSearch(AsyncAPIResource):
         """Search the web: 20 ranked web results per page with related news, videos, places, answers, cards and an ordered main sequence. A query the source only answers after a captcha gets a 422 naming the form to send instead. Costs 5 credits.
 
         Args:
-            query: Search text. Operators such as `site:`, quotes and `-term` work;
-                `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
-            country: Country to search from.
+            query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
+                `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`);
+                `intitle:` is refused.
+            country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same filters. Brave serves 6 pages on
                 `/search` and 2 on `/news` and `/videos`.
@@ -665,8 +668,8 @@ class BraveSearch(AsyncAPIResource):
                 Goggle the search has not indexed is ignored; check one with
                 `/goggles/profile`.
             safe_search: Adult-content filter.
-            search_language: Language to rank results toward; it moves results
-                mostly outside `country=us`.
+            search_language: Language to rank results toward, any letter case; it
+                moves results mostly outside `country=us`.
             spellcheck: Correct misspelt queries.
             timeout: Overrides the client's timeout for this request.
 
@@ -803,8 +806,9 @@ class BraveSearch(AsyncAPIResource):
         """Autocomplete a search query: up to 8 suggestions in one page. Costs 1 credit.
 
         Args:
-            query: Search text. Operators such as `site:`, quotes and `-term` work;
-                `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
+            query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
+                `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`);
+                `intitle:` is refused.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -826,16 +830,17 @@ class BraveSearch(AsyncAPIResource):
         """Search videos: up to 50 per page. Costs 5 credits.
 
         Args:
-            query: Search text. Operators such as `site:`, quotes and `-term` work;
-                `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
-            country: Country to search from.
+            query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
+                `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`);
+                `intitle:` is refused.
+            country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same filters. Brave serves 6 pages on
                 `/search` and 2 on `/news` and `/videos`.
             freshness: Only videos from the past day, week, month or year.
             safe_search: Adult-content filter.
-            search_language: Language to rank results toward; it moves results
-                mostly outside `country=us`.
+            search_language: Language to rank results toward, any letter case; it
+                moves results mostly outside `country=us`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1032,9 +1037,10 @@ class SyncBraveSearch(SyncAPIResource):
         """Search images: up to 200 in one page. Costs 5 credits.
 
         Args:
-            query: Search text. Operators such as `site:`, quotes and `-term` work;
-                `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
-            country: Country to search from.
+            query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
+                `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`);
+                `intitle:` is refused.
+            country: Country to search from, any letter case.
             safe_search: Adult-content filter.
             timeout: Overrides the client's timeout for this request.
 
@@ -1079,9 +1085,10 @@ class SyncBraveSearch(SyncAPIResource):
         """Search news articles: up to 50 per page. Results carry a relative age, not a timestamp; the source sends none. Costs 5 credits.
 
         Args:
-            query: Search text. Operators such as `site:`, quotes and `-term` work;
-                `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
-            country: Country to search from.
+            query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
+                `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`);
+                `intitle:` is refused.
+            country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same filters. Brave serves 6 pages on
                 `/search` and 2 on `/news` and `/videos`.
@@ -1091,8 +1098,8 @@ class SyncBraveSearch(SyncAPIResource):
                 `date_from`.
             freshness: Only pages from the past day, week, month or year.
             safe_search: Adult-content filter.
-            search_language: Language to rank results toward; it moves results
-                mostly outside `country=us`.
+            search_language: Language to rank results toward, any letter case; it
+                moves results mostly outside `country=us`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1213,9 +1220,10 @@ class SyncBraveSearch(SyncAPIResource):
         """Search the web: 20 ranked web results per page with related news, videos, places, answers, cards and an ordered main sequence. A query the source only answers after a captcha gets a 422 naming the form to send instead. Costs 5 credits.
 
         Args:
-            query: Search text. Operators such as `site:`, quotes and `-term` work;
-                `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
-            country: Country to search from.
+            query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
+                `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`);
+                `intitle:` is refused.
+            country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same filters. Brave serves 6 pages on
                 `/search` and 2 on `/news` and `/videos`.
@@ -1228,8 +1236,8 @@ class SyncBraveSearch(SyncAPIResource):
                 Goggle the search has not indexed is ignored; check one with
                 `/goggles/profile`.
             safe_search: Adult-content filter.
-            search_language: Language to rank results toward; it moves results
-                mostly outside `country=us`.
+            search_language: Language to rank results toward, any letter case; it
+                moves results mostly outside `country=us`.
             spellcheck: Correct misspelt queries.
             timeout: Overrides the client's timeout for this request.
 
@@ -1364,8 +1372,9 @@ class SyncBraveSearch(SyncAPIResource):
         """Autocomplete a search query: up to 8 suggestions in one page. Costs 1 credit.
 
         Args:
-            query: Search text. Operators such as `site:`, quotes and `-term` work;
-                `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
+            query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
+                `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`);
+                `intitle:` is refused.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1387,16 +1396,17 @@ class SyncBraveSearch(SyncAPIResource):
         """Search videos: up to 50 per page. Costs 5 credits.
 
         Args:
-            query: Search text. Operators such as `site:`, quotes and `-term` work;
-                `intitle:`, `inurl:`, `intext:` and `inanchor:` don't.
-            country: Country to search from.
+            query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
+                `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`);
+                `intitle:` is refused.
+            country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same filters. Brave serves 6 pages on
                 `/search` and 2 on `/news` and `/videos`.
             freshness: Only videos from the past day, week, month or year.
             safe_search: Adult-content filter.
-            search_language: Language to rank results toward; it moves results
-                mostly outside `country=us`.
+            search_language: Language to rank results toward, any letter case; it
+                moves results mostly outside `country=us`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:

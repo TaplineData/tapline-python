@@ -7,12 +7,14 @@ from .airbnb import Airbnb, SyncAirbnb
 from .bing import Bing, SyncBing
 from .birdeye import Birdeye, SyncBirdeye
 from .brave_search import BraveSearch, SyncBraveSearch
+from .chatgpt import Chatgpt, SyncChatgpt
 from .duckduckgo import Duckduckgo, SyncDuckduckgo
 from .expedia import Expedia, SyncExpedia
 from .facebook import Facebook, SyncFacebook
 from .facebook_ad_library import FacebookAdLibrary, SyncFacebookAdLibrary
 from .facebook_marketplace import FacebookMarketplace, SyncFacebookMarketplace
 from .geckoterminal import Geckoterminal, SyncGeckoterminal
+from .gemini import Gemini, SyncGemini
 from .gmgn import Gmgn, SyncGmgn
 from .google_maps import GoogleMaps, SyncGoogleMaps
 from .goplus import Goplus, SyncGoplus
@@ -35,12 +37,14 @@ __all__ = [
     "Bing",
     "Birdeye",
     "BraveSearch",
+    "Chatgpt",
     "Duckduckgo",
     "Expedia",
     "Facebook",
     "FacebookAdLibrary",
     "FacebookMarketplace",
     "Geckoterminal",
+    "Gemini",
     "Gmgn",
     "GoogleMaps",
     "Goplus",
@@ -57,12 +61,14 @@ __all__ = [
     "SyncBing",
     "SyncBirdeye",
     "SyncBraveSearch",
+    "SyncChatgpt",
     "SyncDuckduckgo",
     "SyncExpedia",
     "SyncFacebook",
     "SyncFacebookAdLibrary",
     "SyncFacebookMarketplace",
     "SyncGeckoterminal",
+    "SyncGemini",
     "SyncGmgn",
     "SyncGoogleMaps",
     "SyncGoplus",

@@ -296,17 +296,97 @@ class DuckDuckGoAdRelevancy(BaseModel):
 
 
 class DuckDuckGoAiAnswer(BaseModel):
+    conversation_id: str | None
     answer: str
+    markdown: str
+    text: str
+    tables: list[DuckDuckGoAiAnswerTable]
     language: str | None
     sources: list[DuckDuckGoAiAnswerSource]
+    cited_sources: list[DuckDuckGoAiAnswerCitedSource]
+    retrieved_sources: list[DuckDuckGoAiAnswerCitedSource]
+    images: list[DuckDuckGoAiAnswerImage]
+    search_queries: list[str]
+    follow_up_questions: list[str]
+    is_refused: bool | None
+    web_search_used: bool | None
     generated_at: str | None
+    """
+    When DuckDuckGo made the answer, ISO 8601 UTC; when it sends no time, when the answer was received.
+    """
     search_country: str | None
+    model: str | None
+    engine: str
+    query: DuckDuckGoAiAnswerQuery
+
+
+class DuckDuckGoAiAnswerCitedSource(BaseModel):
+    position: int
+    citation_number: int | None
+    ref_id: str | None
+    title: str | None
+    site_name: str | None
+    citation_label: str | None
+    snippet: str | None
+    url: str | None
+    domain: str | None
+    domain_in_answer: str | None
+    attribution: str | None
+    attribution_in_answer: str | None
+    is_cited: bool
+    published_at: str | None
+    published_at_in_answer: str | None
+    citations: list[DuckDuckGoAiAnswerSourceCitation]
+    """
+    Always empty: DuckDuckGo does not link passages of the answer to its sources.
+    """
+    source_type: str | None
+    result_type: str | None
+    thumbnail_source: str | None
+    favicon_url: str | None
+    thumbnail_url: str | None
+
+
+class DuckDuckGoAiAnswerImage(BaseModel):
+    ref_ids: list[str]
+    title: str | None
+    site_name: str | None
+    caption: str | None
+    carousel_caption: str | None
+    search_query: str | None
+    page_url: str | None
+    width: int | None
+    height: int | None
+    image_url: str | None
+    original_image_url: str | None
+    thumbnail_url: str | None
+    thumbnail_width: int | None
+    thumbnail_height: int | None
+
+
+class DuckDuckGoAiAnswerQuery(BaseModel):
+    text: str
+    country: str
 
 
 class DuckDuckGoAiAnswerSource(BaseModel):
     title: str | None
     url: str | None
     site: str | None
+
+
+class DuckDuckGoAiAnswerSourceCitation(BaseModel):
+    span_id: str | None
+    matched_text: str
+    snippet: str | None
+    highlight_url: str | None
+    start_index: int
+    end_index: int
+
+
+class DuckDuckGoAiAnswerTable(BaseModel):
+    headers: list[str]
+    rows: list[list[str]]
 
 
 class DuckDuckGoCoordinatesEcho(BaseModel):
@@ -1488,7 +1568,7 @@ class ListSuggestionsParams(BaseModel):
     """
     region: DuckDuckGoRegion | None = DuckDuckGoRegion.US_EN
     """
-    Region to search from; `wt-wt` searches every region.
+    Region to search from, any letter case; `wt-wt` searches every region.
     """
 
 
@@ -1498,11 +1578,11 @@ class NewsArticlesParams(BaseModel):
         Field(examples=["breaking bad"], max_length=500, min_length=1, pattern="\\S"),
     ]
     """
-    Search text; quoted phrases work.
+    Search text; quotes, `-word`, `site:` and `!safeoff` work; other operators and `!bangs` are refused.
     """
     region: DuckDuckGoRegion | None = DuckDuckGoRegion.US_EN
     """
-    Region to search from; `wt-wt` searches every region.
+    Region to search from, any letter case; `wt-wt` searches every region.
     """
     safe_search: DuckDuckGoMediaSafeSearch | None = DuckDuckGoMediaSafeSearch.MODERATE
     """
@@ -1539,11 +1619,11 @@ class SearchImagesParams(BaseModel):
         Field(examples=["breaking bad"], max_length=500, min_length=1, pattern="\\S"),
     ]
     """
-    Search text; quoted phrases work.
+    Search text; quotes, `-word`, `site:` and `!safeoff` work; other operators and `!bangs` are refused.
     """
     region: DuckDuckGoRegion | None = DuckDuckGoRegion.US_EN
     """
-    Region to search from; `wt-wt` searches every region.
+    Region to search from, any letter case; `wt-wt` searches every region.
     """
     safe_search: DuckDuckGoMediaSafeSearch | None = DuckDuckGoMediaSafeSearch.MODERATE
     """
@@ -1585,11 +1665,11 @@ class SearchNewsParams(BaseModel):
         Field(examples=["breaking bad"], max_length=500, min_length=1, pattern="\\S"),
     ]
     """
-    Search text; quoted phrases work.
+    Search text; quotes, `-word`, `site:` and `!safeoff` work; other operators and `!bangs` are refused.
     """
     region: DuckDuckGoRegion | None = DuckDuckGoRegion.US_EN
     """
-    Region to search from; `wt-wt` searches every region.
+    Region to search from, any letter case; `wt-wt` searches every region.
     """
     safe_search: DuckDuckGoMediaSafeSearch | None = DuckDuckGoMediaSafeSearch.MODERATE
     """
@@ -1615,11 +1695,11 @@ class SearchParams(BaseModel):
         Field(examples=["breaking bad"], max_length=500, min_length=1, pattern="\\S"),
     ]
     """
-    Search text; `-term` works. Quoted phrases and operators such as `site:` and `intitle:` are refused.
+    Search text; quotes, `-word`, `site:`, `filetype:` and `!safeon` work; other operators and `!bangs` are refused.
     """
     region: DuckDuckGoRegion | None = DuckDuckGoRegion.US_EN
     """
-    Region to search from; `wt-wt` searches every region.
+    Region to search from, any letter case; `wt-wt` searches every region.
     """
     safe_search: DuckDuckGoSafeSearch | None = DuckDuckGoSafeSearch.MODERATE
     """
@@ -1687,7 +1767,7 @@ class SearchShoppingParams(BaseModel):
         Field(examples=["running shoes"], max_length=100, min_length=1, pattern="\\S"),
     ]
     """
-    Product to search for.
+    Product to search for; `!bangs` are refused.
     """
     cursor: Annotated[str | None, Field(max_length=4096)] = ""
     """
@@ -1705,11 +1785,11 @@ class SearchVideosParams(BaseModel):
         Field(examples=["breaking bad"], max_length=500, min_length=1, pattern="\\S"),
     ]
     """
-    Search text; quoted phrases work.
+    Search text; quotes, `-word`, `site:` and `!safeoff` work; other operators and `!bangs` are refused.
     """
     region: DuckDuckGoRegion | None = DuckDuckGoRegion.US_EN
     """
-    Region to search from; `wt-wt` searches every region.
+    Region to search from, any letter case; `wt-wt` searches every region.
     """
     safe_search: DuckDuckGoMediaSafeSearch | None = DuckDuckGoMediaSafeSearch.MODERATE
     """
@@ -1731,11 +1811,11 @@ class SearchWithPlacesParams(BaseModel):
         Field(examples=["breaking bad"], max_length=500, min_length=1, pattern="\\S"),
     ]
     """
-    Search text; `-term` works. Quoted phrases and operators such as `site:` and `intitle:` are refused.
+    Search text; quotes, `-word`, `site:`, `filetype:` and `!safeon` work; other operators and `!bangs` are refused.
     """
     region: DuckDuckGoRegion | None = DuckDuckGoRegion.US_EN
     """
-    Region to search from; `wt-wt` searches every region.
+    Region to search from, any letter case; `wt-wt` searches every region.
     """
     safe_search: DuckDuckGoSafeSearch | None = DuckDuckGoSafeSearch.MODERATE
     """
