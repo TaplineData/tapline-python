@@ -78,7 +78,7 @@ class AnswerParams(BaseModel):
     prompt: Annotated[
         str,
         Field(
-            examples=["What are the best CRM tools for a small startup?"],
+            examples=["Buy wireless noise cancelling earbuds under $100"],
             max_length=1500,
             min_length=1,
             pattern="\\S",
