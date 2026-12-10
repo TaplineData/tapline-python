@@ -13,19 +13,6 @@ from pydantic import Field
 from tapline._models import PREFER_ENUM, BaseModel
 
 
-class BraveSearchCursorCompletion(str, Enum):
-    EXHAUSTED = "exhausted"
-    DEPTH_LIMIT = "depth_limit"
-
-
-class BraveSearchFreshness(str, Enum):
-    ANY = "any"
-    PAST_DAY = "past_day"
-    PAST_WEEK = "past_week"
-    PAST_MONTH = "past_month"
-    PAST_YEAR = "past_year"
-
-
 class LinkedinAdDateRange(str, Enum):
     LAST_30_DAYS = "last_30_days"
     CURRENT_MONTH = "current_month"
@@ -102,6 +89,19 @@ class LinkedinPeopleSearchCountry(str, Enum):
     US = "us"
 
 
+class LinkedinPostsDatePosted(str, Enum):
+    ANY = "any"
+    PAST_DAY = "past_day"
+    PAST_WEEK = "past_week"
+    PAST_MONTH = "past_month"
+    PAST_YEAR = "past_year"
+
+
+class LinkedinPostsSearchCompletion(str, Enum):
+    EXHAUSTED = "exhausted"
+    DEPTH_LIMIT = "depth_limit"
+
+
 class PostedWithin(str, Enum):
     PAST_HOUR = "past_hour"
     PAST_24_HOURS = "past_24_hours"
@@ -132,63 +132,6 @@ class PublicError(str, Enum):
     DEMO_INPUT_NOT_ALLOWED = "demo_input_not_allowed"
     TURNSTILE_FAILED = "turnstile_failed"
     TURNSTILE_UNAVAILABLE = "turnstile_unavailable"
-
-
-class BraveSearchCursorPagination(BaseModel):
-    next_cursor: str | None
-    completion: BraveSearchCursorCompletionValue | None
-
-
-class BraveSearchLinkedinPost(BaseModel):
-    """
-    A public LinkedIn post Brave indexed: link, author, date, title and snippet.
-    """
-
-    activityId: str | None
-    """
-    The id in the post URL's `activity-<id>`.
-    """
-    title: str | None
-    """
-    The page title LinkedIn gives the post.
-    """
-    description: str | None
-    """
-    The part of the post text that matched.
-    """
-    url: str
-    """
-    The post's LinkedIn URL; `/v1/linkedin/post` reads it in full.
-    """
-    publishedAt: str | None
-    """
-    When the post was published, ISO 8601.
-    """
-    author: BraveSearchLinkedinPostAuthor
-    image: str | None
-    video: BraveSearchLinkedinPostVideo | None
-
-
-class BraveSearchLinkedinPostAuthor(BaseModel):
-    name: str | None
-    url: str | None
-    """
-    The author's LinkedIn profile or page.
-    """
-    image: str | None
-
-
-class BraveSearchLinkedinPostVideo(BaseModel):
-    durationSeconds: int | None
-    thumbnail: str | None
-
-
-class BraveSearchLinkedinPostsPage(BaseModel):
-    posts: list[BraveSearchLinkedinPost]
-    """
-    Up to 20 posts, most relevant first.
-    """
-    pagination: BraveSearchCursorPagination
 
 
 class ErrorDetail(BaseModel):
@@ -1241,6 +1184,63 @@ class LinkedinPostVideo(BaseModel):
     poster: str | None
 
 
+class LinkedinPostsSearchPagination(BaseModel):
+    next_cursor: str | None
+    completion: LinkedinPostsSearchCompletionValue | None
+
+
+class LinkedinPostsSearchPost(BaseModel):
+    """
+    A public LinkedIn post Brave indexed: link, author, date, title and snippet.
+    """
+
+    activityId: str | None
+    """
+    The id in the post URL's `activity-<id>`.
+    """
+    title: str | None
+    """
+    The page title LinkedIn gives the post.
+    """
+    description: str | None
+    """
+    The part of the post text that matched.
+    """
+    url: str
+    """
+    The post's LinkedIn URL; `/v1/linkedin/post` reads it in full.
+    """
+    publishedAt: str | None
+    """
+    When the post was published, ISO 8601.
+    """
+    author: LinkedinPostsSearchPostAuthor
+    image: str | None
+    video: LinkedinPostsSearchPostVideo | None
+
+
+class LinkedinPostsSearchPostAuthor(BaseModel):
+    name: str | None
+    url: str | None
+    """
+    The author's LinkedIn profile or page.
+    """
+    image: str | None
+
+
+class LinkedinPostsSearchPostVideo(BaseModel):
+    durationSeconds: int | None
+    thumbnail: str | None
+
+
+class LinkedinPostsSearchResponse(BaseModel):
+    posts: list[LinkedinPostsSearchPost]
+    """
+    Up to 20 posts, most relevant first.
+    """
+    pagination: LinkedinPostsSearchPagination
+
+
 class LinkedinProfileActivity(BaseModel):
     id: str | None
     """
@@ -1691,26 +1691,23 @@ class SearchLinkedinPeopleParams(BaseModel):
     """
 
 
-class SearchLinkedinPostsParams(BaseModel):
+class SearchPostsParams(BaseModel):
     query: Annotated[
         str, Field(examples=["ai agents"], max_length=400, min_length=1, pattern="\\S")
     ]
     """
     Words to find in public LinkedIn posts. Quotes and `-term` work; `site:` and `intitle:`-style operators don't.
     """
-    date_posted: BraveSearchFreshness | None = BraveSearchFreshness.ANY
+    date_posted: LinkedinPostsDatePosted | None = LinkedinPostsDatePosted.ANY
     """
     Only posts from the past day, week, month or year. Few posts from the past month are indexed.
     """
     cursor: str | None = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same filters. Brave serves 6 pages on `/search` and 2 on `/news` and `/videos`.
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same `query` and `date_posted`. Up to 6 pages.
     """
 
 
-BraveSearchFreshnessParam: TypeAlias = (
-    BraveSearchFreshness | Literal["any", "past_day", "past_week", "past_month", "past_year"]
-)
 LinkedinAdDateRangeParam: TypeAlias = (
     LinkedinAdDateRange | Literal["last_30_days", "current_month", "current_year", "last_year"]
 )
@@ -1751,12 +1748,12 @@ LinkedinPeopleSearchCountryParam: TypeAlias = (
         "us",
     ]
 )
+LinkedinPostsDatePostedParam: TypeAlias = (
+    LinkedinPostsDatePosted | Literal["any", "past_day", "past_week", "past_month", "past_year"]
+)
 PostedWithinParam: TypeAlias = (
     PostedWithin | Literal["past_hour", "past_24_hours", "past_week", "past_month"]
 )
-BraveSearchCursorCompletionValue: TypeAlias = Annotated[
-    BraveSearchCursorCompletion | str, PREFER_ENUM
-]
 LinkedinAdSearchCompletionValue: TypeAlias = Annotated[
     LinkedinAdSearchCompletion | str, PREFER_ENUM
 ]
@@ -1772,5 +1769,8 @@ LinkedinJobsSearchCompletionValue: TypeAlias = Annotated[
 ]
 LinkedinPeopleSearchCompletionValue: TypeAlias = Annotated[
     LinkedinPeopleSearchCompletion | str, PREFER_ENUM
+]
+LinkedinPostsSearchCompletionValue: TypeAlias = Annotated[
+    LinkedinPostsSearchCompletion | str, PREFER_ENUM
 ]
 PublicErrorValue: TypeAlias = Annotated[PublicError | str, PREFER_ENUM]

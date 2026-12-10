@@ -11,8 +11,6 @@ from __future__ import annotations
 from .._resource import AsyncAPIResource, Request, SyncAPIResource
 from .._types import NotGiven, Timeout, not_given
 from ..linkedin import (
-    BraveSearchFreshnessParam,
-    BraveSearchLinkedinPostsPage,
     LinkedinAdDateRangeParam,
     LinkedinAdResponse,
     LinkedinAdsSearchResponse,
@@ -24,6 +22,8 @@ from ..linkedin import (
     LinkedinPeopleSearchCountryParam,
     LinkedinPeopleSearchResponse,
     LinkedinPostResponse,
+    LinkedinPostsDatePostedParam,
+    LinkedinPostsSearchResponse,
     LinkedinPostTranscriptResponse,
     LinkedinProfileResponse,
     PostedWithinParam,
@@ -151,12 +151,12 @@ def _get_post_transcript(*, url: str) -> Request[LinkedinPostTranscriptResponse]
     return Request(_PREFIX + "/post/transcript", LinkedinPostTranscriptResponse, {"url": url})
 
 
-def _search_linkedin_posts(
-    *, query: str, cursor: str = "", date_posted: BraveSearchFreshnessParam = "any"
-) -> Request[BraveSearchLinkedinPostsPage]:
+def _search_posts(
+    *, query: str, cursor: str = "", date_posted: LinkedinPostsDatePostedParam = "any"
+) -> Request[LinkedinPostsSearchResponse]:
     return Request(
         _PREFIX + "/posts/search",
-        BraveSearchLinkedinPostsPage,
+        LinkedinPostsSearchResponse,
         {"query": query, "cursor": cursor, "date_posted": date_posted},
     )
 
@@ -477,32 +477,31 @@ class Linkedin(AsyncAPIResource):
         """
         return await self._send(_get_post_transcript(url=url), timeout=timeout)
 
-    async def search_linkedin_posts(
+    async def search_posts(
         self,
         *,
         query: str,
         cursor: str = "",
-        date_posted: BraveSearchFreshnessParam = "any",
+        date_posted: LinkedinPostsDatePostedParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> BraveSearchLinkedinPostsPage:
+    ) -> LinkedinPostsSearchResponse:
         """Searches public posts by keyword, 20 per page, most relevant first. Costs 5 credits.
 
         Args:
             query: Words to find in public LinkedIn posts. Quotes and `-term` work;
                 `site:` and `intitle:`-style operators don't.
             cursor: `pagination.next_cursor` from the previous page; empty for the
-                first. Send it with the same filters. Brave serves 6 pages on
-                `/search` and 2 on `/news` and `/videos`.
+                first. Send it with the same `query` and `date_posted`. Up to 6
+                pages.
             date_posted: Only posts from the past day, week, month or year. Few
                 posts from the past month are indexed.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.linkedin.BraveSearchLinkedinPostsPage`.
+            A :class:`~tapline.linkedin.LinkedinPostsSearchResponse`.
         """
         return await self._send(
-            _search_linkedin_posts(query=query, cursor=cursor, date_posted=date_posted),
-            timeout=timeout,
+            _search_posts(query=query, cursor=cursor, date_posted=date_posted), timeout=timeout
         )
 
     async def get_profile(
@@ -838,32 +837,31 @@ class SyncLinkedin(SyncAPIResource):
         """
         return self._send(_get_post_transcript(url=url), timeout=timeout)
 
-    def search_linkedin_posts(
+    def search_posts(
         self,
         *,
         query: str,
         cursor: str = "",
-        date_posted: BraveSearchFreshnessParam = "any",
+        date_posted: LinkedinPostsDatePostedParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> BraveSearchLinkedinPostsPage:
+    ) -> LinkedinPostsSearchResponse:
         """Searches public posts by keyword, 20 per page, most relevant first. Costs 5 credits.
 
         Args:
             query: Words to find in public LinkedIn posts. Quotes and `-term` work;
                 `site:` and `intitle:`-style operators don't.
             cursor: `pagination.next_cursor` from the previous page; empty for the
-                first. Send it with the same filters. Brave serves 6 pages on
-                `/search` and 2 on `/news` and `/videos`.
+                first. Send it with the same `query` and `date_posted`. Up to 6
+                pages.
             date_posted: Only posts from the past day, week, month or year. Few
                 posts from the past month are indexed.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.linkedin.BraveSearchLinkedinPostsPage`.
+            A :class:`~tapline.linkedin.LinkedinPostsSearchResponse`.
         """
         return self._send(
-            _search_linkedin_posts(query=query, cursor=cursor, date_posted=date_posted),
-            timeout=timeout,
+            _search_posts(query=query, cursor=cursor, date_posted=date_posted), timeout=timeout
         )
 
     def get_profile(

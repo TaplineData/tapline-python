@@ -17,7 +17,6 @@ import pytest
 
 from conftest import extras
 from tapline.linkedin import (
-    BraveSearchLinkedinPostsPage,
     LinkedinAdResponse,
     LinkedinAdsSearchResponse,
     LinkedinCompanyPostsResponse,
@@ -27,6 +26,7 @@ from tapline.linkedin import (
     LinkedinJobsSearchWithDetailsResponse,
     LinkedinPeopleSearchResponse,
     LinkedinPostResponse,
+    LinkedinPostsSearchResponse,
     LinkedinPostTranscriptResponse,
     LinkedinProfileResponse,
 )
@@ -61,7 +61,7 @@ RESPONSES: dict[str, type[Any]] = {
     "search_linkedin_people": LinkedinPeopleSearchResponse,
     "get_post": LinkedinPostResponse,
     "get_post_transcript": LinkedinPostTranscriptResponse,
-    "search_linkedin_posts": BraveSearchLinkedinPostsPage,
+    "search_posts": LinkedinPostsSearchResponse,
     "get_profile": LinkedinProfileResponse,
 }
 METHODS = [
@@ -75,7 +75,7 @@ METHODS = [
     "search_linkedin_people",
     "get_post",
     "get_post_transcript",
-    "search_linkedin_posts",
+    "search_posts",
     "get_profile",
 ]
 
