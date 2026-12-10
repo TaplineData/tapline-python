@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Annotated, Any, TypeAlias
+from typing import Annotated, Any, Literal, TypeAlias
 
 from pydantic import Field, RootModel
 
@@ -67,6 +67,51 @@ class InstagramProfileResponseRecentPostsStatus(str, Enum):
     AVAILABLE = "available"
     PRIVATE = "private"
     UNAVAILABLE = "unavailable"
+
+
+class InstagramUserSearchCountry(str, Enum):
+    """
+    Countries both Brave and DuckDuckGo can search from.
+    """
+
+    AR = "ar"
+    AT = "at"
+    AU = "au"
+    BE = "be"
+    BR = "br"
+    CA = "ca"
+    CH = "ch"
+    CL = "cl"
+    CN = "cn"
+    DE = "de"
+    DK = "dk"
+    ES = "es"
+    FI = "fi"
+    FR = "fr"
+    GB = "gb"
+    GR = "gr"
+    HK = "hk"
+    ID = "id"
+    IN = "in"
+    IT = "it"
+    JP = "jp"
+    KR = "kr"
+    MX = "mx"
+    MY = "my"
+    NL = "nl"
+    NO = "no"
+    NZ = "nz"
+    PH = "ph"
+    PL = "pl"
+    PT = "pt"
+    RU = "ru"
+    SA = "sa"
+    SE = "se"
+    SG = "sg"
+    TR = "tr"
+    TW = "tw"
+    US = "us"
+    ZA = "za"
 
 
 class PublicError(str, Enum):
@@ -234,7 +279,7 @@ class GetPostParams(BaseModel):
     """
     include_play_count: bool | None = True
     """
-    Set to false to return the `metrics` play and view counts as null and skip the extra lookup they need. Defaults to true. Only videos carry a play count.
+    Set to false to return the `metrics` play and view counts as null and skip the extra lookup they need. Defaults to true. Only reels carry a play count.
     """
     cache_max_age: GetPostParamsCacheMaxAge | None = None
     """
@@ -970,6 +1015,31 @@ class InstagramRestrictions(BaseModel):
     integrity_review_decision: str | None = None
 
 
+class InstagramSearchUser(BaseModel):
+    """
+    A public Instagram account web search found, with the counts and bio start its profile page showed then.
+    """
+
+    handle: str
+    """
+    Username, without the @.
+    """
+    name: str | None
+    """
+    Display name.
+    """
+    biography: str | None
+    """
+    Bio: its start, as far as the search result shows it.
+    """
+    follower_count: int | None
+    """
+    Followers when the page was indexed; large counts are rounded, such as 323K.
+    """
+    following_count: int | None
+    post_count: int | None
+
+
 class InstagramSponsorship(BaseModel):
     sponsors: list[InstagramUser] | None = None
     is_ad: bool | None = None
@@ -1129,6 +1199,24 @@ class InstagramUserReelsResponse(BaseModel):
     pagination: InstagramPagination
 
 
+class InstagramUserSearchPagination(BaseModel):
+    """
+    The same keys as every other Instagram route's pagination.
+    """
+
+    next_cursor: str | None
+    has_more: bool
+
+
+class InstagramUserSearchResponse(BaseModel):
+    users: list[InstagramSearchUser]
+    """
+    About 20 accounts, most relevant first, each once. Pass a handle to /v1/instagram/profile for the full profile.
+    """
+    query: str
+    pagination: InstagramUserSearchPagination
+
+
 class InstagramVideo(BaseModel):
     url: str
     expires_at: str | None = None
@@ -1138,6 +1226,24 @@ class InstagramVideo(BaseModel):
     content_type: str | None = None
     codec: str | None = None
     quality_code: int | None = None
+
+
+class SearchInstagramUsersParams(BaseModel):
+    query: Annotated[
+        str,
+        Field(examples=["baku food blogger"], max_length=300, min_length=1, pattern="\\S"),
+    ]
+    """
+    Words to find in public Instagram accounts' names, handles and bios, such as a niche and a city. Quotes and `-term` work; operators such as `site:` don't.
+    """
+    country: InstagramUserSearchCountry | None = InstagramUserSearchCountry.US
+    """
+    Country to search from, any letter case.
+    """
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country.
+    """
 
 
 class SearchPopularParams(BaseModel):
@@ -1153,6 +1259,49 @@ class SearchPopularParams(BaseModel):
     """
 
 
+InstagramUserSearchCountryParam: TypeAlias = (
+    InstagramUserSearchCountry
+    | Literal[
+        "ar",
+        "at",
+        "au",
+        "be",
+        "br",
+        "ca",
+        "ch",
+        "cl",
+        "cn",
+        "de",
+        "dk",
+        "es",
+        "fi",
+        "fr",
+        "gb",
+        "gr",
+        "hk",
+        "id",
+        "in",
+        "it",
+        "jp",
+        "kr",
+        "mx",
+        "my",
+        "nl",
+        "no",
+        "nz",
+        "ph",
+        "pl",
+        "pt",
+        "ru",
+        "sa",
+        "se",
+        "sg",
+        "tr",
+        "tw",
+        "us",
+        "za",
+    ]
+)
 InstagramMediaTypeValue: TypeAlias = Annotated[InstagramMediaType | str, PREFER_ENUM]
 InstagramPostTypeValue: TypeAlias = Annotated[InstagramPostType | str, PREFER_ENUM]
 InstagramProfileResponseRecentPostsStatusValue: TypeAlias = Annotated[
