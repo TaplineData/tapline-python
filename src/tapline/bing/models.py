@@ -947,9 +947,9 @@ class BingCopilotAnswer(BaseModel):
     """
     Always null: Copilot does not say whether it searched.
     """
-    generated_at: str | None
+    generated_at: str
     """
-    Always null: Copilot sends no answer time.
+    When the answer was received, ISO 8601 UTC; Copilot sends no answer time.
     """
     model: str | None
     """
@@ -962,9 +962,21 @@ class BingCopilotAnswer(BaseModel):
 
 class BingCopilotCitation(BaseModel):
     span_id: str | None
+    """
+    Always null: Bing gives passages no id.
+    """
     matched_text: str
+    """
+    The passage that cites the source, as it reads in `markdown`.
+    """
     snippet: str | None
+    """
+    Always null: Bing quotes no source text.
+    """
     highlight_url: str | None
+    """
+    Always null on Bing Copilot.
+    """
     start_index: int
     """
     Start of `matched_text` in `markdown`, counted in Unicode code points.
@@ -1045,6 +1057,9 @@ class BingCopilotSource(BaseModel):
     Always null on Bing Copilot.
     """
     is_cited: bool
+    """
+    True when a passage of the answer cites the source.
+    """
     published_at: str | None
     """
     Always null: Bing sends no publication date.
@@ -1055,7 +1070,7 @@ class BingCopilotSource(BaseModel):
     """
     citations: list[BingCopilotCitation]
     """
-    Always empty: the blocks that cite a source list its `citation_number` in `blocks[].citation_numbers`.
+    Each passage that cites the source: a paragraph, heading, list item or table, as it reads in `markdown`.
     """
     source_type: str | None
     """

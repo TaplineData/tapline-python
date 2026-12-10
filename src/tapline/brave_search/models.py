@@ -237,9 +237,9 @@ class BraveSearchAiAnswer(BaseModel):
     """
     Always null: Brave does not say whether it searched.
     """
-    generated_at: str | None
+    generated_at: str
     """
-    Always null: Brave sends no answer time.
+    When the answer was received, ISO 8601 UTC; Brave sends no answer time.
     """
     model: str | None
     """
@@ -329,7 +329,7 @@ class BraveSearchAiAnswerCitedSource(BaseModel):
     """
     citations: list[BraveSearchAiAnswerSourceCitation]
     """
-    Always empty: the passages that cite a source are in `blocks[].citations`.
+    Always empty: Brave links no passage to a source here; each block's citations are in `blocks[].citations`.
     """
     source_type: str | None
     """

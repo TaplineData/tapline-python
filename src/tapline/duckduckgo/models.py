@@ -311,6 +311,9 @@ class DuckDuckGoAiAnswer(BaseModel):
     is_refused: bool | None
     web_search_used: bool | None
     generated_at: str | None
+    """
+    When DuckDuckGo made the answer, ISO 8601 UTC; when it sends no time, when the answer was received.
+    """
     search_country: str | None
     model: str | None
     engine: str
@@ -334,6 +337,9 @@ class DuckDuckGoAiAnswerCitedSource(BaseModel):
     published_at: str | None
     published_at_in_answer: str | None
     citations: list[DuckDuckGoAiAnswerSourceCitation]
+    """
+    Always empty: DuckDuckGo does not link passages of the answer to its sources.
+    """
     source_type: str | None
     result_type: str | None
     thumbnail_source: str | None
