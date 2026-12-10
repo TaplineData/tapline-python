@@ -1679,7 +1679,7 @@ class SearchLinkedinPeopleParams(BaseModel):
         ),
     ]
     """
-    Words to find in public LinkedIn profiles, such as a role, an industry and a city. Quotes and `-term` work; operators such as `site:` don't.
+    Words to find in public LinkedIn profiles, such as a role, an industry and a city. Quotes and `-term` work.
     """
     country: LinkedinPeopleSearchCountry | None = LinkedinPeopleSearchCountry.US
     """

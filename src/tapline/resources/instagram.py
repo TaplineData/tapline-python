@@ -354,7 +354,7 @@ class Instagram(AsyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPopularSearchResponse:
-        """Returns popular posts and page context. Context fields are null on later pages because only the first page carries them. Costs 3 credits.
+        """Returns popular posts and page context; context fields are null after page 1. Only common topics have a popular page: other phrases answer 404 and cost nothing. User search finds accounts for any words. Costs 3 credits.
 
         Args:
             query: The topic to look up, such as basketball.
@@ -374,12 +374,11 @@ class Instagram(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramUserSearchResponse:
-        """Searches public accounts by keyword, such as a niche and a city, about 20 per page. Costs 7 credits.
+        """Finds public accounts by keyword, such as a niche and a city, from the Brave and DuckDuckGo web indexes. About 20 per page. Costs 7 credits.
 
         Args:
             query: Words to find in public Instagram accounts' names, handles and
-                bios, such as a niche and a city. Quotes and `-term` work; operators
-                such as `site:` don't.
+                bios, such as a niche and a city. Quotes and `-term` work.
             country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and country.
@@ -682,7 +681,7 @@ class SyncInstagram(SyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPopularSearchResponse:
-        """Returns popular posts and page context. Context fields are null on later pages because only the first page carries them. Costs 3 credits.
+        """Returns popular posts and page context; context fields are null after page 1. Only common topics have a popular page: other phrases answer 404 and cost nothing. User search finds accounts for any words. Costs 3 credits.
 
         Args:
             query: The topic to look up, such as basketball.
@@ -702,12 +701,11 @@ class SyncInstagram(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramUserSearchResponse:
-        """Searches public accounts by keyword, such as a niche and a city, about 20 per page. Costs 7 credits.
+        """Finds public accounts by keyword, such as a niche and a city, from the Brave and DuckDuckGo web indexes. About 20 per page. Costs 7 credits.
 
         Args:
             query: Words to find in public Instagram accounts' names, handles and
-                bios, such as a niche and a city. Quotes and `-term` work; operators
-                such as `site:` don't.
+                bios, such as a niche and a city. Quotes and `-term` work.
             country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and country.

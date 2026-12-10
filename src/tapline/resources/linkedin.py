@@ -417,12 +417,11 @@ class Linkedin(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinPeopleSearchResponse:
-        """Searches public profiles by keyword, such as a role and a city, about 15 people per page. Costs 20 credits.
+        """Finds public profiles by keyword, such as a role and a city, from the Bing and DuckDuckGo web indexes. About 15 people per page. Costs 20 credits.
 
         Args:
             query: Words to find in public LinkedIn profiles, such as a role, an
-                industry and a city. Quotes and `-term` work; operators such as
-                `site:` don't.
+                industry and a city. Quotes and `-term` work.
             country: Country to search from, any letter case; local searches find
                 more people from that country.
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -779,12 +778,11 @@ class SyncLinkedin(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinPeopleSearchResponse:
-        """Searches public profiles by keyword, such as a role and a city, about 15 people per page. Costs 20 credits.
+        """Finds public profiles by keyword, such as a role and a city, from the Bing and DuckDuckGo web indexes. About 15 people per page. Costs 20 credits.
 
         Args:
             query: Words to find in public LinkedIn profiles, such as a role, an
-                industry and a city. Quotes and `-term` work; operators such as
-                `site:` don't.
+                industry and a city. Quotes and `-term` work.
             country: Country to search from, any letter case; local searches find
                 more people from that country.
             cursor: `pagination.next_cursor` from the previous page; empty for the

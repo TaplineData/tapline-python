@@ -1234,7 +1234,7 @@ class SearchInstagramUsersParams(BaseModel):
         Field(examples=["baku food blogger"], max_length=300, min_length=1, pattern="\\S"),
     ]
     """
-    Words to find in public Instagram accounts' names, handles and bios, such as a niche and a city. Quotes and `-term` work; operators such as `site:` don't.
+    Words to find in public Instagram accounts' names, handles and bios, such as a niche and a city. Quotes and `-term` work.
     """
     country: InstagramUserSearchCountry | None = InstagramUserSearchCountry.US
     """
