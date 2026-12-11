@@ -12,11 +12,22 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.airbnb import (
+    ParsedAutocompleteResponse,
+    ParsedCalendarResponse,
+    ParsedDetailsResponse,
+    ParsedPriceResponse,
+    ParsedReviewsResponse,
+    ParsedSearchResponse,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +47,15 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "get_calendar": ParsedCalendarResponse,
+    "get_details": ParsedDetailsResponse,
+    "search_locations": ParsedAutocompleteResponse,
+    "get_price": ParsedPriceResponse,
+    "get_reviews": ParsedReviewsResponse,
+    "search": ParsedSearchResponse,
+}
 
 pytestmark = pytest.mark.live
 
@@ -60,7 +80,7 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.airbnb, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(f"airbnb/{stem}, live", RESPONSES[method], dump_as_sent(response))
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))

@@ -27,7 +27,8 @@ from urllib.parse import urlsplit
 import pydantic
 import pytest
 
-from conftest import CAPTURES, captured, endpoints_of, extras
+from conftest import CAPTURES, captured, endpoints_of
+from schema_drift import assert_matches_schema
 from spec import SpecPath, youtube_paths
 from tapline.resources.youtube import YouTube
 
@@ -67,7 +68,7 @@ def test_a_captured_payload_declares_every_field_it_carries(
     capture: tuple[type[pydantic.BaseModel], Any],
 ) -> None:
     model, payload = capture
-    assert extras(model.model_validate(payload), model.__name__) == []
+    assert_matches_schema(f"youtube {model.__name__} capture", model, payload)
 
 
 def test_a_captured_payload_survives_a_round_trip(

@@ -7,9 +7,9 @@ from __future__ import annotations
 from enum import Enum
 from typing import Annotated, Any, Literal, TypeAlias
 
-from pydantic import Field, RootModel
+from pydantic import Field
 
-from tapline._models import PREFER_ENUM, BaseModel
+from tapline._models import PREFER_ENUM, BaseModel, RootModel
 
 
 class DownloadMediaEnum(Enum):

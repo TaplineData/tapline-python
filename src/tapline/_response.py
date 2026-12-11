@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from enum import Enum
 from types import UnionType
 from typing import Annotated, TypeVar, Union, cast, get_args, get_origin
@@ -16,12 +17,104 @@ def construct_response(value: object, response_type: type[_ResponseT]) -> _Respo
     return cast(_ResponseT, _construct_value(value, response_type))
 
 
+_AnswerT = TypeVar("_AnswerT")
+
+
+def _remember_by_identity(
+    check: Callable[[object], _AnswerT],
+) -> Callable[[object], _AnswerT]:
+    """Cache ``check`` per annotation object; hashing a typing union costs more than the check."""
+    answers: dict[int, tuple[object, _AnswerT]] = {}
+
+    def remembered(annotation: object) -> _AnswerT:
+        known = answers.get(id(annotation))
+        if known is None:
+            known = answers[id(annotation)] = (annotation, check(annotation))
+        return known[1]
+
+    return remembered
+
+
+@_remember_by_identity
+def _is_left_as_sent(annotation: object) -> bool:
+    """Whether no value can become a model or an enum member under ``annotation``."""
+    if isinstance(annotation, type):
+        return not issubclass(annotation, (BaseModel, Enum))
+    return all(_is_left_as_sent(arg) for arg in get_args(annotation))
+
+
+@_remember_by_identity
+def _is_scalar_left_as_sent(annotation: object) -> bool:
+    """Whether a string, number, boolean or ``null`` stays as sent under ``annotation``.
+
+    Only an enum or a root model can take a scalar; any other model needs an object.
+    """
+    origin = get_origin(annotation)
+    args = get_args(annotation)
+    if origin is Annotated:
+        return _is_scalar_left_as_sent(args[0])
+    if origin in (Union, UnionType):
+        return all(_is_scalar_left_as_sent(arg) for arg in args)
+    if _is_left_as_sent(annotation):
+        return True
+    return (
+        isinstance(annotation, type)
+        and issubclass(annotation, BaseModel)
+        and not annotation.__pydantic_root_model__
+    )
+
+
+def _is_container_member(member: object, is_array: bool) -> bool | None:
+    """Whether a JSON array (or object) can become ``member``; ``None`` if only scoring can tell."""
+    bare: object = get_args(member)[0] if get_origin(member) is Annotated else member
+    origin = get_origin(bare)
+    if origin in (Union, UnionType):
+        return None
+    if isinstance(bare, type) and issubclass(bare, BaseModel):
+        return None if bare.__pydantic_root_model__ else not is_array
+    return origin is (list if is_array else dict)
+
+
+@_remember_by_identity
+def _find_container_members(union: object) -> tuple[object | None, object | None]:
+    """The only member of ``union`` a JSON object, and a JSON array, can become.
+
+    ``None`` where several can, or where a nested union or root model needs scoring.
+    """
+
+    members: tuple[object, ...] = get_args(union)
+
+    def find_only(is_array: bool) -> object | None:
+        fits = [_is_container_member(member, is_array) for member in members]
+        if None in fits or fits.count(True) != 1:
+            return None
+        return members[fits.index(True)]
+
+    return find_only(is_array=False), find_only(is_array=True)
+
+
+def _is_json_container(value: object) -> bool:
+    return isinstance(value, (dict, list))
+
+
+def _is_json_array(value: object) -> bool:
+    return isinstance(value, list)
+
+
 def _construct_value(value: object, annotation: object) -> object:
+    is_container = _is_json_container(value)
+    if _is_left_as_sent(annotation) or (not is_container and _is_scalar_left_as_sent(annotation)):
+        return value
     origin = get_origin(annotation)
     args = get_args(annotation)
     if origin is Annotated:
         return _construct_value(value, args[0])
     if origin in (Union, UnionType):
+        if is_container:
+            object_member, array_member = _find_container_members(annotation)
+            only = array_member if _is_json_array(value) else object_member
+            if only is not None:
+                return _construct_value(value, only)
         member = max(args, key=lambda candidate: _shape_score(value, candidate))
         return _construct_value(value, member) if _shape_score(value, member)[0] else value
     if origin is list and isinstance(value, list):

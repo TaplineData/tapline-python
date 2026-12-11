@@ -12,11 +12,42 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.bing import (
+    BingArticleSectionsPage,
+    BingCopilotAnswer,
+    BingDailyImages,
+    BingFlightPlaces,
+    BingFlightResults,
+    BingFlightSearchStarted,
+    BingHotelsPage,
+    BingImagesPage,
+    BingNewsArticles,
+    BingNewsCategoryPage,
+    BingNewsPage,
+    BingPlace,
+    BingPlaceReviews,
+    BingPlacesPage,
+    BingProduct,
+    BingProductDescription,
+    BingProductRatings,
+    BingRelatedQuestionsPage,
+    BingShoppingPage,
+    BingShortsPage,
+    BingSuggestions,
+    BingTopStories,
+    BingTrendingProducts,
+    BingVideosPage,
+    BingVisualSearch,
+    BingWebPage,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +67,35 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "copilot": BingCopilotAnswer,
+    "daily_images": BingDailyImages,
+    "flight_places": BingFlightPlaces,
+    "flight_search": BingFlightSearchStarted,
+    "flight_results": BingFlightResults,
+    "search_hotels": BingHotelsPage,
+    "search_images": BingImagesPage,
+    "visual_search": BingVisualSearch,
+    "search_news": BingNewsPage,
+    "news_articles": BingNewsArticles,
+    "news_category": BingNewsCategoryPage,
+    "top_stories": BingTopStories,
+    "search_places": BingPlacesPage,
+    "place": BingPlace,
+    "place_reviews": BingPlaceReviews,
+    "search": BingWebPage,
+    "article_sections": BingArticleSectionsPage,
+    "related_questions": BingRelatedQuestionsPage,
+    "search_shopping": BingShoppingPage,
+    "product": BingProduct,
+    "product_description": BingProductDescription,
+    "product_ratings": BingProductRatings,
+    "trending_products": BingTrendingProducts,
+    "suggestions": BingSuggestions,
+    "search_videos": BingVideosPage,
+    "search_shorts": BingShortsPage,
+}
 
 pytestmark = pytest.mark.live
 
@@ -60,7 +120,7 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.bing, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(f"bing/{stem}, live", RESPONSES[method], dump_as_sent(response))
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))

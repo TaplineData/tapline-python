@@ -12,11 +12,36 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.duckduckgo import (
+    DuckDuckGoAiAnswer,
+    DuckDuckGoCryptoConversion,
+    DuckDuckGoCurrencyConversion,
+    DuckDuckGoHackerNewsSearch,
+    DuckDuckGoImagesPage,
+    DuckDuckGoInstantAnswer,
+    DuckDuckGoNewsArticlesPage,
+    DuckDuckGoNewsPage,
+    DuckDuckGoPlacesPage,
+    DuckDuckGoProductOffers,
+    DuckDuckGoShoppingPage,
+    DuckDuckGoStockFundamentals,
+    DuckDuckGoStockIntraday,
+    DuckDuckGoStockQuote,
+    DuckDuckGoSuggestions,
+    DuckDuckGoTranslation,
+    DuckDuckGoVideosPage,
+    DuckDuckGoWeather,
+    DuckDuckGoWebPage,
+    DuckDuckGoWebPageWithPlaces,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +61,29 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "get_ai_answer": DuckDuckGoAiAnswer,
+    "convert_crypto": DuckDuckGoCryptoConversion,
+    "convert_currency": DuckDuckGoCurrencyConversion,
+    "search_hacker_news": DuckDuckGoHackerNewsSearch,
+    "search_images": DuckDuckGoImagesPage,
+    "get_instant_answer": DuckDuckGoInstantAnswer,
+    "search_news": DuckDuckGoNewsPage,
+    "news_articles": DuckDuckGoNewsArticlesPage,
+    "search_places": DuckDuckGoPlacesPage,
+    "search": DuckDuckGoWebPage,
+    "search_with_places": DuckDuckGoWebPageWithPlaces,
+    "search_shopping": DuckDuckGoShoppingPage,
+    "list_product_offers": DuckDuckGoProductOffers,
+    "get_stock_fundamentals": DuckDuckGoStockFundamentals,
+    "get_stock_intraday": DuckDuckGoStockIntraday,
+    "get_stock_quote": DuckDuckGoStockQuote,
+    "list_suggestions": DuckDuckGoSuggestions,
+    "translate": DuckDuckGoTranslation,
+    "search_videos": DuckDuckGoVideosPage,
+    "get_weather": DuckDuckGoWeather,
+}
 
 pytestmark = pytest.mark.live
 
@@ -66,7 +114,7 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.duckduckgo, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(f"duckduckgo/{stem}, live", RESPONSES[method], dump_as_sent(response))
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))

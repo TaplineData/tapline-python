@@ -12,11 +12,44 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.facebook import (
+    FacebookCityEventsPage,
+    FacebookCommentsPage,
+    FacebookEvent,
+    FacebookEventAbout,
+    FacebookEventSearchPage,
+    FacebookGroup,
+    FacebookGroupAbout,
+    FacebookGroupEvents,
+    FacebookGroupPhotosPage,
+    FacebookHashtagPosts,
+    FacebookLiveVideos,
+    FacebookPage,
+    FacebookPageAboutSection,
+    FacebookPageEventsPage,
+    FacebookPageIntro,
+    FacebookPagePeople,
+    FacebookPagePhotosPage,
+    FacebookPageProfile,
+    FacebookPageSummary,
+    FacebookPageVideosPage,
+    FacebookPhotoDetail,
+    FacebookPostDetail,
+    FacebookPostsPage,
+    FacebookReelDetail,
+    FacebookRepliesPage,
+    FacebookResolvedUrl,
+    FacebookVideoDetail,
+    FacebookVideoSearchPage,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +69,39 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "list_comments": FacebookCommentsPage,
+    "list_comment_replies": FacebookRepliesPage,
+    "list_city_events": FacebookCityEventsPage,
+    "search_events": FacebookEventSearchPage,
+    "get_event": FacebookEvent,
+    "get_event_about": FacebookEventAbout,
+    "get_group": FacebookGroup,
+    "get_group_about": FacebookGroupAbout,
+    "list_group_events": FacebookGroupEvents,
+    "list_group_photos": FacebookGroupPhotosPage,
+    "list_group_posts": FacebookPostsPage,
+    "list_hashtag_posts": FacebookHashtagPosts,
+    "get_page_by_url": FacebookPageProfile,
+    "look_up_page": FacebookPageSummary,
+    "list_page_videos": FacebookPageVideosPage,
+    "get_page": FacebookPage,
+    "get_page_about": FacebookPageAboutSection,
+    "list_page_events": FacebookPageEventsPage,
+    "list_page_followers": FacebookPagePeople,
+    "list_page_following": FacebookPagePeople,
+    "get_page_intro": FacebookPageIntro,
+    "list_page_photos": FacebookPagePhotosPage,
+    "list_page_posts": FacebookPostsPage,
+    "get_photo": FacebookPhotoDetail,
+    "get_post": FacebookPostDetail,
+    "get_reel": FacebookReelDetail,
+    "resolve_url": FacebookResolvedUrl,
+    "list_live_videos": FacebookLiveVideos,
+    "search_videos": FacebookVideoSearchPage,
+    "get_video": FacebookVideoDetail,
+}
 
 pytestmark = pytest.mark.live
 
@@ -60,7 +126,7 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.facebook, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(f"facebook/{stem}, live", RESPONSES[method], dump_as_sent(response))
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))

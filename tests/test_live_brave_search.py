@@ -12,11 +12,33 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.brave_search import (
+    BraveSearchAiAnswer,
+    BraveSearchDirections,
+    BraveSearchGoggle,
+    BraveSearchGoggleList,
+    BraveSearchImagesPage,
+    BraveSearchNewsPage,
+    BraveSearchPlace,
+    BraveSearchPlaceDescription,
+    BraveSearchPlacesPage,
+    BraveSearchPlaceSuggestions,
+    BraveSearchSimilarImages,
+    BraveSearchSportsFixture,
+    BraveSearchSportsGames,
+    BraveSearchSportsStandings,
+    BraveSearchSuggestions,
+    BraveSearchVideosPage,
+    BraveSearchWebPage,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +58,29 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "get_ai_answer": BraveSearchAiAnswer,
+    "get_directions": BraveSearchDirections,
+    "get_transit_directions": BraveSearchDirections,
+    "list_goggles": BraveSearchGoggleList,
+    "get_goggle": BraveSearchGoggle,
+    "search_goggles": BraveSearchGoggleList,
+    "search_images": BraveSearchImagesPage,
+    "list_similar_images": BraveSearchSimilarImages,
+    "search_news": BraveSearchNewsPage,
+    "search_places": BraveSearchPlacesPage,
+    "list_place_suggestions": BraveSearchPlaceSuggestions,
+    "get_place": BraveSearchPlace,
+    "get_place_description": BraveSearchPlaceDescription,
+    "search": BraveSearchWebPage,
+    "get_sports_fixture": BraveSearchSportsFixture,
+    "list_sports_games": BraveSearchSportsGames,
+    "get_sports_standings": BraveSearchSportsStandings,
+    "list_team_games": BraveSearchSportsGames,
+    "list_suggestions": BraveSearchSuggestions,
+    "search_videos": BraveSearchVideosPage,
+}
 
 pytestmark = pytest.mark.live
 
@@ -60,7 +105,7 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.brave_search, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(f"brave_search/{stem}, live", RESPONSES[method], dump_as_sent(response))
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))

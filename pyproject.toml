@@ -98,6 +98,7 @@ dev = [
   "pyright>=1.1.400",
   "pytest>=8",
   "pytest-asyncio>=0.24",
+  "pytest-xdist>=3",
   "respx>=0.21",
   "ruff>=0.6",
 ]

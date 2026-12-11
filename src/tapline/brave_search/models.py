@@ -8,9 +8,9 @@ from datetime import date as date_aliased
 from enum import Enum
 from typing import Annotated, Any, Literal, TypeAlias
 
-from pydantic import Field, RootModel
+from pydantic import Field
 
-from tapline._models import PREFER_ENUM, BaseModel
+from tapline._models import PREFER_ENUM, BaseModel, RootModel
 
 
 class BraveSearchAvoidFeature(str, Enum):

@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 from pydantic import BaseModel, ValidationError
 
-from conftest import extras
+from schema_drift import assert_matches_schema
 from tapline import CursorCompletion, CursorPagination
 from tapline.youtube import (
     ChannelContentType,
@@ -365,7 +365,7 @@ class TestEveryResponse:
     def test_a_representative_payload_declares_every_field_it_carries(self, endpoint: str) -> None:
         model, payload = RESPONSES[endpoint]
 
-        assert extras(model.model_validate(payload), model.__name__) == []
+        assert_matches_schema(f"youtube {endpoint}", model, payload)
 
     def test_search_results_arrive_typed(self) -> None:
         result = SearchResponse.model_validate(SEARCH).results[0]

@@ -42,6 +42,16 @@ class CursorPage(Protocol):
 _PageT = TypeVar("_PageT", bound=CursorPage)
 
 
+def find_next_cursor(page: CursorPage) -> str | None:
+    """The cursor a page hands out, or ``None`` when it hands out none.
+
+    Responses are built without validation, so a page whose ``pagination`` is
+    missing or malformed ends the walk instead of raising.
+    """
+    next_cursor: object = getattr(getattr(page, "pagination", None), "next_cursor", None)
+    return next_cursor if isinstance(next_cursor, str) else None
+
+
 @dataclass(frozen=True)
 class Request(Generic[_ResponseT]):
     """One endpoint call, described independently of how it is sent.
@@ -110,7 +120,7 @@ class SyncAPIResource:
 
         Yields:
             Each page in turn, ending with the one whose
-            ``pagination.next_cursor`` is ``None``. That page's
+            ``pagination.next_cursor`` is ``None`` or missing. That page's
             ``pagination.completion`` says whether the walk ran out or stopped
             at Tapline's paging depth cap.
 
@@ -120,9 +130,10 @@ class SyncAPIResource:
         while True:
             page = fetch(cursor)
             yield page
-            if page.pagination.next_cursor is None:
+            next_cursor = find_next_cursor(page)
+            if next_cursor is None:
                 return
-            cursor = page.pagination.next_cursor
+            cursor = next_cursor
 
 
 class AsyncAPIResource:
@@ -157,9 +168,10 @@ class AsyncAPIResource:
         while True:
             page = await fetch(cursor)
             yield page
-            if page.pagination.next_cursor is None:
+            next_cursor = find_next_cursor(page)
+            if next_cursor is None:
                 return
-            cursor = page.pagination.next_cursor
+            cursor = next_cursor
 
 
 AsyncAPIResource.pages.__doc__ = SyncAPIResource.pages.__doc__
