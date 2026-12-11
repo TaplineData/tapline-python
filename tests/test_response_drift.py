@@ -14,55 +14,35 @@ from __future__ import annotations
 import inspect
 import itertools
 import json
-import re
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from pathlib import Path
 from typing import Any
 
 import httpx
 import pytest
 
+from captures import (
+    FIXTURES,
+    build_captured_arguments,
+    find_method,
+    list_capture_stems,
+    read_request,
+)
 from conftest import TEST_API_KEY
 from drift import MUTATIONS, dump_as_sent, exercise_response, list_drifted_payloads
 from tapline import APIStatusError, SyncTaplineClient, TaplineClient
 
 pytestmark = pytest.mark.filterwarnings("error")
 
-FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
 PAGES_WALKED = 2
 
 
 def list_captures(negative: bool) -> list[Any]:
     """Every capture on disk, positive or negative, as a ``service/stem`` case."""
-    captures = sorted(
-        (path.parent.name, path.name[: -len(".request.json")])
-        for path in FIXTURES.glob("*/*.request.json")
-        if (".neg." in path.name) is negative
-    )
-    return [pytest.param(service, stem, id=f"{service}/{stem}") for service, stem in captures]
-
-
-def find_method(resource: object, stem: str) -> Callable[..., Any]:
-    """The client method a capture called; hand-written YouTube drops the ``get_`` prefix."""
-    operation = stem.split(".", 1)[0]
-    method = getattr(resource, operation, None) or getattr(resource, operation.removeprefix("get_"))
-    called: Callable[..., Any] = method
-    return called
-
-
-def build_python_argument_name(wire: str, parameters: dict[str, inspect.Parameter]) -> str:
-    snake = re.sub(r"(?<!^)(?=[A-Z])", "_", wire).lower()
-    candidates = [wire, snake, f"{snake}_"]
-    return next(name for name in candidates if name in parameters)
-
-
-def build_arguments(method: Callable[..., Any], service: str, stem: str) -> dict[str, Any]:
-    """The captured request's parameters and body, under the Python argument names."""
-    request = json.loads((FIXTURES / service / f"{stem}.request.json").read_text())
-    parameters = dict(inspect.signature(method).parameters)
-    wire = {**(request.get("params") or {}), **(request.get("body") or {})}
-    return {build_python_argument_name(name, parameters): value for name, value in wire.items()}
+    return [
+        pytest.param(service, stem, id=f"{service}/{stem}")
+        for service, stem in list_capture_stems(negative)
+    ]
 
 
 class ScriptedAPI:
@@ -119,7 +99,7 @@ async def test_a_drifted_response_parses_dumps_copies_and_pickles(service: str, 
         ) as awaitable:
             sync_method = find_method(getattr(blocking, service), stem)
             async_method = find_method(getattr(awaitable, service), stem)
-            arguments = build_arguments(sync_method, service, stem)
+            arguments = build_captured_arguments(sync_method, service, stem)
             for mutation, drifted in list_drifted_payloads(payload):
                 api.body = drifted
                 label = f"{service}/{stem} drifted by {mutation}"
@@ -139,9 +119,8 @@ async def test_a_drifted_response_parses_dumps_copies_and_pickles(service: str, 
 @pytest.mark.parametrize(("service", "stem"), list_captures(negative=True))
 async def test_a_drifted_error_body_raises_the_status_error(service: str, stem: str) -> None:
     body = json.loads((FIXTURES / service / f"{stem}.json").read_text())
-    request = json.loads((FIXTURES / service / f"{stem}.request.json").read_text())
     api = ScriptedAPI()
-    api.status = request["expect"]["status"]
+    api.status = read_request(service, stem)["expect"]["status"]
     transport = httpx.MockTransport(api.answer)
     with SyncTaplineClient(
         api_key=TEST_API_KEY, max_retries=0, http_client=httpx.Client(transport=transport)
@@ -151,7 +130,7 @@ async def test_a_drifted_error_body_raises_the_status_error(service: str, stem: 
         ) as awaitable:
             sync_method = find_method(getattr(blocking, service), stem)
             async_method = find_method(getattr(awaitable, service), stem)
-            arguments = build_arguments(sync_method, service, stem)
+            arguments = build_captured_arguments(sync_method, service, stem)
             for mutation, drifted in list_drifted_payloads(body):
                 api.body = drifted
                 with pytest.raises(APIStatusError) as blocking_error:

@@ -372,6 +372,7 @@ class BirdeyeNewListing(BaseModel):
     telegram: str | None = None
     isCharity: bool | None = None
     instagram: str | None = None
+    tagBlock: int | None = None
 
 
 class BirdeyeNewListingCredit(BaseModel):
