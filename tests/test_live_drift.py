@@ -1,12 +1,12 @@
 """Every endpoint's default capture, called once against the live API and checked for drift.
 
 Marked ``live``: needs ``TAPLINE_API_KEY`` and spends one call's credits per
-endpoint. The nightly workflow runs it. Each response must survive
+endpoint. ``scripts/check_live_drift.py`` runs it. Each response must survive
 :func:`drift.exercise_response` without an exception or warning, and must
 match the response type its method declares (:func:`schema_drift.find_schema_drift`).
 
 With ``TAPLINE_DRIFT_REPORT`` set, every finding is also appended to that file
-as one JSON object per line, for ``scripts/render_drift_issue.py``.
+as one JSON object per line, for ``scripts/check_live_drift.py``.
 """
 
 from __future__ import annotations
