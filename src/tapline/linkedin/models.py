@@ -134,6 +134,21 @@ class PublicError(str, Enum):
     TURNSTILE_UNAVAILABLE = "turnstile_unavailable"
 
 
+class Seniority(str, Enum):
+    """
+    Sales Navigator's seniority levels, read from the headline; Sales Navigator's Strategic has no title words, so it is left out.
+    """
+
+    OWNER = "owner"
+    CXO = "cxo"
+    VP = "vp"
+    DIRECTOR = "director"
+    MANAGER = "manager"
+    SENIOR = "senior"
+    ENTRY = "entry"
+    TRAINING = "training"
+
+
 class ErrorDetail(BaseModel):
     type: str | None = None
     loc: list[str | int] | None = None
@@ -475,6 +490,76 @@ class LinkedinCompanyEmployee(BaseModel):
     """
     link: str
     image: str | None
+
+
+class LinkedinCompanyEmployeeProfile(BaseModel):
+    """
+    A public LinkedIn profile web search found that names the company as its current employer.
+    """
+
+    url: str
+    """
+    The profile URL; `/v1/linkedin/profile` reads it in full.
+    """
+    publicIdentifier: str
+    """
+    The profile URL's `/in/<id>` part.
+    """
+    name: str | None
+    headline: str | None
+    """
+    The headline, cut where the search result cuts it.
+    """
+    location: str | None
+    followers: int | None
+    """
+    The follower count.
+    """
+    connections: str | None
+    """
+    The connection count as LinkedIn prints it, such as `500+`.
+    """
+    description: str | None
+    """
+    The search result's text about the person.
+    """
+    company: str | None
+    """
+    The current employer.
+    """
+    school: str | None
+    """
+    A school the profile lists.
+    """
+    seniority: SeniorityValue | None
+    """
+    Sales Navigator's seniority level, read from the headline: `owner`, `cxo`, `vp`, `director`, `manager`, `senior`, `entry` or `training`; null when the headline names no level.
+    """
+
+
+class LinkedinCompanyEmployeesCompany(BaseModel):
+    url: str
+    """
+    The company page URL.
+    """
+    name: str
+    """
+    The page's name, the name the people were matched on.
+    """
+
+
+class LinkedinCompanyEmployeesPagination(BaseModel):
+    next_cursor: str | None
+    completion: LinkedinPeopleSearchCompletionValue | None
+
+
+class LinkedinCompanyEmployeesResponse(BaseModel):
+    people: list[LinkedinCompanyEmployeeProfile]
+    """
+    About 10 current employees, most relevant first. A later page can repeat a person.
+    """
+    company: LinkedinCompanyEmployeesCompany
+    pagination: LinkedinCompanyEmployeesPagination
 
 
 class LinkedinCompanyLocation(BaseModel):
@@ -1415,6 +1500,10 @@ class LinkedinProfileResponse(BaseModel):
     The profile photo URL; null when the member hides the photo from guests.
     """
     location: str | None
+    countryCode: str | None
+    """
+    The ISO 3166-1 alpha-2 code of the member's country, such as `US`.
+    """
     followers: int | None
     """
     The follower count.
@@ -1422,6 +1511,10 @@ class LinkedinProfileResponse(BaseModel):
     connections: str | None
     """
     The connection count as LinkedIn prints it, such as `500+`.
+    """
+    connectionCount: int | None
+    """
+    `connections` as a number; null for `500+`, since LinkedIn shows no exact count past 500.
     """
     recommendationCount: int | None
     """
@@ -1441,7 +1534,7 @@ class LinkedinProfileResponse(BaseModel):
     """
     experience: list[LinkedinProfileOrganization]
     """
-    Jobs, current first.
+    Jobs, current first; each role at a company is its own entry.
     """
     articles: list[LinkedinProfileArticle]
     """
@@ -1668,6 +1761,31 @@ class SearchJobsWithDetailsParams(BaseModel):
     """
 
 
+class SearchLinkedinCompanyEmployeesParams(BaseModel):
+    country: LinkedinPeopleSearchCountry | None = LinkedinPeopleSearchCountry.US
+    """
+    Country to search from, any letter case; local searches find more people from that country.
+    """
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same url and seniority.
+    """
+    url: Annotated[str, Field(examples=["https://www.linkedin.com/company/shopify/"])]
+    """
+    A LinkedIn company, school or showcase page URL: `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as `/about/` are ignored. Use the page's name URL: LinkedIn does not show numeric-id URLs such as `/company/1035/` to logged-out visitors, so those are rejected with 422. The scheme is optional (`linkedin.com/company/shopify`).
+    """
+    seniority: Annotated[
+        str | None,
+        Field(
+            examples=["director,vp"],
+            pattern="(?i)^(owner|cxo|vp|director|manager|senior|entry|training)(,(owner|cxo|vp|director|manager|senior|entry|training))*$",
+        ),
+    ] = None
+    """
+    Comma-separated seniority levels, any letter case: only people whose headline names one. `owner` (founder, owner, partner), `cxo`, `vp`, `director` (director, head of), `manager` (manager, lead), `senior` (senior, staff, principal), `entry` (junior, associate, assistant), `training` (intern, trainee, apprentice).
+    """
+
+
 class SearchLinkedinPeopleParams(BaseModel):
     query: Annotated[
         str,
@@ -1774,3 +1892,4 @@ LinkedinPostsSearchCompletionValue: TypeAlias = Annotated[
     LinkedinPostsSearchCompletion | str, PREFER_ENUM
 ]
 PublicErrorValue: TypeAlias = Annotated[PublicError | str, PREFER_ENUM]
+SeniorityValue: TypeAlias = Annotated[Seniority | str, PREFER_ENUM]

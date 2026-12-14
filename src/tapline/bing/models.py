@@ -629,7 +629,7 @@ class ArticleSectionsParams(BaseModel):
         str, Field(examples=["typescript"], max_length=400, min_length=1, pattern="\\S")
     ]
     """
-    Search text. `site:` runs as `domain:`; `+`, `( )` groups, `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
+    Search text. `site:` runs as `domain:`; `( )` groups, `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
@@ -1747,26 +1747,29 @@ class BingMoney(BaseModel):
 class BingNewsArticle(BaseModel):
     article_id: str | None
     """
-    Bing's article id; `/news` only.
+    Bing's article id, from its news card; null for a news search article only Bing's feed lists.
     """
     topic_id: str | None
     """
-    The `topic_id` of the trending topic this article belongs to; `/news` only.
+    The `topic_id` of the trending topic this article belongs to, from its news card.
     """
     title: str | None
     snippet: str | None
     """
-    Topic cluster cards and web answers carry one; main news cards don't.
+    News search articles, topic cluster cards and web answers carry one; news section and top story cards don't.
     """
     url: str | None
     source_search_url: str | None
+    """
+    Bing News search for the source's site; null for a news search article republished by `syndicated_by` that only Bing's feed lists.
+    """
     published_at: str | None
     """
-    ISO 8601: the date the card shows, or derived from the shown age and the fetch time: a UTC time for minutes and hours, a date for days. Null for ages in weeks, months or years; `age` keeps them.
+    ISO 8601. In news search, the exact UTC publish time from Bing's feed. Elsewhere, the date the card shows, or derived from the shown age and the fetch time: a UTC time for minutes and hours, a date for days; null for ages in weeks, months or years, which `age` keeps.
     """
     age: str | None
     """
-    How long ago the article was published, as Bing shows it ("27m", "2h").
+    How long ago the article was published at fetch time, as Bing shows it ("27m", "2h", "3d"); in news search, counted from the exact `published_at`.
     """
     source: str | None
     """
@@ -1778,12 +1781,15 @@ class BingNewsArticle(BaseModel):
     """
     thumbnail_url: str | None
     source_logo_url: str | None
+    """
+    From the article's news card; null for a news search article only Bing's feed lists.
+    """
 
 
 class BingNewsArticleText(BaseModel):
     article_id: str | None
     """
-    Bing's article id.
+    Bing's article id, from its news card; null for an article only Bing's feed lists.
     """
     title: str | None
     snippet: str | None
@@ -1798,9 +1804,12 @@ class BingNewsArticleText(BaseModel):
     source_search_url: str | None
     published_at: str | None
     """
-    ISO 8601: the publisher's own date when its page gives one, else the date or age the news card shows.
+    ISO 8601: the publisher's own date when its page gives one, else the exact UTC publish time from Bing's news feed.
     """
     age: str | None
+    """
+    Null: `published_at` is exact.
+    """
     source: str | None
     authors: list[str]
     """
@@ -1839,6 +1848,9 @@ class BingNewsCategoryQuery(BaseModel):
 class BingNewsPage(BaseModel):
     results: list[BingNewsArticle]
     topic_clusters: list[BingNewsTopicCluster]
+    """
+    Story clusters from Bing's news page, often empty.
+    """
     query: BingNewsSearchQuery
     pagination: BingCursorPagination
 
@@ -3119,7 +3131,7 @@ class FlightSearchParams(BaseModel):
 class NewsArticlesParams(BaseModel):
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
+    Search text. `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingNewsSearchMarket | None = BingNewsSearchMarket.EN_US
     """
@@ -3230,7 +3242,7 @@ class RelatedQuestionsParams(BaseModel):
         ),
     ]
     """
-    Search text. `site:` runs as `domain:`; `+`, `( )` groups, `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
+    Search text. `site:` runs as `domain:`; `( )` groups, `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
@@ -3276,7 +3288,7 @@ class SearchImagesParams(BaseModel):
     """
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. `site:`, `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1 only.
+    Search text. `site:`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
@@ -3319,7 +3331,7 @@ class SearchImagesParams(BaseModel):
 class SearchNewsParams(BaseModel):
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
+    Search text. `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingNewsSearchMarket | None = BingNewsSearchMarket.EN_US
     """
@@ -3338,7 +3350,7 @@ class SearchParams(BaseModel):
     """
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. `site:` runs as `domain:`; `+`, `( )` groups, `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
+    Search text. `site:` runs as `domain:`; `( )` groups, `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
@@ -3371,7 +3383,7 @@ class SearchPlacesParams(BaseModel):
 class SearchShoppingParams(BaseModel):
     query: Annotated[str, Field(examples=["laptop"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. `site:`, `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1 only.
+    Search text. `site:`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1 only.
     """
     market: BingShoppingMarket | None = BingShoppingMarket.EN_US
     """
@@ -3386,7 +3398,7 @@ class SearchShoppingParams(BaseModel):
 class SearchShortsParams(BaseModel):
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
+    Search text. `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """
@@ -3405,7 +3417,7 @@ class SearchVideosParams(BaseModel):
     """
     query: Annotated[str, Field(examples=["coffee"], max_length=400, min_length=1, pattern="\\S")]
     """
-    Search text. `site:` runs as `domain:`; `+`, `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
+    Search text. `site:` runs as `domain:`; `( )` groups and operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
     """
     market: BingMarket | None = BingMarket.EN_US
     """

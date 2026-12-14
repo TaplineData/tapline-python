@@ -162,7 +162,10 @@ class DexMetricAttributes(BaseModel):
     swap_volume_usd_24h: str
     swap_count_24h: int
     swap_volume_usd_48h_24h: str
-    swap_volume_percent_change_24h: float | int | str
+    swap_volume_percent_change_24h: str | float
+    """
+    A decimal string; 0.0 when prior-day volume is zero.
+    """
     reserve_in_usd: str
     rank_by_volume: int | None
     pools_count: int
@@ -1707,7 +1710,7 @@ class TokenResource(BaseModel):
 
 class TokenSecurityMetricAttributes(BaseModel):
     insightx_security_data: TokenSecurityMetricAttributesInsightxSecurityData
-    holder_count: int
+    holder_count: int | None
     go_plus_token_security_updated_at: str | None
     defi_scanner_updated_at: str | None
     soul_scanner_updated_at: str | None

@@ -38,6 +38,10 @@ from .models import (
     LinkedinAdVideo,
     LinkedinAdVideoSource,
     LinkedinCompanyEmployee,
+    LinkedinCompanyEmployeeProfile,
+    LinkedinCompanyEmployeesCompany,
+    LinkedinCompanyEmployeesPagination,
+    LinkedinCompanyEmployeesResponse,
     LinkedinCompanyLocation,
     LinkedinCompanyOffice,
     LinkedinCompanyPageTab,
@@ -113,8 +117,11 @@ from .models import (
     SearchAdsParams,
     SearchJobsParams,
     SearchJobsWithDetailsParams,
+    SearchLinkedinCompanyEmployeesParams,
     SearchLinkedinPeopleParams,
     SearchPostsParams,
+    Seniority,
+    SeniorityValue,
 )
 
 __all__ = [
@@ -148,6 +155,10 @@ __all__ = [
     "LinkedinAdVideoSource",
     "LinkedinAdsSearchResponse",
     "LinkedinCompanyEmployee",
+    "LinkedinCompanyEmployeeProfile",
+    "LinkedinCompanyEmployeesCompany",
+    "LinkedinCompanyEmployeesPagination",
+    "LinkedinCompanyEmployeesResponse",
     "LinkedinCompanyLocation",
     "LinkedinCompanyOffice",
     "LinkedinCompanyPageTab",
@@ -223,6 +234,9 @@ __all__ = [
     "SearchAdsParams",
     "SearchJobsParams",
     "SearchJobsWithDetailsParams",
+    "SearchLinkedinCompanyEmployeesParams",
     "SearchLinkedinPeopleParams",
     "SearchPostsParams",
+    "Seniority",
+    "SeniorityValue",
 ]

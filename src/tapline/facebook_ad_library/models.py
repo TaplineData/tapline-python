@@ -540,6 +540,13 @@ class FacebookAdvertiserAds(BaseModel):
     total_count: int | None
     hidden_ad_count: int | None
     first_page: list[FacebookAdCard]
+    """
+    The ads of this page, most impressions first: up to 30 on the first page, 10 on each later one.
+    """
+    pagination: FacebookCursorPagination
+    """
+    Send `next_cursor` as `cursor` to this route for the next 10 ads.
+    """
     has_blank_ads: bool | None
 
 
@@ -983,6 +990,10 @@ class GetAdvertiserParams(BaseModel):
     country: Annotated[str | None, Field(examples=["US"], pattern="^(?:[A-Z]{2}|ALL)$")] = "ALL"
     """
     ISO 3166-1 alpha-2 country, upper case, or `ALL`.
+    """
+    cursor: str | None = ""
+    """
+    `ads.pagination.next_cursor` from the previous page; empty for the first page, the only one with the profile.
     """
 
 

@@ -133,7 +133,7 @@ class ChatGPTAnswer(BaseModel):
     cited_sources: list[ChatGPTAnswerSource]
     retrieved_sources: list[ChatGPTAnswerSource]
     """
-    Every result ChatGPT's searches returned, the cited ones included.
+    Every result ChatGPT's searches returned and its sources footnote lists, the cited ones included.
     """
     links: list[ChatGPTAnswerLink]
     """

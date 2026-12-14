@@ -1097,20 +1097,6 @@ class GetSwapRankingsResponse(BaseModel):
     data: GetSwapRankingsData
 
 
-class GetTokenAiNarrativeData(BaseModel):
-    en: str
-    zh_cn: str
-    zh_tw: str
-    source: int
-
-
-class GetTokenAiNarrativeResponse(BaseModel):
-    code: int
-    reason: str
-    message: str
-    data: GetTokenAiNarrativeData
-
-
 class GetTokenBundlerStatData(BaseModel):
     bundler_count: int
     bundler_swaps: int
@@ -2591,11 +2577,6 @@ class TagCounts(BaseModel):
     gmgn_count: int | None = None
     pumpfun_count: int | None = None
     axiom_count: int | None = None
-
-
-class TokenAiNarrativeParams(BaseModel):
-    chain: Annotated[Chain, Field(examples=["sol"])]
-    token_address: Annotated[str, Field(examples=["DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"])]
 
 
 class TokenBrief(BaseModel):

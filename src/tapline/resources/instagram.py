@@ -398,7 +398,7 @@ class Instagram(AsyncAPIResource):
                 a topic and a city. Quotes and `-term` work.
             country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
-                first. Send it with the same query, country and type.
+                first. Send it with the same query, type and country.
             type: `reel` for /reel/ links, `post` for /p/ links, `all` for both.
             timeout: Overrides the client's timeout for this request.
 
@@ -425,7 +425,7 @@ class Instagram(AsyncAPIResource):
                 bios, such as a niche and a city. Quotes and `-term` work.
             country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
-                first. Send it with the same query, country and type.
+                first. Send it with the same query and country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -753,7 +753,7 @@ class SyncInstagram(SyncAPIResource):
                 a topic and a city. Quotes and `-term` work.
             country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
-                first. Send it with the same query, country and type.
+                first. Send it with the same query, type and country.
             type: `reel` for /reel/ links, `post` for /p/ links, `all` for both.
             timeout: Overrides the client's timeout for this request.
 
@@ -780,7 +780,7 @@ class SyncInstagram(SyncAPIResource):
                 bios, such as a niche and a city. Quotes and `-term` work.
             country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
-                first. Send it with the same query, country and type.
+                first. Send it with the same query and country.
             timeout: Overrides the client's timeout for this request.
 
         Returns:

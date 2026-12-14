@@ -218,6 +218,18 @@ class GetProfileVideosParams(BaseModel):
     """
     The numeric TikTok user id (`user.id` from `/v1/tiktok/profile`). Send `handle` or `user_id`, not both.
     """
+    sec_uid: Annotated[
+        str | None,
+        Field(
+            examples=[
+                "MS4wLjABAAAAINC_ElRR-l1RCcnEjOZhNO-9wOzAMf-YHXqRY8vvG9bEhMRa6iu23TaE3JPZYXBD"
+            ],
+            pattern="^MS4wLjAB[A-Za-z0-9_-]{1,120}$",
+        ),
+    ] = None
+    """
+    The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`), instead of `handle` or `user_id`; it skips the profile lookup, so a private account answers an empty page instead of a 403.
+    """
 
 
 class GetSearchSuggestionsParams(BaseModel):

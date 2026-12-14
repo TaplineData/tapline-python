@@ -12,11 +12,6 @@ from pydantic import Field, RootModel
 from tapline._models import PREFER_ENUM, BaseModel
 
 
-class ActivityType(str, Enum):
-    CREATE = "create"
-    FEE_CLAIM = "fee_claim"
-
-
 class BalanceChain(str, Enum):
     ALL = "all"
     SOLANA = "solana"
@@ -688,20 +683,6 @@ class Attachment(BaseModel):
     provider: str | None = None
     externalAssetId: str | None = None
     playback: Playback | None = None
-
-
-class BadgeIdsRequest(BaseModel):
-    ids: Annotated[
-        list[Id],
-        Field(
-            examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]],
-            max_length=100,
-            min_length=1,
-        ),
-    ]
-    """
-    Wallet addresses (Solana or EVM) or user ids, 1 to 100.
-    """
 
 
 class BanStatusParams(BaseModel):
@@ -3693,11 +3674,6 @@ class GetNewCalloutsFeedResponseCoin(BaseModel):
     followedHolders: None
 
 
-class GetPackMachinesResponse(BaseModel):
-    machines: list[PackMachine]
-    fetched_at: int
-
-
 class GetPacksResponse(BaseModel):
     packs: list[Pack]
     tiers: list[PackTier]
@@ -3832,49 +3808,6 @@ class GetPnlLeaderboardResponse(BaseModel):
     periodType: int
     periodLabel: str
     windowStartSec: int
-
-
-class GetPoolStatsResponse(BaseModel):
-    poolAddress: str
-    totalQuoteReservesUsd: float | None = None
-    createdAt: int
-    fee: int | None
-    liquidity: str
-    liquidityToken: str
-    nonLiquidityToken: str
-    price: str
-    priceNonQuoteToken: str
-    quoteToken: str
-    highPrice5m: str | None
-    highPrice1: str | None
-    highPrice4: str | None
-    highPrice12: str | None
-    highPrice24: str | None
-    lowPrice5m: str | None = None
-    lowPrice1: str | None
-    lowPrice4: str | None
-    lowPrice12: str | None
-    lowPrice24: str | None
-    priceChange5m: float | None
-    priceChange1: float | None
-    priceChange4: float | None
-    priceChange12: float | None
-    priceChange24: float | None
-    volume5m: str
-    volume1: str
-    volume4: str
-    volume12: str
-    volume24: str
-    bundlerCount: int | None
-    bundlerHeldPercentage: float | None
-    devHeldPercentage: float | None
-    insiderCount: int | None
-    insiderHeldPercentage: float | None
-    sniperCount: int | None
-    sniperHeldPercentage: float | None
-    token0: PoolToken
-    token1: PoolToken
-    isFallback: bool | None = None
 
 
 class GetPortfolioSummaryResponse(BaseModel):
@@ -4111,17 +4044,6 @@ class GetUserAchievementsResponseAchievement(BaseModel):
     holderCount: int
     holderPercent: float
     evidence: Evidence | None
-
-
-class GetUserActivityResponse(BaseModel):
-    rows: list[UserActivityRow]
-    coins: list[UserActivityCoin]
-    scannedThrough: str | None
-    nextCursor: str | None
-
-
-class GetUserBadgesResponse(RootModel[dict[str, list[str]]]):
-    root: dict[str, list[str]]
 
 
 class GetUserCalloutRepliesResponse(BaseModel):
@@ -4859,15 +4781,6 @@ class HyperliquidCrossMargin(BaseModel):
 
 
 class Id(RootModel[str]):
-    root: Annotated[
-        str,
-        Field(
-            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
-        ),
-    ]
-
-
-class Id1(RootModel[str]):
     root: Annotated[str, Field(max_length=64)]
 
 
@@ -5003,100 +4916,85 @@ class ListedCoin(BaseModel):
     description: str | None = None
     image_uri: str | None = None
     metadata_uri: str | None = None
+    twitter: str | None = None
     bonding_curve: str
     associated_bonding_curve: str
     creator: str
     created_timestamp: int
     complete: bool
-    virtual_sol_reserves: int | None = None
-    """
-    pump.fun stopped sending this in October 2026; absent from current answers.
-    """
-    virtual_token_reserves: int | None = None
-    """
-    pump.fun stopped sending this in October 2026; absent from current answers.
-    """
+    hidden: bool
     total_supply: int
+    website: str | None = None
     show_name: bool
-    last_trade_timestamp: int | None = None
     market_cap: float | None = None
     nsfw: bool
     is_banned: bool
-    real_sol_reserves: int | None = None
-    """
-    pump.fun stopped sending this in October 2026; absent from current answers.
-    """
-    real_token_reserves: int | None = None
-    """
-    pump.fun stopped sending this in October 2026; absent from current answers.
-    """
-    updated_at: int | None = None
     livestream_ban_expiry: int
-    reply_count: int | None = None
-    """
-    pump.fun stopped sending this in October 2026; absent from current answers.
-    """
     is_currently_live: bool
-    ath_market_cap: float | int | str | None = None
-    ath_market_cap_timestamp: int | None = None
     hide_banner: bool
     program: str
     token_program: str | None = None
     mayhem_state: str | None = None
     quote_mint: str | None = None
-    base_decimals: int | None = None
+    base_decimals: int
     quote_decimals: int | None = None
-    pool_address: str | None = None
-    is_cashback_enabled: bool | None = None
+    is_cashback_enabled: bool
+    indexed_by_pump: bool
+    tokenized_agent: bool
     chain_id: str
     multichain_family: int
     protocol: str
+    is_charity: bool
     total_supply_str: str
     market_cap_usd: float | None = None
-    virtual_quote_reserves: int | None = None
-    """
-    pump.fun stopped sending this in October 2026; absent from current answers.
-    """
-    real_quote_reserves: int | None = None
-    """
-    pump.fun stopped sending this in October 2026; absent from current answers.
-    """
     market_cap_quote: float | None = None
-    canonical_pool_liquidity_usd: float | None = None
     boost_mode: str
     verified: bool
-    quote_token_program: str | None = None
-    is_holder_reward: bool | None = None
-    is_backfill: bool | None = None
+    is_holder_reward: bool
     transfer_fee_bps: int | None = None
     transfer_hook_program: str | None = None
-    depth: int | None = None
+    depth: int
+    moderation_version: int
     mayhem: Mayhem | None = None
-    security_verdict: SecurityVerdict | None = None
-    username: str | None = None
-    profile_image: str | None = None
     usd_market_cap: float | None = None
-    twitter: str | None = None
-    website: str | None = None
-    inverted: bool | None = None
+    circulating_supply_str: str | None = None
+    fdv_usd: float | None = None
+    source: str | None = None
+    price_usd: float | None = None
+    is_validated_mint: bool
+    creator_signed_launch: None
+    recommendation_id: str
+    recommendation_rank: int
+    preview: bool | None = None
+    last_trade_timestamp: int | None = None
+    ath_market_cap: float | None = None
+    ath_market_cap_timestamp: int | None = None
+    pool_address: str | None = None
+    canonical_pool_liquidity_usd: float | None = None
+    marked_timestamp: int | None = None
+    ath_market_cap_native: float | None = None
+    ath_market_cap_native_timestamp: int | None = None
+    volume_1h_usd: float | None = None
+    volume_24h_usd: float | None = None
+    price_change_24h_bps: int | None = None
+    virtual_token_reserves: int | None = None
+    virtual_quote_reserves: int | None = None
+    real_token_reserves: int | None = None
+    virtual_sol_reserves: int | None = None
+    security_verdict: SecurityVerdict | None = None
+    raydium_pool: str | None = None
+    market_id: str | None = None
     pump_swap_pool: str | None = None
     telegram: str | None = None
-    last_reply: int | None = None
-    banner_uri: str | None = None
-    is_charity: bool | None = None
-    video_uri: str | None = None
-    hidden: bool | None = None
-    king_of_the_hill_timestamp: int | None = None
-    market_id: str | None = None
-    raydium_pool: str | None = None
-    indexed_by_pump: bool | None = None
-    tokenized_agent: bool | None = None
-    cto_address: str | None = None
-    cto_profile_image: str | None = None
-    cto_username: str | None = None
-    marked_timestamp: int | None = None
-    discord: str | None = None
     operator_warning: OperatorWarning | None = None
+    discord: str | None = None
+    thumbnail: str | None = None
+    num_participants: int | None = None
+    banner_uri: str | None = None
+    cto_address: str | None = None
+    platform: str | None = None
+    thumbnail_updated_at: int | None = None
+    video_uri: str | None = None
 
 
 class ListedUser(BaseModel):
@@ -5849,13 +5747,6 @@ class PackCapabilities(BaseModel):
     market_buy: bool
 
 
-class PackMachine(BaseModel):
-    pack_type: str
-    level: str
-    stock: PackStock
-    low_threshold: int
-
-
 class PackOdds(BaseModel):
     name: str
     rank: int
@@ -6200,46 +6091,6 @@ class Point(BaseModel):
 class Pool(BaseModel):
     chainId: str | None = None
     address: str
-
-
-class PoolStatsParams(BaseModel):
-    chain: Annotated[MultichainTokenChain, Field(examples=["solana"])]
-    """
-    Chain the pool trades on.
-    """
-    pool: Annotated[
-        str,
-        Field(
-            examples=["FjGgje3HWNgVNn5KPY8nydYtsL5ShffUG61RpQKVpWXP"],
-            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64}))$",
-        ),
-    ]
-    """
-    Pool address: a base58 address on Solana; on an EVM chain a 0x pair address, or a 32-byte 0x pool id for Uniswap v4 pools.
-    """
-    token_address: Annotated[
-        str | None,
-        Field(
-            examples=["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"],
-            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
-        ),
-    ] = None
-    """
-    Token the pool is read for. On Solana pump.fun then answers that token's main pool whatever `pool` says; EVM chains ignore it.
-    """
-
-
-class PoolToken(BaseModel):
-    address: str
-    name: str
-    symbol: str
-    decimals: int
-    totalSupply: str
-    circulatingSupply: str
-    price: str
-    pooled: str
-    isScam: bool | None
-    createdAt: int
 
 
 class PortfolioPerpPosition(BaseModel):
@@ -6611,7 +6462,7 @@ class Prize(BaseModel):
 
 class ProfileIdsRequest(BaseModel):
     ids: Annotated[
-        list[Id1],
+        list[Id],
         Field(
             examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]],
             max_length=200,
@@ -8529,58 +8380,6 @@ class UserAchievementsParams(BaseModel):
     """
 
 
-class UserActivityCoin(BaseModel):
-    mint: str
-    name: str
-    symbol: str
-    chainId: int
-    image: str
-
-
-class UserActivityParams(BaseModel):
-    address: Annotated[
-        str,
-        Field(
-            examples=["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"],
-            pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-        ),
-    ]
-    """
-    Wallet address (Solana or EVM) or pump.fun user id (UUID).
-    """
-    types: Annotated[
-        list[ActivityType],
-        Field(examples=[["create", "fee_claim"]], max_length=2, min_length=1),
-    ]
-    """
-    Row kinds to return. Repeat the parameter for both.
-    """
-    limit: Annotated[int | None, Field(ge=1, le=40)] = 20
-    """
-    Maximum rows to return.
-    """
-    cursor: Annotated[
-        str | None,
-        Field(pattern="^\\d{1,13}#(?:[1-9A-HJ-NP-Za-km-z]{32,100}|0x[0-9a-fA-F]{64})$"),
-    ] = None
-    """
-    `nextCursor` from the previous page; omit for the first page.
-    """
-
-
-class UserActivityRow(BaseModel):
-    tx: str
-    mint: str
-    amount: str
-    solValue: float | None
-    timestamp: str
-    walletAddress: str
-    counterparty: str | None
-    kind: str
-    feeKind: str | None
-    chainId: int
-
-
 class UserCalloutRepliesParams(BaseModel):
     address: Annotated[
         str,
@@ -8624,7 +8423,7 @@ class UserCalloutsParams(BaseModel):
     """
     limit: Annotated[int | None, Field(ge=1, le=200)] = 100
     """
-    Maximum callouts to return. pump.fun serves 100 at most.
+    Maximum callouts to return. pump.fun pages in sizes 1, 4, 10, 20, 30 and 50, so other values round down.
     """
     sort_by: CalloutSort | None = CalloutSort.TIMESTAMP
     """
@@ -8632,7 +8431,7 @@ class UserCalloutsParams(BaseModel):
     """
     sort_order: CoinSortDirection | None = CoinSortDirection.DESC
     """
-    Sort direction.
+    Sort direction. pump.fun serves `DESC` only.
     """
     page_token: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]+$")] = None
     """
@@ -9306,7 +9105,6 @@ class Winner(BaseModel):
     claimAmountAtomic: str | None = None
 
 
-ActivityTypeParam: TypeAlias = ActivityType | Literal["create", "fee_claim"]
 BalanceChainParam: TypeAlias = (
     BalanceChain
     | Literal[

@@ -491,10 +491,12 @@ class GoogleMaps(AsyncAPIResource):
         sort: GoogleMapsReviewSortParam = "most_relevant",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleMapsReviewsPage:
-        """List a place's reviews. Costs 3 credits.
+        """List a place's reviews by its feature id or Google place id. Costs 3 credits.
 
         Args:
-            feature_id: Google Maps feature id, `0x…:0x…`.
+            feature_id: Google Maps feature id, `0x…:0x…`, or Google place id,
+                `ChIJ…`; address and coordinate place ids (`Ei…`, `GhIJ…`) answer
+                not_found.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first.
             gl: Two-letter region; sets ranking, currency and units.
@@ -1001,10 +1003,12 @@ class SyncGoogleMaps(SyncAPIResource):
         sort: GoogleMapsReviewSortParam = "most_relevant",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleMapsReviewsPage:
-        """List a place's reviews. Costs 3 credits.
+        """List a place's reviews by its feature id or Google place id. Costs 3 credits.
 
         Args:
-            feature_id: Google Maps feature id, `0x…:0x…`.
+            feature_id: Google Maps feature id, `0x…:0x…`, or Google place id,
+                `ChIJ…`; address and coordinate place ids (`Ei…`, `GhIJ…`) answer
+                not_found.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first.
             gl: Two-letter region; sets ranking, currency and units.

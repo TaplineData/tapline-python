@@ -50,7 +50,7 @@ class Chatgpt(AsyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> ChatGPTAnswer:
-        """Ask ChatGPT a question and get its answer with the sources it cites. A failed answer is not charged. Costs 6 credits.
+        """Ask ChatGPT a question and get its answer with every source it cites or lists. A failed answer is not charged. Costs 6 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
@@ -89,7 +89,7 @@ class SyncChatgpt(SyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> ChatGPTAnswer:
-        """Ask ChatGPT a question and get its answer with the sources it cites. A failed answer is not charged. Costs 6 credits.
+        """Ask ChatGPT a question and get its answer with every source it cites or lists. A failed answer is not charged. Costs 6 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.

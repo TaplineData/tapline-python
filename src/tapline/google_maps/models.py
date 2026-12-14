@@ -1935,12 +1935,15 @@ class ListReviewsParams(BaseModel):
     feature_id: Annotated[
         str,
         Field(
-            examples=["0x8644b4fda2c12fd5:0x66b58cb4722b37b"],
-            pattern="^0x[0-9a-f]{1,16}:0x[0-9a-f]{1,16}$",
+            examples=[
+                "0x8644b4fda2c12fd5:0x66b58cb4722b37b",
+                "ChIJ1S_Bov20RIYRe7MiR8tYawY",
+            ],
+            pattern="^(0x[0-9a-f]{1,16}:0x[0-9a-f]{1,16}|[A-Za-z0-9_-]{20,1000})$",
         ),
     ]
     """
-    Google Maps feature id, `0x…:0x…`.
+    Google Maps feature id, `0x…:0x…`, or Google place id, `ChIJ…`; address and coordinate place ids (`Ei…`, `GhIJ…`) answer not_found.
     """
     sort: GoogleMapsReviewSort | None = GoogleMapsReviewSort.MOST_RELEVANT
     """

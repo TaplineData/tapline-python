@@ -547,9 +547,8 @@ class Bing(AsyncAPIResource):
         """Search images. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 5 credits.
 
         Args:
-            query: Search text. `site:`, `+`, `( )` groups and operators Bing
-                doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1
-                only.
+            query: Search text. `site:`, `( )` groups and operators Bing doesn't
+                apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1 only.
             color: Dominant colour.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
@@ -615,9 +614,8 @@ class Bing(AsyncAPIResource):
         """Search news articles. Costs 5 credits.
 
         Args:
-            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
-                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
-                only.
+            query: Search text. `( )` groups and operators Bing doesn't apply get a
+                422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             market: Bing market, e.g. `en-us`, any letter case; news search is
@@ -642,9 +640,8 @@ class Bing(AsyncAPIResource):
         """Search news articles and read each one's full text from its publisher. Costs 7 credits per 1 results.
 
         Args:
-            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
-                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
-                only.
+            query: Search text. `( )` groups and operators Bing doesn't apply get a
+                422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
             limit: How many of the first page's articles to read in full; only
                 articles whose text is read are charged.
             market: Bing market, e.g. `en-us`, any letter case; news search is
@@ -770,8 +767,8 @@ class Bing(AsyncAPIResource):
         """Search the web. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 4 credits.
 
         Args:
-            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
-                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+            query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
+                `ip:` and operators Bing doesn't apply get a 422. Exclusions
                 (`-term`, `NOT`, `-site:`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. It lasts 30 minutes; send it with the same query and filters.
@@ -807,8 +804,8 @@ class Bing(AsyncAPIResource):
         """Get every section excerpt of the encyclopedia articles a web search expands. Costs 10 credits.
 
         Args:
-            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
-                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+            query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
+                `ip:` and operators Bing doesn't apply get a 422. Exclusions
                 (`-term`, `NOT`, `-site:`) apply to page 1 only.
             freshness: Only pages from the past day, week or month.
             market: Language and country of the results, e.g. `en-us`, `de-de`, any
@@ -838,8 +835,8 @@ class Bing(AsyncAPIResource):
         """Get the questions people also ask about a web search, each with its answer. Costs 8 credits.
 
         Args:
-            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
-                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+            query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
+                `ip:` and operators Bing doesn't apply get a 422. Exclusions
                 (`-term`, `NOT`, `-site:`) apply to page 1 only.
             freshness: Only pages from the past day, week or month.
             market: Language and country of the results, e.g. `en-us`, `de-de`, any
@@ -868,9 +865,8 @@ class Bing(AsyncAPIResource):
         """Search products with prices and sellers. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 3 credits.
 
         Args:
-            query: Search text. `site:`, `+`, `( )` groups and operators Bing
-                doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1
-                only.
+            query: Search text. `site:`, `( )` groups and operators Bing doesn't
+                apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             market: Bing market, e.g. `en-us`, any letter case; shopping is served
@@ -1018,7 +1014,7 @@ class Bing(AsyncAPIResource):
         """Search videos. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 5 credits.
 
         Args:
-            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups and
+            query: Search text. `site:` runs as `domain:`; `( )` groups and
                 operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`,
                 `-site:`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -1062,9 +1058,8 @@ class Bing(AsyncAPIResource):
         """Search short vertical videos. Costs 2 credits.
 
         Args:
-            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
-                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
-                only.
+            query: Search text. `( )` groups and operators Bing doesn't apply get a
+                422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
             market: Language and country of the results, e.g. `en-us`, `de-de`, any
                 letter case; Bing searches from a location in that country.
             safe_search: Adult-content filter.
@@ -1260,9 +1255,8 @@ class SyncBing(SyncAPIResource):
         """Search images. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 5 credits.
 
         Args:
-            query: Search text. `site:`, `+`, `( )` groups and operators Bing
-                doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1
-                only.
+            query: Search text. `site:`, `( )` groups and operators Bing doesn't
+                apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1 only.
             color: Dominant colour.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
@@ -1328,9 +1322,8 @@ class SyncBing(SyncAPIResource):
         """Search news articles. Costs 5 credits.
 
         Args:
-            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
-                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
-                only.
+            query: Search text. `( )` groups and operators Bing doesn't apply get a
+                422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             market: Bing market, e.g. `en-us`, any letter case; news search is
@@ -1353,9 +1346,8 @@ class SyncBing(SyncAPIResource):
         """Search news articles and read each one's full text from its publisher. Costs 7 credits per 1 results.
 
         Args:
-            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
-                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
-                only.
+            query: Search text. `( )` groups and operators Bing doesn't apply get a
+                422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
             limit: How many of the first page's articles to read in full; only
                 articles whose text is read are charged.
             market: Bing market, e.g. `en-us`, any letter case; news search is
@@ -1479,8 +1471,8 @@ class SyncBing(SyncAPIResource):
         """Search the web. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 4 credits.
 
         Args:
-            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
-                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+            query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
+                `ip:` and operators Bing doesn't apply get a 422. Exclusions
                 (`-term`, `NOT`, `-site:`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. It lasts 30 minutes; send it with the same query and filters.
@@ -1516,8 +1508,8 @@ class SyncBing(SyncAPIResource):
         """Get every section excerpt of the encyclopedia articles a web search expands. Costs 10 credits.
 
         Args:
-            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
-                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+            query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
+                `ip:` and operators Bing doesn't apply get a 422. Exclusions
                 (`-term`, `NOT`, `-site:`) apply to page 1 only.
             freshness: Only pages from the past day, week or month.
             market: Language and country of the results, e.g. `en-us`, `de-de`, any
@@ -1547,8 +1539,8 @@ class SyncBing(SyncAPIResource):
         """Get the questions people also ask about a web search, each with its answer. Costs 8 credits.
 
         Args:
-            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups,
-                `url:`, `ip:` and operators Bing doesn't apply get a 422. Exclusions
+            query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
+                `ip:` and operators Bing doesn't apply get a 422. Exclusions
                 (`-term`, `NOT`, `-site:`) apply to page 1 only.
             freshness: Only pages from the past day, week or month.
             market: Language and country of the results, e.g. `en-us`, `de-de`, any
@@ -1577,9 +1569,8 @@ class SyncBing(SyncAPIResource):
         """Search products with prices and sellers. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 3 credits.
 
         Args:
-            query: Search text. `site:`, `+`, `( )` groups and operators Bing
-                doesn't apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1
-                only.
+            query: Search text. `site:`, `( )` groups and operators Bing doesn't
+                apply get a 422. Exclusions (`-term`, `NOT`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same query and filters.
             market: Bing market, e.g. `en-us`, any letter case; shopping is served
@@ -1725,7 +1716,7 @@ class SyncBing(SyncAPIResource):
         """Search videos. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 5 credits.
 
         Args:
-            query: Search text. `site:` runs as `domain:`; `+`, `( )` groups and
+            query: Search text. `site:` runs as `domain:`; `( )` groups and
                 operators Bing doesn't apply get a 422. Exclusions (`-term`, `NOT`,
                 `-site:`) apply to page 1 only.
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -1769,9 +1760,8 @@ class SyncBing(SyncAPIResource):
         """Search short vertical videos. Costs 2 credits.
 
         Args:
-            query: Search text. `+`, `( )` groups and operators Bing doesn't apply
-                get a 422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1
-                only.
+            query: Search text. `( )` groups and operators Bing doesn't apply get a
+                422. Exclusions (`-term`, `NOT`, `-site:`) apply to page 1 only.
             market: Language and country of the results, e.g. `en-us`, `de-de`, any
                 letter case; Bing searches from a location in that country.
             safe_search: Adult-content filter.
