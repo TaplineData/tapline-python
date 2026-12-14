@@ -23,7 +23,7 @@ from ..instagram import (
     InstagramPostCountResponse,
     InstagramPostResponse,
     InstagramPostSearchResponse,
-    InstagramPostSearchTypeParam,
+    InstagramPostTypeFilterParam,
     InstagramProfileResponse,
     InstagramUserPostsResponse,
     InstagramUserReelsResponse,
@@ -127,7 +127,7 @@ def _search_instagram_posts(
     query: str,
     country: InstagramUserSearchCountryParam = "us",
     cursor: str = "",
-    type: InstagramPostSearchTypeParam = "all",
+    type: InstagramPostTypeFilterParam = "all",
 ) -> Request[InstagramPostSearchResponse]:
     return Request(
         _PREFIX + "/search/posts",
@@ -388,7 +388,7 @@ class Instagram(AsyncAPIResource):
         query: str,
         country: InstagramUserSearchCountryParam = "us",
         cursor: str = "",
-        type: InstagramPostSearchTypeParam = "all",
+        type: InstagramPostTypeFilterParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPostSearchResponse:
         """Finds public reels and posts by keyword from the Brave and DuckDuckGo web indexes. About 30 per page. Costs 7 credits.
@@ -743,7 +743,7 @@ class SyncInstagram(SyncAPIResource):
         query: str,
         country: InstagramUserSearchCountryParam = "us",
         cursor: str = "",
-        type: InstagramPostSearchTypeParam = "all",
+        type: InstagramPostTypeFilterParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPostSearchResponse:
         """Finds public reels and posts by keyword from the Brave and DuckDuckGo web indexes. About 30 per page. Costs 7 credits.

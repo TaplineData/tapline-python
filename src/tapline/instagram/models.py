@@ -57,7 +57,17 @@ class InstagramMediaType(str, Enum):
     VIDEO = "video"
 
 
-class InstagramPostSearchType(str, Enum):
+class InstagramPostKind(str, Enum):
+    """
+    What an Instagram post holds: one image, one video, or a carousel of several.
+    """
+
+    IMAGE = "image"
+    VIDEO = "video"
+    CAROUSEL = "carousel"
+
+
+class InstagramPostTypeFilter(str, Enum):
     """
     Which Instagram links a post search keeps: /reel/ links, /p/ links or both.
     """
@@ -65,12 +75,6 @@ class InstagramPostSearchType(str, Enum):
     REEL = "reel"
     POST = "post"
     ALL = "all"
-
-
-class InstagramPostType(str, Enum):
-    IMAGE = "image"
-    VIDEO = "video"
-    CAROUSEL = "carousel"
 
 
 class InstagramProfileResponseRecentPostsStatus(str, Enum):
@@ -795,7 +799,7 @@ class InstagramPost(BaseModel):
     """
     facebook_tagged_users: list[InstagramTag] | None = None
     attributions: list[InstagramAttribution] | None = None
-    type: InstagramPostTypeValue
+    type: InstagramPostKindValue
     """
     Post type: image, video or carousel.
     """
@@ -1314,7 +1318,7 @@ class SearchInstagramPostsParams(BaseModel):
     """
     Words to find in public Instagram reel and post captions, such as a topic and a city. Quotes and `-term` work.
     """
-    type: InstagramPostSearchType | None = InstagramPostSearchType.ALL
+    type: InstagramPostTypeFilter | None = InstagramPostTypeFilter.ALL
     """
     `reel` for /reel/ links, `post` for /p/ links, `all` for both.
     """
@@ -1359,7 +1363,7 @@ class SearchPopularParams(BaseModel):
     """
 
 
-InstagramPostSearchTypeParam: TypeAlias = InstagramPostSearchType | Literal["reel", "post", "all"]
+InstagramPostTypeFilterParam: TypeAlias = InstagramPostTypeFilter | Literal["reel", "post", "all"]
 InstagramUserSearchCountryParam: TypeAlias = (
     InstagramUserSearchCountry
     | Literal[
@@ -1404,7 +1408,7 @@ InstagramUserSearchCountryParam: TypeAlias = (
     ]
 )
 InstagramMediaTypeValue: TypeAlias = Annotated[InstagramMediaType | str, PREFER_ENUM]
-InstagramPostTypeValue: TypeAlias = Annotated[InstagramPostType | str, PREFER_ENUM]
+InstagramPostKindValue: TypeAlias = Annotated[InstagramPostKind | str, PREFER_ENUM]
 InstagramProfileResponseRecentPostsStatusValue: TypeAlias = Annotated[
     InstagramProfileResponseRecentPostsStatus | str, PREFER_ENUM
 ]
@@ -1414,5 +1418,20 @@ InstagramSearchPostLinkTypeValue: TypeAlias = Annotated[
 PublicErrorValue: TypeAlias = Annotated[PublicError | str, PREFER_ENUM]
 
 
+InstagramPostSearchType: TypeAlias = InstagramPostTypeFilter
+"""Deprecated: use ``InstagramPostTypeFilter``."""
+
+InstagramPostSearchTypeParam: TypeAlias = InstagramPostTypeFilterParam
+"""Deprecated: use ``InstagramPostTypeFilterParam``."""
+
+InstagramPostType: TypeAlias = InstagramPostKind
+"""Deprecated: use ``InstagramPostKind``."""
+
+InstagramPostTypeValue: TypeAlias = InstagramPostKindValue
+"""Deprecated: use ``InstagramPostKindValue``."""
+
 InstagramSearchPostType: TypeAlias = InstagramSearchPostLinkType
 """Deprecated: use ``InstagramSearchPostLinkType``."""
+
+InstagramSearchPostTypeValue: TypeAlias = InstagramSearchPostLinkTypeValue
+"""Deprecated: use ``InstagramSearchPostLinkTypeValue``."""

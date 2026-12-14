@@ -867,7 +867,7 @@ class BountyTasksParams(BaseModel):
     """
     Bounties posted by this Solana wallet.
     """
-    reward_mints: list[RewardMint] | None = None
+    reward_mints: list[SolanaAddress] | None = None
     """
     Bounties paying in these Solana token mints. Repeat for several.
     """
@@ -1421,7 +1421,7 @@ class ChainTradesParams(BaseModel):
     `pump` keeps trades made through a pump.fun surface.
     """
     wallets: Annotated[
-        list[Wallet] | None,
+        list[SolanaOrEvmAddress] | None,
         Field(examples=[["0x278d858f05b94576c1e6f73285886876ff6ef8d2"]], max_length=30),
     ] = None
     """
@@ -1578,10 +1578,6 @@ class Coin(BaseModel):
     price_change_24h_bps: int | None = None
     is_validated_mint: bool | None = None
     marked_timestamp: int | None = None
-
-
-class Coin1(RootModel[str]):
-    root: Annotated[str, Field(pattern="^[A-Za-z0-9_.:-]{1,32}$")]
 
 
 class CoinBoardParams(BaseModel):
@@ -2025,7 +2021,7 @@ class CoinsBatch(BaseModel):
 
 class CoinsBatchRequest(BaseModel):
     mints: Annotated[
-        list[Mint],
+        list[SolanaOrEvmAddress],
         Field(examples=[["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"]], max_length=500),
     ]
     """
@@ -5228,7 +5224,7 @@ class GetMarketActivityBatchResponse(RootModel[dict[str, MarketActivityBatchEntr
 
 class MarketActivityBatchRequest(BaseModel):
     mints: Annotated[
-        list[Mint],
+        list[SolanaOrEvmAddress],
         Field(
             examples=[["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"]],
             max_length=50,
@@ -5477,14 +5473,6 @@ class Metadata(BaseModel):
     decimals: str | None = None
     program: str | None = None
     supported: str | None = None
-
-
-class Mint(RootModel[str]):
-    root: Annotated[str, Field(pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$")]
-
-
-class Mint2(RootModel[str]):
-    root: Annotated[str, Field(pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$")]
 
 
 class MintPositionsParams(BaseModel):
@@ -5866,6 +5854,10 @@ class PerpMarket(BaseModel):
     assetGroup: AssetGroup | None = None
 
 
+class PerpNewsCoin(RootModel[str]):
+    root: Annotated[str, Field(pattern="^[A-Za-z0-9_.:-]{1,32}$")]
+
+
 class PerpNewsEvent(BaseModel):
     id: str
     title: str
@@ -5986,7 +5978,10 @@ class PerpTradesParams(BaseModel):
 
 
 class PerpsNewsParams(BaseModel):
-    coins: Annotated[list[Coin1], Field(examples=[["BTC", "ETH"]], max_length=200, min_length=1)]
+    coins: Annotated[
+        list[PerpNewsCoin],
+        Field(examples=[["BTC", "ETH"]], max_length=200, min_length=1),
+    ]
     """
     Perp names such as `BTC` or `xyz:TSLA`, at most 200. Repeat the parameter for several.
     """
@@ -7059,10 +7054,6 @@ class ResultCoin(BaseModel):
     marked_timestamp: int | None = None
 
 
-class RewardMint(RootModel[str]):
-    root: Annotated[str, Field(pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$")]
-
-
 class Rewarddistribution(BaseModel):
     type: str
     firstXValidSubmissionsCount: int | None = None
@@ -7810,6 +7801,14 @@ class Solana(BaseModel):
     hidden_value_usd: float | None = None
     dust_count: int | None = None
     dust_value_usd: float | None = None
+
+
+class SolanaAddress(RootModel[str]):
+    root: Annotated[str, Field(pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$")]
+
+
+class SolanaOrEvmAddress(RootModel[str]):
+    root: Annotated[str, Field(pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$")]
 
 
 class Status(BaseModel):
@@ -8796,14 +8795,6 @@ class VideoFeedCoin(BaseModel):
     marked_timestamp: int | None = None
 
 
-class Wallet(RootModel[str]):
-    root: Annotated[str, Field(pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$")]
-
-
-class Wallet1(RootModel[str]):
-    root: Annotated[str, Field(pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$")]
-
-
 class WalletAddressListRequest(BaseModel):
     addresses: Annotated[
         list[str],
@@ -8871,7 +8862,7 @@ class WalletBalancesParams(BaseModel):
 
 class WalletBalancesRequest(BaseModel):
     wallets: Annotated[
-        list[Wallet1],
+        list[SolanaAddress],
         Field(
             examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]],
             max_length=50,
@@ -8922,7 +8913,7 @@ class WalletFunding(BaseModel):
 
 class WalletListRequest(BaseModel):
     wallets: Annotated[
-        list[Wallet1],
+        list[SolanaAddress],
         Field(
             examples=[["4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh"]],
             max_length=50,
@@ -8949,7 +8940,7 @@ class WalletPnlBatchParams(BaseModel):
 
 class WalletPnlBatchRequest(BaseModel):
     mints: Annotated[
-        list[Mint2],
+        list[SolanaAddress],
         Field(
             examples=[["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"]],
             max_length=50,
