@@ -71,6 +71,7 @@ def _get_profile_videos(
     handle: str | None = None,
     max_cursor: str | None = None,
     region: str | None = None,
+    sec_uid: str | None = None,
     sort_by: Literal["latest", "popular"] | None = None,
     trim: bool | None = None,
     user_id: str | None = None,
@@ -82,6 +83,7 @@ def _get_profile_videos(
             "handle": handle,
             "max_cursor": max_cursor,
             "region": region,
+            "sec_uid": sec_uid,
             "sort_by": sort_by,
             "trim": trim,
             "user_id": user_id,
@@ -293,12 +295,13 @@ class Tiktok(AsyncAPIResource):
         handle: str | None = None,
         max_cursor: str | None = None,
         region: str | None = None,
+        sec_uid: str | None = None,
         sort_by: Literal["latest", "popular"] | None = None,
         trim: bool | None = None,
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileVideosResponse:
-        """Returns up to 35 videos per page from a profile, newest or most popular first; send `max_cursor` for the next page. Costs 1 credit.
+        """Returns up to 35 videos per page from a profile, named by handle, user ID or secUid, newest or most popular first; send `max_cursor` for the next page. Costs 1 credit.
 
         Args:
             handle: The TikTok handle, with or without a leading @. Send `handle` or
@@ -308,6 +311,9 @@ class Tiktok(AsyncAPIResource):
             region: Two-letter country code for the proxy, such as `US`, `GB` or
                 `PH`. TikTok answers as it does to a viewer in that country; it does
                 not filter results to that country.
+            sec_uid: The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`),
+                instead of `handle` or `user_id`; it skips the profile lookup, so a
+                private account answers an empty page instead of a 403.
             sort_by: `latest` (default) or `popular`, most viewed first.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
@@ -323,6 +329,7 @@ class Tiktok(AsyncAPIResource):
                 handle=handle,
                 max_cursor=max_cursor,
                 region=region,
+                sec_uid=sec_uid,
                 sort_by=sort_by,
                 trim=trim,
                 user_id=user_id,
@@ -713,12 +720,13 @@ class SyncTiktok(SyncAPIResource):
         handle: str | None = None,
         max_cursor: str | None = None,
         region: str | None = None,
+        sec_uid: str | None = None,
         sort_by: Literal["latest", "popular"] | None = None,
         trim: bool | None = None,
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileVideosResponse:
-        """Returns up to 35 videos per page from a profile, newest or most popular first; send `max_cursor` for the next page. Costs 1 credit.
+        """Returns up to 35 videos per page from a profile, named by handle, user ID or secUid, newest or most popular first; send `max_cursor` for the next page. Costs 1 credit.
 
         Args:
             handle: The TikTok handle, with or without a leading @. Send `handle` or
@@ -728,6 +736,9 @@ class SyncTiktok(SyncAPIResource):
             region: Two-letter country code for the proxy, such as `US`, `GB` or
                 `PH`. TikTok answers as it does to a viewer in that country; it does
                 not filter results to that country.
+            sec_uid: The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`),
+                instead of `handle` or `user_id`; it skips the profile lookup, so a
+                private account answers an empty page instead of a 403.
             sort_by: `latest` (default) or `popular`, most viewed first.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
@@ -743,6 +754,7 @@ class SyncTiktok(SyncAPIResource):
                 handle=handle,
                 max_cursor=max_cursor,
                 region=region,
+                sec_uid=sec_uid,
                 sort_by=sort_by,
                 trim=trim,
                 user_id=user_id,

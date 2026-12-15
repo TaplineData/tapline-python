@@ -488,7 +488,7 @@ class GeminiAnswerSource(BaseModel):
     title: str | None
     site_name: str | None
     """
-    Publisher name as Gemini sends it; null in `retrieved_sources`, where the search sends none.
+    Publisher name as Gemini sends it with a citation; null for a page the answer does not cite, since the search sends none.
     """
     citation_label: str | None
     """
@@ -496,7 +496,7 @@ class GeminiAnswerSource(BaseModel):
     """
     snippet: str | None
     """
-    Source text quoted for its first citation, as sent; null when the answer does not cite it and in `retrieved_sources`.
+    Source text quoted for its first citation, as sent; null when the answer does not cite it, since the search sends none.
     """
     url: str | None
     domain: str | None

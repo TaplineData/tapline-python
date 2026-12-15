@@ -140,11 +140,13 @@ def _search_advertisers(
     )
 
 
-def _get_advertiser(page_id: str, *, country: str = "ALL") -> Request[FacebookAdvertiser]:
+def _get_advertiser(
+    page_id: str, *, country: str = "ALL", cursor: str = ""
+) -> Request[FacebookAdvertiser]:
     return Request(
         encode_path(_PREFIX + "/advertisers/{page_id}", page_id=page_id),
         FacebookAdvertiser,
-        {"country": country},
+        {"country": country, "cursor": cursor},
     )
 
 
@@ -406,20 +408,25 @@ class FacebookAdLibrary(AsyncAPIResource):
         page_id: str,
         *,
         country: str = "ALL",
+        cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdvertiser:
-        """Get an advertiser's Ad Library profile and the first page of its active ads. `/ad-library/ads` with `page_id` pages through the rest. Costs 3 credits.
+        """Get an advertiser's Ad Library profile and its active ads, most impressions first; `cursor` pages through the ads. Costs 3 credits.
 
         Args:
             page_id: The advertiser's `page_id`: `page.page_id` of an ad or
                 `advertisers[].page.page_id` from `/ad-library/advertisers/search`.
             country: ISO 3166-1 alpha-2 country, upper case, or `ALL`.
+            cursor: `ads.pagination.next_cursor` from the previous page; empty for
+                the first page, the only one with the profile.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
             A :class:`~tapline.facebook_ad_library.FacebookAdvertiser`.
         """
-        return await self._send(_get_advertiser(page_id, country=country), timeout=timeout)
+        return await self._send(
+            _get_advertiser(page_id, country=country, cursor=cursor), timeout=timeout
+        )
 
     async def get_advertiser_audience(
         self,
@@ -731,20 +738,23 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         page_id: str,
         *,
         country: str = "ALL",
+        cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdvertiser:
-        """Get an advertiser's Ad Library profile and the first page of its active ads. `/ad-library/ads` with `page_id` pages through the rest. Costs 3 credits.
+        """Get an advertiser's Ad Library profile and its active ads, most impressions first; `cursor` pages through the ads. Costs 3 credits.
 
         Args:
             page_id: The advertiser's `page_id`: `page.page_id` of an ad or
                 `advertisers[].page.page_id` from `/ad-library/advertisers/search`.
             country: ISO 3166-1 alpha-2 country, upper case, or `ALL`.
+            cursor: `ads.pagination.next_cursor` from the previous page; empty for
+                the first page, the only one with the profile.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
             A :class:`~tapline.facebook_ad_library.FacebookAdvertiser`.
         """
-        return self._send(_get_advertiser(page_id, country=country), timeout=timeout)
+        return self._send(_get_advertiser(page_id, country=country, cursor=cursor), timeout=timeout)
 
     def get_advertiser_audience(
         self,

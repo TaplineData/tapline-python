@@ -250,7 +250,8 @@ class Indeed(AsyncAPIResource):
 
         Args:
             query: Company name, industry word or job title.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
             limit: Companies to return.
             location: City, state or country to keep to (`Houston, TX`); leave out
                 for the whole country site.
@@ -277,9 +278,10 @@ class Indeed(AsyncAPIResource):
 
         Args:
             query: Company name, or its start.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
-            language: Label language; one the country site offers, defaulting to its
-                main language.
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
+            language: Label language, any letter case; one the country site offers,
+                defaulting to its main language.
             limit: Suggestions to return.
             timeout: Overrides the client's timeout for this request.
 
@@ -304,9 +306,10 @@ class Indeed(AsyncAPIResource):
         Args:
             company_key: Indeed company key, from `/v1/indeed/companies/search` or a
                 job's `company.key`.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
-            language: Label language; one the country site offers, defaulting to its
-                main language.
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
+            language: Label language, any letter case; one the country site offers,
+                defaulting to its main language.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -346,7 +349,8 @@ class Indeed(AsyncAPIResource):
                 job's `company.key`.
             attribute: Attribute `code` from a job (skill, benefit, licence); repeat
                 for jobs carrying every code.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
             cursor: `pagination.next_cursor` or `previous_cursor` of the last page;
                 send the same search and `limit` with it.
             exclude_attribute: Attribute `code` to leave out; jobs carrying any of
@@ -432,7 +436,8 @@ class Indeed(AsyncAPIResource):
             query: Job title, skill or company, as typed into Indeed.
             attribute: Attribute `code` from a job (skill, benefit, licence); repeat
                 for jobs carrying every code.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
             cursor: `pagination.next_cursor` or `previous_cursor` of the last page;
                 send the same search and `limit` with it.
             exclude_attribute: Attribute `code` to leave out; jobs carrying any of
@@ -501,8 +506,8 @@ class Indeed(AsyncAPIResource):
         Args:
             job_key: Indeed job key: `key` of a search result, or `jk` in a viewjob
                 URL.
-            country: Indeed country site the job was posted on (`gb` is the UK);
-                Indeed sends its pay only there.
+            country: Indeed country site the job was posted on any letter case (`gb`
+                is the UK); Indeed sends its pay only there.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -521,9 +526,10 @@ class Indeed(AsyncAPIResource):
         """List the searches run most on a country site. Costs 2 credits.
 
         Args:
-            country: Indeed country site, as an ISO code (`gb` is the UK).
-            language: Label language; one the country site offers, defaulting to its
-                main language.
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
+            language: Label language, any letter case; one the country site offers,
+                defaulting to its main language.
             limit: Searches to return.
             timeout: Overrides the client's timeout for this request.
 
@@ -573,9 +579,10 @@ class Indeed(AsyncAPIResource):
 
         Args:
             query: The text typed so far.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
-            language: Label language; one the country site offers, defaulting to its
-                main language.
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
+            language: Label language, any letter case; one the country site offers,
+                defaulting to its main language.
             limit: Suggestions to return.
             timeout: Overrides the client's timeout for this request.
 
@@ -602,9 +609,10 @@ class Indeed(AsyncAPIResource):
 
         Args:
             query: City, state or postcode typed so far.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
-            language: Label language; one the country site offers, defaulting to its
-                main language.
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
+            language: Label language, any letter case; one the country site offers,
+                defaulting to its main language.
             limit: Suggestions to return.
             timeout: Overrides the client's timeout for this request.
 
@@ -644,7 +652,8 @@ class SyncIndeed(SyncAPIResource):
 
         Args:
             query: Company name, industry word or job title.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
             limit: Companies to return.
             location: City, state or country to keep to (`Houston, TX`); leave out
                 for the whole country site.
@@ -671,9 +680,10 @@ class SyncIndeed(SyncAPIResource):
 
         Args:
             query: Company name, or its start.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
-            language: Label language; one the country site offers, defaulting to its
-                main language.
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
+            language: Label language, any letter case; one the country site offers,
+                defaulting to its main language.
             limit: Suggestions to return.
             timeout: Overrides the client's timeout for this request.
 
@@ -698,9 +708,10 @@ class SyncIndeed(SyncAPIResource):
         Args:
             company_key: Indeed company key, from `/v1/indeed/companies/search` or a
                 job's `company.key`.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
-            language: Label language; one the country site offers, defaulting to its
-                main language.
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
+            language: Label language, any letter case; one the country site offers,
+                defaulting to its main language.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -740,7 +751,8 @@ class SyncIndeed(SyncAPIResource):
                 job's `company.key`.
             attribute: Attribute `code` from a job (skill, benefit, licence); repeat
                 for jobs carrying every code.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
             cursor: `pagination.next_cursor` or `previous_cursor` of the last page;
                 send the same search and `limit` with it.
             exclude_attribute: Attribute `code` to leave out; jobs carrying any of
@@ -826,7 +838,8 @@ class SyncIndeed(SyncAPIResource):
             query: Job title, skill or company, as typed into Indeed.
             attribute: Attribute `code` from a job (skill, benefit, licence); repeat
                 for jobs carrying every code.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
             cursor: `pagination.next_cursor` or `previous_cursor` of the last page;
                 send the same search and `limit` with it.
             exclude_attribute: Attribute `code` to leave out; jobs carrying any of
@@ -895,8 +908,8 @@ class SyncIndeed(SyncAPIResource):
         Args:
             job_key: Indeed job key: `key` of a search result, or `jk` in a viewjob
                 URL.
-            country: Indeed country site the job was posted on (`gb` is the UK);
-                Indeed sends its pay only there.
+            country: Indeed country site the job was posted on any letter case (`gb`
+                is the UK); Indeed sends its pay only there.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -915,9 +928,10 @@ class SyncIndeed(SyncAPIResource):
         """List the searches run most on a country site. Costs 2 credits.
 
         Args:
-            country: Indeed country site, as an ISO code (`gb` is the UK).
-            language: Label language; one the country site offers, defaulting to its
-                main language.
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
+            language: Label language, any letter case; one the country site offers,
+                defaulting to its main language.
             limit: Searches to return.
             timeout: Overrides the client's timeout for this request.
 
@@ -967,9 +981,10 @@ class SyncIndeed(SyncAPIResource):
 
         Args:
             query: The text typed so far.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
-            language: Label language; one the country site offers, defaulting to its
-                main language.
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
+            language: Label language, any letter case; one the country site offers,
+                defaulting to its main language.
             limit: Suggestions to return.
             timeout: Overrides the client's timeout for this request.
 
@@ -996,9 +1011,10 @@ class SyncIndeed(SyncAPIResource):
 
         Args:
             query: City, state or postcode typed so far.
-            country: Indeed country site, as an ISO code (`gb` is the UK).
-            language: Label language; one the country site offers, defaulting to its
-                main language.
+            country: Indeed country site, as an ISO code, any letter case (`gb` is
+                the UK).
+            language: Label language, any letter case; one the country site offers,
+                defaulting to its main language.
             limit: Suggestions to return.
             timeout: Overrides the client's timeout for this request.
 

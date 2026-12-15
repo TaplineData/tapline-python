@@ -227,11 +227,11 @@ class GetCompanyParams(BaseModel):
     """
     country: IndeedCountry | None = IndeedCountry.US
     """
-    Indeed country site, as an ISO code (`gb` is the UK).
+    Indeed country site, as an ISO code, any letter case (`gb` is the UK).
     """
     language: IndeedLanguage | None = None
     """
-    Label language; one the country site offers, defaulting to its main language.
+    Label language, any letter case; one the country site offers, defaulting to its main language.
     """
 
 
@@ -242,7 +242,7 @@ class GetJobParams(BaseModel):
     """
     country: IndeedCountry | None = IndeedCountry.US
     """
-    Indeed country site the job was posted on (`gb` is the UK); Indeed sends its pay only there.
+    Indeed country site the job was posted on any letter case (`gb` is the UK); Indeed sends its pay only there.
     """
 
 
@@ -1031,7 +1031,7 @@ class ListCompanyDirectoryParams(BaseModel):
     """
     country: IndeedCountry | None = IndeedCountry.US
     """
-    Indeed country site, as an ISO code (`gb` is the UK).
+    Indeed country site, as an ISO code, any letter case (`gb` is the UK).
     """
     limit: Annotated[int | None, Field(ge=1, le=50)] = 10
     """
@@ -1065,7 +1065,7 @@ class ListCompanyJobsParams(BaseModel):
     """
     country: IndeedCountry | None = IndeedCountry.US
     """
-    Indeed country site, as an ISO code (`gb` is the UK).
+    Indeed country site, as an ISO code, any letter case (`gb` is the UK).
     """
     sort: IndeedJobSort | None = IndeedJobSort.RELEVANCE
     """
@@ -1133,11 +1133,11 @@ class ListJobTitleSuggestionsParams(BaseModel):
     """
     country: IndeedCountry | None = IndeedCountry.US
     """
-    Indeed country site, as an ISO code (`gb` is the UK).
+    Indeed country site, as an ISO code, any letter case (`gb` is the UK).
     """
     language: IndeedLanguage | None = None
     """
-    Label language; one the country site offers, defaulting to its main language.
+    Label language, any letter case; one the country site offers, defaulting to its main language.
     """
     limit: Annotated[int | None, Field(ge=1, le=50)] = 10
     """
@@ -1152,11 +1152,11 @@ class ListLocationSuggestionsParams(BaseModel):
     """
     country: IndeedCountry | None = IndeedCountry.US
     """
-    Indeed country site, as an ISO code (`gb` is the UK).
+    Indeed country site, as an ISO code, any letter case (`gb` is the UK).
     """
     language: IndeedLanguage | None = None
     """
-    Label language; one the country site offers, defaulting to its main language.
+    Label language, any letter case; one the country site offers, defaulting to its main language.
     """
     limit: Annotated[int | None, Field(ge=1, le=50)] = 10
     """
@@ -1167,11 +1167,11 @@ class ListLocationSuggestionsParams(BaseModel):
 class ListPopularSearchesParams(BaseModel):
     country: IndeedCountry | None = IndeedCountry.US
     """
-    Indeed country site, as an ISO code (`gb` is the UK).
+    Indeed country site, as an ISO code, any letter case (`gb` is the UK).
     """
     language: IndeedLanguage | None = None
     """
-    Label language; one the country site offers, defaulting to its main language.
+    Label language, any letter case; one the country site offers, defaulting to its main language.
     """
     limit: Annotated[int | None, Field(ge=1, le=50)] = 10
     """
@@ -1190,11 +1190,11 @@ class SearchCompaniesParams(BaseModel):
     """
     country: IndeedCountry | None = IndeedCountry.US
     """
-    Indeed country site, as an ISO code (`gb` is the UK).
+    Indeed country site, as an ISO code, any letter case (`gb` is the UK).
     """
     language: IndeedLanguage | None = None
     """
-    Label language; one the country site offers, defaulting to its main language.
+    Label language, any letter case; one the country site offers, defaulting to its main language.
     """
     limit: Annotated[int | None, Field(ge=1, le=50)] = 10
     """
@@ -1227,7 +1227,7 @@ class SearchJobsParams(BaseModel):
     """
     country: IndeedCountry | None = IndeedCountry.US
     """
-    Indeed country site, as an ISO code (`gb` is the UK).
+    Indeed country site, as an ISO code, any letter case (`gb` is the UK).
     """
     sort: IndeedJobSort | None = IndeedJobSort.RELEVANCE
     """

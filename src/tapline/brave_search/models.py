@@ -89,6 +89,13 @@ class BraveSearchLanguage(str, Enum):
     ZH = "zh"
 
 
+class BraveSearchNewsResultPublishedAtPrecision(str, Enum):
+    MINUTE = "minute"
+    DAY = "day"
+    MONTH = "month"
+    YEAR = "year"
+
+
 class BraveSearchRouteProfile(str, Enum):
     DRIVING = "driving"
     WALKING = "walking"
@@ -741,7 +748,7 @@ class BraveSearchNewsPage(BaseModel):
 
 class BraveSearchNewsResult(BaseModel):
     """
-    One news article: title, snippet (description), link, publisher (source, site), publish date (published_at, age_label) and its thumbnail image.
+    One news article: title, snippet (description), link, publisher (source, site), publish date (published_at, published_at_precision, age_label) and its thumbnail image.
     """
 
     title: str
@@ -760,7 +767,11 @@ class BraveSearchNewsResult(BaseModel):
     is_live: bool
     published_at: str | None
     """
-    Publish date, ISO 8601 UTC, read from age_label at fetch time: `3 hours ago` gives that time to the minute, `October 21, 2026` gives midnight UTC that day.
+    Publish date, ISO 8601 UTC, read from age_label at fetch time and no more precise than it: `3 hours ago` gives a time to the minute; `2 weeks ago`, `1 month ago`, `2 years ago` and `October 21, 2026` give a date (`2026-11-10`).
+    """
+    published_at_precision: BraveSearchNewsResultPublishedAtPrecisionValue | None
+    """
+    How exact published_at is: `minute` for ages in seconds, minutes or hours; `day` for days, weeks and printed dates; `month` and `year` for ages in months or years, whose date is only that close.
     """
     age_label: str | None
     """
@@ -4068,7 +4079,7 @@ class BraveSearchWebResultSitelinksItem(BaseModel):
 class BraveSearchWebResultSoftware(BaseModel):
     name: str
     programming_language: str
-    author: str
+    author: str | None = None
     is_npm: bool
     is_pypi: bool
     stars: int | None = None
@@ -4586,6 +4597,9 @@ BraveSearchTransitModeParam: TypeAlias = (
 )
 BraveSearchCursorCompletionValue: TypeAlias = Annotated[
     BraveSearchCursorCompletion | str, PREFER_ENUM
+]
+BraveSearchNewsResultPublishedAtPrecisionValue: TypeAlias = Annotated[
+    BraveSearchNewsResultPublishedAtPrecision | str, PREFER_ENUM
 ]
 PublicErrorValue: TypeAlias = Annotated[PublicError | str, PREFER_ENUM]
 

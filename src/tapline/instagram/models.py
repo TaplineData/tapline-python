@@ -79,7 +79,7 @@ class InstagramProfileResponseRecentPostsStatus(str, Enum):
     UNAVAILABLE = "unavailable"
 
 
-class InstagramSearchPostType(str, Enum):
+class InstagramSearchPostLinkType(str, Enum):
     REEL = "reel"
     POST = "post"
 
@@ -1061,7 +1061,7 @@ class InstagramSearchPost(BaseModel):
     Day posted, `YYYY-MM-DD`, when the search result shows it.
     """
     author: InstagramSearchPostAuthor
-    type: InstagramSearchPostTypeValue
+    link_type: InstagramSearchPostLinkTypeValue
     """
     `reel` for a /reel/ or /tv/ link, `post` for a /p/ link; a /p/ link can hold a video.
     """
@@ -1324,7 +1324,7 @@ class SearchInstagramPostsParams(BaseModel):
     """
     cursor: str | None = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, country and type.
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, type and country.
     """
 
 
@@ -1342,7 +1342,7 @@ class SearchInstagramUsersParams(BaseModel):
     """
     cursor: str | None = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, country and type.
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country.
     """
 
 
@@ -1408,5 +1408,11 @@ InstagramPostTypeValue: TypeAlias = Annotated[InstagramPostType | str, PREFER_EN
 InstagramProfileResponseRecentPostsStatusValue: TypeAlias = Annotated[
     InstagramProfileResponseRecentPostsStatus | str, PREFER_ENUM
 ]
-InstagramSearchPostTypeValue: TypeAlias = Annotated[InstagramSearchPostType | str, PREFER_ENUM]
+InstagramSearchPostLinkTypeValue: TypeAlias = Annotated[
+    InstagramSearchPostLinkType | str, PREFER_ENUM
+]
 PublicErrorValue: TypeAlias = Annotated[PublicError | str, PREFER_ENUM]
+
+
+InstagramSearchPostType: TypeAlias = InstagramSearchPostLinkType
+"""Deprecated: use ``InstagramSearchPostLinkType``."""
