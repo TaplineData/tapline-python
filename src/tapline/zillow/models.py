@@ -2391,104 +2391,23 @@ class ZillowBatchHome(BaseModel):
     """
 
     zpid: str
-    palsId: str | None = None
-    providerListingID: str | None = None
     mlsId: str | None = None
-    lotId: str | None = None
-    openHouseDescription: str | None = None
     hdpUrl: str | None = None
-    streetViewURL: str | None = None
-    streetViewMetadataURL: str | None = None
     price: int | None = None
     pricePerSquareFoot: int | None = None
-    formattedPrice: str | None = None
-    soldPrice: str | None = None
-    lastSoldPrice: int | None = None
-    zestimate: int | None = None
-    rentZestimate: int | None = None
-    priceChange: int | None = None
-    priceReduction: str | None = None
-    priceSuffix: str | None = None
-    availabilityCount: int | None = None
-    totalRequiredMonthlyMinFee: int | None = None
-    totalRequiredMonthlyMaxFee: int | None = None
-    is_price_disclosed: bool | None = None
     homeStatus: str | None = None
     is_found: bool
-    statusText: str | None = None
-    rawHomeStatus: str | None = None
-    marketingStatus: str | None = None
-    listing_restrictions: ZillowListingRestrictions | None = None
-    dateSold: int | None = None
-    comingSoonOnMarketDate: Any = None
-    datePriceChanged: int | None = None
-    openHouseStartDate: str | None = None
-    openHouseEndDate: str | None = None
-    availabilityDate: str | None = None
     attributionInfo: ZillowHomeCardAttribution | None = None
-    parentRegion: Any | None = None
     address: ZillowSummaryAddress | None = None
-    latitude: float | None = None
-    longitude: float | None = None
-    currency: str | None = None
-    currencySymbol: str | None = None
     bedrooms: int | None = None
     bathrooms: float | None = None
-    livingArea: int | None = None
     livingAreaValue: int | None = None
-    livingAreaUnits: str | None = None
-    livingAreaUnitsShort: str | None = None
-    lotSize: int | None = None
-    lotAreaValue: float | None = None
-    lotAreaUnits: str | None = None
-    lotAreaString: str | None = None
     homeType: str | None = None
-    taxAssessedValue: int | None = None
-    daysOnZillow: int | None = None
-    timeOnZillow: int | None = None
     listing_sub_type: ZillowListingFlags | None = None
-    brokerName: str | None = None
-    state: str | None = None
-    country: str | None = None
-    newConstructionType: str | None = None
-    contingentListingType: Any = None
-    marketingTreatments: list[str] | None = None
-    isUnmappable: bool | None = None
-    isPreforeclosureAuction: bool | None = None
-    isNonOwnerOccupied: bool | None = None
-    isPremierBuilder: bool | None = None
-    isZillowOwned: bool | None = None
-    isShowcaseListing: bool | None = None
-    isFeaturedListing: bool | None = None
-    isPaidBuilderNewConstruction: bool | None = None
-    isContactable: bool | None = None
-    isInstantTourEnabled: bool | None = None
-    hasImage: bool | None = None
-    has3DModel: bool | None = None
-    hasVideo: bool | None = None
-    hasAdditionalAttributions: bool | None = None
-    hasOpenHouse: bool | None = None
-    openHouse: str | None = None
-    open_house_info: ZillowListingOpenHouseInfo | None = None
-    highlights: list[ZillowPropertyHighlight] | None = None
-    factsAndFeatures: ZillowListingFactsAndFeatures | None = None
-    resoFacts: ZillowPropertyNearbyHomeResoFacts | None = None
-    units: list[ZillowListingUnit] | None = None
-    rooms: list[Any] | None = None
-    buildingName: str | None = None
-    builderName: str | None = None
-    isBuilding: bool | None = None
-    listPriceIncludesRequiredMonthlyFees: bool | None = None
-    minBaseRent: int | None = None
-    maxBaseRent: int | None = None
-    baseRent: int | None = None
-    group_type: str | None = None
-    unit: str | None = None
-    isRentalWithBasePrice: bool | None = None
+    contingentListingType: str | None = None
     photos: list[ZillowSummaryPhoto] | None = None
     hiResImageLink: str | None = None
     mediumImageLink: str | None = None
-    photo_gallery: ZillowPhotoGallery | None = None
 
 
 class ZillowBatchHomes(BaseModel):
@@ -3208,103 +3127,22 @@ class ZillowHomeCard(BaseModel):
     """
 
     zpid: str
-    palsId: str | None = None
-    providerListingID: str | None = None
     mlsId: str | None
-    lotId: str | None = None
-    openHouseDescription: str | None = None
     hdpUrl: str | None = None
-    streetViewURL: str | None = None
-    streetViewMetadataURL: str | None = None
     price: int | None = None
     pricePerSquareFoot: int | None = None
-    formattedPrice: str | None = None
-    soldPrice: str | None = None
-    lastSoldPrice: int | None = None
-    zestimate: int | None = None
-    rentZestimate: int | None = None
-    priceChange: int | None = None
-    priceReduction: str | None = None
-    priceSuffix: str | None = None
-    availabilityCount: int | None = None
-    totalRequiredMonthlyMinFee: int | None = None
-    totalRequiredMonthlyMaxFee: int | None = None
-    is_price_disclosed: bool | None = None
     homeStatus: str | None = None
-    statusText: str | None = None
-    rawHomeStatus: str | None = None
-    marketingStatus: str | None = None
-    listing_restrictions: ZillowListingRestrictions | None = None
-    dateSold: int | None = None
-    comingSoonOnMarketDate: Any = None
-    datePriceChanged: int | None = None
-    openHouseStartDate: str | None = None
-    openHouseEndDate: str | None = None
-    availabilityDate: str | None = None
     attributionInfo: ZillowHomeCardAttribution | None = None
-    parentRegion: Any | None = None
     address: ZillowSummaryAddress
-    latitude: float | None = None
-    longitude: float | None = None
-    currency: str | None = None
-    currencySymbol: str | None = None
     bedrooms: int | None = None
     bathrooms: float | None = None
-    livingArea: int | None = None
     livingAreaValue: int | None = None
-    livingAreaUnits: str | None = None
-    livingAreaUnitsShort: str | None = None
-    lotSize: int | None = None
-    lotAreaValue: float | None = None
-    lotAreaUnits: str | None = None
-    lotAreaString: str | None = None
     homeType: str | None = None
-    taxAssessedValue: int | None = None
-    daysOnZillow: int | None = None
-    timeOnZillow: int | None = None
     listing_sub_type: ZillowListingFlags | None = None
-    brokerName: str | None = None
-    state: str | None = None
-    country: str | None = None
-    newConstructionType: str | None = None
-    contingentListingType: Any = None
-    marketingTreatments: list[str] | None = None
-    isUnmappable: bool | None = None
-    isPreforeclosureAuction: bool | None = None
-    isNonOwnerOccupied: bool | None = None
-    isPremierBuilder: bool | None = None
-    isZillowOwned: bool | None = None
-    isShowcaseListing: bool | None = None
-    isFeaturedListing: bool | None = None
-    isPaidBuilderNewConstruction: bool | None = None
-    isContactable: bool | None = None
-    isInstantTourEnabled: bool | None = None
-    hasImage: bool | None = None
-    has3DModel: bool | None = None
-    hasVideo: bool | None = None
-    hasAdditionalAttributions: bool | None = None
-    hasOpenHouse: bool | None = None
-    openHouse: str | None = None
-    open_house_info: ZillowListingOpenHouseInfo | None = None
-    highlights: list[ZillowPropertyHighlight] | None = None
-    factsAndFeatures: ZillowListingFactsAndFeatures | None = None
-    resoFacts: ZillowPropertyNearbyHomeResoFacts | None = None
-    units: list[ZillowListingUnit] | None = None
-    rooms: list[Any] | None = None
-    buildingName: str | None = None
-    builderName: str | None = None
-    isBuilding: bool | None = None
-    listPriceIncludesRequiredMonthlyFees: bool | None = None
-    minBaseRent: int | None = None
-    maxBaseRent: int | None = None
-    baseRent: int | None = None
-    group_type: str | None = None
-    unit: str | None = None
-    isRentalWithBasePrice: bool | None = None
-    photos: list[ZillowSummaryPhoto] | None = None
+    contingentListingType: str | None = None
+    photos: list[ZillowSummaryPhoto]
     hiResImageLink: str | None = None
     mediumImageLink: str | None = None
-    photo_gallery: ZillowPhotoGallery | None = None
 
 
 class ZillowHomeCardAttribution(BaseModel):
@@ -3798,12 +3636,7 @@ class ZillowNearbyBuilding(BaseModel):
     minBaseRent: int | None = None
     maxBaseRent: int | None = None
     state: str | None = None
-    photo: ZillowNearbyBuildingPhoto | None = None
-
-
-class ZillowNearbyBuildingPhoto(BaseModel):
-    url: str
-    digitallyAltered: str | None = None
+    photo: ZillowPropertyNeighborhoodMapThumb | None = None
 
 
 class ZillowNearbyHomes(BaseModel):
@@ -3892,7 +3725,7 @@ class ZillowParsedNearbyBuilding(BaseModel):
     minBaseRent: int | None = None
     maxBaseRent: int | None = None
     state: str | None = None
-    photo: ZillowNearbyBuildingPhoto | None = None
+    photo: ZillowPropertyNeighborhoodMapThumb | None = None
 
 
 class ZillowParsedPrompt(BaseModel):
@@ -3993,9 +3826,6 @@ class ZillowParsedProperty(BaseModel):
     vrModel: ZillowPropertyVRModel | None = None
     nearbyHomes: list[ZillowParsedPropertySummary] | None = None
     nearbyBuildings: list[ZillowParsedNearbyBuilding] | None = None
-    nearbyCities: list[ZillowPropertyNearbyRegion] | None = None
-    nearbyNeighborhoods: list[ZillowPropertyNearbyRegion] | None = None
-    nearbyZipcodes: list[ZillowPropertyNearbyRegion] | None = None
     lastSoldListing: ZillowPropertyLastSoldListing | None = None
     address: ZillowPropertyAddress | None = None
     whatILove: Any = None
@@ -4084,6 +3914,9 @@ class ZillowParsedProperty(BaseModel):
     building: ZillowPropertyBuilding | None = None
     hasBadGeocode: bool | None = None
     specialOffers: list[Any] | None = None
+    nearbyCities: list[ZillowPropertyNearbyRegion] | None = None
+    nearbyNeighborhoods: list[ZillowPropertyNearbyRegion] | None = None
+    nearbyZipcodes: list[ZillowPropertyNearbyRegion] | None = None
     abbreviatedAddress: str | None = None
     isListedByOwner: bool | None = None
     isInstantTourEnabled: bool | None = None
@@ -4279,7 +4112,7 @@ class ZillowPriceRange(BaseModel):
 
 class ZillowProfessionalReview(BaseModel):
     """
-    A review of a real estate professional. `created_at` is an ISO 8601 date, or a timestamp in Zillow's local time without a zone. `reviewee` is the team member reviewed on a team profile.
+    A review of a real estate professional. `created_at` is the ISO 8601 date of the review (`2026-07-20`), a day in US Pacific time, Zillow's clock; null when Zillow shows no date. `reviewee` is the team member reviewed on a team profile.
     """
 
     review_id: str
@@ -4425,9 +4258,6 @@ class ZillowProperty(BaseModel):
     vrModel: ZillowPropertyVRModel | None = None
     nearbyHomes: list[ZillowPropertySummary] | None = None
     nearbyBuildings: list[ZillowNearbyBuilding] | None = None
-    nearbyCities: list[ZillowPropertyNearbyRegion] | None = None
-    nearbyNeighborhoods: list[ZillowPropertyNearbyRegion] | None = None
-    nearbyZipcodes: list[ZillowPropertyNearbyRegion] | None = None
     lastSoldListing: ZillowPropertyLastSoldListing | None = None
     address: ZillowPropertyAddress | None = None
     whatILove: Any = None
@@ -4515,6 +4345,9 @@ class ZillowProperty(BaseModel):
     building: ZillowPropertyBuilding | None = None
     hasBadGeocode: bool | None = None
     specialOffers: list[Any] | None = None
+    nearbyCities: list[ZillowPropertyNearbyRegion] | None = None
+    nearbyNeighborhoods: list[ZillowPropertyNearbyRegion] | None = None
+    nearbyZipcodes: list[ZillowPropertyNearbyRegion] | None = None
     abbreviatedAddress: str | None = None
     isListedByOwner: bool | None = None
     isInstantTourEnabled: bool | None = None
@@ -4700,6 +4533,7 @@ class ZillowPropertyNearbyRegion(BaseModel):
 
 class ZillowPropertyNeighborhoodMapThumb(BaseModel):
     url: str
+    digitallyAltered: str | None = None
 
 
 class ZillowPropertyNeighborhoodRegion(BaseModel):
@@ -5640,11 +5474,11 @@ class ZillowRentalTrends(BaseModel):
 
 class ZillowReviewResponse(BaseModel):
     """
-    The professional's public reply to a review.
+    The professional's public reply to a review. `created_at` is the ISO 8601 date of the reply, a day in US Pacific time, Zillow's clock.
     """
 
     author_profile_url: str | None = None
-    created_at: str | None
+    created_at: str | None = None
     author_name: str | None
     comment: str
     author_photo_url: str | None
