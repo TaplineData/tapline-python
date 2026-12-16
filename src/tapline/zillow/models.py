@@ -8,7 +8,7 @@ from datetime import date as date_aliased
 from enum import Enum
 from typing import Annotated, Any, Literal, TypeAlias
 
-from pydantic import ConfigDict, Field
+from pydantic import AwareDatetime, ConfigDict, Field
 
 from tapline._models import PREFER_ENUM, BaseModel, RootModel
 
@@ -123,6 +123,16 @@ class ZillowDaysOnZillow(str, Enum):
     FIELD_12M = "12m"
     FIELD_24M = "24m"
     FIELD_36M = "36m"
+
+
+class ZillowFeedStatus(str, Enum):
+    FOR_SALE = "for_sale"
+    FSBO = "fsbo"
+    NEW_CONSTRUCTION = "new_construction"
+    AUCTION = "auction"
+    PENDING = "pending"
+    RECENTLY_SOLD = "recently_sold"
+    FOR_RENT = "for_rent"
 
 
 class ZillowHistoryMetric(str, Enum):
@@ -404,8 +414,34 @@ class ErrorResponse(BaseModel):
     upgrade_url: str | None = None
 
 
+class EstimateHomeValueAtPointParams(BaseModel):
+    latitude: Annotated[float, Field(examples=[39.890089], ge=-90.0, le=90.0)]
+    """
+    The point's latitude.
+    """
+    longitude: Annotated[float, Field(examples=[-82.988235], ge=-180.0, le=180.0)]
+    """
+    The point's longitude.
+    """
+
+
+class FindBuildingsByAddressParams(BaseModel):
+    address: Annotated[
+        str,
+        Field(
+            examples=["12101 Dessau Rd, Austin, TX 78754"],
+            max_length=200,
+            min_length=1,
+            pattern="[A-Za-z0-9]",
+        ),
+    ]
+    """
+    An apartment building's or community's full US address.
+    """
+
+
 class GetAgentParams(BaseModel):
-    username: Annotated[
+    screen_name: Annotated[
         str,
         Field(examples=["Matt Delhougne"], max_length=100, min_length=1, pattern="\\S"),
     ]
@@ -540,7 +576,7 @@ class GetPropertyHistoryParams(BaseModel):
     """
     metric: ZillowHistoryMetric | None = ZillowHistoryMetric.ZESTIMATE
     """
-    Which series: `zestimate` (monthly Zestimate), `rent_zestimate` (monthly Rent Zestimate), `zestimate_change` (monthly year-over-year change as a fraction), `tax_paid` (yearly property tax), `tax_assessment` (yearly assessed value, as `Land` and `Structure` series) or `listing_price` (list prices, as `This home` and `Sale` series). Zillow's `zestimate_change` over `one_year` is a single point, and `listing_price` can lack the `This home` series even for a listed home.
+    Which value history to return.
     """
     period: ZillowHistoryPeriod | None = ZillowHistoryPeriod.TEN_YEARS
     """
@@ -581,6 +617,13 @@ class GetPropertyScoresParams(BaseModel):
     zpid: Annotated[int, Field(examples=[15067360], ge=1, le=999999999999)]
     """
     Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string.
+    """
+
+
+class GetRegionBoundaryParams(BaseModel):
+    region_id: Annotated[int, Field(examples=[92617], ge=1, le=1000000000)]
+    """
+    Zillow region id of a state, county, city, ZIP code, neighborhood or borough: the `metaData.regionId` of a `/v1/zillow/locations` region suggestion.
     """
 
 
@@ -702,6 +745,25 @@ class ListComparablesParams(BaseModel):
     zpid: Annotated[int, Field(examples=[15067360], ge=1, le=999999999999)]
     """
     Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string.
+    """
+
+
+class ListFeedHomesParams(BaseModel):
+    status: Annotated[ZillowFeedStatus, Field(examples=["for_sale"])]
+    """
+    The status sitemap to read: `for_sale` lists homes for sale by an agent, `fsbo` homes for sale by owner.
+    """
+    since: Annotated[AwareDatetime | None, Field(examples=["2026-12-15T08:00:00Z"])] = None
+    """
+    Keep the homes Zillow changed at or after this time, ISO 8601 (`2026-12-15T08:00:00Z`); a time without a zone is UTC. Leave out for the whole sitemap.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=1000)] = 1000
+    """
+    Homes per page, at most 1000.
+    """
+    cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first page.
     """
 
 
@@ -866,7 +928,7 @@ class SearchAgentsParams(BaseModel):
 class SearchHomesByBoundsParams(BaseModel):
     cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same location and filters. `pagination.completion` is `exhausted` at the last page and `depth_limit` at page 20, the deepest Zillow serves; narrow the filters to reach more homes.
+    `pagination.next_cursor` from the previous page; empty for the first page.
     """
     north: Annotated[float, Field(examples=[30.3], ge=-90.0, le=90.0)]
     """
@@ -946,7 +1008,7 @@ class SearchHomesByBoundsParams(BaseModel):
     """
     home_types: list[ZillowHomeType] | None = None
     """
-    Keep only these home types; repeat the parameter for several (`home_types=house&home_types=condo`). All types when omitted. Rentals take `house`, `townhouse`, `condo` and `apartment`, where `condo` and `apartment` both select Zillow's combined apartments-and-condos filter; `apartment` is for rentals only.
+    Keep only these home types; all when omitted. `apartment` is for rentals only.
     """
     keywords: Annotated[str | None, Field(max_length=200, min_length=1, pattern="\\S")] = None
     """
@@ -954,7 +1016,7 @@ class SearchHomesByBoundsParams(BaseModel):
     """
     max_baths: Annotated[int | None, Field(ge=0, le=20)] = None
     """
-    Most bathrooms.
+    Most bathrooms; a half bath counts as one.
     """
     include_missing_hoa: bool | None = True
     """
@@ -1014,7 +1076,7 @@ class SearchHomesByBoundsParams(BaseModel):
     """
     sale_statuses: list[ZillowSaleStatus] | None = None
     """
-    Keep only these sale statuses (`sale_statuses=active,pending`); active listings only when omitted. Homes for sale only. `pre_foreclosure` and `foreclosed` search pre-market homes: they take no `listing_types` and cannot be combined with the listed statuses.
+    Keep only these sale statuses; active listings when omitted. Homes for sale only.
     """
     min_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
     """
@@ -1063,6 +1125,10 @@ class SearchHomesByMlsParams(BaseModel):
     """
     The listing's MLS number.
     """
+    cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first page.
+    """
     status: ZillowListingStatus | None = ZillowListingStatus.FOR_SALE
     """
     `for_sale`, `for_rent`, or `sold`; Zillow finds a listing under its current status only.
@@ -1076,7 +1142,7 @@ class SearchHomesByMlsParams(BaseModel):
 class SearchHomesByPolygonParams(BaseModel):
     cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same location and filters. `pagination.completion` is `exhausted` at the last page and `depth_limit` at page 20, the deepest Zillow serves; narrow the filters to reach more homes.
+    `pagination.next_cursor` from the previous page; empty for the first page.
     """
     polygon: Annotated[
         str,
@@ -1151,7 +1217,7 @@ class SearchHomesByPolygonParams(BaseModel):
     """
     home_types: list[ZillowHomeType] | None = None
     """
-    Keep only these home types; repeat the parameter for several (`home_types=house&home_types=condo`). All types when omitted. Rentals take `house`, `townhouse`, `condo` and `apartment`, where `condo` and `apartment` both select Zillow's combined apartments-and-condos filter; `apartment` is for rentals only.
+    Keep only these home types; all when omitted. `apartment` is for rentals only.
     """
     keywords: Annotated[str | None, Field(max_length=200, min_length=1, pattern="\\S")] = None
     """
@@ -1159,7 +1225,7 @@ class SearchHomesByPolygonParams(BaseModel):
     """
     max_baths: Annotated[int | None, Field(ge=0, le=20)] = None
     """
-    Most bathrooms.
+    Most bathrooms; a half bath counts as one.
     """
     include_missing_hoa: bool | None = True
     """
@@ -1219,7 +1285,7 @@ class SearchHomesByPolygonParams(BaseModel):
     """
     sale_statuses: list[ZillowSaleStatus] | None = None
     """
-    Keep only these sale statuses (`sale_statuses=active,pending`); active listings only when omitted. Homes for sale only. `pre_foreclosure` and `foreclosed` search pre-market homes: they take no `listing_types` and cannot be combined with the listed statuses.
+    Keep only these sale statuses; active listings when omitted. Homes for sale only.
     """
     min_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
     """
@@ -1278,7 +1344,7 @@ class SearchHomesByPromptParams(BaseModel):
     """
     cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same location and filters. `pagination.completion` is `exhausted` at the last page and `depth_limit` at page 20, the deepest Zillow serves; narrow the filters to reach more homes.
+    `pagination.next_cursor` from the previous page; empty for the first page.
     """
     latitude: Annotated[float | None, Field(ge=-90.0, le=90.0)] = None
     """
@@ -1293,7 +1359,7 @@ class SearchHomesByPromptParams(BaseModel):
 class SearchHomesByRadiusParams(BaseModel):
     cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same location and filters. `pagination.completion` is `exhausted` at the last page and `depth_limit` at page 20, the deepest Zillow serves; narrow the filters to reach more homes.
+    `pagination.next_cursor` from the previous page; empty for the first page.
     """
     latitude: Annotated[float, Field(examples=[30.2672], ge=-90.0, le=90.0)]
     """
@@ -1369,7 +1435,7 @@ class SearchHomesByRadiusParams(BaseModel):
     """
     home_types: list[ZillowHomeType] | None = None
     """
-    Keep only these home types; repeat the parameter for several (`home_types=house&home_types=condo`). All types when omitted. Rentals take `house`, `townhouse`, `condo` and `apartment`, where `condo` and `apartment` both select Zillow's combined apartments-and-condos filter; `apartment` is for rentals only.
+    Keep only these home types; all when omitted. `apartment` is for rentals only.
     """
     keywords: Annotated[str | None, Field(max_length=200, min_length=1, pattern="\\S")] = None
     """
@@ -1377,7 +1443,7 @@ class SearchHomesByRadiusParams(BaseModel):
     """
     max_baths: Annotated[int | None, Field(ge=0, le=20)] = None
     """
-    Most bathrooms.
+    Most bathrooms; a half bath counts as one.
     """
     include_missing_hoa: bool | None = True
     """
@@ -1437,7 +1503,7 @@ class SearchHomesByRadiusParams(BaseModel):
     """
     sale_statuses: list[ZillowSaleStatus] | None = None
     """
-    Keep only these sale statuses (`sale_statuses=active,pending`); active listings only when omitted. Homes for sale only. `pre_foreclosure` and `foreclosed` search pre-market homes: they take no `listing_types` and cannot be combined with the listed statuses.
+    Keep only these sale statuses; active listings when omitted. Homes for sale only.
     """
     min_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
     """
@@ -1484,7 +1550,7 @@ class SearchHomesByRadiusParams(BaseModel):
 class SearchHomesByUrlParams(BaseModel):
     cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same location and filters. `pagination.completion` is `exhausted` at the last page and `depth_limit` at page 20, the deepest Zillow serves; narrow the filters to reach more homes.
+    `pagination.next_cursor` from the previous page; empty for the first page.
     """
     url: Annotated[
         str,
@@ -1505,7 +1571,7 @@ class SearchHomesInBulkParams(BaseModel):
         Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
     ] = None
     """
-    Where to search, as you would type it into Zillow: a state, county, city, ZIP code, neighborhood or borough (`Austin, TX`, `94110`, `Brooklyn`). Zillow's first matching region is used and the response's `region` says which; a custom area such as `Bay Area` answers 404. Send this, or `region_id` with `region_type`.
+    Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`.
     """
     region_id: Annotated[int | None, Field(ge=1, le=1000000000)] = None
     """
@@ -1593,7 +1659,7 @@ class SearchHomesInBulkParams(BaseModel):
     """
     home_types: list[ZillowHomeType] | None = None
     """
-    Keep only these home types; repeat the parameter for several (`home_types=house&home_types=condo`). All types when omitted. Rentals take `house`, `townhouse`, `condo` and `apartment`, where `condo` and `apartment` both select Zillow's combined apartments-and-condos filter; `apartment` is for rentals only.
+    Keep only these home types; all when omitted. `apartment` is for rentals only.
     """
     keywords: Annotated[str | None, Field(max_length=200, min_length=1, pattern="\\S")] = None
     """
@@ -1601,7 +1667,7 @@ class SearchHomesInBulkParams(BaseModel):
     """
     max_baths: Annotated[int | None, Field(ge=0, le=20)] = None
     """
-    Most bathrooms.
+    Most bathrooms; a half bath counts as one.
     """
     include_missing_hoa: bool | None = True
     """
@@ -1661,7 +1727,7 @@ class SearchHomesInBulkParams(BaseModel):
     """
     sale_statuses: list[ZillowSaleStatus] | None = None
     """
-    Keep only these sale statuses (`sale_statuses=active,pending`); active listings only when omitted. Homes for sale only. `pre_foreclosure` and `foreclosed` search pre-market homes: they take no `listing_types` and cannot be combined with the listed statuses.
+    Keep only these sale statuses; active listings when omitted. Homes for sale only.
     """
     min_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
     """
@@ -1703,19 +1769,23 @@ class SearchHomesInBulkParams(BaseModel):
     """
     Rentals listed by their owner only.
     """
+    limit: Annotated[int | None, Field(ge=1, le=512)] = 512
+    """
+    Most homes to return; the charge follows the homes returned.
+    """
 
 
 class SearchHomesParams(BaseModel):
     cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same location and filters. `pagination.completion` is `exhausted` at the last page and `depth_limit` at page 20, the deepest Zillow serves; narrow the filters to reach more homes.
+    `pagination.next_cursor` from the previous page; empty for the first page.
     """
     location: Annotated[
         str | None,
         Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
     ] = None
     """
-    Where to search, as you would type it into Zillow: a state, county, city, ZIP code, neighborhood or borough (`Austin, TX`, `94110`, `Brooklyn`). Zillow's first matching region is used and the response's `region` says which; a custom area such as `Bay Area` answers 404. Send this, or `region_id` with `region_type`.
+    Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`.
     """
     region_id: Annotated[int | None, Field(examples=[20330], ge=1, le=1000000000)] = None
     """
@@ -1787,7 +1857,7 @@ class SearchHomesParams(BaseModel):
     """
     home_types: list[ZillowHomeType] | None = None
     """
-    Keep only these home types; repeat the parameter for several (`home_types=house&home_types=condo`). All types when omitted. Rentals take `house`, `townhouse`, `condo` and `apartment`, where `condo` and `apartment` both select Zillow's combined apartments-and-condos filter; `apartment` is for rentals only.
+    Keep only these home types; all when omitted. `apartment` is for rentals only.
     """
     keywords: Annotated[str | None, Field(max_length=200, min_length=1, pattern="\\S")] = None
     """
@@ -1795,7 +1865,7 @@ class SearchHomesParams(BaseModel):
     """
     max_baths: Annotated[int | None, Field(ge=0, le=20)] = None
     """
-    Most bathrooms.
+    Most bathrooms; a half bath counts as one.
     """
     include_missing_hoa: bool | None = True
     """
@@ -1855,7 +1925,7 @@ class SearchHomesParams(BaseModel):
     """
     sale_statuses: list[ZillowSaleStatus] | None = None
     """
-    Keep only these sale statuses (`sale_statuses=active,pending`); active listings only when omitted. Homes for sale only. `pre_foreclosure` and `foreclosed` search pre-market homes: they take no `listing_types` and cannot be combined with the listed statuses.
+    Keep only these sale statuses; active listings when omitted. Homes for sale only.
     """
     min_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
     """
@@ -1955,18 +2025,41 @@ class ZillowAddressBatchRequest(BaseModel):
     """
 
 
-class ZillowAddressMatch(BaseModel):
+class ZillowAddressBuilding(BaseModel):
     """
-    Zillow's best address match. `zpid` is null when Zillow knows no address like it; `is_exact` says the street number and unit equal the input's; `lat` and `lng` place the matched home.
+    An apartment building or community on the address's street; pass `lotId` to `/v1/zillow/buildings/{lot_id}`.
     """
 
+    lotId: str
+    buildingName: str | None
+    streetAddress1: str
+    city: str | None
+    state: str | None
+
+
+class ZillowAddressBuildings(BaseModel):
+    """
+    `matched_address` is the address Zillow read; `latitude` and `longitude` place it.
+    """
+
+    items: list[ZillowAddressBuilding]
+    matched_address: str
+    latitude: float
+    longitude: float
+
+
+class ZillowAddressMatch(BaseModel):
+    """
+    Zillow's best match for `input_address`, the address sent. `zpid` is null when Zillow knows no address like it; `is_exact` says the street number and unit equal the input's; `latitude` and `longitude` place the matched home.
+    """
+
+    input_address: str
     zpid: str | None
     display: str | None
-    address: str
     unitNumber: str | None
     is_exact: bool
-    lat: float | None
-    lng: float | None
+    latitude: float | None
+    longitude: float | None
 
 
 class ZillowAddressMatches(BaseModel):
@@ -1987,67 +2080,11 @@ class ZillowAffordabilityInputs(BaseModel):
     rateSource: str | None = None
 
 
-class ZillowAgentBrokerageInfo(BaseModel):
-    name: str
-    logoUrl: str | None
+class ZillowAgentAbout(BaseModel):
+    """
+    The agent's own introduction; `description` is plain text.
+    """
 
-
-class ZillowAgentBusinessAddress(BaseModel):
-    address1: str | None
-    address2: str | None
-    city: str | None
-    state: str | None
-    postalCode: str | None
-
-
-class ZillowAgentCard(BaseModel):
-    encodedZuid: str
-    screenName: str
-    cardTitle: str
-    secondaryCardTitle: str | None = None
-    cardActionLink: str
-    tags: list[ZillowAgentCardTag]
-    reviewInformation: ZillowAgentCardReviewInformation
-    profileData: list[ZillowAgentCardProfileData]
-    isTopAgent: bool
-    imageUrl: str
-    logoUrl: str | None
-
-
-class ZillowAgentCardProfileData(BaseModel):
-    label: str
-    formattedData: str | None
-
-
-class ZillowAgentCardReviewInformation(BaseModel):
-    reviewCount: int
-    reviewAverage: float | None
-
-
-class ZillowAgentCardTag(BaseModel):
-    text: str
-    tagType: str
-
-
-class ZillowAgentDisplayUser(BaseModel):
-    encodedZuid: str
-    screenName: str
-    profileTypeIds: list[int]
-    profileImageId: str | None
-    name: str
-    ratings: ZillowAgentRatings | None = None
-    businessName: str | None
-    email: str | None = None
-    phoneNumbers: ZillowAgentPhoneNumbers | None = None
-    businessAddress: ZillowAgentBusinessAddress | None = None
-    isTopAgent: bool
-    inCanada: bool
-    profileTypes: list[str]
-    cpdUserPronouns: str | None = None
-    profilePhotoSrc: str | None
-
-
-class ZillowAgentGetToKnowMe(BaseModel):
     title: str | None = None
     description: str | None = None
     websiteUrl: str | None = None
@@ -2061,6 +2098,146 @@ class ZillowAgentGetToKnowMe(BaseModel):
     specialties: list[str] | None = None
     languages: list[str] | None = None
     videoUrl: str | None = None
+
+
+class ZillowAgentCard(BaseModel):
+    """
+    A real estate professional, under the key names of `listing_agent` on `/v1/zillow/properties/{zpid}`; each key is present when Zillow sends it. `id` is the `encoded_zuid`. `sales_last_12_months` and `price_range` count a team's sales when `is_team`; `local_sales` counts the sales in the searched place.
+    """
+
+    id: str | None = None
+    screen_name: str | None = None
+    display_name: str | None = None
+    profile_url: str | None = None
+    price_range: ZillowPriceRange | None = None
+    rating_average: float | None = None
+    review_count: int | None = None
+    sales_last_12_months: int | None = None
+    local_sales: int | None = None
+    is_top_agent: bool | None = None
+    is_team: bool | None = None
+    is_in_canada: bool | None = None
+    business_name: str | None = None
+    email: str | None = None
+    phone: ZillowAgentPhone | None = None
+    brokerage_phone: ZillowAgentPhone | None = None
+    business_phone: ZillowAgentPhone | None = None
+    business_address: ZillowSummaryAddress | None = None
+    profile_types: list[str] | None = None
+    photo_url: str | None = None
+    logo_url: str | None = None
+
+
+class ZillowAgentHome(BaseModel):
+    """
+    A home the agent lists or sold, in the `/v1/zillow/search` item shape. `transactionDate` is the ISO 8601 date of the sale or listing; `badges` says whom the agent represented (`Buyer`, `Seller`). On a sold home `price` and `lastSoldPrice` are the sold price and `formattedPrice` its text; `bathrooms` counts a half bath as a full bath.
+    """
+
+    zpid: str
+    palsId: str | None = None
+    providerListingID: str | None = None
+    mlsId: str | None
+    lotId: str | None = None
+    openHouseDescription: str | None = None
+    hdpUrl: str | None = None
+    streetViewURL: str | None = None
+    streetViewMetadataURL: str | None = None
+    price: int | None = None
+    formattedPrice: str | None = None
+    soldPrice: str | None = None
+    lastSoldPrice: int | None = None
+    zestimate: int | None = None
+    rentZestimate: int | None = None
+    priceChange: int | None = None
+    priceReduction: str | None = None
+    priceSuffix: str | None = None
+    availabilityCount: int | None = None
+    totalRequiredMonthlyMinFee: int | None = None
+    totalRequiredMonthlyMaxFee: int | None = None
+    is_price_disclosed: bool | None = None
+    homeStatus: str | None = None
+    statusText: str | None = None
+    rawHomeStatus: str | None = None
+    marketingStatus: str | None = None
+    listing_restrictions: ZillowListingRestrictions | None = None
+    dateSold: int | None = None
+    transactionDate: str | None = None
+    comingSoonOnMarketDate: Any = None
+    datePriceChanged: int | None = None
+    openHouseStartDate: str | None = None
+    openHouseEndDate: str | None = None
+    availabilityDate: str | None = None
+    attributionInfo: ZillowPropertyAttributionInfo | None = None
+    parentRegion: Any | None = None
+    address: ZillowSummaryAddress
+    latitude: float | None = None
+    longitude: float | None = None
+    currency: str | None = None
+    currencySymbol: str | None = None
+    bedrooms: int | None = None
+    bathrooms: float | None = None
+    livingArea: int | None = None
+    livingAreaValue: int | None = None
+    livingAreaUnits: str | None = None
+    livingAreaUnitsShort: str | None = None
+    lotSize: int | None = None
+    lotAreaValue: float | None = None
+    lotAreaUnits: str | None = None
+    lotAreaString: str | None = None
+    homeType: str | None = None
+    taxAssessedValue: int | None = None
+    daysOnZillow: int | None = None
+    timeOnZillow: int | None = None
+    listing_sub_type: ZillowListingFlags | None = None
+    badges: list[str] | None = None
+    brokerName: str | None = None
+    state: str | None = None
+    country: str | None = None
+    newConstructionType: str | None = None
+    contingentListingType: Any = None
+    marketingTreatments: list[str] | None = None
+    isUnmappable: bool | None = None
+    isPreforeclosureAuction: bool | None = None
+    isNonOwnerOccupied: bool | None = None
+    isPremierBuilder: bool | None = None
+    isZillowOwned: bool | None = None
+    isShowcaseListing: bool | None = None
+    isFeaturedListing: bool | None = None
+    isPaidBuilderNewConstruction: bool | None = None
+    isContactable: bool | None = None
+    isInstantTourEnabled: bool | None = None
+    hasImage: bool | None = None
+    has3DModel: bool | None = None
+    hasVideo: bool | None = None
+    hasAdditionalAttributions: bool | None = None
+    hasOpenHouse: bool | None = None
+    openHouse: str | None = None
+    open_house_info: ZillowListingOpenHouseInfo | None = None
+    highlights: list[ZillowPropertyHighlight] | None = None
+    factsAndFeatures: ZillowListingFactsAndFeatures | None = None
+    resoFacts: ZillowPropertyNearbyHomeResoFacts | None = None
+    units: list[ZillowListingUnit] | None = None
+    rooms: list[Any] | None = None
+    buildingName: str | None = None
+    builderName: str | None = None
+    isBuilding: bool | None = None
+    listPriceIncludesRequiredMonthlyFees: bool | None = None
+    minBaseRent: int | None = None
+    maxBaseRent: int | None = None
+    baseRent: int | None = None
+    group_type: str | None = None
+    unit: str | None = None
+    isRentalWithBasePrice: bool | None = None
+    photos: list[ZillowSummaryPhoto] | None = None
+    mediumImageLink: str | None = None
+    brokerLogoUrl: str | None = None
+    mlsLogoUrl: str | None = None
+    photo_gallery: ZillowPhotoGallery | None = None
+
+
+class ZillowAgentHomes(BaseModel):
+    listing_count: int
+    listings: list[ZillowAgentHome]
 
 
 class ZillowAgentInformationLink(BaseModel):
@@ -2077,39 +2254,10 @@ class ZillowAgentLicense(BaseModel):
     expiration: str | None
 
 
-class ZillowAgentListingAddress(BaseModel):
-    line1: str
-    line2: str
-    city: str
-    stateOrProvince: str
-    postalCode: str
-
-
-class ZillowAgentListingCard(BaseModel):
-    """
-    A home on the agent's profile. `price`, `bedrooms`, `bathrooms` and `livingArea` are read from `priceText` and `attributes`; null where Zillow shows `$---` or `--`.
-    """
-
-    zpid: str
-    fullAddressText: str
-    hdpUrl: str | None
-    price: int | None
-    priceText: str
-    transactionDate: str | None = None
-    homeStatusLine: str
-    bedrooms: int | None
-    bathrooms: float | None
-    livingArea: int | None
-    badges: list[str]
-    attributes: list[ZillowAgentPropertyAttribute]
-    brokerageInfo: ZillowAgentBrokerageInfo | None
-    imageUrl: str | None
-
-
 class ZillowAgentListings(BaseModel):
     encodedZuid: str
     status: ZillowListingStatus
-    items: list[ZillowAgentListingCard]
+    items: list[ZillowAgentHome]
     pagination: ZillowCursorPagination
 
 
@@ -2124,44 +2272,10 @@ class ZillowAgentOtherLicense(BaseModel):
     licenseDesc: str
 
 
-class ZillowAgentPastSale(BaseModel):
-    zpid: int
-    home_details_url: str
-    price: str
-    sold_date: str
-    street_address: str
-    city_state_zipcode: str
-    city: str
-    state: str
-    represented: str
-    representedList: list[str]
-    bedrooms: float | None
-    bathrooms: float | None
-    livingAreaValue: float | None
-    livingAreaUnitsShort: str | None
-    latitude: float | None
-    longitude: float | None
-    image_url: str
-    medium_image_url: str
-    image_alt: str
-    mlsLogoSrc: str | None
-
-
-class ZillowAgentPastSales(BaseModel):
-    total: int
-    past_sales: list[ZillowAgentPastSale]
-
-
 class ZillowAgentPhone(BaseModel):
     area_code: str
     prefix: str
     number: str
-
-
-class ZillowAgentPhoneNumbers(BaseModel):
-    cell: str | None = None
-    brokerage: str | None = None
-    business: str | None = None
 
 
 class ZillowAgentPhoto(BaseModel):
@@ -2178,174 +2292,67 @@ class ZillowAgentProfessionalInformation(BaseModel):
 
 
 class ZillowAgentProfile(BaseModel):
-    displayUser: ZillowAgentDisplayUser
-    getToKnowMe: ZillowAgentGetToKnowMe
+    displayUser: ZillowAgentCard
+    getToKnowMe: ZillowAgentAbout
     professionalInformation: list[ZillowAgentProfessionalInformation]
     agentLicenses: list[ZillowAgentLicense]
     otherLicenses: list[ZillowAgentOtherLicense]
     mlsIDs: list[ZillowAgentMlsId]
     serviceAreas: list[ZillowAgentServiceArea]
-    teamDisplayInformation: ZillowAgentTeamDisplayInformation
-    forSaleListings: ZillowAgentProfileListings
-    forRentListings: ZillowAgentProfileListings
-    pastSales: ZillowAgentPastSales
-    salesStats: ZillowAgentSalesStats | None
-    reviewsData: ZillowAgentReviewsData
+    teamDisplayInformation: ZillowAgentTeam
+    forSaleListings: ZillowAgentHomes
+    forRentListings: ZillowAgentHomes
+    pastSales: ZillowAgentSoldHomes
+    salesStats: ZillowAgentSalesFigures | None
+    reviewsData: ZillowAgentProfileReviews
 
 
-class ZillowAgentProfileListing(BaseModel):
-    zpid: int
-    listing_url: str
-    price: int
-    price_currency: str
-    status: str
-    home_marketing_status: str
-    address: ZillowAgentListingAddress
-    home_marketing_type: str
-    home_type: str
-    bedrooms: float | None
-    bathrooms: float | None
-    latitude: float | None
-    longitude: float | None
-    brokerage_name: str
-    openHouses: str
-    hasOpenHouse: bool
-    has_vr_model: bool
-    primary_photo_url: str
+class ZillowAgentProfileReviews(BaseModel):
+    reviews: list[ZillowProfessionalReview]
+    filters: list[ZillowAgentReviewCount]
 
 
-class ZillowAgentProfileListings(BaseModel):
-    listing_count: int
-    listings: list[ZillowAgentProfileListing]
-
-
-class ZillowAgentProfileReview(BaseModel):
-    reviewId: int
-    workDescription: str
-    rating: float
-    subRatings: list[ZillowAgentProfileReviewSubRating]
-    createDate: str
-    reviewee: ZillowAgentReviewParty
-    reviewer: ZillowAgentReviewParty
-    reviewComment: str
-    rebuttal: ZillowAgentRebuttal | None = None
-
-
-class ZillowAgentProfileReviewSubRating(BaseModel):
-    description: str
-    score: int
-
-
-class ZillowAgentPropertyAttribute(BaseModel):
-    label: str
-    value: str
-
-
-class ZillowAgentRatings(BaseModel):
-    count: int
-    average: float
-
-
-class ZillowAgentRebuttal(BaseModel):
+class ZillowAgentReviewCount(BaseModel):
     """
-    The professional's public reply to a review.
+    How many reviews each service type has; `serviceTypeIds` null counts all of them.
     """
 
-    updateDate: str
-    author: ZillowAgentRebuttalAuthor
-    rebuttalComment: str
-
-
-class ZillowAgentRebuttalAuthor(BaseModel):
-    encodedZuid: str
-    screenName: str
-    showName: bool
-    firstName: str | None
-    lastName: str | None
-    suffix: str | None
-    profilePhotoSrc: str | None
-
-
-class ZillowAgentReview(BaseModel):
-    reviewId: str
-    transactionSummary: str
-    reviewForUrl: str
-    rating: float
-    subRatings: list[ZillowAgentReviewSubRating]
-    reviewComment: str
-    reviewMetadataTexts: list[str]
-    reviewForLabel: str
-    reviewForValue: str
-    response: ZillowAgentReviewResponse | None
-
-
-class ZillowAgentReviewFilter(BaseModel):
     serviceTypeIds: list[int] | None
     count: int
-    prompt: str
-
-
-class ZillowAgentReviewParty(BaseModel):
-    encodedZuid: str
-    screenName: str
-    showName: bool
-    firstName: str | None
-    lastName: str | None
-    suffix: str | None
-
-
-class ZillowAgentReviewResponse(BaseModel):
-    authorProfileUrl: str | None
-    date: str
-    authorDisplayName: str
-    comment: str
-    authorProfileImageUrl: str | None
-
-
-class ZillowAgentReviewSubRating(BaseModel):
-    label: str
-    value: int
 
 
 class ZillowAgentReviews(BaseModel):
     encodedZuid: str
-    items: list[ZillowAgentReview]
+    items: list[ZillowProfessionalReview]
     pagination: ZillowCursorPagination
 
 
-class ZillowAgentReviewsData(BaseModel):
-    reviews: list[ZillowAgentProfileReview]
-    filters: list[ZillowAgentReviewFilter]
-
-
-class ZillowAgentSalesStat(BaseModel):
-    longTitle: str
-    value: str
-
-
-class ZillowAgentSalesStats(BaseModel):
+class ZillowAgentSalesFigures(BaseModel):
     """
-    Zillow's sales figures as display text (`7,273`, `$43K-$4.3M`); a team's count all its members.
+    Zillow's sales figures for the agent; a team's count all its members.
     """
 
-    salesLastTwelveMonths: ZillowAgentSalesStat
-    totalSales: ZillowAgentSalesStat
-    priceRange: ZillowAgentSalesStat
-    averagePrice: ZillowAgentSalesStat
+    sales_last_12_months: int | None = None
+    total_sales: int | None = None
+    price_range: ZillowPriceRange | None = None
+    average_price: int | None = None
 
 
 class ZillowAgentSearchPage(BaseModel):
     items: list[ZillowAgentCard]
     region: ZillowAgentSearchRegion | None
     total_results: int
-    validatedFilters: list[ZillowAgentValidatedFilter]
     pagination: ZillowCursorPagination
 
 
 class ZillowAgentSearchRegion(BaseModel):
-    regionId: str | None
-    titleLocation: str
-    urlLocation: str
+    """
+    The place Zillow searched; `slug` is its part of the zillow.com directory URL.
+    """
+
+    id: int | None
+    slug: str
+    name: str
 
 
 class ZillowAgentServiceArea(BaseModel):
@@ -2354,52 +2361,138 @@ class ZillowAgentServiceArea(BaseModel):
     url: str
 
 
-class ZillowAgentTeamDisplayInformation(BaseModel):
-    teamLeadInfo: ZillowAgentTeamLeadInfo | None
-    teamMemberInfo: ZillowAgentTeamMemberInfo | None
+class ZillowAgentSoldHomes(BaseModel):
+    total: int
+    past_sales: list[ZillowAgentHome]
 
 
-class ZillowAgentTeamLead(BaseModel):
-    encodedZuid: str
-    screenName: str
-    name: str
-    ratings: ZillowAgentRatings
+class ZillowAgentTeam(BaseModel):
+    """
+    `teamLeadInfo` lists the members when the agent leads a team; `teamMemberInfo` names the lead when the agent belongs to one.
+    """
+
+    teamLeadInfo: ZillowAgentTeamMembers | None
+    teamMemberInfo: ZillowAgentTeamMembership | None
 
 
-class ZillowAgentTeamLeadInfo(BaseModel):
-    children: list[ZillowAgentTeamMember]
+class ZillowAgentTeamMembers(BaseModel):
+    children: list[ZillowAgentCard]
     teamName: str | None
 
 
-class ZillowAgentTeamMember(BaseModel):
-    encodedZuid: str
-    screenName: str
-    name: str
-    ratings: ZillowAgentRatings
-    isTopAgent: bool
-    profilePhotoUrl: str | None
-
-
-class ZillowAgentTeamMemberInfo(BaseModel):
-    teamLead: ZillowAgentTeamLead
+class ZillowAgentTeamMembership(BaseModel):
+    teamLead: ZillowAgentCard
     teamName: str | None
-    hasContactRedirectOptInFunction: bool
 
 
-class ZillowAgentValidatedFilter(BaseModel):
-    toggleKey: str | None = None
-    toggleUrlKey: str | None = None
-    multiSelectKey: str | None = None
-    multiUrlKey: str | None = None
-    sliderKey: str | None = None
-    value: str | None = None
-    minValue: int | None = None
-    maxValue: int | None = None
+class ZillowBatchHome(BaseModel):
+    """
+    A home in the `/v1/zillow/properties/{zpid}/nearby` item shape. A zpid Zillow does not know comes back with `zpid` and `is_found: false` only.
+    """
+
+    zpid: str
+    palsId: str | None = None
+    providerListingID: str | None = None
+    mlsId: str | None = None
+    lotId: str | None = None
+    openHouseDescription: str | None = None
+    hdpUrl: str | None = None
+    streetViewURL: str | None = None
+    streetViewMetadataURL: str | None = None
+    price: int | None = None
+    pricePerSquareFoot: int | None = None
+    formattedPrice: str | None = None
+    soldPrice: str | None = None
+    lastSoldPrice: int | None = None
+    zestimate: int | None = None
+    rentZestimate: int | None = None
+    priceChange: int | None = None
+    priceReduction: str | None = None
+    priceSuffix: str | None = None
+    availabilityCount: int | None = None
+    totalRequiredMonthlyMinFee: int | None = None
+    totalRequiredMonthlyMaxFee: int | None = None
+    is_price_disclosed: bool | None = None
+    homeStatus: str | None = None
+    is_found: bool
+    statusText: str | None = None
+    rawHomeStatus: str | None = None
+    marketingStatus: str | None = None
+    listing_restrictions: ZillowListingRestrictions | None = None
+    dateSold: int | None = None
+    comingSoonOnMarketDate: Any = None
+    datePriceChanged: int | None = None
+    openHouseStartDate: str | None = None
+    openHouseEndDate: str | None = None
+    availabilityDate: str | None = None
+    attributionInfo: ZillowHomeCardAttribution | None = None
+    parentRegion: Any | None = None
+    address: ZillowSummaryAddress | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    currency: str | None = None
+    currencySymbol: str | None = None
+    bedrooms: int | None = None
+    bathrooms: float | None = None
+    livingArea: int | None = None
+    livingAreaValue: int | None = None
+    livingAreaUnits: str | None = None
+    livingAreaUnitsShort: str | None = None
+    lotSize: int | None = None
+    lotAreaValue: float | None = None
+    lotAreaUnits: str | None = None
+    lotAreaString: str | None = None
+    homeType: str | None = None
+    taxAssessedValue: int | None = None
+    daysOnZillow: int | None = None
+    timeOnZillow: int | None = None
+    listing_sub_type: ZillowListingFlags | None = None
+    brokerName: str | None = None
+    state: str | None = None
+    country: str | None = None
+    newConstructionType: str | None = None
+    contingentListingType: Any = None
+    marketingTreatments: list[str] | None = None
+    isUnmappable: bool | None = None
+    isPreforeclosureAuction: bool | None = None
+    isNonOwnerOccupied: bool | None = None
+    isPremierBuilder: bool | None = None
+    isZillowOwned: bool | None = None
+    isShowcaseListing: bool | None = None
+    isFeaturedListing: bool | None = None
+    isPaidBuilderNewConstruction: bool | None = None
+    isContactable: bool | None = None
+    isInstantTourEnabled: bool | None = None
+    hasImage: bool | None = None
+    has3DModel: bool | None = None
+    hasVideo: bool | None = None
+    hasAdditionalAttributions: bool | None = None
+    hasOpenHouse: bool | None = None
+    openHouse: str | None = None
+    open_house_info: ZillowListingOpenHouseInfo | None = None
+    highlights: list[ZillowPropertyHighlight] | None = None
+    factsAndFeatures: ZillowListingFactsAndFeatures | None = None
+    resoFacts: ZillowPropertyNearbyHomeResoFacts | None = None
+    units: list[ZillowListingUnit] | None = None
+    rooms: list[Any] | None = None
+    buildingName: str | None = None
+    builderName: str | None = None
+    isBuilding: bool | None = None
+    listPriceIncludesRequiredMonthlyFees: bool | None = None
+    minBaseRent: int | None = None
+    maxBaseRent: int | None = None
+    baseRent: int | None = None
+    group_type: str | None = None
+    unit: str | None = None
+    isRentalWithBasePrice: bool | None = None
+    photos: list[ZillowSummaryPhoto] | None = None
+    hiResImageLink: str | None = None
+    mediumImageLink: str | None = None
+    photo_gallery: ZillowPhotoGallery | None = None
 
 
-class ZillowBikeScore(BaseModel):
-    description: str | None
-    bikescore: int | None
+class ZillowBatchHomes(BaseModel):
+    items: list[ZillowBatchHome]
 
 
 class ZillowBooleanFilter(BaseModel):
@@ -2408,7 +2501,7 @@ class ZillowBooleanFilter(BaseModel):
 
 class ZillowBuilding(BaseModel):
     """
-    An apartment building; Zillow's query names every field, so each is present and null when Zillow has none.
+    An apartment building; Zillow's query names every field, so each is present and null when Zillow has none. Each photo comes in two sizes, `url` and the larger `hiResUrl`.
     """
 
     lotId: str
@@ -2416,28 +2509,24 @@ class ZillowBuilding(BaseModel):
     rentalUnitsSummary: ZillowBuildingUnitsSummary | None
     contactInfo: ZillowBuildingContactInfo | None
     buildingName: str | None
-    streetAddress: str | None
-    city: str | None
-    state: str | None
-    zipcode: str | None
-    address: ZillowBuildingAddress | None
+    address: ZillowSummaryAddress
+    neighborhood: str | None
     latitude: float | None
     longitude: float | None
     buildingType: str | None
     communitySubType: str | None
-    listingFeatureType: str | None
     currency: str | None
     specialOffers: list[ZillowBuildingSpecialOffer] | None
-    rentalCostsAndFees: ZillowBuildingCostsAndFees | None
-    floorPlans: list[ZillowBuildingFloorPlan] | None
-    ungroupedUnits: list[ZillowBuildingUnit] | None
+    rentalCostsAndFees: ZillowBuildingRentalCosts | None
+    floorPlans: list[ZillowBuildingAvailability] | None
+    ungroupedUnits: list[ZillowBuildingUnitAvailability] | None
     amenityDetails: ZillowBuildingAmenityDetails | None
     buildingAttributes: ZillowBuildingAttributes | None
-    listingCriteria: ZillowBuildingListingCriteria | None
+    listingCriteria: ZillowBuildingPetPolicy | None
     screeningCriteria: ZillowBuildingScreeningCriteria | None
-    walkScore: ZillowBuildingWalkScore | None
-    transitScore: ZillowBuildingTransitScore | None
-    bikeScore: ZillowBuildingBikeScore | None
+    walkScore: ZillowScore | None
+    transitScore: ZillowScore | None
+    bikeScore: ZillowScore | None
     assignedSchools: list[ZillowBuildingSchool] | None
     marketingTreatments: list[str] | None
     listPriceIncludesRequiredMonthlyFees: bool | None
@@ -2445,12 +2534,7 @@ class ZillowBuilding(BaseModel):
     isWaitlisted: bool | None
     isSeniorHousing: bool | None
     isLowIncome: bool | None
-    photos: list[ZillowBuildingPhoto] | None
-    galleryPhotos: list[ZillowBuildingGalleryPhoto] | None
-
-
-class ZillowBuildingAddress(BaseModel):
-    neighborhood: str | None
+    photos: list[ZillowBuildingPhotoSizes] | None
 
 
 class ZillowBuildingAmenityDetails(BaseModel):
@@ -2477,8 +2561,15 @@ class ZillowBuildingAttributes(BaseModel):
     utilitiesIncluded: list[str]
 
 
-class ZillowBuildingBikeScore(BaseModel):
-    bikescore: int | None
+class ZillowBuildingAvailability(BaseModel):
+    """
+    `availableFrom` is an ISO 8601 date; null when Zillow gives none.
+    """
+
+    beds: int | None
+    baths: float | None
+    availableFrom: str | None
+    leaseTerm: str | None
 
 
 class ZillowBuildingContactInfo(BaseModel):
@@ -2488,11 +2579,6 @@ class ZillowBuildingContactInfo(BaseModel):
 
 class ZillowBuildingCosts(BaseModel):
     monthly: ZillowBuildingMonthlyCost
-
-
-class ZillowBuildingCostsAndFees(BaseModel):
-    costsV2: ZillowBuildingCosts
-    feesV2: ZillowBuildingFees
 
 
 class ZillowBuildingCustomAmenities(BaseModel):
@@ -2505,46 +2591,21 @@ class ZillowBuildingFee(BaseModel):
     amount: ZillowBuildingPriceRange
 
 
-class ZillowBuildingFeeGroup(BaseModel):
+class ZillowBuildingFeeList(BaseModel):
     fees: list[ZillowBuildingFee]
 
 
-class ZillowBuildingFeeSection(BaseModel):
-    feeGroup: list[ZillowBuildingFeeGroup]
+class ZillowBuildingFeeSections(BaseModel):
+    """
+    Each section's fee groups; groups without fees are left out.
+    """
 
-
-class ZillowBuildingFees(BaseModel):
-    monthly: ZillowBuildingFeeSection
-    additional: ZillowBuildingFeeSection
-    application: ZillowBuildingFeeSection
-    moveIn: ZillowBuildingFeeSection
-    moveOut: ZillowBuildingFeeSection
-    otherOneTime: ZillowBuildingFeeSection
-
-
-class ZillowBuildingFloorPlan(BaseModel):
-    beds: int | None
-    baths: float | None
-    availableFrom: str | None
-    availableFromDateStr: str | None
-    leaseTerm: str | None
-
-
-class ZillowBuildingGalleryPhoto(BaseModel):
-    url: str
-    roomType: str | None
-
-
-class ZillowBuildingListingCriteria(BaseModel):
-    areCatsAllowed: bool | None = None
-    areDogsAllowed: bool | None = None
-    petPolicyPetRent: str | None = None
-    petPolicyPetDeposit: str | None = None
-    petPolicyDogSize: str | None = None
-    petPolicyCatCount: str | None = None
-    petPolicyDogCount: str | None = None
-    incomeToRent: str | None = None
-    creditScore: str | None = None
+    monthly: list[ZillowBuildingFeeList]
+    additional: list[ZillowBuildingFeeList]
+    application: list[ZillowBuildingFeeList]
+    moveIn: list[ZillowBuildingFeeList]
+    moveOut: list[ZillowBuildingFeeList]
+    otherOneTime: list[ZillowBuildingFeeList]
 
 
 class ZillowBuildingMonthlyCost(BaseModel):
@@ -2555,13 +2616,36 @@ class ZillowBuildingParkingPolicy(BaseModel):
     parkingType: str
 
 
-class ZillowBuildingPhoto(BaseModel):
+class ZillowBuildingPetPolicy(BaseModel):
+    """
+    Pet rent and deposit in the building's currency.
+    """
+
+    areCatsAllowed: bool | None = None
+    areDogsAllowed: bool | None = None
+    petPolicyPetRent: float | None = None
+    petPolicyPetDeposit: float | None = None
+    petPolicyDogSize: str | None = None
+    petPolicyCatCount: int | None = None
+    petPolicyDogCount: int | None = None
+    incomeToRent: str | None = None
+    creditScore: str | None = None
+
+
+class ZillowBuildingPhotoSizes(BaseModel):
     url: str
+    hiResUrl: str | None
+    roomType: str | None
 
 
 class ZillowBuildingPriceRange(BaseModel):
     min: float | None
     max: float | None
+
+
+class ZillowBuildingRentalCosts(BaseModel):
+    costs: ZillowBuildingCosts
+    fees: ZillowBuildingFeeSections
 
 
 class ZillowBuildingSchool(BaseModel):
@@ -2592,11 +2676,7 @@ class ZillowBuildingSpecialOffer(BaseModel):
     endDate: str | None
 
 
-class ZillowBuildingTransitScore(BaseModel):
-    transit_score: int | None
-
-
-class ZillowBuildingUnit(BaseModel):
+class ZillowBuildingUnitAvailability(BaseModel):
     availableFrom: str | None
 
 
@@ -2608,10 +2688,6 @@ class ZillowBuildingUnitsSummary(BaseModel):
     bedOptions: list[int]
     minSqft: int | None
     maxSqft: int | None
-
-
-class ZillowBuildingWalkScore(BaseModel):
-    walkscore: int | None
 
 
 class ZillowBulkHome(BaseModel):
@@ -2631,8 +2707,518 @@ class ZillowBulkHome(BaseModel):
     streetViewMetadataURL: str | None = None
     price: int | None = None
     formattedPrice: str | None = None
-    priceLabel: str | None = None
     unitCount: int | None = None
+    soldPrice: str | None = None
+    lastSoldPrice: int | None = None
+    zestimate: int | None = None
+    rentZestimate: int | None = None
+    priceChange: int | None = None
+    priceReduction: str | None = None
+    priceSuffix: str | None = None
+    availabilityCount: int | None = None
+    totalRequiredMonthlyMinFee: int | None = None
+    totalRequiredMonthlyMaxFee: int | None = None
+    is_price_disclosed: bool | None = None
+    homeStatus: str | None = None
+    statusText: str | None = None
+    rawHomeStatus: str | None = None
+    marketingStatus: str | None = None
+    listing_restrictions: ZillowListingRestrictions | None = None
+    dateSold: int | None = None
+    sold_at: str | None = None
+    comingSoonOnMarketDate: Any = None
+    coming_soon_on_market_at: str | None = None
+    datePriceChanged: int | None = None
+    price_changed_at: str | None = None
+    openHouseStartDate: str | None = None
+    openHouseEndDate: str | None = None
+    availabilityDate: str | None = None
+    available_on: str | None = None
+    attributionInfo: ZillowDatedAttributionInfo | None = None
+    parentRegion: Any | None = None
+    address: ZillowSummaryAddress
+    latitude: float | None = None
+    longitude: float | None = None
+    currency: str | None = None
+    currencySymbol: str | None = None
+    bedrooms: int | None = None
+    bathrooms: float | None = None
+    livingArea: int | None = None
+    livingAreaValue: int | None = None
+    livingAreaUnits: str | None = None
+    livingAreaUnitsShort: str | None = None
+    lotSize: int | None = None
+    lotAreaValue: float | None = None
+    lotAreaUnits: str | None = None
+    lotAreaString: str | None = None
+    homeType: str | None = None
+    taxAssessedValue: int | None = None
+    daysOnZillow: int | None = None
+    timeOnZillow: int | None = None
+    listing_sub_type: ZillowListingFlags | None = None
+    brokerName: str | None = None
+    state: str | None = None
+    country: str | None = None
+    newConstructionType: str | None = None
+    contingentListingType: Any = None
+    marketingTreatments: list[str] | None = None
+    isUnmappable: bool | None = None
+    isPreforeclosureAuction: bool | None = None
+    isNonOwnerOccupied: bool | None = None
+    isPremierBuilder: bool | None = None
+    isZillowOwned: bool | None = None
+    isShowcaseListing: bool | None = None
+    isFeaturedListing: bool | None = None
+    isPaidBuilderNewConstruction: bool | None = None
+    isContactable: bool | None = None
+    isInstantTourEnabled: bool | None = None
+    hasImage: bool | None = None
+    has3DModel: bool | None = None
+    hasVideo: bool | None = None
+    hasAdditionalAttributions: bool | None = None
+    hasOpenHouse: bool | None = None
+    openHouse: str | None = None
+    open_house_info: ZillowDatedOpenHouseInfo | None = None
+    highlights: list[ZillowParsedHighlight] | None = None
+    factsAndFeatures: ZillowListingFactsAndFeatures | None = None
+    resoFacts: ZillowPropertyNearbyHomeResoFacts | None = None
+    units: list[ZillowParsedListingUnit] | None = None
+    rooms: list[Any] | None = None
+    buildingName: str | None = None
+    builderName: str | None = None
+    isBuilding: bool | None = None
+    listPriceIncludesRequiredMonthlyFees: bool | None = None
+    minBaseRent: int | None = None
+    maxBaseRent: int | None = None
+    baseRent: int | None = None
+    group_type: str | None = None
+    unit: str | None = None
+    isRentalWithBasePrice: bool | None = None
+    plid: str | None = None
+    communityName: str | None = None
+    minBeds: int | None = None
+    minBaths: float | None = None
+    minArea: int | None = None
+    listingType: str | None = None
+    rentalMarketingSubType: str | None = None
+    photos: list[ZillowSummaryPhoto] | None = None
+    photo_gallery: ZillowPhotoGallery | None = None
+
+
+class ZillowBulkSearch(BaseModel):
+    """
+    Up to about 500 map homes of a search; `total_results` is the map's count, which can differ from `/search`'s, and `is_truncated` is true when it exceeds the homes served. `bathrooms` counts a half bath as a full bath.
+    """
+
+    items: list[ZillowBulkHome]
+    total_results: int
+    is_truncated: bool
+
+
+class ZillowChangedHome(BaseModel):
+    """
+    A home on Zillow's status sitemap; `changed_at` is when Zillow last changed it, to the minute.
+    """
+
+    zpid: str
+    url: str
+    changed_at: str
+
+
+class ZillowComparableRental(BaseModel):
+    zpid: str
+    floorplanGroupId: str
+    propertyUrl: str
+    lowPrice: float
+    highPrice: float
+    aliasEncoded: str
+    lotIdEncoded: str
+    numUnitsAvailable: int
+    active: bool
+    propertyType: str
+    listingType: str
+    numBeds: int
+    numFullBaths: float | None = None
+    numPartialBaths: int | None = None
+    minSqft: int | None = None
+    maxSqft: int | None = None
+    distanceInMiles: float
+    address: ZillowSummaryAddress
+    latitude: float
+    longitude: float
+    amenities: ZillowRentEstimateAmenities
+    history: ZillowRentalListingDates
+    photos: ZillowRentEstimateListingPhotos
+
+
+class ZillowComparableRentalStats(BaseModel):
+    """
+    Views and inquiries of the comparable rentals between `startDate` and `endDate`, ISO 8601 UTC timestamps.
+    """
+
+    startDate: str
+    endDate: str
+    views: ZillowRentEstimateEngagement | None = None
+    inquiries: ZillowRentEstimateEngagement | None = None
+
+
+class ZillowComparableRentals(BaseModel):
+    lowestPriceIncluded: float | None
+    highestPriceIncluded: float | None
+    stats: ZillowComparableRentalStats | None = None
+    floorplans: list[ZillowComparableRental]
+    listingRanking: int | None
+    distanceInMiles: float | None
+    boundingBox: ZillowRentEstimateBoundingBox | None = None
+
+
+class ZillowComparables(BaseModel):
+    zpid: str
+    items: list[ZillowPropertySummary]
+
+
+class ZillowCursorPagination(BaseModel):
+    page: int
+    per_page: int
+    next_cursor: str | None
+    completion: ZillowCursorCompletionValue | None
+
+
+class ZillowDatedAttributionInfo(BaseModel):
+    """
+    The listing's attribution. `last_checked_at` and `last_updated_at` are `lastChecked` and `lastUpdated` as ISO 8601 local times (`2026-10-29T15:53:16`).
+    """
+
+    mlsId: str | None
+    trueStatus: str | None
+    lastChecked: str | None = None
+    last_checked_at: str | None = None
+    lastUpdated: str | None = None
+    last_updated_at: str | None = None
+    mlsName: str | None = None
+    listingAgentAttributionContact: Any = None
+    listingAttributionContact: str | None = None
+    notMLSSourcedListing: bool | None = None
+    agentName: str | None = None
+    agentEmail: Any = None
+    agentPhoneNumber: str | None = None
+    brokerName: str | None = None
+    brokerPhoneNumber: str | None = None
+    listingAgreement: Any = None
+    infoString3: Any = None
+    infoString5: str | None = None
+    infoString10: str | None = None
+    infoString16: Any = None
+    mlsDisclaimer: str | None = None
+    buyerBrokerageName: str | None = None
+    providerLogo: str | None = None
+
+
+class ZillowDatedMortgageRateBucket(BaseModel):
+    """
+    `lastUpdated` is epoch milliseconds and `last_updated_at` the same time in ISO 8601 UTC.
+    """
+
+    lastUpdated: int
+    last_updated_at: str
+    rate: float | None
+    rateSource: str
+
+
+class ZillowDatedMortgageRates(BaseModel):
+    fifteenYearFixedBucket: ZillowDatedMortgageRateBucket | None = None
+    thirtyYearFixedBucket: ZillowDatedMortgageRateBucket
+    arm5Bucket: ZillowDatedMortgageRateBucket | None = None
+
+
+class ZillowDatedOpenHouseInfo(BaseModel):
+    open_house_showing: list[ZillowDatedOpenHouseShowing]
+
+
+class ZillowDatedOpenHouseSchedule(BaseModel):
+    """
+    `startTime` and `endTime` are Zillow's local text; `starts_at` and `ends_at` the same local times in ISO 8601.
+    """
+
+    startTime: str
+    starts_at: str
+    endTime: str
+    ends_at: str
+
+
+class ZillowDatedOpenHouseShowing(BaseModel):
+    """
+    `open_house_start` and `open_house_end` are epoch milliseconds; `starts_at` and `ends_at` the same times in ISO 8601 UTC.
+    """
+
+    open_house_start: int
+    starts_at: str
+    open_house_end: int
+    ends_at: str
+
+
+class ZillowDatedResoFacts(BaseModel):
+    """
+    The home's facts and features; `on_market_at` is `onMarketDate` in ISO 8601 UTC.
+    """
+
+    listingId: Any = None
+    additionalParcelsDescription: Any = None
+    zoningDescription: Any = None
+    hoaFeeTotal: str | None = None
+    pricePerSquareFoot: int | None = None
+    storiesTotal: Any = None
+    totalActualRent: Any = None
+    canRaiseHorses: bool | None = None
+    developmentStatus: Any = None
+    hasPetsAllowed: bool | None = None
+    availabilityDate: int | None = None
+    landLeaseExpirationDate: Any = None
+    offerReviewDate: Any = None
+    onMarketDate: int | None = None
+    on_market_at: str | None = None
+    otherFacts: list[Any] | None = None
+    bedrooms: int | None
+    bathrooms: int | None
+    bathroomsFull: int | None
+    bathroomsThreeQuarter: int | None
+    bathroomsHalf: int | None
+    bathroomsOneQuarter: int | None
+    bathroomsPartial: Any = None
+    homeType: str
+    lotSize: str | None = None
+    yearBuilt: int | None = None
+    propertySubType: list[str] | None = None
+    carportParkingCapacity: int | None = None
+    coveredParkingCapacity: int | None = None
+    garageParkingCapacity: int | None = None
+    hasAttachedGarage: bool | None = None
+    hasCarport: bool | None = None
+    hasGarage: bool | None = None
+    hasOpenParking: bool | None = None
+    openParkingCapacity: int | None = None
+    parkingCapacity: int | None = None
+    parkingFeatures: list[str] | None = None
+    aboveGradeFinishedArea: Any = None
+    accessibilityFeatures: Any = None
+    additionalFeeInfo: Any = None
+    architecturalStyle: str | None = None
+    associations: list[Any] | None = None
+    associationFee: Any = None
+    associationAmenities: Any = None
+    associationFee2: Any = None
+    associationFeeIncludes: Any = None
+    associationName: Any = None
+    associationName2: Any = None
+    associationPhone: Any = None
+    associationPhone2: Any = None
+    basementYN: Any = None
+    buildingFeatures: Any = None
+    buildingName: str | None = None
+    appliances: list[str] | None = None
+    atAGlanceFacts: list[ZillowPropertyAtAGlanceFact] | None = None
+    attic: Any = None
+    basement: Any = None
+    bathroomsFloat: float | None = None
+    belowGradeFinishedArea: Any = None
+    bodyType: Any = None
+    builderModel: Any = None
+    builderName: str | None = None
+    buildingArea: Any = None
+    buildingAreaSource: Any = None
+    cityRegion: str | None = None
+    commonWalls: Any = None
+    communityFeatures: Any = None
+    compensationBasedOn: Any = None
+    constructionMaterials: list[str] | None = None
+    contingency: Any = None
+    cooling: Any = None
+    cropsIncludedYN: Any = None
+    cumulativeDaysOnMarket: Any = None
+    doorFeatures: Any = None
+    electric: Any = None
+    elevation: Any = None
+    elevationUnits: Any = None
+    entryLevel: Any = None
+    entryLocation: Any = None
+    exclusions: Any = None
+    exteriorFeatures: list[str] | None = None
+    feesAndDues: list[ZillowPropertyFeesAndDue] | None = None
+    fencing: Any = None
+    fireplaceFeatures: Any = None
+    fireplaces: Any = None
+    flooring: list[str] | None = None
+    foundationArea: Any = None
+    foundationDetails: list[str] | None = None
+    frontageLength: Any = None
+    frontageType: Any = None
+    furnished: bool | None = None
+    gas: Any = None
+    greenBuildingVerificationType: Any = None
+    greenEnergyEfficient: Any = None
+    greenEnergyGeneration: Any = None
+    greenIndoorAirQuality: Any = None
+    greenSustainability: Any = None
+    greenWaterConservation: Any = None
+    hasAdditionalParcels: bool | None = None
+    hasAssociation: Any = None
+    hasAttachedProperty: bool | None = None
+    hasCooling: bool | None = None
+    hasElectricOnProperty: Any = None
+    hasFireplace: bool | None = None
+    hasHeating: bool | None = None
+    hasHomeWarranty: bool | None = None
+    hasLandLease: bool | None = None
+    hasRentControl: Any = None
+    hasSpa: bool | None = None
+    hasPrivatePool: Any = None
+    hasView: bool | None = None
+    hasWaterfrontView: Any = None
+    heating: list[str] | None = None
+    highSchool: Any = None
+    highSchoolDistrict: Any = None
+    hoaFee: Any = None
+    horseAmenities: Any = None
+    horseYN: Any = None
+    inclusions: Any = None
+    incomeIncludes: Any = None
+    interiorFeatures: Any = None
+    irrigationWaterRightsAcres: Any = None
+    irrigationWaterRightsYN: Any = None
+    isNewConstruction: Any = None
+    isSeniorCommunity: Any = None
+    landLeaseAmount: Any = None
+    laundryFeatures: list[str] | None = None
+    leaseTerm: str | None = None
+    levels: Any = None
+    listingTerms: Any = None
+    lotFeatures: Any = None
+    lotSizeDimensions: Any = None
+    livingArea: str | None = None
+    livingAreaRange: Any = None
+    livingAreaRangeUnits: Any = None
+    livingQuarters: list[Any] | None = None
+    mainLevelBathrooms: Any = None
+    mainLevelBedrooms: Any = None
+    marketingType: str | None = None
+    middleOrJuniorSchool: Any = None
+    middleOrJuniorSchoolDistrict: Any = None
+    municipality: Any = None
+    numberOfUnitsInCommunity: Any = None
+    numberOfUnitsVacant: Any = None
+    otherEquipment: Any = None
+    otherParking: list[str] | None = None
+    otherStructures: list[str] | None = None
+    ownership: Any = None
+    ownershipType: Any = None
+    parcelNumber: str | None = None
+    parkName: Any = None
+    patioAndPorchFeatures: Any = None
+    petsMaxWeight: Any = None
+    poolFeatures: Any = None
+    propertyCondition: Any = None
+    roadSurfaceType: Any = None
+    roofType: str | None = None
+    rooms: list[Any] | None = None
+    roomTypes: Any = None
+    securityFeatures: Any = None
+    sewer: Any = None
+    spaFeatures: Any = None
+    specialListingConditions: Any = None
+    stories: int | None = None
+    storiesDecimal: float | None = None
+    structureType: Any = None
+    subdivisionName: Any = None
+    taxAnnualAmount: int | None = None
+    taxAssessedValue: int | None = None
+    tenantPays: Any = None
+    topography: Any = None
+    utilities: Any = None
+    vegetation: Any = None
+    view: list[str] | None = None
+    virtualTour: Any = None
+    waterSource: Any = None
+    waterBodyName: Any = None
+    waterfrontFeatures: Any = None
+    waterView: Any = None
+    waterViewYN: Any = None
+    windowFeatures: Any = None
+    woodedArea: Any = None
+    yearBuiltEffective: Any = None
+    zoning: Any = None
+    allowedPets: list[str] | None = None
+    listAOR: Any = None
+    media: list[Any] | None = None
+
+
+class ZillowEstimateCandidate(BaseModel):
+    """
+    A home near the point, in the `/v1/zillow/map-homes` item shape; `distance_m` is its distance from the point in metres.
+    """
+
+    zpid: str
+    providerListingID: str | None
+    hdpUrl: str
+    price: int | None
+    homeStatus: str
+    address: ZillowSummaryAddress
+    subdivision: str | None = None
+    community: str | None = None
+    latitude: float | None
+    longitude: float | None
+    taxAssessedValue: int | None
+    currency: str | None
+    distance_m: float
+
+
+class ZillowEstimatedHome(BaseModel):
+    """
+    The home nearest the point, with Zillow's value (`zestimate`) and rent (`rentZestimate`) estimates; each is null when Zillow shows none.
+    """
+
+    zpid: str
+    providerListingID: str | None
+    hdpUrl: str
+    price: int | None
+    zestimate: int | None
+    rentZestimate: int | None
+    homeStatus: str
+    address: ZillowSummaryAddress
+    subdivision: str | None = None
+    community: str | None = None
+    latitude: float | None
+    longitude: float | None
+    taxAssessedValue: int | None
+    currency: str | None
+    distance_m: float
+
+
+class ZillowGeoJsonMultiPolygon(BaseModel):
+    """
+    A GeoJSON MultiPolygon: polygons of rings of `[longitude, latitude]` points.
+    """
+
+    type: Literal["MultiPolygon"]
+    coordinates: list[list[list[list[float]]]]
+
+
+class ZillowHomeCard(BaseModel):
+    """
+    A home in the `/v1/zillow/properties/{zpid}/comparables` item shape, with Zillow's price per square foot and two larger sizes of the main photo; `photos` are small; `bathrooms` counts a half bath as a full bath.
+    """
+
+    zpid: str
+    palsId: str | None = None
+    providerListingID: str | None = None
+    mlsId: str | None
+    lotId: str | None = None
+    openHouseDescription: str | None = None
+    hdpUrl: str | None = None
+    streetViewURL: str | None = None
+    streetViewMetadataURL: str | None = None
+    price: int | None = None
+    pricePerSquareFoot: int | None = None
+    formattedPrice: str | None = None
     soldPrice: str | None = None
     lastSoldPrice: int | None = None
     zestimate: int | None = None
@@ -2655,7 +3241,7 @@ class ZillowBulkHome(BaseModel):
     openHouseStartDate: str | None = None
     openHouseEndDate: str | None = None
     availabilityDate: str | None = None
-    attributionInfo: ZillowPropertyAttributionInfo | None = None
+    attributionInfo: ZillowHomeCardAttribution | None = None
     parentRegion: Any | None = None
     address: ZillowSummaryAddress
     latitude: float | None = None
@@ -2715,97 +3301,21 @@ class ZillowBulkHome(BaseModel):
     group_type: str | None = None
     unit: str | None = None
     isRentalWithBasePrice: bool | None = None
-    plid: str | None = None
-    communityName: str | None = None
-    minBeds: int | None = None
-    minBaths: float | None = None
-    minArea: int | None = None
-    listingType: str | None = None
-    rentalMarketingSubType: str | None = None
     photos: list[ZillowSummaryPhoto] | None = None
+    hiResImageLink: str | None = None
+    mediumImageLink: str | None = None
     photo_gallery: ZillowPhotoGallery | None = None
 
 
-class ZillowBulkSearch(BaseModel):
+class ZillowHomeCardAttribution(BaseModel):
     """
-    Up to about 500 map homes of a search; `total_results` is the map's count, which can differ from `/search`'s, and `is_truncated` is true when it exceeds the homes served.
-    """
-
-    items: list[ZillowBulkHome]
-    total_results: int
-    is_truncated: bool
-
-
-class ZillowComparables(BaseModel):
-    zpid: str
-    items: list[ZillowPropertySummary]
-
-
-class ZillowComparePropertyAddress(BaseModel):
-    streetAddress: str | None
-    city: str | None
-    state: str | None
-    zipcode: str | None
-
-
-class ZillowComparePropertyAttributionInfo(BaseModel):
-    trueStatus: str | None
-    mlsName: str | None
-    agentName: str | None
-    providerLogo: str | None
-
-
-class ZillowComparePropertyResoFacts(BaseModel):
-    pricePerSquareFoot: int | None
-
-
-class ZillowCursorPagination(BaseModel):
-    page: int
-    per_page: int
-    next_cursor: str | None
-    completion: ZillowCursorCompletionValue | None
-
-
-class ZillowEchoedQueryState(BaseModel):
-    customRegionId: str | None = None
-    listPriceActive: bool | None = None
-    regionSelection: list[ZillowRegionSelection] | None = None
-    pagination: ZillowPagination | None = None
-    isMapVisible: bool | None = None
-    isListVisible: bool | None = None
-    mapBounds: ZillowMapBounds | None = None
-    mapZoom: int | None = None
-    usersSearchTerm: str | None = None
-    filterState: (
-        dict[
-            str,
-            ZillowBooleanFilter | ZillowValueFilter | ZillowRangeFilter | ZillowNumberFilter,
-        ]
-        | None
-    ) = None
-
-
-class ZillowHomeCard(BaseModel):
-    """
-    A home as Zillow's comparison cards show it. `resoFacts.pricePerSquareFoot` is the price per square foot; `photos` are small, `hiResImageLink` is the home's large main photo.
+    The listing's attribution; each key is present when Zillow names it.
     """
 
-    zpid: str
-    hdpUrl: str | None
-    price: int | None
-    homeStatus: str | None
-    attributionInfo: ZillowComparePropertyAttributionInfo
-    resoFacts: ZillowComparePropertyResoFacts | None
-    contingentListingType: str | None
-    address: ZillowComparePropertyAddress
-    bedrooms: int | None
-    bathrooms: float | None
-    livingAreaValue: float | None
-    homeType: str | None
-    listing_sub_type: ZillowListingFlags
-    photos: list[ZillowSummaryPhoto]
-    hiResImageLink: str | None
-    mediumImageLink: str | None
+    trueStatus: str | None = None
+    mlsName: str | None = None
+    agentName: str | None = None
+    providerLogo: str | None = None
 
 
 class ZillowHomeValueChartPoint(BaseModel):
@@ -2819,26 +3329,22 @@ class ZillowHomeValueChartSeries(BaseModel):
 
 
 class ZillowHomeValueHistory(BaseModel):
-    regionId: int
-    name: str
+    region: ZillowMarketRegion
     zhviRange: list[ZillowHomeValuesZhvi]
     homeType: ZillowZhviHomeType
 
 
 class ZillowHomeValues(BaseModel):
     """
-    A region's Zillow Home Value Index (`odpMarketAnalytics.zhviLatest`), its 100-month
-    `zhviRange`, the rent index `rentalMrktRange`, sale and listing stats, the region
-    (`zhviRegion`), Zillow's summary figures (`faqSchemaProps`), nearby regions and a few
-    homes for sale and for rent.
+    A region's home values (`market`), the region and the places it sits in (`parent_regions`, widest first), its neighborhoods, and a few homes for sale and for rent. `bathrooms` counts a half bath as a full bath.
     """
 
-    odpMarketAnalytics: ZillowHomeValuesMarketAnalytics
-    zhviRegion: ZillowHomeValuesRegion
-    faqSchemaProps: ZillowHomeValuesFaq | None
-    neighborHoodRegionsResponse: ZillowHomeValuesNearbyRegions | None
-    nearbyHomes: list[ZillowHomeValuesNearbyHome]
-    nearbyRentals: list[ZillowHomeValuesNearbyHome]
+    region: ZillowMarketRegion
+    market: ZillowHomeValuesMarket
+    parent_regions: list[ZillowMarketRegion]
+    neighborhoods: list[ZillowNeighborhoodValue]
+    nearbyHomes: list[ZillowPropertySummary]
+    nearbyRentals: list[ZillowPropertySummary]
 
 
 class ZillowHomeValuesComparisonZhvi(BaseModel):
@@ -2846,68 +3352,9 @@ class ZillowHomeValuesComparisonZhvi(BaseModel):
     dataValue: float
 
 
-class ZillowHomeValuesFaq(BaseModel):
-    regionData: ZillowHomeValuesFaqRegionData
-    regionType: str
-
-
-class ZillowHomeValuesFaqRegionData(BaseModel):
-    regionId: str | None = None
-    regionSlug: str | None = None
-    asOfDate: str | None = None
-    zhviPublishDate: str | None = None
-    parentState: ZillowHomeValuesFaqRegionValue | None = None
-    parentCounty: ZillowHomeValuesFaqRegionValue | None = None
-    regionName: str | None = None
-    currentMedianValue: float | None = None
-    nationalMedianValue: float | None = None
-    momChangePct: float | None = None
-    yoyChangePct: float | None = None
-    forecast12moPct: float | None = None
-    topStates: list[ZillowHomeValuesFaqRegionValue] | None = None
-    topGrowthMetros: list[ZillowHomeValuesFaqRegionGrowth] | None = None
-    topCountiesInState: list[ZillowHomeValuesFaqRegionValue] | None = None
-    topMetrosInStateByGrowth: list[ZillowHomeValuesFaqRegionGrowth] | None = None
-    topCitiesInCounty: list[ZillowHomeValuesFaqRegionValue] | None = None
-    topNeighborhoodsInCity: list[ZillowHomeValuesFaqRegionValue] | None = None
-    affordableNeighborhoodsInCity: list[ZillowHomeValuesFaqRegionValue] | None = None
-    fastGrowthNeighborhoodsInCity: list[ZillowHomeValuesFaqRegionGrowth] | None = None
-
-
-class ZillowHomeValuesFaqRegionGrowth(BaseModel):
-    name: str
-    yoyChangePct: float
-
-
-class ZillowHomeValuesFaqRegionValue(BaseModel):
-    name: str
-    medianValue: float
-
-
 class ZillowHomeValuesForecast(BaseModel):
     timePeriodEnd: str
     growthCumulative: float
-
-
-class ZillowHomeValuesHomeAddress(BaseModel):
-    line1: str
-    line2: str
-    city: str
-    stateOrProvince: str
-    postalCode: str
-
-
-class ZillowHomeValuesHomePhoto(BaseModel):
-    p_e: ZillowHomeValuesHomePhotoSize
-
-
-class ZillowHomeValuesHomePhotoSize(BaseModel):
-    url: str
-    metadataTags: list[str]
-
-
-class ZillowHomeValuesHomePrice(BaseModel):
-    filteredPrice: int | None
 
 
 class ZillowHomeValuesListing(BaseModel):
@@ -2922,71 +3369,27 @@ class ZillowHomeValuesListingLatest(BaseModel):
     forSaleInventory: float | None
 
 
-class ZillowHomeValuesMarketAnalytics(BaseModel):
+class ZillowHomeValuesMarket(BaseModel):
+    """
+    The region's Zillow Home Value Index (`zhviLatest`), its 100-month `zhviRange`, the rent index `rentalMrktRange`, and sale and listing stats. `momChangePct` and `yoyChangePct` are the index's month and year change in percent, `forecast12moPct` Zillow's one-year forecast in percent; each is present when Zillow sends it.
+    """
+
     comparisonZhviBatch: list[ZillowHomeValuesComparisonZhvi] | None = None
     zhviLatest: ZillowHomeValuesZhviLatest | None
+    momChangePct: float | None = None
+    yoyChangePct: float | None = None
+    forecast12moPct: float | None = None
     nationalZhviLatest: ZillowHomeValuesZhviValue | None
     parentStateZhviLatest: ZillowHomeValuesZhviValue | None = None
     parentCountyZhviLatest: ZillowHomeValuesZhviValue | None = None
     zhviRange: list[ZillowHomeValuesZhvi]
-    zhvfIndex1: list[ZillowHomeValuesForecast]
+    zhvfIndex1: list[ZillowHomeValuesForecast] | None = None
     rentalMrktRange: list[ZillowHomeValuesZori]
     nationalZori: list[ZillowHomeValuesZori]
     mrktSaleLatest: ZillowHomeValuesSaleLatest | None
     mrktSaleRange: list[ZillowHomeValuesSale]
     mrktListingLatest: ZillowHomeValuesListingLatest | None
     mrktListingRange: list[ZillowHomeValuesListing]
-
-
-class ZillowHomeValuesNearbyHome(BaseModel):
-    zpid: int
-    hdpUrl: str
-    price: ZillowHomeValuesHomePrice
-    bedroomCount: int | None
-    bathroomCount: float | None
-    formattedAddress: ZillowHomeValuesHomeAddress
-    livingAreaSquareFeet: int | None
-    daysOnZillow: int | None
-    primaryPhoto: ZillowHomeValuesHomePhoto | None
-
-
-class ZillowHomeValuesNearbyRegion(BaseModel):
-    regionId: int
-    regionUrl: str
-    regionName: str
-    zhvi: float | None
-
-
-class ZillowHomeValuesNearbyRegions(BaseModel):
-    neighborhoodWithZhviList: list[ZillowHomeValuesNearbyRegion]
-    currentRegionType: str
-
-
-class ZillowHomeValuesParentRegion(BaseModel):
-    regionId: int
-    name: str
-    regionUrl: ZillowHomeValuesRegionUrl
-
-
-class ZillowHomeValuesParentage(BaseModel):
-    name: str
-    regionType: str
-
-
-class ZillowHomeValuesRegion(BaseModel):
-    rid: int
-    name: str
-    regionUrl: ZillowHomeValuesRegionUrl
-    parentState: ZillowHomeValuesParentRegion | None = None
-    parentCounty: ZillowHomeValuesParentRegion | None = None
-    parentCity: ZillowHomeValuesParentRegion | None = None
-    regionTypeName: str
-    mbr: str | None = None
-    parentage: list[ZillowHomeValuesParentage] | None = None
-
-
-class ZillowHomeValuesRegionUrl(BaseModel):
-    path: str
 
 
 class ZillowHomeValuesSale(BaseModel):
@@ -3021,7 +3424,34 @@ class ZillowHomeValuesZori(BaseModel):
     zori: float | None
 
 
-class ZillowLender(BaseModel):
+class ZillowLenderCard(BaseModel):
+    id: str
+    screenName: str
+    nmlsId: int
+    imageId: str
+    rating: float | None = None
+    totalReviews: int
+    employerScreenName: str | None = None
+    companyName: str | None = None
+    individualName: ZillowLenderIndividualName | None = None
+    nmlsType: str
+    recentReviews: int
+    confirmedReviews: int
+    photo_url: str
+
+
+class ZillowLenderIndividualName(BaseModel):
+    firstName: str
+    lastName: str
+    middleName: str | None = None
+    suffix: str | None = None
+
+
+class ZillowLenderProfile(BaseModel):
+    """
+    A mortgage lender. `equal_housing_statement` is the notice the lender shows (`Equal Housing Lender` or `Equal Housing Opportunity`).
+    """
+
     id: str
     screenName: str
     nmlsId: int
@@ -3037,52 +3467,18 @@ class ZillowLender(BaseModel):
     nmlsType: str
     recentReviews: int
     confirmedReviews: int
-    address: ZillowLenderAddress
-    officePhone: ZillowLenderPhone | None = None
-    cellPhone: ZillowLenderPhone | None = None
-    faxPhone: ZillowLenderPhone | None = None
+    address: ZillowSummaryAddress
+    officePhone: ZillowAgentPhone | None = None
+    cellPhone: ZillowAgentPhone | None = None
+    faxPhone: ZillowAgentPhone | None = None
     languagesSpoken: list[str]
     stateLicenses: dict[str, list[str]]
     stateSponsorships: dict[str, list[ZillowLenderStateSponsorship]] | None = None
     nationallyRegistered: bool
     employerMemberFDIC: bool | None = None
     contactLenderFormDisclaimer: str | None = None
-    equalHousingLogo: str
-
-
-class ZillowLenderAddress(BaseModel):
-    address: str
-    address2: str | None = None
-    city: str
-    stateAbbreviation: str
-    zipCode: str
-
-
-class ZillowLenderIndividualName(BaseModel):
-    firstName: str
-    lastName: str
-    middleName: str | None = None
-    suffix: str | None = None
-
-
-class ZillowLenderPhone(BaseModel):
-    areaCode: str
-    prefix: str
-    number: str
-
-
-class ZillowLenderReview(BaseModel):
-    id: int
-    reviewerId: str
-    ratings: ZillowLenderReviewRatings
-    created: str
-    updated: str
-    reviewerName: str
-    comment: str
-    serviceProvided: str
-    affiliateRevieweeName: str | None = None
-    parentBusinessName: str | None = None
-    rebuttal: ZillowLenderReviewRebuttal | None = None
+    equal_housing_statement: str
+    photo_url: str
 
 
 class ZillowLenderReviewRatings(BaseModel):
@@ -3093,7 +3489,7 @@ class ZillowLenderReviewRatings(BaseModel):
     responsiveness: int
 
 
-class ZillowLenderReviewRebuttal(BaseModel):
+class ZillowLenderReviewResponse(BaseModel):
     created: str
     authorDisplayName: str
     comment: str
@@ -3102,12 +3498,12 @@ class ZillowLenderReviewRebuttal(BaseModel):
 class ZillowLenderReviews(BaseModel):
     lenderId: str
     total_results: int
-    items: list[ZillowLenderReview]
+    items: list[ZillowMortgageLenderReview]
     pagination: ZillowCursorPagination
 
 
 class ZillowLenderSearchPage(BaseModel):
-    items: list[ZillowLenderSummary]
+    items: list[ZillowLenderCard]
     total_results: int
     pagination: ZillowCursorPagination
 
@@ -3115,21 +3511,6 @@ class ZillowLenderSearchPage(BaseModel):
 class ZillowLenderStateSponsorship(BaseModel):
     license: str | None = None
     sponsors: list[int]
-
-
-class ZillowLenderSummary(BaseModel):
-    id: str
-    screenName: str
-    nmlsId: int
-    imageId: str
-    rating: float | None = None
-    totalReviews: int
-    employerScreenName: str | None = None
-    companyName: str | None = None
-    individualName: ZillowLenderIndividualName | None = None
-    nmlsType: str
-    recentReviews: int
-    confirmedReviews: int
 
 
 class ZillowListedBy(BaseModel):
@@ -3289,7 +3670,7 @@ class ZillowMapBounds(BaseModel):
 
 class ZillowMapHome(BaseModel):
     """
-    A home on Zillow's map, under `/v1/zillow/search` item key names; `price` on an off-market home is Zillow's estimate.
+    A home on Zillow's map, under `/v1/zillow/search` item key names; `price` on an off-market home is Zillow's estimate. `subdivision` and `community` are left out when Zillow names none.
     """
 
     zpid: str
@@ -3297,21 +3678,14 @@ class ZillowMapHome(BaseModel):
     hdpUrl: str
     price: int | None
     homeStatus: str
-    address: ZillowMapHomeLocation
+    address: ZillowSummaryAddress
+    subdivision: str | None = None
+    community: str | None = None
     latitude: float | None
     longitude: float | None
     taxAssessedValue: int | None
     currency: str | None
     distance_miles: float | None = None
-
-
-class ZillowMapHomeLocation(BaseModel):
-    streetAddress: str
-    city: str
-    state: str
-    zipcode: str
-    subdivision: str | None
-    community: str | None
 
 
 class ZillowMapHomes(BaseModel):
@@ -3321,10 +3695,10 @@ class ZillowMapHomes(BaseModel):
 
 class ZillowMapSearchPage(BaseModel):
     """
-    One page of homes in a map area. `region` is the place Zillow matched the area to, when it names one.
+    One page of homes in a map area. `region` is the place Zillow matched the area to, when it names one. `bathrooms` counts a half bath as a full bath.
     """
 
-    items: list[ZillowPropertySummary]
+    items: list[ZillowParsedPropertySummary]
     region: ZillowRegion | None = None
     total_results: int
     total_pages: int
@@ -3332,43 +3706,66 @@ class ZillowMapSearchPage(BaseModel):
     pagination: ZillowCursorPagination
 
 
-class ZillowMonthlyPayment(BaseModel):
+class ZillowMarketRegion(BaseModel):
+    """
+    A place in Zillow's market data, under the `/v1/zillow/search` region key names. `type` is lower case and can be wider than search's (`country`, `cbsa`, `dma`); `bounds` and `url` are present when Zillow sends them.
+    """
+
+    id: int | None = None
+    name: str
+    url: str | None = None
+    bounds: ZillowRegionBounds | None = None
+    type: str | None = None
+
+
+class ZillowMonthlyPaymentBreakdown(BaseModel):
+    """
+    The monthly payment's parts in USD; `privateMortgageInsurance` is PMI, which Zillow names `privateMortgageInterest`.
+    """
+
     principalAndInterest: float | None
     propertyTax: float | None
     homeownersInsurance: float | None
-    privateMortgageInterest: float | None
+    privateMortgageInsurance: float | None
     hoaFees: float | None
     propertyTaxDetails: ZillowPropertyTaxDetails | None
+
+
+class ZillowMortgageLenderReview(BaseModel):
+    """
+    A lender review; `created` and `updated` are ISO 8601 UTC timestamps.
+    """
+
+    id: int
+    reviewerId: str
+    ratings: ZillowLenderReviewRatings
+    created: str
+    updated: str
+    reviewerName: str
+    comment: str
+    serviceProvided: str
+    affiliateRevieweeName: str | None = None
+    parentBusinessName: str | None = None
+    rebuttal: ZillowLenderReviewResponse | None = None
 
 
 class ZillowMortgageRate(BaseModel):
     """
     One loan program's rate. `rate` and `apr` are the current values, or null when Zillow
     has no data for the program, state and loan type; `samples` holds the series when `days`
-    is set. `query` is the program and buckets as Zillow named them.
+    is set.
     """
 
     program: ZillowMortgageProgram
     rate: float | None = None
     apr: float | None = None
     samples: list[ZillowMortgageRatePoint] | None = None
-    query: ZillowMortgageRateQuery
 
 
 class ZillowMortgageRatePoint(BaseModel):
     time: str
     rate: float | None
     apr: float | None
-
-
-class ZillowMortgageRateQuery(BaseModel):
-    program: str | None = None
-    loanType: str | None = None
-    creditScoreBucket: str | None = None
-    loanToValueBucket: str | None = None
-    loanAmountBucket: str | None = None
-    stateAbbreviation: str | None = None
-    refinance: bool | None = None
 
 
 class ZillowMortgageRates(BaseModel):
@@ -3401,12 +3798,28 @@ class ZillowNearbyBuilding(BaseModel):
     minBaseRent: int | None = None
     maxBaseRent: int | None = None
     state: str | None = None
-    photo: ZillowPropertyNeighborhoodMapThumb | None = None
+    photo: ZillowNearbyBuildingPhoto | None = None
+
+
+class ZillowNearbyBuildingPhoto(BaseModel):
+    url: str
+    digitallyAltered: str | None = None
 
 
 class ZillowNearbyHomes(BaseModel):
     zpid: str
     items: list[ZillowHomeCard]
+
+
+class ZillowNeighborhoodValue(BaseModel):
+    """
+    A neighborhood of the region with its Zillow Home Value Index.
+    """
+
+    id: int
+    name: str
+    url: str
+    zhvi: float | None
 
 
 class ZillowNumberFilter(BaseModel):
@@ -3417,31 +3830,409 @@ class ZillowPagination(BaseModel):
     currentPage: int | None = None
 
 
-class ZillowParsedPrompt(BaseModel):
+class ZillowParsedBedroomGroup(BaseModel):
     """
-    Zillow's reading of a plain-language search. `search_url` runs it on zillow.com and on `/v1/zillow/search/by-url`. `unapplied_filters` names what Zillow read but no search parameter applies (schools, a move-in date, an unmapped view or type), as Zillow's `field` or `field=VALUE`; the search is wider than the prompt by these.
+    The lowest rent for a bedroom count: `price` is Zillow's text (`4068+`), `min_price` its amount and `bedrooms` the count.
     """
 
-    search_url: str | None
-    queryResolutionStatus: str
-    regions: list[ZillowPromptRegion]
+    price: str
+    min_price: int | None = None
+    beds: str
+    bedrooms: int | None = None
+
+
+class ZillowParsedHighlight(BaseModel):
+    """
+    A feature Zillow points out; `rarity` is its text (`2%`) and `rarity_percent` the share of homes that have it.
+    """
+
+    text: str | None = None
+    content_type: str | None = None
+    amenity_type: str | None = None
+    rarity: str | None = None
+    rarity_percent: int | None = None
+    region_name: str | None = None
+
+
+class ZillowParsedListingUnit(BaseModel):
+    """
+    A floor plan of a rental building. `price` is Zillow's text (`$3,995+`) and `min_price` its amount; `bedrooms` is `beds` as a number.
+    """
+
+    price: str
+    min_price: int | None = None
+    beds: str
+    bedrooms: int | None = None
+    roomForRent: bool
+
+
+class ZillowParsedNearbyBuilding(BaseModel):
+    lotId: str | None = None
+    providerListingId: str | None = None
+    bdpLink: str | None = None
+    maxPrice: int | None = None
+    minPrice: int | None = None
+    totalRequiredMonthlyMinFee: int | None = None
+    totalRequiredMonthlyMaxFee: int | None = None
+    photoCount: int | None = None
+    bedroomGroups: list[ZillowParsedBedroomGroup] | None = None
+    buildingAddress: str | None = None
+    buildingName: str | None = None
+    isLowIncome: bool | None = None
+    isPaidListing: bool | None = None
+    isSeniorHousing: bool | None = None
+    isStudentHousing: bool | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    minBaths: float | None = None
+    minBeds: int | None = None
+    minLivingArea: int | None = None
+    listPriceIncludesRequiredMonthlyFees: bool | None = None
+    marketingTreatments: list[str] | None = None
+    minBaseRent: int | None = None
+    maxBaseRent: int | None = None
+    state: str | None = None
+    photo: ZillowNearbyBuildingPhoto | None = None
+
+
+class ZillowParsedPrompt(BaseModel):
+    """
+    Zillow's reading of a plain-language search. `regions` are the places it read that search takes. `unapplied_filters` names what Zillow read but no search parameter applies (schools, a region of another type, a move-in date, an unmapped view or type), as Zillow's `field` or `field=VALUE`; the search is wider than the prompt by these. `search_url` runs it on zillow.com and on `/v1/zillow/search/by-url`.
+    """
+
+    regions: list[ZillowRegion]
     filters: ZillowPromptFilters
     unapplied_filters: list[str]
-    nearMe: bool
-    deniedKeywords: list[str]
+    near_me: bool
+    denied_keywords: list[str]
+    query_resolution_status: str
+    search_url: str | None
+
+
+class ZillowParsedProperty(BaseModel):
+    """
+    The home as its Zillow page holds it. `zestimate` and `rentZestimate` are Zillow's value and rent estimates; `priceHistory` the listing and sale events; `propertyTaxRate` and `taxAssessedValue` the taxes; `monthlyHoaFee`, `affordabilityEstimateV2.totalMonthlyCost` and `mortgageZHLRates` the monthly costs; `daysOnZillow` and `datePosted` the time on the market; `listing_agent`, `listed_by` and `attributionInfo` the listing agent; `brokerageName` the broker; `openHouseSchedule` the open houses.
+
+    Pages Zillow shows as showcase listings (`isShowcaseListing`) carry fewer of these: no days on Zillow, agent, page views or tax rate. `/v1/zillow/properties/{zpid}/records` has every home's county, parcel ID, annual tax, assessed value, tax rate, days on Zillow, schools, tax and price history, nearby homes and listing agent.
+
+    Beside Zillow's text and epoch milliseconds, the parsed values: `zestimate_low_percent` and `zestimate_high_percent` as numbers, `posted_at` (`datePosted`) and every `*_at` time in ISO 8601 (UTC with `Z`, local without), `restimate_minus_30` as a number, and `min_price` and `bedrooms` in each `bedroomGroups` entry.
+    """
+
+    zpid: str
+    node_id: str | None = None
+    palsId: str | None = None
+    boroughId: int | None = None
+    cityId: int | None = None
+    countyId: int | None = None
+    stateId: int | None = None
+    mlsid: str | None = None
+    listingAccountUserId: str | None = None
+    listingFeedID: Any = None
+    brokerId: Any = None
+    buildingId: str | None = None
+    providerListingID: str | None = None
+    parcelId: str | None = None
+    maloneId: str | None = None
+    source_system_id: int | None = None
+    description: str | None = None
+    hdpUrl: str | None = None
+    postingUrl: str | None = None
+    virtualTourUrl: str | None = None
+    rentZestimateURL: str | None = None
+    marketTrendsURL: str | None = None
+    interactiveFloorPlanUrl: str | None = None
+    nearbyBuildingLinks: list[ZillowPropertyNearbyBuildingLink] | None = None
+    neighborhoodSearchUrl: Any | None = None
+    stateSearchUrl: Any | None = None
+    countySearchUrl: Any | None = None
+    citySearchUrl: Any | None = None
+    zipcodeSearchUrl: Any | None = None
+    boroughSearchUrl: Any = None
+    communityUrl: Any = None
+    streetViewMetadataUrlMapLightboxAddress: str | None = None
+    price: int | None = None
+    priceChange: int | None = None
+    zestimate: int | None = None
+    rentZestimate: int | None = None
+    lastSoldPrice: int | None = None
+    photoCount: int | None = None
+    priceHistory: list[ZillowPropertyPriceHistory] | None = None
+    zestimateMinus30: Any = None
+    tourViewCount: int | None = None
+    pageViewCount: int | None = None
+    favoriteCount: int | None = None
+    totalRequiredMonthlyMinFee: int | None = None
+    totalRequiredMonthlyMaxFee: int | None = None
+    listPriceLow: Any = None
+    rentalApplicationPriceDetail: ZillowPropertyRentalApplicationPriceDetail | None = None
+    zestimateLowPercent: str | None = None
+    zestimate_low_percent: int | None = None
+    zestimateHighPercent: str | None = None
+    zestimate_high_percent: int | None = None
+    homeStatus: str | None = None
+    listing_restrictions: ZillowListingRestrictions | None = None
+    pslMarketingStatus: str | None = None
+    keystoneHomeStatus: str | None = None
+    isIncomeRestricted: Any = None
+    moveInCompletionDate: Any = None
+    priceChangeDate: int | None = None
+    priceChangeDateString: str | None = None
+    dateSold: int | None = None
+    comingSoonOnMarketDate: Any = None
+    coming_soon_on_market_at: str | None = None
+    dateSoldString: str | None = None
+    datePosted: int | None = None
+    posted_at: str | None = None
+    attributionInfo: ZillowDatedAttributionInfo | None = None
+    parentRegion: ZillowPropertyParentRegion | None = None
+    thirdPartyVirtualTour: ZillowPropertyThirdPartyVirtualTour | None = None
+    sellingSoon: list[ZillowPropertySellingSoon] | None = None
+    listing_agent: ZillowListingAgent | None = None
+    resoFacts: ZillowDatedResoFacts | None = None
+    pals: list[ZillowPropertyPal] | None = None
+    vrModel: ZillowPropertyVRModel | None = None
+    nearbyHomes: list[ZillowParsedPropertySummary] | None = None
+    nearbyBuildings: list[ZillowParsedNearbyBuilding] | None = None
+    nearbyCities: list[ZillowPropertyNearbyRegion] | None = None
+    nearbyNeighborhoods: list[ZillowPropertyNearbyRegion] | None = None
+    nearbyZipcodes: list[ZillowPropertyNearbyRegion] | None = None
+    lastSoldListing: ZillowPropertyLastSoldListing | None = None
+    address: ZillowPropertyAddress | None = None
+    whatILove: Any = None
+    home_insights: list[str] | None = None
+    city: str | None = None
+    state: str | None = None
+    streetAddress: str | None = None
+    zipcode: str | None = None
+    country: str | None = None
+    isUndisclosedAddress: bool | None = None
+    homeType: str | None = None
+    currency: str | None = None
+    bedrooms: int | None = None
+    bathrooms: float | None = None
+    yearBuilt: int | None = None
+    livingAreaValue: int | None = None
+    livingAreaUnitsShort: str | None = None
+    listing_sub_type: ZillowListingFlags | None = None
+    listingDataSource: str | None = None
+    brokerageName: str | None = None
+    timeZone: str | None = None
+    openHouseSchedule: list[ZillowDatedOpenHouseSchedule] | None = None
+    isPremierBuilder: bool | None = None
+    newConstructionType: str | None = None
+    moveInReady: bool | None = None
+    livingArea: int | None = None
+    monthlyHoaFee: int | None = None
+    lotAreaUnits: str | None = None
+    lotAreaValue: float | None = None
+    lotSize: int | None = None
+    contingentListingType: Any = None
+    longitude: float | None = None
+    latitude: float | None = None
+    livingAreaUnits: str | None = None
+    marketingName: str | None = None
+    neighborhoodRegion: ZillowPropertyNeighborhoodRegion | None = None
+    postingProductType: str | None = None
+    propertyTypeDimension: str | None = None
+    listingTypeDimension: str | None = None
+    restimateMinus30: str | None = None
+    restimate_minus_30: int | None = None
+    staticMap: ZillowPropertyStaticMap | None = None
+    downPaymentAssistance: ZillowPropertyDownPaymentAssistance | None = None
+    affordabilityEstimate: ZillowPropertyAffordabilityEstimate | None = None
+    affordabilityEstimateV2: ZillowAffordabilityEstimateV2 | None = None
+    foreclosureTypes: ZillowPropertyForeclosureTypes | None = None
+    hdpTypeDimension: str | None = None
+    hasApprovedThirdPartyVirtualTourUrl: bool | None = None
+    listingProvider: ZillowListingProvider | None = None
+    marketingType: str | None = None
+    marketingTreatments: list[str] | None = None
+    timeOnZillow: str | None = None
+    daysOnZillow: int | None = None
+    ouid: str | None = None
+    tourEligibility: ZillowPropertyTourEligibility | None = None
+    mortgageZHLRates: ZillowDatedMortgageRates | None = None
+    propertyTaxRate: float | None = None
+    secondsOnZillow: int | None = None
+    listingAccount: Any = None
+    isZillowOwned: bool | None = None
+    hasPublicVideo: bool | None = None
+    isRecentStatusChange: bool | None = None
+    isNonOwnerOccupied: bool | None = None
+    isPreforeclosureAuction: bool | None = None
+    isFeatured: bool | None = None
+    isShowcaseListing: bool | None = None
+    county: str | None = None
+    rentalApplicationsAcceptedType: str | None = None
+    featuredListingTypeDimension: str | None = None
+    brokerIdDimension: str | None = None
+    isRentalsLeadCapMet: bool | None = None
+    isPaidMultiFamilyBrokerId: bool | None = None
+    isHousingConnector: bool | None = None
+    hasPromotion: bool | None = None
+    planNumber: str | None = None
+    specNumber: Any = None
+    lotNumber: Any = None
+    listPriceIncludesRequiredMonthlyFees: bool | None = None
+    baseRent: int | None = None
+    rentalCostsAndFees: ZillowRentalCostsAndFees | None = None
+    postingContact: ZillowPropertyPostingContact | None = None
+    lotPremium: Any = None
+    roomForRent: bool | None = None
+    homeValues: Any = None
+    rentalMarketingTreatments: list[str] | None = None
+    building: ZillowPropertyBuilding | None = None
+    hasBadGeocode: bool | None = None
+    specialOffers: list[Any] | None = None
+    abbreviatedAddress: str | None = None
+    isListedByOwner: bool | None = None
+    isInstantTourEnabled: bool | None = None
+    countyFIPS: str | None = None
+    rentalInstantTour: Any = None
+    rentalAvailableTourTimes: list[Any] | None = None
+    propertyHasLasViolation: bool | None = None
+    taxAssessedValue: int | None = None
+    listingSource: Any = None
+    listed_by: list[ZillowListedBy] | None = None
+    related_properties: list[ZillowParsedRelatedProperties] | None = None
+    tour_scheduling: list[ZillowTourScheduling] | None = None
+    responsivePhotos: list[ZillowPropertyResponsivePhoto] | None = None
+    photos: list[ZillowPropertyPhotoElement] | None = None
+    desktopWebHdpImageLink: str | None = None
+    responsivePhotosOriginalRatio: list[ZillowPropertyPhotoElement] | None = None
+    originalPhotos: list[ZillowPropertyPhoto] | None = None
+    hiResImageLink: str | None = None
+    singleXXLPhoto: list[ZillowPropertyNeighborhoodMapThumb] | None = None
+    summaryFirstPhoto: list[ZillowPropertyPhoto] | None = None
+    streetViewTileImageUrlMediumLatLong: str | None = None
+    streetViewTileImageUrlMediumAddress: str | None = None
+    thumb: list[ZillowPropertyNeighborhoodMapThumb] | None = None
+    neighborhoodMapThumb: list[ZillowPropertyNeighborhoodMapThumb] | None = None
+    richMedia: ZillowPropertyRichMedia | None = None
+    primaryPublicVideo: Any = None
+    richMediaVideos: Any = None
+
+
+class ZillowParsedPropertySummary(BaseModel):
+    """
+    One home on a search page. `zestimate` and `rentZestimate` are Zillow's value and rent estimates, `daysOnZillow` the days on the market, `brokerName` the listing broker; `openHouseStartDate`, `openHouseEndDate`, `openHouseDescription` and `open_house_info` give the next open houses. Zillow's search page names no agent and no year built: `/v1/zillow/properties/{zpid}` has both. `lastSoldPrice`, the last sale price, comes only with the comparables of `/v1/zillow/properties/{zpid}/records`. A rental building's `zpid` is a coordinate string (`30.38108--97.64901`), not a home id: pass its `lotId` to `/v1/zillow/buildings/{lot_id}`. `sold_at`, `coming_soon_on_market_at` and `price_changed_at` are `dateSold`, `comingSoonOnMarketDate` and `datePriceChanged` in ISO 8601 UTC; `available_on` is `availabilityDate` as an ISO 8601 date.
+    """
+
+    zpid: str
+    palsId: str | None = None
+    providerListingID: str | None = None
+    mlsId: str | None
+    lotId: str | None = None
+    openHouseDescription: str | None = None
+    hdpUrl: str | None = None
+    streetViewURL: str | None = None
+    streetViewMetadataURL: str | None = None
+    price: int | None = None
+    formattedPrice: str | None = None
+    soldPrice: str | None = None
+    lastSoldPrice: int | None = None
+    zestimate: int | None = None
+    rentZestimate: int | None = None
+    priceChange: int | None = None
+    priceReduction: str | None = None
+    priceSuffix: str | None = None
+    availabilityCount: int | None = None
+    totalRequiredMonthlyMinFee: int | None = None
+    totalRequiredMonthlyMaxFee: int | None = None
+    is_price_disclosed: bool | None = None
+    homeStatus: str | None = None
+    statusText: str | None = None
+    rawHomeStatus: str | None = None
+    marketingStatus: str | None = None
+    listing_restrictions: ZillowListingRestrictions | None = None
+    dateSold: int | None = None
+    sold_at: str | None = None
+    comingSoonOnMarketDate: Any = None
+    coming_soon_on_market_at: str | None = None
+    datePriceChanged: int | None = None
+    price_changed_at: str | None = None
+    openHouseStartDate: str | None = None
+    openHouseEndDate: str | None = None
+    availabilityDate: str | None = None
+    available_on: str | None = None
+    attributionInfo: ZillowDatedAttributionInfo | None = None
+    parentRegion: Any | None = None
+    address: ZillowSummaryAddress
+    latitude: float | None = None
+    longitude: float | None = None
+    currency: str | None = None
+    currencySymbol: str | None = None
+    bedrooms: int | None = None
+    bathrooms: float | None = None
+    livingArea: int | None = None
+    livingAreaValue: int | None = None
+    livingAreaUnits: str | None = None
+    livingAreaUnitsShort: str | None = None
+    lotSize: int | None = None
+    lotAreaValue: float | None = None
+    lotAreaUnits: str | None = None
+    lotAreaString: str | None = None
+    homeType: str | None = None
+    taxAssessedValue: int | None = None
+    daysOnZillow: int | None = None
+    timeOnZillow: int | None = None
+    listing_sub_type: ZillowListingFlags | None = None
+    brokerName: str | None = None
+    state: str | None = None
+    country: str | None = None
+    newConstructionType: str | None = None
+    contingentListingType: Any = None
+    marketingTreatments: list[str] | None = None
+    isUnmappable: bool | None = None
+    isPreforeclosureAuction: bool | None = None
+    isNonOwnerOccupied: bool | None = None
+    isPremierBuilder: bool | None = None
+    isZillowOwned: bool | None = None
+    isShowcaseListing: bool | None = None
+    isFeaturedListing: bool | None = None
+    isPaidBuilderNewConstruction: bool | None = None
+    isContactable: bool | None = None
+    isInstantTourEnabled: bool | None = None
+    hasImage: bool | None = None
+    has3DModel: bool | None = None
+    hasVideo: bool | None = None
+    hasAdditionalAttributions: bool | None = None
+    hasOpenHouse: bool | None = None
+    openHouse: str | None = None
+    open_house_info: ZillowDatedOpenHouseInfo | None = None
+    highlights: list[ZillowParsedHighlight] | None = None
+    factsAndFeatures: ZillowListingFactsAndFeatures | None = None
+    resoFacts: ZillowPropertyNearbyHomeResoFacts | None = None
+    units: list[ZillowParsedListingUnit] | None = None
+    rooms: list[Any] | None = None
+    buildingName: str | None = None
+    builderName: str | None = None
+    isBuilding: bool | None = None
+    listPriceIncludesRequiredMonthlyFees: bool | None = None
+    minBaseRent: int | None = None
+    maxBaseRent: int | None = None
+    baseRent: int | None = None
+    group_type: str | None = None
+    unit: str | None = None
+    isRentalWithBasePrice: bool | None = None
+    photos: list[ZillowSummaryPhoto] | None = None
+    photo_gallery: ZillowPhotoGallery | None = None
+
+
+class ZillowParsedRelatedProperties(BaseModel):
+    name: str
+    items: list[ZillowParsedPropertySummary]
+
+
+class ZillowPaymentAssumptions(BaseModel):
+    downPaymentAmount: float | None
+    downPaymentPercent: float | None
+    creditScore: ZillowPaymentCreditScore | None
+    loan: ZillowPaymentLoan | None
 
 
 class ZillowPaymentCreditScore(BaseModel):
     rangeType: str | None
-
-
-class ZillowPaymentInputs(BaseModel):
-    downPaymentAmount: float | None
-    downPaymentPercent: float | None
-    fromFinancialProfile: bool | None
-    isDownpaymentPreferencePercent: bool | None
-    creditScore: ZillowPaymentCreditScore | None
-    loan: ZillowPaymentLoan | None
 
 
 class ZillowPaymentLoan(BaseModel):
@@ -3460,6 +4251,17 @@ class ZillowPhotoGallery(BaseModel):
     community_photo_keys: list[str] | None = None
 
 
+class ZillowPointEstimate(BaseModel):
+    """
+    The home nearest the point and the other homes within 55 m, nearest first. The nearest home is often a neighbour of the intended one: check `distance_m`.
+    """
+
+    nearest: ZillowEstimatedHome
+    candidates: list[ZillowEstimateCandidate]
+    latitude: float
+    longitude: float
+
+
 class ZillowPriceHistoryAgent(BaseModel):
     name: str
     profileUrl: str | None
@@ -3468,6 +4270,27 @@ class ZillowPriceHistoryAgent(BaseModel):
 
 class ZillowPriceHistoryAgentPhoto(BaseModel):
     url: str
+
+
+class ZillowPriceRange(BaseModel):
+    min: int
+    max: int
+
+
+class ZillowProfessionalReview(BaseModel):
+    """
+    A review of a real estate professional. `created_at` is an ISO 8601 date, or a timestamp in Zillow's local time without a zone. `reviewee` is the team member reviewed on a team profile.
+    """
+
+    review_id: str
+    summary: str
+    rating: float
+    sub_ratings: list[ZillowReviewSubRating]
+    created_at: str | None
+    reviewee: ZillowAgentCard
+    response: ZillowReviewResponse | None
+    comment: str
+    reviewer_name: str | None
 
 
 class ZillowPromptFilters(BaseModel):
@@ -3510,18 +4333,12 @@ class ZillowPromptFilters(BaseModel):
     rental_amenities: list[ZillowRentalAmenity] | None = None
 
 
-class ZillowPromptRegion(BaseModel):
-    id: int
-    name: str
-    type: str
-
-
 class ZillowPromptSearchPage(BaseModel):
     """
-    One page of homes for a plain-language search, with Zillow's reading of it.
+    One page of homes for a plain-language search, with Zillow's reading of it. `bathrooms` counts a half bath as a full bath.
     """
 
-    items: list[ZillowPropertySummary]
+    items: list[ZillowParsedPropertySummary]
     region: ZillowRegion | None = None
     total_results: int
     total_pages: int
@@ -3608,6 +4425,9 @@ class ZillowProperty(BaseModel):
     vrModel: ZillowPropertyVRModel | None = None
     nearbyHomes: list[ZillowPropertySummary] | None = None
     nearbyBuildings: list[ZillowNearbyBuilding] | None = None
+    nearbyCities: list[ZillowPropertyNearbyRegion] | None = None
+    nearbyNeighborhoods: list[ZillowPropertyNearbyRegion] | None = None
+    nearbyZipcodes: list[ZillowPropertyNearbyRegion] | None = None
     lastSoldListing: ZillowPropertyLastSoldListing | None = None
     address: ZillowPropertyAddress | None = None
     whatILove: Any = None
@@ -3695,9 +4515,6 @@ class ZillowProperty(BaseModel):
     building: ZillowPropertyBuilding | None = None
     hasBadGeocode: bool | None = None
     specialOffers: list[Any] | None = None
-    nearbyCities: list[ZillowPropertyNearbyRegion] | None = None
-    nearbyNeighborhoods: list[ZillowPropertyNearbyRegion] | None = None
-    nearbyZipcodes: list[ZillowPropertyNearbyRegion] | None = None
     abbreviatedAddress: str | None = None
     isListedByOwner: bool | None = None
     isInstantTourEnabled: bool | None = None
@@ -3875,6 +4692,7 @@ class ZillowPropertyNearbyHomeResoFacts(BaseModel):
 
 
 class ZillowPropertyNearbyRegion(BaseModel):
+    regionId: int | None = None
     name: str
     body: Any
     regionUrl: ZillowPropertyRegionPath
@@ -3911,8 +4729,8 @@ class ZillowPropertyPayment(BaseModel):
 
     zpid: str
     totalMonthlyCost: float | None
-    monthly: ZillowMonthlyPayment | None
-    usedInputs: ZillowPaymentInputs | None
+    monthly: ZillowMonthlyPaymentBreakdown | None
+    usedInputs: ZillowPaymentAssumptions | None
 
 
 class ZillowPropertyPhoto(BaseModel):
@@ -4245,13 +5063,13 @@ class ZillowPropertyRichMedia(BaseModel):
 
 class ZillowPropertyScores(BaseModel):
     """
-    Walk Score, Transit Score and Bike Score of the home, 0 to 100; null where Walk Score has none.
+    Walk Score, Transit Score and Bike Score of the home; null where Walk Score has none.
     """
 
     zpid: str
-    walkScore: ZillowWalkScore | None
-    transitScore: ZillowTransitScore | None
-    bikeScore: ZillowBikeScore | None
+    walkScore: ZillowScore | None
+    transitScore: ZillowScore | None
+    bikeScore: ZillowScore | None
 
 
 class ZillowPropertySellingSoon(BaseModel):
@@ -4436,12 +5254,16 @@ class ZillowRadiusPropertySummary(BaseModel):
     marketingStatus: str | None = None
     listing_restrictions: ZillowListingRestrictions | None = None
     dateSold: int | None = None
+    sold_at: str | None = None
     comingSoonOnMarketDate: Any = None
+    coming_soon_on_market_at: str | None = None
     datePriceChanged: int | None = None
+    price_changed_at: str | None = None
     openHouseStartDate: str | None = None
     openHouseEndDate: str | None = None
     availabilityDate: str | None = None
-    attributionInfo: ZillowPropertyAttributionInfo | None = None
+    available_on: str | None = None
+    attributionInfo: ZillowDatedAttributionInfo | None = None
     parentRegion: Any | None = None
     address: ZillowSummaryAddress
     latitude: float | None = None
@@ -4485,11 +5307,11 @@ class ZillowRadiusPropertySummary(BaseModel):
     hasAdditionalAttributions: bool | None = None
     hasOpenHouse: bool | None = None
     openHouse: str | None = None
-    open_house_info: ZillowListingOpenHouseInfo | None = None
-    highlights: list[ZillowPropertyHighlight] | None = None
+    open_house_info: ZillowDatedOpenHouseInfo | None = None
+    highlights: list[ZillowParsedHighlight] | None = None
     factsAndFeatures: ZillowListingFactsAndFeatures | None = None
     resoFacts: ZillowPropertyNearbyHomeResoFacts | None = None
-    units: list[ZillowListingUnit] | None = None
+    units: list[ZillowParsedListingUnit] | None = None
     rooms: list[Any] | None = None
     buildingName: str | None = None
     builderName: str | None = None
@@ -4508,7 +5330,7 @@ class ZillowRadiusPropertySummary(BaseModel):
 
 class ZillowRadiusSearchPage(BaseModel):
     """
-    One page of homes inside the circle. `total_results` counts the circle's bounding box.
+    One page of homes inside the circle. `total_results` counts the circle's bounding box. `bathrooms` counts a half bath as a full bath.
     """
 
     items: list[ZillowRadiusPropertySummary]
@@ -4594,16 +5416,24 @@ class ZillowRegion(BaseModel):
     type: ZillowRegionType
 
 
+class ZillowRegionBoundary(BaseModel):
+    """
+    A region's boundary as Zillow draws it on its map. `precision_m` is the size of one map pixel at the zoom it was read at.
+    """
+
+    id: int
+    name: str
+    type: ZillowRegionType
+    bounds: ZillowRegionBounds
+    geometry: ZillowGeoJsonMultiPolygon
+    precision_m: float
+
+
 class ZillowRegionBounds(BaseModel):
     north: float
     south: float
     east: float
     west: float
-
-
-class ZillowRegionSelection(BaseModel):
-    regionId: int
-    regionType: int
 
 
 class ZillowRelatedProperties(BaseModel):
@@ -4614,22 +5444,16 @@ class ZillowRelatedProperties(BaseModel):
 class ZillowRentEstimate(BaseModel):
     """
     The home's rent Zestimate (`floorplans[].zestimate`), the area's rent summary for its
-    bedroom count, and comparable rentals nearby (`similarFloorplans`).
+    bedroom count, and comparable rentals nearby (`similarFloorplans`). `stats` is sent only
+    when there are no comparables to carry it.
     """
 
-    floorplans: list[ZillowRentEstimateHome]
-    marketSummary: ZillowRentEstimateMarketSummary | None = None
-    similarFloorplans: ZillowRentEstimateComparables | None = None
-    geo: ZillowRentEstimateGeo
-    stats: ZillowRentEstimateStats | None = None
-
-
-class ZillowRentEstimateAddress(BaseModel):
-    street: str
-    unit: str | None = None
-    city: str
-    state: str
-    zip: str
+    floorplans: list[ZillowRentEstimateSubject]
+    marketSummary: ZillowRentEstimateAreaSummary | None = None
+    similarFloorplans: ZillowComparableRentals | None = None
+    latitude: float
+    longitude: float
+    stats: ZillowComparableRentalStats | None = None
 
 
 class ZillowRentEstimateAmenities(BaseModel):
@@ -4639,6 +5463,13 @@ class ZillowRentEstimateAmenities(BaseModel):
     pets: ZillowRentEstimatePets | None = None
 
 
+class ZillowRentEstimateAreaSummary(BaseModel):
+    summary: ZillowRentEstimateMarketNumbers
+    url: str
+    areaName: str
+    beds: int
+
+
 class ZillowRentEstimateBoundingBox(BaseModel):
     minLat: float
     maxLat: float
@@ -4646,60 +5477,9 @@ class ZillowRentEstimateBoundingBox(BaseModel):
     maxLon: float
 
 
-class ZillowRentEstimateComparable(BaseModel):
-    zpid: int
-    floorplanGroupId: str
-    propertyUrl: str
-    lowPrice: float
-    highPrice: float
-    aliasEncoded: str
-    lotIdEncoded: str
-    numUnitsAvailable: int
-    active: bool
-    propertyType: str
-    listingType: str
-    numBeds: int
-    numFullBaths: float | None = None
-    numPartialBaths: int | None = None
-    minSqft: int | None = None
-    maxSqft: int | None = None
-    distanceInMiles: float
-    address: ZillowRentEstimateAddress
-    geo: ZillowRentEstimateGeo
-    amenities: ZillowRentEstimateAmenities
-    history: ZillowRentEstimateListingHistory
-    photos: ZillowRentEstimateListingPhotos
-
-
-class ZillowRentEstimateComparables(BaseModel):
-    lowestPriceIncluded: float | None
-    highestPriceIncluded: float | None
-    stats: ZillowRentEstimateStats | None = None
-    floorplans: list[ZillowRentEstimateComparable]
-    listingRanking: int | None
-    distanceInMiles: float | None
-    boundingBox: ZillowRentEstimateBoundingBox | None = None
-
-
 class ZillowRentEstimateEngagement(BaseModel):
     total: int
     last7Days: int
-
-
-class ZillowRentEstimateGeo(BaseModel):
-    lat: float
-    lon: float
-    quad: str | None = None
-
-
-class ZillowRentEstimateHome(BaseModel):
-    zpid: int
-    zestimate: ZillowRentEstimateZestimate
-    numBeds: int | None
-    numFullBaths: float | None = None
-    minSqft: int | None = None
-    maxSqft: int | None = None
-    address: ZillowRentEstimateAddress
 
 
 class ZillowRentEstimateHvac(BaseModel):
@@ -4710,17 +5490,6 @@ class ZillowRentEstimateHvac(BaseModel):
 class ZillowRentEstimateLaundry(BaseModel):
     inUnit: bool
     shared: bool
-
-
-class ZillowRentEstimateListingEvent(BaseModel):
-    date: int
-    ago: str
-
-
-class ZillowRentEstimateListingHistory(BaseModel):
-    created: ZillowRentEstimateListingEvent | None = None
-    lastUpdated: ZillowRentEstimateListingEvent | None = None
-    activated: ZillowRentEstimateListingEvent | None = None
 
 
 class ZillowRentEstimateListingPhoto(BaseModel):
@@ -4739,13 +5508,6 @@ class ZillowRentEstimateMarketNumbers(BaseModel):
     availableRentals: int | None
 
 
-class ZillowRentEstimateMarketSummary(BaseModel):
-    summary: ZillowRentEstimateMarketNumbers
-    url: str
-    areaName: str
-    beds: str
-
-
 class ZillowRentEstimateParking(BaseModel):
     garage: bool
     offStreet: bool
@@ -4758,11 +5520,14 @@ class ZillowRentEstimatePets(BaseModel):
     largeDogs: bool
 
 
-class ZillowRentEstimateStats(BaseModel):
-    startDate: int
-    endDate: int
-    views: ZillowRentEstimateEngagement | None = None
-    inquiries: ZillowRentEstimateEngagement | None = None
+class ZillowRentEstimateSubject(BaseModel):
+    zpid: str
+    zestimate: ZillowRentEstimateZestimate
+    numBeds: int | None
+    numFullBaths: float | None = None
+    minSqft: int | None = None
+    maxSqft: int | None = None
+    address: ZillowSummaryAddress
 
 
 class ZillowRentEstimateZestimate(BaseModel):
@@ -4771,6 +5536,14 @@ class ZillowRentEstimateZestimate(BaseModel):
     rentZestimateRangeHigh: float | None = None
     thirtyDayChange: float | None = None
     source: str | None = None
+
+
+class ZillowRentalAreaTrend(BaseModel):
+    resourceId: str
+    name: str
+    url: str
+    prices: list[float]
+    medianRent: float
 
 
 class ZillowRentalCostsAndFees(BaseModel):
@@ -4787,29 +5560,30 @@ class ZillowRentalFeeGroup(BaseModel):
     fees: list[ZillowRentalFee]
 
 
-class ZillowRentalMarket(BaseModel):
+class ZillowRentalListingDates(BaseModel):
     """
-    Rent trends for the area and filters (`marketTrends`), the same without filters
-    (`unfilteredMarketTrends`), median rent by bedroom count and Zillow's top rental markets.
+    When the listing was created, last updated and activated, as ISO 8601 UTC timestamps.
     """
 
-    marketTrends: ZillowRentalMarketTrends
-    unfilteredMarketTrends: ZillowRentalMarketTrends | None
+    created: str | None = None
+    lastUpdated: str | None = None
+    activated: str | None = None
+
+
+class ZillowRentalMarket(BaseModel):
+    """
+    Rent trends for the area and filters (`marketTrends`), median rent by bedroom count and Zillow's top rental markets. `unfilteredMarketTrends`, the same without filters, is sent when `bedrooms` or `property_types` is set.
+    """
+
+    marketTrends: ZillowRentalTrends
+    unfilteredMarketTrends: ZillowRentalTrends | None = None
     medianRentByBedroom: ZillowRentalMarketMedianRentByBedroom | None
-    topRentalMarkets: list[ZillowRentalMarketAreaTrend]
+    topRentalMarkets: list[ZillowRentalAreaTrend]
 
 
 class ZillowRentalMarketArea(BaseModel):
     resourceId: str
     name: str
-
-
-class ZillowRentalMarketAreaTrend(BaseModel):
-    resourceId: str
-    name: str
-    url: str
-    prices: list[float]
-    medianRent: float
 
 
 class ZillowRentalMarketMedianRentByBedroom(BaseModel):
@@ -4820,34 +5594,37 @@ class ZillowRentalMarketMedianRentByBedroom(BaseModel):
     fourPlusBedroomMedianRent: float | None
 
 
-class ZillowRentalMarketMonthlyRent(BaseModel):
-    price: float
-    month: str
-    year: str
-
-
-class ZillowRentalMarketRentCompare(BaseModel):
-    otherResourceId: str
-    areaName: str | None = None
-    medianRent: float
-
-
 class ZillowRentalMarketRentCount(BaseModel):
     price: int
     count: int
 
 
-class ZillowRentalMarketTrends(BaseModel):
+class ZillowRentalMonthRent(BaseModel):
+    """
+    `month` is the ISO 8601 month (`2026-01`).
+    """
+
+    price: float
+    month: str
+
+
+class ZillowRentalRentComparison(BaseModel):
+    otherResourceId: str | None = None
+    areaName: str | None = None
+    medianRent: float
+
+
+class ZillowRentalTrends(BaseModel):
     resourceId: str
     zillowRentalsSrpUrl: str | None
     rentCounts: list[ZillowRentalMarketRentCount]
-    curYearRentPrices: list[ZillowRentalMarketMonthlyRent]
-    prevYearRentPrices: list[ZillowRentalMarketMonthlyRent]
+    curYearRentPrices: list[ZillowRentalMonthRent]
+    prevYearRentPrices: list[ZillowRentalMonthRent]
     date: str | None
     nearbyAreas: list[ZillowRentalMarketArea]
     zipcodesInCity: list[ZillowRentalMarketArea]
-    nearbyAreaTrends: list[ZillowRentalMarketAreaTrend]
-    rentCompare: ZillowRentalMarketRentCompare | None
+    nearbyAreaTrends: list[ZillowRentalAreaTrend]
+    rentCompare: ZillowRentalRentComparison | None
     areaName: str | None
     medianRent: float | None
     minRent: float | None
@@ -4859,6 +5636,23 @@ class ZillowRentalMarketTrends(BaseModel):
     areaType: str | None
     temperature: str | None
     avgDaysOnMarket: float | None
+
+
+class ZillowReviewResponse(BaseModel):
+    """
+    The professional's public reply to a review.
+    """
+
+    author_profile_url: str | None = None
+    created_at: str | None
+    author_name: str | None
+    comment: str
+    author_photo_url: str | None
+
+
+class ZillowReviewSubRating(BaseModel):
+    label: str
+    score: float
 
 
 class ZillowSchool(BaseModel):
@@ -5080,6 +5874,16 @@ class ZillowSchoolThemedRating(BaseModel):
     type: str
 
 
+class ZillowScore(BaseModel):
+    """
+    A Walk Score, Transit Score or Bike Score, 0 to 100, with its rating and walkscore.com page when Zillow sends them.
+    """
+
+    description: str | None = None
+    url: str | None = None
+    score: int | None
+
+
 class ZillowSearchPage(BaseModel):
     items: list[ZillowPropertySummary]
     region: ZillowRegion
@@ -5095,15 +5899,71 @@ class ZillowSearchResultContext(BaseModel):
     image_url: str | None
 
 
+class ZillowSimilarBuilding(BaseModel):
+    """
+    A building like this one. `minPrice` and `maxPrice` include required monthly fees; `minBaseRent` and `maxBaseRent` are rent alone.
+    """
+
+    lotId: str | None = None
+    providerListingID: str | None = None
+    bdpLink: str | None = None
+    maxPrice: int | None = None
+    minPrice: int | None = None
+    totalRequiredMonthlyMinFee: int | None = None
+    totalRequiredMonthlyMaxFee: int | None = None
+    photoCount: int | None = None
+    bedroomGroups: list[ZillowSimilarBuildingBedroomGroup] | None = None
+    buildingAddress: str | None = None
+    buildingName: str | None = None
+    isLowIncome: bool | None = None
+    isPaidListing: bool | None = None
+    isSeniorHousing: bool | None = None
+    isStudentHousing: bool | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    minBaths: float | None = None
+    minBeds: int | None = None
+    minLivingArea: int | None = None
+    listPriceIncludesRequiredMonthlyFees: bool | None = None
+    marketingTreatments: list[str] | None = None
+    minBaseRent: int | None = None
+    maxBaseRent: int | None = None
+    state: str | None = None
+    photo: ZillowPropertyNeighborhoodMapThumb | None = None
+
+
+class ZillowSimilarBuildingBedroomGroup(BaseModel):
+    """
+    The lowest rent for a bedroom count: `price` is Zillow's text (`4291+`) and `min_price` its amount.
+    """
+
+    price: str
+    min_price: int
+    beds: int
+
+
 class ZillowSimilarBuildings(BaseModel):
     lotId: str
-    items: list[ZillowNearbyBuilding]
+    items: list[ZillowSimilarBuilding]
 
 
 class ZillowSimilarHomes(BaseModel):
     zpid: str
     status: ZillowSimilarHomesStatus
     items: list[ZillowHomeCard]
+
+
+class ZillowStatusFeed(BaseModel):
+    """
+    The homes of one status that changed at or after `since`, newest first. `newest_changed_at` is the newest change in Zillow's sitemap.
+    """
+
+    items: list[ZillowChangedHome]
+    status: ZillowFeedStatus
+    total_results: int
+    newest_changed_at: str | None
+    since: str | None
+    pagination: ZillowCursorPagination
 
 
 class ZillowSummaryAddress(BaseModel):
@@ -5134,23 +5994,37 @@ class ZillowTourScheduling(BaseModel):
     inPersonAvailabilityExists: bool | None
 
 
-class ZillowTransitScore(BaseModel):
-    description: str | None
-    ws_link: str | None
-    transit_score: int | None
+class ZillowUrlQueryState(BaseModel):
+    """
+    The search Zillow ran for the URL, in Zillow's names; the matched place is the page's `region`.
+    """
+
+    customRegionId: str | None = None
+    listPriceActive: bool | None = None
+    usersSearchTerm: str | None = None
+    mapBounds: ZillowMapBounds | None = None
+    mapZoom: int | None = None
+    filterState: (
+        dict[
+            str,
+            ZillowBooleanFilter | ZillowValueFilter | ZillowRangeFilter | ZillowNumberFilter,
+        ]
+        | None
+    ) = None
+    pagination: ZillowPagination | None = None
 
 
 class ZillowUrlSearchPage(BaseModel):
     """
-    One page of a Zillow search URL. `query_state` is the search Zillow ran for the URL.
+    One page of a Zillow search URL. `query_state` is the search Zillow ran for the URL. `bathrooms` counts a half bath as a full bath.
     """
 
-    items: list[ZillowPropertySummary]
+    items: list[ZillowParsedPropertySummary]
     region: ZillowRegion | None = None
     total_results: int
     total_pages: int
     result_contexts: list[ZillowSearchResultContext] | None = None
-    query_state: ZillowEchoedQueryState
+    query_state: ZillowUrlQueryState
     pagination: ZillowCursorPagination
 
 
@@ -5158,10 +6032,18 @@ class ZillowValueFilter(BaseModel):
     value: str
 
 
-class ZillowWalkScore(BaseModel):
-    description: str | None
-    ws_link: str | None
-    walkscore: int | None
+class ZillowZpidBatchRequest(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    zpids: Annotated[list[Zpid], Field(max_length=25, min_length=1)]
+    """
+    Zillow property ids, as numbers or digit strings; at most 25.
+    """
+
+
+class Zpid(RootModel[int]):
+    root: Annotated[int, Field(ge=1, le=999999999999)]
 
 
 ZillowAgentLanguageParam: TypeAlias = (
@@ -5224,6 +6106,12 @@ ZillowCreditScoreRangeParam: TypeAlias = (
 )
 ZillowDaysOnZillowParam: TypeAlias = (
     ZillowDaysOnZillow | Literal["1", "7", "14", "30", "90", "6m", "12m", "24m", "36m"]
+)
+ZillowFeedStatusParam: TypeAlias = (
+    ZillowFeedStatus
+    | Literal[
+        "for_sale", "fsbo", "new_construction", "auction", "pending", "recently_sold", "for_rent"
+    ]
 )
 ZillowHistoryMetricParam: TypeAlias = (
     ZillowHistoryMetric
