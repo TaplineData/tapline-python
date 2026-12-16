@@ -1724,7 +1724,7 @@ class Zillow(AsyncAPIResource):
             property_types: Only these rental types; repeat the parameter for
                 several (`property_types=apartment&property_types=condo`). All types
                 when omitted.
-            unit: Unit or apartment number.
+            unit: Unit or apartment number, such as `10D`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -3553,7 +3553,7 @@ class SyncZillow(SyncAPIResource):
             property_types: Only these rental types; repeat the parameter for
                 several (`property_types=apartment&property_types=condo`). All types
                 when omitted.
-            unit: Unit or apartment number.
+            unit: Unit or apartment number, such as `10D`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:

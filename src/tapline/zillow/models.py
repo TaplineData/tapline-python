@@ -604,11 +604,9 @@ class GetRentEstimateParams(BaseModel):
     """
     Five-digit ZIP code.
     """
-    unit: Annotated[
-        str | None, Field(examples=["10D"], max_length=20, min_length=1, pattern="\\S")
-    ] = None
+    unit: Annotated[str | None, Field(max_length=20, min_length=1, pattern="\\S")] = None
     """
-    Unit or apartment number.
+    Unit or apartment number, such as `10D`.
     """
     bedrooms: Annotated[list[ZillowRentalBedrooms] | None, Field(max_length=5)] = None
     """
@@ -657,7 +655,7 @@ class ListAgentListingsParams(BaseModel):
     """
     The professional's `encodedZuid`, from a `/v1/zillow/agents` result or a profile's `displayUser`.
     """
-    status: ZillowListingStatus
+    status: Annotated[ZillowListingStatus, Field(examples=["sold"])]
     """
     Which homes: `for_sale`, `for_rent` or `sold`.
     """
