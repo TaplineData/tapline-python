@@ -28,10 +28,8 @@ from ..zillow import (
     ZillowBatchHomes,
     ZillowBuilding,
     ZillowBulkSearch,
-    ZillowComparables,
     ZillowCreditScoreRangeParam,
     ZillowDaysOnZillowParam,
-    ZillowHistoryMetricParam,
     ZillowHistoryPeriodParam,
     ZillowHomeTypeParam,
     ZillowHomeValueHistory,
@@ -44,7 +42,6 @@ from ..zillow import (
     ZillowLenderSortParam,
     ZillowListingStatusParam,
     ZillowListingTypeParam,
-    ZillowLocations,
     ZillowLocationTypeParam,
     ZillowMapHomes,
     ZillowMapHomesStatusParam,
@@ -59,13 +56,10 @@ from ..zillow import (
     ZillowMortgageStateParam,
     ZillowNearbyHomes,
     ZillowParsedPrompt,
-    ZillowParsedProperty,
     ZillowPointEstimate,
     ZillowPromptSearchPage,
-    ZillowProperty,
-    ZillowPropertyHistory,
+    ZillowPropertyHistoryMetricParam,
     ZillowPropertyPayment,
-    ZillowPropertyRecords,
     ZillowPropertyScores,
     ZillowRadiusSearchPage,
     ZillowRegionBoundary,
@@ -78,7 +72,6 @@ from ..zillow import (
     ZillowRentalSpaceParam,
     ZillowRentEstimate,
     ZillowSaleStatusParam,
-    ZillowSearchPage,
     ZillowSearchSortParam,
     ZillowSeniorCommunitiesParam,
     ZillowSimilarBuildings,
@@ -86,12 +79,18 @@ from ..zillow import (
     ZillowSimilarHomesStatusParam,
     ZillowStatusFeed,
     ZillowUrlSearchPage,
+    ZillowV2Comparables,
+    ZillowV2Locations,
+    ZillowV2Property,
+    ZillowV2PropertyHistory,
+    ZillowV2PropertyRecords,
+    ZillowV2SearchPage,
     ZillowZhviHomeTypeParam,
 )
 
 __all__ = ["SyncZillow", "Zillow"]
 
-_PREFIX = "/v1/zillow"
+_PREFIX = "/v2/zillow"
 
 
 def _body(fields: Mapping[str, object]) -> Body:
@@ -241,9 +240,9 @@ def _get_lender(screen_name: str) -> Request[ZillowLenderProfile]:
 
 def _search_locations(
     *, query: str, limit: int = 8, type: ZillowLocationTypeParam = "all"
-) -> Request[ZillowLocations]:
+) -> Request[ZillowV2Locations]:
     return Request(
-        _PREFIX + "/locations", ZillowLocations, {"query": query, "limit": limit, "type": type}
+        _PREFIX + "/locations", ZillowV2Locations, {"query": query, "limit": limit, "type": type}
     )
 
 
@@ -356,33 +355,33 @@ def _list_properties_by_zpids(*, zpids: Sequence[int]) -> Request[ZillowBatchHom
     )
 
 
-def _get_property_by_address(*, address: str) -> Request[ZillowParsedProperty]:
-    return Request(_PREFIX + "/properties/by-address", ZillowParsedProperty, {"address": address})
+def _get_property_by_address(*, address: str) -> Request[ZillowV2Property]:
+    return Request(_PREFIX + "/properties/by-address", ZillowV2Property, {"address": address})
 
 
-def _get_property_by_url(*, url: str) -> Request[ZillowParsedProperty]:
-    return Request(_PREFIX + "/properties/by-url", ZillowParsedProperty, {"url": url})
+def _get_property_by_url(*, url: str) -> Request[ZillowV2Property]:
+    return Request(_PREFIX + "/properties/by-url", ZillowV2Property, {"url": url})
 
 
-def _get_property(zpid: int) -> Request[ZillowProperty]:
-    return Request(encode_path(_PREFIX + "/properties/{zpid}", zpid=str(zpid)), ZillowProperty)
+def _get_property(zpid: int) -> Request[ZillowV2Property]:
+    return Request(encode_path(_PREFIX + "/properties/{zpid}", zpid=str(zpid)), ZillowV2Property)
 
 
-def _list_comparables(zpid: int) -> Request[ZillowComparables]:
+def _list_comparables(zpid: int) -> Request[ZillowV2Comparables]:
     return Request(
-        encode_path(_PREFIX + "/properties/{zpid}/comparables", zpid=str(zpid)), ZillowComparables
+        encode_path(_PREFIX + "/properties/{zpid}/comparables", zpid=str(zpid)), ZillowV2Comparables
     )
 
 
 def _get_property_history(
     zpid: int,
     *,
-    metric: ZillowHistoryMetricParam = "zestimate",
+    metric: ZillowPropertyHistoryMetricParam = "zestimate",
     period: ZillowHistoryPeriodParam = "ten_years",
-) -> Request[ZillowPropertyHistory]:
+) -> Request[ZillowV2PropertyHistory]:
     return Request(
         encode_path(_PREFIX + "/properties/{zpid}/history", zpid=str(zpid)),
-        ZillowPropertyHistory,
+        ZillowV2PropertyHistory,
         {"metric": metric, "period": period},
     )
 
@@ -408,9 +407,9 @@ def _get_property_payment(
     )
 
 
-def _get_property_records(zpid: int) -> Request[ZillowPropertyRecords]:
+def _get_property_records(zpid: int) -> Request[ZillowV2PropertyRecords]:
     return Request(
-        encode_path(_PREFIX + "/properties/{zpid}/records", zpid=str(zpid)), ZillowPropertyRecords
+        encode_path(_PREFIX + "/properties/{zpid}/records", zpid=str(zpid)), ZillowV2PropertyRecords
     )
 
 
@@ -508,10 +507,10 @@ def _search_homes(
     tour_3d: bool = False,
     views: Sequence[ZillowHomeViewParam] | None = None,
     waterfront: bool = False,
-) -> Request[ZillowSearchPage]:
+) -> Request[ZillowV2SearchPage]:
     return Request(
         _PREFIX + "/search",
-        ZillowSearchPage,
+        ZillowV2SearchPage,
         {
             "air_conditioning": air_conditioning,
             "basement": basement,
@@ -1110,8 +1109,8 @@ class Zillow(AsyncAPIResource):
         """Lists an agent's homes for sale, for rent, or sold. An unknown `encoded_zuid` answers an empty `items` list. Costs 2 credits.
 
         Args:
-            encoded_zuid: The professional's `encodedZuid`, from a
-                `/v1/zillow/agents` result or a profile's `displayUser`.
+            encoded_zuid: The professional's `id` from a `/v2/zillow/agents` result,
+                a profile's `agent` or a home's `listing_agent`.
             status: Which homes: `for_sale`, `for_rent` or `sold`.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page. A cursor holds only a page number, so send it with the
@@ -1141,8 +1140,8 @@ class Zillow(AsyncAPIResource):
         """Lists the reviews of any real estate professional (agent, property manager, inspector, photographer and more) by `encoded_zuid`. Costs 2 credits.
 
         Args:
-            encoded_zuid: The professional's `encodedZuid`, from a
-                `/v1/zillow/agents` result or a profile's `displayUser`.
+            encoded_zuid: The professional's `id` from a `/v2/zillow/agents` result,
+                a profile's `agent` or a home's `listing_agent`.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page. A cursor holds only a page number, so send it with the
                 same filters and `limit`. `pagination.completion` is `exhausted` at
@@ -1173,8 +1172,8 @@ class Zillow(AsyncAPIResource):
         """Returns a real estate agent's profile by screen name. Costs 2 credits.
 
         Args:
-            screen_name: The agent's Zillow screen name: `screenName` on a
-                `/v1/zillow/agents` result, or the end of a `zillow.com/profile/...`
+            screen_name: The agent's Zillow screen name: `screen_name` on a
+                `/v2/zillow/agents` result, or the end of a `zillow.com/profile/...`
                 link. URL-encode spaces (`Matt%20Delhougne`).
             timeout: Overrides the client's timeout for this request.
 
@@ -1193,8 +1192,8 @@ class Zillow(AsyncAPIResource):
 
         Args:
             region_id: Zillow region id of a state, county, city, ZIP code,
-                neighborhood or borough: the `metaData.regionId` of a
-                `/v1/zillow/locations` region suggestion.
+                neighborhood or borough: the `region_id` of a `/v2/zillow/locations`
+                region suggestion.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1228,7 +1227,8 @@ class Zillow(AsyncAPIResource):
         """Returns one apartment building or community by its lot id. Costs 2 credits.
 
         Args:
-            lot_id: Zillow building lot id: a building's `lotId`.
+            lot_id: Zillow building lot id: `lotId` of a search item or `lot_id` of
+                a building.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1245,7 +1245,8 @@ class Zillow(AsyncAPIResource):
         """Lists the rental buildings shown as similar to a building; empty for an unknown lot id. Costs 2 credits.
 
         Args:
-            lot_id: Zillow building lot id: a building's `lotId`.
+            lot_id: Zillow building lot id: `lotId` of a search item or `lot_id` of
+                a building.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1351,8 +1352,8 @@ class Zillow(AsyncAPIResource):
         """Lists a mortgage lender's reviews, newest first. Costs 3 credits.
 
         Args:
-            lender_id: The lender's `id` from `/v1/zillow/lenders` or
-                `/v1/zillow/lenders/{screen_name}`.
+            lender_id: The lender's `id` from `/v2/zillow/lenders` or
+                `/v2/zillow/lenders/{screen_name}`.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page. A cursor holds only a page number, so send it with the
                 same filters and `limit`. `pagination.completion` is `exhausted` at
@@ -1376,7 +1377,7 @@ class Zillow(AsyncAPIResource):
         """Returns a mortgage lender's profile by screen name. Costs 3 credits.
 
         Args:
-            screen_name: The lender's `screenName` from a `/v1/zillow/lenders`
+            screen_name: The lender's `screen_name` from a `/v2/zillow/lenders`
                 result.
             timeout: Overrides the client's timeout for this request.
 
@@ -1392,7 +1393,7 @@ class Zillow(AsyncAPIResource):
         limit: int = 8,
         type: ZillowLocationTypeParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowLocations:
+    ) -> ZillowV2Locations:
         """Suggests US and Canadian places and addresses for a partial address or place. Costs 1 credit.
 
         Args:
@@ -1406,7 +1407,7 @@ class Zillow(AsyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowLocations`.
+            A :class:`~tapline.zillow.ZillowV2Locations`.
         """
         return await self._send(
             _search_locations(query=query, limit=limit, type=type), timeout=timeout
@@ -1418,7 +1419,7 @@ class Zillow(AsyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowAddressMatches:
-        """Resolves up to 50 addresses to zpids, one match per address in input order. Costs 2 credits per 1 results.
+        """Resolves up to 50 addresses to zpids, one match per address in input order. Costs 1 credit per 1 results.
 
         Args:
             addresses: Full US addresses, units included; at most 50.
@@ -1492,9 +1493,9 @@ class Zillow(AsyncAPIResource):
             location: A state, county, city, ZIP code, neighborhood or borough, as
                 you would type it into Zillow. Zillow's first matching region is
                 used. Send this or `region_id`.
-            region_id: Zillow region id, the `metaData.regionId` of a
-                `/v1/zillow/locations` region suggestion; `102001` is the United
-                States. Send this or `location`.
+            region_id: Zillow region id: `region_id` of a `/v2/zillow/locations`
+                region suggestion or `region.id` of a market answer; `102001` is the
+                United States. Send this or `location`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1519,9 +1520,9 @@ class Zillow(AsyncAPIResource):
             location: A state, county, city, ZIP code, neighborhood or borough, as
                 you would type it into Zillow. Zillow's first matching region is
                 used. Send this or `region_id`.
-            region_id: Zillow region id, the `metaData.regionId` of a
-                `/v1/zillow/locations` region suggestion; `102001` is the United
-                States. Send this or `location`.
+            region_id: Zillow region id: `region_id` of a `/v2/zillow/locations`
+                region suggestion or `region.id` of a market answer; `102001` is the
+                United States. Send this or `location`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1633,15 +1634,15 @@ class Zillow(AsyncAPIResource):
         *,
         address: str,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowParsedProperty:
-        """Returns one property by its street address, in the `/properties/{zpid}` shape, with parsed numbers and ISO 8601 times beside the number text and epoch milliseconds. Costs 3 credits.
+    ) -> ZillowV2Property:
+        """Returns one property by its street address, in the `/properties/{zpid}` shape. Costs 3 credits.
 
         Args:
             address: A home's full US address, unit included.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowParsedProperty`.
+            A :class:`~tapline.zillow.ZillowV2Property`.
         """
         return await self._send(_get_property_by_address(address=address), timeout=timeout)
 
@@ -1650,15 +1651,15 @@ class Zillow(AsyncAPIResource):
         *,
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowParsedProperty:
-        """Returns one property by its home page URL, in the `/properties/{zpid}` shape, with parsed numbers and ISO 8601 times beside the number text and epoch milliseconds. Costs 3 credits.
+    ) -> ZillowV2Property:
+        """Returns one property by its home page URL, in the `/properties/{zpid}` shape. Costs 3 credits.
 
         Args:
             url: A Zillow home URL with the zpid in it.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowParsedProperty`.
+            A :class:`~tapline.zillow.ZillowV2Property`.
         """
         return await self._send(_get_property_by_url(url=url), timeout=timeout)
 
@@ -1667,7 +1668,7 @@ class Zillow(AsyncAPIResource):
         zpid: int,
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowProperty:
+    ) -> ZillowV2Property:
         """Returns one home by `zpid`. Costs 3 credits.
 
         Args:
@@ -1677,7 +1678,7 @@ class Zillow(AsyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowProperty`.
+            A :class:`~tapline.zillow.ZillowV2Property`.
         """
         return await self._send(_get_property(zpid), timeout=timeout)
 
@@ -1686,7 +1687,7 @@ class Zillow(AsyncAPIResource):
         zpid: int,
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowComparables:
+    ) -> ZillowV2Comparables:
         """Returns comparable homes used for a property's value estimate, including price, beds, baths, area, lot, status, location, photo, and listing attribution. Costs 2 credits.
 
         Args:
@@ -1696,7 +1697,7 @@ class Zillow(AsyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowComparables`.
+            A :class:`~tapline.zillow.ZillowV2Comparables`.
         """
         return await self._send(_list_comparables(zpid), timeout=timeout)
 
@@ -1704,10 +1705,10 @@ class Zillow(AsyncAPIResource):
         self,
         zpid: int,
         *,
-        metric: ZillowHistoryMetricParam = "zestimate",
+        metric: ZillowPropertyHistoryMetricParam = "zestimate",
         period: ZillowHistoryPeriodParam = "ten_years",
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowPropertyHistory:
+    ) -> ZillowV2PropertyHistory:
         """Returns a property's home estimate, rent estimate, value change, property tax, or assessed-value history as timestamped series. Select the series with `metric`. Costs 2 credits.
 
         Args:
@@ -1719,7 +1720,7 @@ class Zillow(AsyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowPropertyHistory`.
+            A :class:`~tapline.zillow.ZillowV2PropertyHistory`.
         """
         return await self._send(
             _get_property_history(zpid, metric=metric, period=period), timeout=timeout
@@ -1782,7 +1783,7 @@ class Zillow(AsyncAPIResource):
         zpid: int,
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowPropertyRecords:
+    ) -> ZillowV2PropertyRecords:
         """Returns a home's full public record by `zpid`. Costs 2 credits.
 
         Args:
@@ -1792,7 +1793,7 @@ class Zillow(AsyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowPropertyRecords`.
+            A :class:`~tapline.zillow.ZillowV2PropertyRecords`.
         """
         return await self._send(_get_property_records(zpid), timeout=timeout)
 
@@ -1937,7 +1938,7 @@ class Zillow(AsyncAPIResource):
         views: Sequence[ZillowHomeViewParam] | None = None,
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowSearchPage:
+    ) -> ZillowV2SearchPage:
         """Searches homes for sale, for rent or recently sold in a US or Canadian place; Canadian prices are in CAD. Costs 3 credits.
 
         Args:
@@ -1990,11 +1991,11 @@ class Zillow(AsyncAPIResource):
             pets: Rentals that allow all these pets (`pets=cats,small_dogs`).
             pool: Homes with a pool only.
             price_reduced: Homes with a price cut only. Homes for sale only.
-            region_id: Zillow region id, the `metaData.regionId` of a
-                `/v1/zillow/locations` region suggestion. Send with `region_type`,
-                instead of `location`, to search exactly that region.
-            region_type: The region suggestion's `metaData.regionType`; required
-                with `region_id`.
+            region_id: Zillow region id, the `region_id` of a `/v2/zillow/locations`
+                region suggestion. Send with `region_type`, instead of `location`,
+                to search exactly that region.
+            region_type: The region suggestion's `region_type`; required with
+                `region_id`.
             rental_amenities: Rentals with all these amenities
                 (`rental_amenities=furnished,elevator`).
             rental_space: Entire places, rooms, or both. Zillow lists entire places
@@ -2016,7 +2017,7 @@ class Zillow(AsyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowSearchPage`.
+            A :class:`~tapline.zillow.ZillowV2SearchPage`.
         """
         return await self._send(
             _search_homes(
@@ -2311,7 +2312,7 @@ class Zillow(AsyncAPIResource):
         west: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowBulkSearch:
-        """Returns up to about 500 homes of a place or map box as map pins. Charged on the homes returned: 2 credits up to 128 homes, 3 up to 256, 4 up to 384 and 5 up to 512. Costs 1 credit per 128 results.
+        """Returns up to about 500 homes of a place or map box as map pins. Costs 1 credit per 128 results.
 
         Args:
             air_conditioning: Homes with air conditioning only.
@@ -2364,11 +2365,11 @@ class Zillow(AsyncAPIResource):
             pets: Rentals that allow all these pets (`pets=cats,small_dogs`).
             pool: Homes with a pool only.
             price_reduced: Homes with a price cut only. Homes for sale only.
-            region_id: Zillow region id, the `metaData.regionId` of a
-                `/v1/zillow/locations` region suggestion. Send with `region_type`,
-                instead of `location`, to search exactly that region.
-            region_type: The region suggestion's `metaData.regionType`; required
-                with `region_id`.
+            region_id: Zillow region id, the `region_id` of a `/v2/zillow/locations`
+                region suggestion. Send with `region_type`, instead of `location`,
+                to search exactly that region.
+            region_type: The region suggestion's `region_type`; required with
+                `region_id`.
             rental_amenities: Rentals with all these amenities
                 (`rental_amenities=furnished,elevator`).
             rental_space: Entire places, rooms, or both. Zillow lists entire places
@@ -2993,8 +2994,8 @@ class SyncZillow(SyncAPIResource):
         """Lists an agent's homes for sale, for rent, or sold. An unknown `encoded_zuid` answers an empty `items` list. Costs 2 credits.
 
         Args:
-            encoded_zuid: The professional's `encodedZuid`, from a
-                `/v1/zillow/agents` result or a profile's `displayUser`.
+            encoded_zuid: The professional's `id` from a `/v2/zillow/agents` result,
+                a profile's `agent` or a home's `listing_agent`.
             status: Which homes: `for_sale`, `for_rent` or `sold`.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page. A cursor holds only a page number, so send it with the
@@ -3024,8 +3025,8 @@ class SyncZillow(SyncAPIResource):
         """Lists the reviews of any real estate professional (agent, property manager, inspector, photographer and more) by `encoded_zuid`. Costs 2 credits.
 
         Args:
-            encoded_zuid: The professional's `encodedZuid`, from a
-                `/v1/zillow/agents` result or a profile's `displayUser`.
+            encoded_zuid: The professional's `id` from a `/v2/zillow/agents` result,
+                a profile's `agent` or a home's `listing_agent`.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page. A cursor holds only a page number, so send it with the
                 same filters and `limit`. `pagination.completion` is `exhausted` at
@@ -3056,8 +3057,8 @@ class SyncZillow(SyncAPIResource):
         """Returns a real estate agent's profile by screen name. Costs 2 credits.
 
         Args:
-            screen_name: The agent's Zillow screen name: `screenName` on a
-                `/v1/zillow/agents` result, or the end of a `zillow.com/profile/...`
+            screen_name: The agent's Zillow screen name: `screen_name` on a
+                `/v2/zillow/agents` result, or the end of a `zillow.com/profile/...`
                 link. URL-encode spaces (`Matt%20Delhougne`).
             timeout: Overrides the client's timeout for this request.
 
@@ -3076,8 +3077,8 @@ class SyncZillow(SyncAPIResource):
 
         Args:
             region_id: Zillow region id of a state, county, city, ZIP code,
-                neighborhood or borough: the `metaData.regionId` of a
-                `/v1/zillow/locations` region suggestion.
+                neighborhood or borough: the `region_id` of a `/v2/zillow/locations`
+                region suggestion.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -3111,7 +3112,8 @@ class SyncZillow(SyncAPIResource):
         """Returns one apartment building or community by its lot id. Costs 2 credits.
 
         Args:
-            lot_id: Zillow building lot id: a building's `lotId`.
+            lot_id: Zillow building lot id: `lotId` of a search item or `lot_id` of
+                a building.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -3128,7 +3130,8 @@ class SyncZillow(SyncAPIResource):
         """Lists the rental buildings shown as similar to a building; empty for an unknown lot id. Costs 2 credits.
 
         Args:
-            lot_id: Zillow building lot id: a building's `lotId`.
+            lot_id: Zillow building lot id: `lotId` of a search item or `lot_id` of
+                a building.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -3234,8 +3237,8 @@ class SyncZillow(SyncAPIResource):
         """Lists a mortgage lender's reviews, newest first. Costs 3 credits.
 
         Args:
-            lender_id: The lender's `id` from `/v1/zillow/lenders` or
-                `/v1/zillow/lenders/{screen_name}`.
+            lender_id: The lender's `id` from `/v2/zillow/lenders` or
+                `/v2/zillow/lenders/{screen_name}`.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page. A cursor holds only a page number, so send it with the
                 same filters and `limit`. `pagination.completion` is `exhausted` at
@@ -3259,7 +3262,7 @@ class SyncZillow(SyncAPIResource):
         """Returns a mortgage lender's profile by screen name. Costs 3 credits.
 
         Args:
-            screen_name: The lender's `screenName` from a `/v1/zillow/lenders`
+            screen_name: The lender's `screen_name` from a `/v2/zillow/lenders`
                 result.
             timeout: Overrides the client's timeout for this request.
 
@@ -3275,7 +3278,7 @@ class SyncZillow(SyncAPIResource):
         limit: int = 8,
         type: ZillowLocationTypeParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowLocations:
+    ) -> ZillowV2Locations:
         """Suggests US and Canadian places and addresses for a partial address or place. Costs 1 credit.
 
         Args:
@@ -3289,7 +3292,7 @@ class SyncZillow(SyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowLocations`.
+            A :class:`~tapline.zillow.ZillowV2Locations`.
         """
         return self._send(_search_locations(query=query, limit=limit, type=type), timeout=timeout)
 
@@ -3299,7 +3302,7 @@ class SyncZillow(SyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowAddressMatches:
-        """Resolves up to 50 addresses to zpids, one match per address in input order. Costs 2 credits per 1 results.
+        """Resolves up to 50 addresses to zpids, one match per address in input order. Costs 1 credit per 1 results.
 
         Args:
             addresses: Full US addresses, units included; at most 50.
@@ -3373,9 +3376,9 @@ class SyncZillow(SyncAPIResource):
             location: A state, county, city, ZIP code, neighborhood or borough, as
                 you would type it into Zillow. Zillow's first matching region is
                 used. Send this or `region_id`.
-            region_id: Zillow region id, the `metaData.regionId` of a
-                `/v1/zillow/locations` region suggestion; `102001` is the United
-                States. Send this or `location`.
+            region_id: Zillow region id: `region_id` of a `/v2/zillow/locations`
+                region suggestion or `region.id` of a market answer; `102001` is the
+                United States. Send this or `location`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -3398,9 +3401,9 @@ class SyncZillow(SyncAPIResource):
             location: A state, county, city, ZIP code, neighborhood or borough, as
                 you would type it into Zillow. Zillow's first matching region is
                 used. Send this or `region_id`.
-            region_id: Zillow region id, the `metaData.regionId` of a
-                `/v1/zillow/locations` region suggestion; `102001` is the United
-                States. Send this or `location`.
+            region_id: Zillow region id: `region_id` of a `/v2/zillow/locations`
+                region suggestion or `region.id` of a market answer; `102001` is the
+                United States. Send this or `location`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -3512,15 +3515,15 @@ class SyncZillow(SyncAPIResource):
         *,
         address: str,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowParsedProperty:
-        """Returns one property by its street address, in the `/properties/{zpid}` shape, with parsed numbers and ISO 8601 times beside the number text and epoch milliseconds. Costs 3 credits.
+    ) -> ZillowV2Property:
+        """Returns one property by its street address, in the `/properties/{zpid}` shape. Costs 3 credits.
 
         Args:
             address: A home's full US address, unit included.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowParsedProperty`.
+            A :class:`~tapline.zillow.ZillowV2Property`.
         """
         return self._send(_get_property_by_address(address=address), timeout=timeout)
 
@@ -3529,15 +3532,15 @@ class SyncZillow(SyncAPIResource):
         *,
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowParsedProperty:
-        """Returns one property by its home page URL, in the `/properties/{zpid}` shape, with parsed numbers and ISO 8601 times beside the number text and epoch milliseconds. Costs 3 credits.
+    ) -> ZillowV2Property:
+        """Returns one property by its home page URL, in the `/properties/{zpid}` shape. Costs 3 credits.
 
         Args:
             url: A Zillow home URL with the zpid in it.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowParsedProperty`.
+            A :class:`~tapline.zillow.ZillowV2Property`.
         """
         return self._send(_get_property_by_url(url=url), timeout=timeout)
 
@@ -3546,7 +3549,7 @@ class SyncZillow(SyncAPIResource):
         zpid: int,
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowProperty:
+    ) -> ZillowV2Property:
         """Returns one home by `zpid`. Costs 3 credits.
 
         Args:
@@ -3556,7 +3559,7 @@ class SyncZillow(SyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowProperty`.
+            A :class:`~tapline.zillow.ZillowV2Property`.
         """
         return self._send(_get_property(zpid), timeout=timeout)
 
@@ -3565,7 +3568,7 @@ class SyncZillow(SyncAPIResource):
         zpid: int,
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowComparables:
+    ) -> ZillowV2Comparables:
         """Returns comparable homes used for a property's value estimate, including price, beds, baths, area, lot, status, location, photo, and listing attribution. Costs 2 credits.
 
         Args:
@@ -3575,7 +3578,7 @@ class SyncZillow(SyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowComparables`.
+            A :class:`~tapline.zillow.ZillowV2Comparables`.
         """
         return self._send(_list_comparables(zpid), timeout=timeout)
 
@@ -3583,10 +3586,10 @@ class SyncZillow(SyncAPIResource):
         self,
         zpid: int,
         *,
-        metric: ZillowHistoryMetricParam = "zestimate",
+        metric: ZillowPropertyHistoryMetricParam = "zestimate",
         period: ZillowHistoryPeriodParam = "ten_years",
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowPropertyHistory:
+    ) -> ZillowV2PropertyHistory:
         """Returns a property's home estimate, rent estimate, value change, property tax, or assessed-value history as timestamped series. Select the series with `metric`. Costs 2 credits.
 
         Args:
@@ -3598,7 +3601,7 @@ class SyncZillow(SyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowPropertyHistory`.
+            A :class:`~tapline.zillow.ZillowV2PropertyHistory`.
         """
         return self._send(
             _get_property_history(zpid, metric=metric, period=period), timeout=timeout
@@ -3661,7 +3664,7 @@ class SyncZillow(SyncAPIResource):
         zpid: int,
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowPropertyRecords:
+    ) -> ZillowV2PropertyRecords:
         """Returns a home's full public record by `zpid`. Costs 2 credits.
 
         Args:
@@ -3671,7 +3674,7 @@ class SyncZillow(SyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowPropertyRecords`.
+            A :class:`~tapline.zillow.ZillowV2PropertyRecords`.
         """
         return self._send(_get_property_records(zpid), timeout=timeout)
 
@@ -3816,7 +3819,7 @@ class SyncZillow(SyncAPIResource):
         views: Sequence[ZillowHomeViewParam] | None = None,
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> ZillowSearchPage:
+    ) -> ZillowV2SearchPage:
         """Searches homes for sale, for rent or recently sold in a US or Canadian place; Canadian prices are in CAD. Costs 3 credits.
 
         Args:
@@ -3869,11 +3872,11 @@ class SyncZillow(SyncAPIResource):
             pets: Rentals that allow all these pets (`pets=cats,small_dogs`).
             pool: Homes with a pool only.
             price_reduced: Homes with a price cut only. Homes for sale only.
-            region_id: Zillow region id, the `metaData.regionId` of a
-                `/v1/zillow/locations` region suggestion. Send with `region_type`,
-                instead of `location`, to search exactly that region.
-            region_type: The region suggestion's `metaData.regionType`; required
-                with `region_id`.
+            region_id: Zillow region id, the `region_id` of a `/v2/zillow/locations`
+                region suggestion. Send with `region_type`, instead of `location`,
+                to search exactly that region.
+            region_type: The region suggestion's `region_type`; required with
+                `region_id`.
             rental_amenities: Rentals with all these amenities
                 (`rental_amenities=furnished,elevator`).
             rental_space: Entire places, rooms, or both. Zillow lists entire places
@@ -3895,7 +3898,7 @@ class SyncZillow(SyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.zillow.ZillowSearchPage`.
+            A :class:`~tapline.zillow.ZillowV2SearchPage`.
         """
         return self._send(
             _search_homes(
@@ -4190,7 +4193,7 @@ class SyncZillow(SyncAPIResource):
         west: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowBulkSearch:
-        """Returns up to about 500 homes of a place or map box as map pins. Charged on the homes returned: 2 credits up to 128 homes, 3 up to 256, 4 up to 384 and 5 up to 512. Costs 1 credit per 128 results.
+        """Returns up to about 500 homes of a place or map box as map pins. Costs 1 credit per 128 results.
 
         Args:
             air_conditioning: Homes with air conditioning only.
@@ -4243,11 +4246,11 @@ class SyncZillow(SyncAPIResource):
             pets: Rentals that allow all these pets (`pets=cats,small_dogs`).
             pool: Homes with a pool only.
             price_reduced: Homes with a price cut only. Homes for sale only.
-            region_id: Zillow region id, the `metaData.regionId` of a
-                `/v1/zillow/locations` region suggestion. Send with `region_type`,
-                instead of `location`, to search exactly that region.
-            region_type: The region suggestion's `metaData.regionType`; required
-                with `region_id`.
+            region_id: Zillow region id, the `region_id` of a `/v2/zillow/locations`
+                region suggestion. Send with `region_type`, instead of `location`,
+                to search exactly that region.
+            region_type: The region suggestion's `region_type`; required with
+                `region_id`.
             rental_amenities: Rentals with all these amenities
                 (`rental_amenities=furnished,elevator`).
             rental_space: Entire places, rooms, or both. Zillow lists entire places

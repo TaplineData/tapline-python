@@ -110,7 +110,7 @@ while True:
         cursor=cursor,
     )
     for listing in page.items:
-        print(listing.zpid, listing.formattedPrice, listing.address.display, listing.bedrooms)
+        print(listing.zpid, listing.formatted_price, listing.address.display, listing.bedrooms)
     if page.pagination.next_cursor is None:
         break
     cursor = page.pagination.next_cursor
@@ -118,15 +118,16 @@ while True:
 
 Send the same location and filters with every cursor. Zillow serves 20 pages of 41 homes at most. `pagination.completion` is `depth_limit` on page 20 and `exhausted` on a true last page, so narrow the filters when `total_results` is above 820.
 
-`location` takes what you would type into Zillow, such as `Austin, TX`, `94110` or `Brooklyn`, and `region` in the answer says which region Zillow matched. To search one exact region, pass `search_locations`' `metaData.regionId` and `metaData.regionType` as `region_id` and `region_type`.
+`location` takes what you would type into Zillow, such as `Austin, TX`, `94110` or `Brooklyn`, and `region` in the answer says which region Zillow matched. To search one exact region, pass a `search_locations` region's `region_id` and `region_type`.
 
 ## Read a property
 
 ```python
 home = tapline.zillow.get_property(15067360)
-print(home.homeStatus, home.price, home.zestimate, home.rentZestimate)
-print(home.address and home.address.streetAddress, home.bedrooms, home.bathrooms, home.livingArea)
-print(home.attributionInfo and home.attributionInfo.agentName)
+print(home.home_status, home.price, home.zestimate, home.rent_zestimate)
+print(home.address and home.address.street_address)
+print(home.bedrooms, home.bathrooms, home.living_area_sqft)
+print(home.attribution_info and home.attribution_info.agent_name)
 ```
 
 Every `zpid` in a response is a string, so pass a search result's as `int(listing.zpid)`.
@@ -135,24 +136,24 @@ Every `zpid` in a response is a string, so pass a search result's as `int(listin
 
 ```python
 records = tapline.zillow.get_property_records(15067360)
-print(records.lastSoldPrice, records.dateSold)
-for event in records.priceHistory:
-    print(event.date, event.event, event.price, event.sellerAgent and event.sellerAgent.name)
-for tax in records.taxHistory or []:
-    print(tax.time, tax.taxPaid, tax.value)
+print(records.last_sold_price, records.sold_at)
+for event in records.price_history:
+    print(event.date, event.event, event.price, event.seller_agent and event.seller_agent.name)
+for tax in records.tax_history or []:
+    print(tax.date, tax.tax_paid, tax.value)
 for school in records.schools:
-    print(school.name, school.level, school.rating, school.isAssigned)
+    print(school.name, school.level, school.rating, school.is_assigned)
 ```
 
 ## Read the response
 
-- Most fields keep Zillow's camelCase names. A few that this API names use snake_case, such as `is_price_disclosed`, `node_id` and `total_pages`.
-- In search results, `price` is a number and `formattedPrice` Zillow's text for it. `is_price_disclosed` is `False` when the listing asks you to request the price.
-- Rental buildings in search have `isBuilding` set, a coordinate key in `zpid` instead of a property id, and their rents by bedroom count in `units`.
-- Times are Unix milliseconds: `dateSold`, `priceHistory[].time`, `taxHistory[].time` and the `x` of history points. A tax entry's `time` is the start of its tax year.
-- In states that keep sale prices private, such as Texas, a sold home's search `price`, its `Sold` events and `lastSoldPrice` are `None`.
+- Every field name is snake_case, such as `formatted_price`, `home_status` and `living_area_sqft`.
+- In search results, `price` is a number and `formatted_price` Zillow's text for it. `is_price_disclosed` is `False` when the listing asks you to request the price.
+- Rental buildings in search have `is_building` set, a coordinate key in `zpid` instead of a property id, and their rents by bedroom count in `units`.
+- Dates and times are ISO 8601 strings: `sold_at`, `price_history[].date`, `tax_history[].date` and the `date` of history points. A tax entry's `date` is the start of its tax year.
+- In states that keep sale prices private, such as Texas, a sold home's search `price`, its `Sold` events and `last_sold_price` are `None`.
 - `get_property` returns the price history Zillow's page carries, which is empty for many homes. `get_property_records` returns every event with its buyer's and seller's agent.
-- `schools` lists each school once. `isAssigned` marks the ones the home is zoned for, and `resoFacts` holds the MLS's school assignment when the listing names one.
+- `schools` lists each school once. `is_assigned` marks the ones the home is zoned for, and `reso_facts` holds the MLS's school assignment (`elementary_school`, `middle_or_junior_school`, `high_school`) when the listing names one.
 - `get_property_history` with `metric="tax_assessment"` returns two series, `Land` and `Structure`.
 - `node_id` is Zillow's GraphQL id for the property, not a zpid.
 
