@@ -30,6 +30,7 @@ from .tiktok import SyncTiktok, Tiktok
 from .twitter import SyncTwitter, Twitter
 from .youtube import SyncYouTube, YouTube
 from .zillow import SyncZillow, Zillow
+from .zillow_v2 import SyncZillowV2, ZillowV2
 
 __all__ = [
     "Account",
@@ -84,8 +85,10 @@ __all__ = [
     "SyncTwitter",
     "SyncYouTube",
     "SyncZillow",
+    "SyncZillowV2",
     "Tiktok",
     "Twitter",
     "YouTube",
     "Zillow",
+    "ZillowV2",
 ]

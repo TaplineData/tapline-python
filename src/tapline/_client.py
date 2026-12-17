@@ -8,7 +8,8 @@ the key's credit balance, and one namespace per service (``airbnb``,
 ``bing``, ``birdeye``, ``brave_search``, ``chatgpt``, ``duckduckgo``, ``expedia``, ``facebook``,
 ``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gemini``, ``gmgn``,
 ``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pinterest``,
-``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``, ``zillow``),
+``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``, ``zillow``,
+``zillow_v2``),
 all sharing its API key, connection pool and retry policy.
 """
 
@@ -74,10 +75,12 @@ from .resources import (
     SyncTwitter,
     SyncYouTube,
     SyncZillow,
+    SyncZillowV2,
     Tiktok,
     Twitter,
     YouTube,
     Zillow,
+    ZillowV2,
 )
 
 __all__ = ["SyncTaplineClient", "TaplineClient"]
@@ -189,7 +192,10 @@ class TaplineClient(AsyncAPIClient):
     """The YouTube endpoints."""
 
     zillow: Zillow
-    """The Zillow endpoints."""
+    """The Zillow v1 endpoints. Deprecated: use ``zillow_v2``."""
+
+    zillow_v2: ZillowV2
+    """The Zillow v2 endpoints."""
 
     def __init__(
         self,
@@ -264,6 +270,7 @@ class TaplineClient(AsyncAPIClient):
         self.twitter = Twitter(self)
         self.youtube = YouTube(self)
         self.zillow = Zillow(self)
+        self.zillow_v2 = ZillowV2(self)
 
 
 class SyncTaplineClient(SyncAPIClient):
@@ -365,7 +372,10 @@ class SyncTaplineClient(SyncAPIClient):
     """The YouTube endpoints."""
 
     zillow: SyncZillow
-    """The Zillow endpoints."""
+    """The Zillow v1 endpoints. Deprecated: use ``zillow_v2``."""
+
+    zillow_v2: SyncZillowV2
+    """The Zillow v2 endpoints."""
 
     def __init__(
         self,
@@ -440,3 +450,4 @@ class SyncTaplineClient(SyncAPIClient):
         self.twitter = SyncTwitter(self)
         self.youtube = SyncYouTube(self)
         self.zillow = SyncZillow(self)
+        self.zillow_v2 = SyncZillowV2(self)

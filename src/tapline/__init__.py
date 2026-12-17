@@ -59,6 +59,7 @@ from . import (
     twitter,
     youtube,
     zillow,
+    zillow_v2,
 )
 from ._client import SyncTaplineClient, TaplineClient
 from ._exceptions import (
@@ -138,10 +139,12 @@ from .resources import (
     SyncTwitter,
     SyncYouTube,
     SyncZillow,
+    SyncZillowV2,
     Tiktok,
     Twitter,
     YouTube,
     Zillow,
+    ZillowV2,
 )
 
 __all__ = [
@@ -220,6 +223,7 @@ __all__ = [
     "SyncTwitter",
     "SyncYouTube",
     "SyncZillow",
+    "SyncZillowV2",
     "TaplineClient",
     "TaplineError",
     "Tiktok",
@@ -228,6 +232,7 @@ __all__ = [
     "UnprocessableEntityError",
     "YouTube",
     "Zillow",
+    "ZillowV2",
     "__title__",
     "__version__",
     "account",
@@ -260,4 +265,5 @@ __all__ = [
     "twitter",
     "youtube",
     "zillow",
+    "zillow_v2",
 ]
