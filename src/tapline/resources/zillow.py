@@ -1419,7 +1419,7 @@ class Zillow(AsyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowAddressMatches:
-        """Resolves up to 50 addresses to zpids, one match per address in input order. Costs 1 credit per 1 results.
+        """Resolves up to 50 addresses to zpids, one match per address in input order. Costs 2 credits per 1 results.
 
         Args:
             addresses: Full US addresses, units included; at most 50.
@@ -3302,7 +3302,7 @@ class SyncZillow(SyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowAddressMatches:
-        """Resolves up to 50 addresses to zpids, one match per address in input order. Costs 1 credit per 1 results.
+        """Resolves up to 50 addresses to zpids, one match per address in input order. Costs 2 credits per 1 results.
 
         Args:
             addresses: Full US addresses, units included; at most 50.
