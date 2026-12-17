@@ -12,11 +12,53 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.ponsfamily import (
+    GetAnalyticsResponse,
+    GetCreatorHoldingsResponse,
+    GetDeveloperTradesResponse,
+    GetEthPriceResponse,
+    GetFeeSharingResponse,
+    GetForumCommunityResponse,
+    GetForumHoldingResponse,
+    GetForumMarketResponse,
+    GetForumPostCommentsResponse,
+    GetForumPostResponse,
+    GetMarketAthResponse,
+    GetMarketBurnedResponse,
+    GetMarketChartResponse,
+    GetMarketHoldersResponse,
+    GetMarketOrderDepthResponse,
+    GetMarketResponse,
+    GetMarketTipResponse,
+    GetPortfolioChartResponse,
+    GetProfileResponse,
+    GetTokenImagesResponse,
+    GetTokenResponse,
+    GetV2CreatorFeesResponse,
+    GetV2DistributorResponse,
+    GetV2MarketChartResponse,
+    GetV2MarketHoldersResponse,
+    GetV2MarketTradesResponse,
+    GetWalletIdentitiesResponse,
+    GetWalletPositionsResponse,
+    ListCtoMigrationsResponse,
+    ListForumCommunitiesResponse,
+    ListForumPostsResponse,
+    ListGraduatedCatalogResponse,
+    ListGraduationsResponse,
+    ListLaunchesResponse,
+    LiveMarket,
+    MarketTrade,
+    SearchLaunchesResponse,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +78,46 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "get_analytics": GetAnalyticsResponse,
+    "list_cto_migrations": ListCtoMigrationsResponse,
+    "get_eth_price": GetEthPriceResponse,
+    "list_forum_communities": ListForumCommunitiesResponse,
+    "get_forum_community": GetForumCommunityResponse,
+    "get_forum_holding": GetForumHoldingResponse,
+    "get_forum_market": GetForumMarketResponse,
+    "list_forum_posts": ListForumPostsResponse,
+    "get_forum_post": GetForumPostResponse,
+    "get_forum_post_comments": GetForumPostCommentsResponse,
+    "list_launches": ListLaunchesResponse,
+    "list_graduated_catalog": ListGraduatedCatalogResponse,
+    "list_graduations": ListGraduationsResponse,
+    "list_live_markets": list[LiveMarket],
+    "search_launches": SearchLaunchesResponse,
+    "get_market": GetMarketResponse,
+    "get_market_ath": GetMarketAthResponse,
+    "get_market_burned": GetMarketBurnedResponse,
+    "get_market_chart": GetMarketChartResponse,
+    "get_developer_trades": GetDeveloperTradesResponse,
+    "get_market_holders": GetMarketHoldersResponse,
+    "get_market_order_depth": GetMarketOrderDepthResponse,
+    "get_market_tip": GetMarketTipResponse,
+    "get_market_trades": list[MarketTrade],
+    "get_creator_holdings": GetCreatorHoldingsResponse,
+    "get_fee_sharing": GetFeeSharingResponse,
+    "get_token_images": GetTokenImagesResponse,
+    "get_token": GetTokenResponse,
+    "get_v2_market_chart": GetV2MarketChartResponse,
+    "get_v2_creator_fees": GetV2CreatorFeesResponse,
+    "get_v2_distributor": GetV2DistributorResponse,
+    "get_v2_market_holders": GetV2MarketHoldersResponse,
+    "get_v2_market_trades": GetV2MarketTradesResponse,
+    "get_wallet_identities": GetWalletIdentitiesResponse,
+    "get_portfolio_chart": GetPortfolioChartResponse,
+    "get_wallet_positions": GetWalletPositionsResponse,
+    "get_profile": GetProfileResponse,
+}
 
 pytestmark = pytest.mark.live
 
@@ -60,7 +142,7 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.ponsfamily, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(f"ponsfamily/{stem}, live", RESPONSES[method], dump_as_sent(response))
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))

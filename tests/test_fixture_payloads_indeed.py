@@ -2,7 +2,8 @@
 """Every captured indeed payload, validated as the response type its method declares.
 
 A payload that parses with nothing in ``model_extra`` and survives a round trip
-proves the response types still describe what the API sends.
+proves the response types still describe what the API sends. A failure names
+the capture and lists every drifted path in it.
 """
 
 from __future__ import annotations
@@ -12,10 +13,9 @@ import os
 from pathlib import Path
 from typing import Any
 
-import pydantic
 import pytest
 
-from conftest import extras
+from schema_drift import assert_matches_schema
 from tapline.indeed import (
     IndeedCompany,
     IndeedCompanyDirectory,
@@ -91,8 +91,5 @@ def test_every_method_has_a_default_fixture() -> None:
 def test_a_captured_payload_parses_and_declares_every_field(stem: str) -> None:
     payload = json.loads((FIXTURES / f"{stem}.json").read_text())
     method = stem.split(".", 1)[0]
-    adapter: pydantic.TypeAdapter[Any] = pydantic.TypeAdapter(RESPONSES[method])
-    parsed = adapter.validate_python(payload)
 
-    assert extras(parsed, method) == []
-    assert adapter.dump_python(parsed, mode="json", exclude_unset=True, by_alias=True) == payload
+    assert_matches_schema(f"indeed/{stem}", RESPONSES[method], payload)

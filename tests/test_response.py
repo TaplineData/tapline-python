@@ -62,12 +62,7 @@ def test_captured_response_keeps_its_values_and_model_interface(
 
     response = construct_response(payload, response_type)
 
-    assert (
-        adapter.dump_python(
-            response, mode="json", exclude_unset=True, by_alias=True, warnings=False
-        )
-        == payload
-    )
+    assert adapter.dump_python(response, mode="json", exclude_unset=True, by_alias=True) == payload
     assert_model_types(adapter.validate_python(payload), response)
 
 

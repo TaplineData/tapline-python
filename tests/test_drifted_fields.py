@@ -133,7 +133,7 @@ async def test_fields_are_neither_coerced_nor_dropped(api: MockAPI, engine: Engi
     assert video.thumbnails[1] == "broken"
     assert video.chapters == "unavailable"
     assert video.future_field == payload["future_field"]
-    assert video.model_dump(mode="json", exclude_unset=True, warnings=False) == payload
+    assert video.model_dump(mode="json", exclude_unset=True) == payload
 
 
 async def test_a_tiktok_comments_page_missing_its_cursor_still_parses(

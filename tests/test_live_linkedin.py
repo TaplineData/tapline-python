@@ -12,11 +12,28 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.linkedin import (
+    LinkedinAdResponse,
+    LinkedinAdsSearchResponse,
+    LinkedinCompanyPostsResponse,
+    LinkedinCompanyResponse,
+    LinkedinJobResponse,
+    LinkedinJobsSearchResponse,
+    LinkedinJobsSearchWithDetailsResponse,
+    LinkedinPeopleSearchResponse,
+    LinkedinPostResponse,
+    LinkedinPostsSearchResponse,
+    LinkedinPostTranscriptResponse,
+    LinkedinProfileResponse,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +53,21 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "get_ad": LinkedinAdResponse,
+    "search_ads": LinkedinAdsSearchResponse,
+    "get_company": LinkedinCompanyResponse,
+    "get_company_posts": LinkedinCompanyPostsResponse,
+    "get_job": LinkedinJobResponse,
+    "search_jobs": LinkedinJobsSearchResponse,
+    "search_jobs_with_details": LinkedinJobsSearchWithDetailsResponse,
+    "search_linkedin_people": LinkedinPeopleSearchResponse,
+    "get_post": LinkedinPostResponse,
+    "get_post_transcript": LinkedinPostTranscriptResponse,
+    "search_posts": LinkedinPostsSearchResponse,
+    "get_profile": LinkedinProfileResponse,
+}
 
 pytestmark = pytest.mark.live
 
@@ -60,7 +92,7 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.linkedin, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(f"linkedin/{stem}, live", RESPONSES[method], dump_as_sent(response))
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))

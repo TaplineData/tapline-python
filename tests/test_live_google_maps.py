@@ -12,11 +12,34 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.google_maps import (
+    GoogleMapsContributor,
+    GoogleMapsDirections,
+    GoogleMapsList,
+    GoogleMapsPanorama,
+    GoogleMapsPanoramaArea,
+    GoogleMapsPhoto,
+    GoogleMapsPhotosPage,
+    GoogleMapsPlace,
+    GoogleMapsPlaceIds,
+    GoogleMapsPopularTimes,
+    GoogleMapsPostsPage,
+    GoogleMapsReverseGeocode,
+    GoogleMapsReviewsPage,
+    GoogleMapsSearchPage,
+    GoogleMapsShareLink,
+    GoogleMapsSuggestions,
+    GoogleMapsTraffic,
+    GoogleMapsWeather,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +59,28 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "get_contributor": GoogleMapsContributor,
+    "get_directions": GoogleMapsDirections,
+    "get_list": GoogleMapsList,
+    "get_photo": GoogleMapsPhoto,
+    "get_place_ids": GoogleMapsPlaceIds,
+    "get_place_by_cid": GoogleMapsPlace,
+    "get_place": GoogleMapsPlace,
+    "list_photos": GoogleMapsPhotosPage,
+    "list_posts": GoogleMapsPostsPage,
+    "list_reviews": GoogleMapsReviewsPage,
+    "get_popular_times": GoogleMapsPopularTimes,
+    "reverse_geocode": GoogleMapsReverseGeocode,
+    "search": GoogleMapsSearchPage,
+    "get_share_link": GoogleMapsShareLink,
+    "list_panoramas_near": GoogleMapsPanoramaArea,
+    "get_panorama": GoogleMapsPanorama,
+    "list_suggestions": GoogleMapsSuggestions,
+    "get_traffic": GoogleMapsTraffic,
+    "get_weather": GoogleMapsWeather,
+}
 
 pytestmark = pytest.mark.live
 
@@ -60,7 +105,7 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.google_maps, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(f"google_maps/{stem}, live", RESPONSES[method], dump_as_sent(response))
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))

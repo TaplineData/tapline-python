@@ -12,11 +12,30 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.instagram import (
+    InstagramAudioReelsResponse,
+    InstagramBasicProfileResponse,
+    InstagramCommentsResponse,
+    InstagramEmbedResponse,
+    InstagramHighlightDetailResponse,
+    InstagramHighlightsResponse,
+    InstagramPopularSearchResponse,
+    InstagramPostCountResponse,
+    InstagramPostResponse,
+    InstagramPostSearchResponse,
+    InstagramProfileResponse,
+    InstagramUserPostsResponse,
+    InstagramUserReelsResponse,
+    InstagramUserSearchResponse,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +55,23 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "get_audio_reels": InstagramAudioReelsResponse,
+    "get_basic_profile": InstagramBasicProfileResponse,
+    "get_post": InstagramPostResponse,
+    "get_post_comments": InstagramCommentsResponse,
+    "get_profile": InstagramProfileResponse,
+    "get_post_count": InstagramPostCountResponse,
+    "search_popular": InstagramPopularSearchResponse,
+    "search_instagram_posts": InstagramPostSearchResponse,
+    "search_instagram_users": InstagramUserSearchResponse,
+    "get_embed": InstagramEmbedResponse,
+    "get_highlight_detail": InstagramHighlightDetailResponse,
+    "get_highlights": InstagramHighlightsResponse,
+    "get_user_posts": InstagramUserPostsResponse,
+    "get_user_reels": InstagramUserReelsResponse,
+}
 
 pytestmark = pytest.mark.live
 
@@ -66,7 +102,7 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.instagram, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(f"instagram/{stem}, live", RESPONSES[method], dump_as_sent(response))
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))

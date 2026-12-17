@@ -49,22 +49,6 @@ def captured(name: str) -> Any:
     return json.loads((CAPTURES / f"{name}.json").read_text())
 
 
-def extras(value: Any, trail: str) -> list[str]:
-    """Paths of every key a parsed payload carried that no model declares.
-
-    The models accept unknown fields rather than dropping them, so this walk is
-    the only thing that can tell a payload the models cover from one they do not.
-    """
-    if isinstance(value, pydantic.BaseModel):
-        found = [f"{trail}.{key}" for key in value.model_extra or {}]
-        for name, attribute in value:
-            found += extras(attribute, f"{trail}.{name}")
-        return found
-    if isinstance(value, list):
-        return [path for i, item in enumerate(value) for path in extras(item, f"{trail}[{i}]")]
-    return []
-
-
 CAPTURE_PATH_STEP = re.compile(r"([^.\[\]]+)|\[(\d+)\]")
 
 

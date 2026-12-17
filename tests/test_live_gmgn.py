@@ -12,11 +12,76 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.gmgn import (
+    GetActivityRankInfoResponse,
+    GetAggedTokenTradesResponse,
+    GetAggedTokenTransfersResponse,
+    GetBluechipRankResponse,
+    GetDevCreatedTokensResponse,
+    GetDexTradesPollingResponse,
+    GetGasPriceListResponse,
+    GetHotSearchesResponse,
+    GetLaunchpadTaxPolicyResponse,
+    GetLiveTokenPreviewResponse,
+    GetLiveTwitchKolResponse,
+    GetMajorCoinPricesResponse,
+    GetMultiTokenFullInfoResponse,
+    GetMultiTokenInfoResponse,
+    GetMultiWindowTokenInfoResponse,
+    GetNativeTransferResponse,
+    GetNewPairsResponse,
+    GetRecommendSlippageResponse,
+    GetSimilarCoinExtremesResponse,
+    GetSimilarCoinsResponse,
+    GetSmartMoneyWalletInfoResponse,
+    GetSmartMoneyWalletResponse,
+    GetSwapRankingsResponse,
+    GetTokenBundlerStatResponse,
+    GetTokenCandlesResponse,
+    GetTokenCommunityMessagesResponse,
+    GetTokenDevInfoResponse,
+    GetTokenFeeDistributionResponse,
+    GetTokenFeeInfoResponse,
+    GetTokenHolderExtraInfoResponse,
+    GetTokenHoldersResponse,
+    GetTokenHolderStatResponse,
+    GetTokenInfoBriefResponse,
+    GetTokenLiquidityResponse,
+    GetTokenLiquidityStatsResponse,
+    GetTokenLiquidityTrendResponse,
+    GetTokenLogoHistoryResponse,
+    GetTokenMcapCandlesResponse,
+    GetTokenPoolFeeInfoResponse,
+    GetTokenPricesResponse,
+    GetTokenSecurityResponse,
+    GetTokenSignalsResponse,
+    GetTokenSocialsResponse,
+    GetTokenStatsResponse,
+    GetTokenTradersResponse,
+    GetTokenTraderStatResponse,
+    GetTokenTradesResponse,
+    GetTokenTradesV2Response,
+    GetTokenTrendsResponse,
+    GetTokenWalletTagsStatResponse,
+    GetTopBuyersResponse,
+    GetTopCallersResponse,
+    GetTrendingTokensResponse,
+    GetWalletActivityResponse,
+    GetWalletChainBalancesResponse,
+    GetWalletCommonStatResponse,
+    GetWalletRankingsResponse,
+    GetWalletStatResponse,
+    GetWebsiteInfoResponse,
+    SearchTokensResponse,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +101,69 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "gas_price_list": GetGasPriceListResponse,
+    "hot_searches": GetHotSearchesResponse,
+    "live_twitch_kol": GetLiveTwitchKolResponse,
+    "major_coin_prices": GetMajorCoinPricesResponse,
+    "trending_tokens": GetTrendingTokensResponse,
+    "activity_rank_info": GetActivityRankInfoResponse,
+    "agged_token_transfers": GetAggedTokenTransfersResponse,
+    "bluechip_rank": GetBluechipRankResponse,
+    "dev_created_tokens": GetDevCreatedTokensResponse,
+    "dex_trades_polling": GetDexTradesPollingResponse,
+    "launchpad_tax_policy": GetLaunchpadTaxPolicyResponse,
+    "multi_token_full_info": GetMultiTokenFullInfoResponse,
+    "multi_token_info": GetMultiTokenInfoResponse,
+    "multi_window_token_info": GetMultiWindowTokenInfoResponse,
+    "native_transfer": GetNativeTransferResponse,
+    "new_pairs": GetNewPairsResponse,
+    "search": SearchTokensResponse,
+    "similar_coin_extremes": GetSimilarCoinExtremesResponse,
+    "similar_coins": GetSimilarCoinsResponse,
+    "smart_money_wallet_info": GetSmartMoneyWalletInfoResponse,
+    "swap_rankings": GetSwapRankingsResponse,
+    "token_info_brief": GetTokenInfoBriefResponse,
+    "token_prices": GetTokenPricesResponse,
+    "token_signals": GetTokenSignalsResponse,
+    "agged_token_trades": GetAggedTokenTradesResponse,
+    "token_bundler_stat": GetTokenBundlerStatResponse,
+    "token_candles": GetTokenCandlesResponse,
+    "token_community_messages": GetTokenCommunityMessagesResponse,
+    "token_dev_info": GetTokenDevInfoResponse,
+    "token_fee_distribution": GetTokenFeeDistributionResponse,
+    "token_fee_info": GetTokenFeeInfoResponse,
+    "token_holder_extra_info": GetTokenHolderExtraInfoResponse,
+    "holder_stat": GetTokenHolderStatResponse,
+    "holders": GetTokenHoldersResponse,
+    "liquidity": GetTokenLiquidityResponse,
+    "token_liquidity_stats": GetTokenLiquidityStatsResponse,
+    "token_liquidity_trend": GetTokenLiquidityTrendResponse,
+    "live_preview": GetLiveTokenPreviewResponse,
+    "token_logo_history": GetTokenLogoHistoryResponse,
+    "mcap_candles": GetTokenMcapCandlesResponse,
+    "pool_fee_info": GetTokenPoolFeeInfoResponse,
+    "recommend_slippage": GetRecommendSlippageResponse,
+    "security": GetTokenSecurityResponse,
+    "socials": GetTokenSocialsResponse,
+    "stats": GetTokenStatsResponse,
+    "top_buyers": GetTopBuyersResponse,
+    "trader_stat": GetTokenTraderStatResponse,
+    "traders": GetTokenTradersResponse,
+    "trades": GetTokenTradesResponse,
+    "token_trades_v2": GetTokenTradesV2Response,
+    "token_trends": GetTokenTrendsResponse,
+    "wallet_tags_stat": GetTokenWalletTagsStatResponse,
+    "website_info": GetWebsiteInfoResponse,
+    "top_callers": GetTopCallersResponse,
+    "wallet_activity": GetWalletActivityResponse,
+    "wallet_chain_balances": GetWalletChainBalancesResponse,
+    "wallet_common_stat": GetWalletCommonStatResponse,
+    "wallet_pnl": GetSmartMoneyWalletResponse,
+    "wallet_rankings": GetWalletRankingsResponse,
+    "wallet_stat": GetWalletStatResponse,
+}
 
 pytestmark = pytest.mark.live
 
@@ -60,7 +188,7 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.gmgn, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(f"gmgn/{stem}, live", RESPONSES[method], dump_as_sent(response))
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))

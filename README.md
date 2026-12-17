@@ -196,7 +196,7 @@ asyncio.run(main())
 
 Responses support nested attribute access, such as `response.data.coins`, without runtime schema validation. Missing required fields read as `None`. Unexpected values and new fields are preserved, so type hints describe the expected response, not a guarantee about the data returned. If an object or list has an unexpected JSON shape, that value is returned unchanged.
 
-Use `model_fields_set` to see which fields the server sent. To export a response, including values that differ from their annotations, use `response.model_dump(mode="json", by_alias=True, exclude_unset=True, warnings=False)`. Explicit calls to a model's `model_validate()` still validate data when you choose to do so.
+Use `model_fields_set` to see which fields the server sent. `response.model_dump(mode="json", by_alias=True, exclude_unset=True)` returns the response exactly as the server sent it, including values that differ from their annotations, and `model_dump_json` does the same as text. Neither emits a serializer warning for such values. Explicit calls to a model's `model_validate()` still validate data when you choose to do so; they raise `pydantic.ValidationError` when the data does not match.
 
 ## Handle errors
 

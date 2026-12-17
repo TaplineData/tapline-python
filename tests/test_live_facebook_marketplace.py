@@ -12,11 +12,23 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from conftest import extras, resolve_derived
+from conftest import resolve_derived
+from drift import dump_as_sent
+from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
+from tapline.facebook_marketplace import (
+    FacebookListing,
+    FacebookListingPhotos,
+    FacebookListingsPage,
+    FacebookListingWithMedia,
+    FacebookMarketplaceCategories,
+    FacebookMarketplaceLocations,
+    FacebookRentalsMap,
+)
 
 FIXTURES = (
     Path(
@@ -36,6 +48,18 @@ def cases(negative: bool) -> list[str]:
     )
     return stems
 
+
+RESPONSES: dict[str, type[Any]] = {
+    "get_marketplace_categories": FacebookMarketplaceCategories,
+    "list_marketplace_category_listings": FacebookListingsPage,
+    "list_marketplace_feed": FacebookListingsPage,
+    "search_marketplace": FacebookListingsPage,
+    "get_marketplace_listing": FacebookListing,
+    "list_marketplace_listing_photos": FacebookListingPhotos,
+    "get_marketplace_listing_with_media": FacebookListingWithMedia,
+    "search_marketplace_locations": FacebookMarketplaceLocations,
+    "list_marketplace_rentals": FacebookRentalsMap,
+}
 
 pytestmark = pytest.mark.live
 
@@ -60,7 +84,9 @@ def test_a_method_returns_a_response_its_model_fully_describes(stem: str) -> Non
         kwargs, _ = arguments(tapline, stem)
         response = getattr(tapline.facebook_marketplace, method)(**kwargs)
 
-    assert extras(response, method) == []
+    assert_matches_schema(
+        f"facebook_marketplace/{stem}, live", RESPONSES[method], dump_as_sent(response)
+    )
 
 
 @pytest.mark.parametrize("stem", cases(negative=True))
