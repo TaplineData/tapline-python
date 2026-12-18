@@ -372,7 +372,6 @@ class BirdeyeNewListing(BaseModel):
     telegram: str | None = None
     isCharity: bool | None = None
     instagram: str | None = None
-    tagBlock: int | None = None
 
 
 class BirdeyeNewListingCredit(BaseModel):
@@ -1547,7 +1546,7 @@ class GetNetWorthHistoryParams(BaseModel):
     wallet: Annotated[
         str,
         Field(
-            examples=["8B3KyNP6QWnvbuHAz4CCMLQmWhcXJ3KvcX2GHCEs6yNS"],
+            examples=["CNr6JwNaGKLrPStU5a874DM2ndMwJkVmWjrSiXUK2jGi"],
             pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$",
         ),
     ]
@@ -1635,7 +1634,7 @@ class GetWalletPnlSummaryParams(BaseModel):
     wallet: Annotated[
         str,
         Field(
-            examples=["8B3KyNP6QWnvbuHAz4CCMLQmWhcXJ3KvcX2GHCEs6yNS"],
+            examples=["CNr6JwNaGKLrPStU5a874DM2ndMwJkVmWjrSiXUK2jGi"],
             pattern="^([1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
         ),
     ]
@@ -1810,7 +1809,7 @@ class ListWalletPortfolioParams(BaseModel):
     wallet: Annotated[
         str,
         Field(
-            examples=["8B3KyNP6QWnvbuHAz4CCMLQmWhcXJ3KvcX2GHCEs6yNS"],
+            examples=["CNr6JwNaGKLrPStU5a874DM2ndMwJkVmWjrSiXUK2jGi"],
             pattern="^[1-9A-HJ-NP-Za-km-z]{32,44}$",
         ),
     ]
@@ -1835,7 +1834,7 @@ class ListWalletTokensParams(BaseModel):
     wallet: Annotated[
         str,
         Field(
-            examples=["8B3KyNP6QWnvbuHAz4CCMLQmWhcXJ3KvcX2GHCEs6yNS"],
+            examples=["CNr6JwNaGKLrPStU5a874DM2ndMwJkVmWjrSiXUK2jGi"],
             pattern="^([1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
         ),
     ]
@@ -1868,7 +1867,7 @@ class ListWalletTransactionsParams(BaseModel):
     wallet: Annotated[
         str,
         Field(
-            examples=["8B3KyNP6QWnvbuHAz4CCMLQmWhcXJ3KvcX2GHCEs6yNS"],
+            examples=["CNr6JwNaGKLrPStU5a874DM2ndMwJkVmWjrSiXUK2jGi"],
             pattern="^([1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
         ),
     ]

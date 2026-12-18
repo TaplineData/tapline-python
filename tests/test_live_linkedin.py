@@ -23,6 +23,7 @@ from tapline import APIStatusError, SyncTaplineClient
 from tapline.linkedin import (
     LinkedinAdResponse,
     LinkedinAdsSearchResponse,
+    LinkedinCompanyEmployeesResponse,
     LinkedinCompanyPostsResponse,
     LinkedinCompanyResponse,
     LinkedinJobResponse,
@@ -58,6 +59,7 @@ RESPONSES: dict[str, type[Any]] = {
     "get_ad": LinkedinAdResponse,
     "search_ads": LinkedinAdsSearchResponse,
     "get_company": LinkedinCompanyResponse,
+    "search_linkedin_company_employees": LinkedinCompanyEmployeesResponse,
     "get_company_posts": LinkedinCompanyPostsResponse,
     "get_job": LinkedinJobResponse,
     "search_jobs": LinkedinJobsSearchResponse,

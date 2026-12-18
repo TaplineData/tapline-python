@@ -117,8 +117,7 @@ class PinterestV2(AsyncAPIResource):
                 (`/pin/<title>--<id>/`), or a `https://pin.it/<code>` share link.
                 The `e1_…` ids in search and board results answer 422: Pinterest
                 does not resolve them for logged-out visitors.
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
+            cache_max_age: Ignored. Every request fetches a fresh response.
             trim: Ignored. The endpoint always returns the full response.
             timeout: Overrides the client's timeout for this request.
 
@@ -230,8 +229,7 @@ class SyncPinterestV2(SyncAPIResource):
                 (`/pin/<title>--<id>/`), or a `https://pin.it/<code>` share link.
                 The `e1_…` ids in search and board results answer 422: Pinterest
                 does not resolve them for logged-out visitors.
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
+            cache_max_age: Ignored. Every request fetches a fresh response.
             trim: Ignored. The endpoint always returns the full response.
             timeout: Overrides the client's timeout for this request.
 

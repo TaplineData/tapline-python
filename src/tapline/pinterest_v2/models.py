@@ -14,7 +14,7 @@ from tapline._models import PREFER_ENUM, BaseModel
 
 class CacheMaxAge(str, Enum):
     """
-    Ignored. Every request fetches a fresh response and is charged.
+    Ignored. Every request fetches a fresh response.
     """
 
     FIELD_1D = "1d"
@@ -88,7 +88,7 @@ class GetPinParams(BaseModel):
     """
     cache_max_age: CacheMaxAge | None = None
     """
-    Ignored. Every request fetches a fresh response and is charged.
+    Ignored. Every request fetches a fresh response.
     """
     url: Annotated[str, Field(examples=["https://www.pinterest.com/pin/1124351863225567517/"])]
     """

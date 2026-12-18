@@ -140,13 +140,11 @@ class Twitter(AsyncAPIResource):
         """Returns a profile by `handle` or `user_id`, including its bio, follower counts, profile images, location, verification, and pinned post ID. Profile data may be cached for up to two minutes. Costs 1 credit.
 
         Args:
-            cache_max_age: Ignored. Profile data may use a two-minute cache, and
-                every request is charged.
-            handle: X handle, with or without a leading @: 1 to 15 letters, digits
-                or underscores. x.com's own page names (explore, home, search, ...)
-                are rejected. Send `handle` or `user_id`, not both.
-            user_id: Numeric X user id. It still finds the account after the handle
-                changes. Send `handle` or `user_id`, not both.
+            cache_max_age: Ignored. Profile data may use a two-minute cache.
+            handle: X handle, with or without a leading @. One of `handle` or
+                `user_id` is required.
+            user_id: Numeric X user id; it survives handle changes. One of `handle`
+                or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -162,7 +160,7 @@ class Twitter(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterTrendingResponse:
-        """Returns the 20 posts trending today worldwide for logged-out visitors, in ranked order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor. Costs 2 credits.
+        """Returns the 20 posts trending worldwide today, in ranked order. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -187,8 +185,7 @@ class Twitter(AsyncAPIResource):
                 /<handle>/status/<id>, /i/status/<id> or /i/web/status/<id>.
                 Trailing segments such as /photo/1 and query strings such as ?s=20
                 are allowed.
-            cache_max_age: Ignored. Profile data may use a two-minute cache, and
-                every request is charged.
+            cache_max_age: Ignored. Profile data may use a two-minute cache.
             trim: Ignored. The response is the same either way.
             timeout: Overrides the client's timeout for this request.
 
@@ -206,7 +203,7 @@ class Twitter(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterHighlightsResponse:
-        """Returns the posts an account added to its Highlights tab, 20 per page, with text, engagement, media, and author data. Pass `pagination.next_cursor` back as `cursor` for the next page. Costs 2 credits.
+        """Returns the posts on an account's Highlights tab, 20 per page. Costs 2 credits.
 
         Args:
             handle: X handle, with or without a leading @: 1 to 15 letters, digits
@@ -302,13 +299,11 @@ class SyncTwitter(SyncAPIResource):
         """Returns a profile by `handle` or `user_id`, including its bio, follower counts, profile images, location, verification, and pinned post ID. Profile data may be cached for up to two minutes. Costs 1 credit.
 
         Args:
-            cache_max_age: Ignored. Profile data may use a two-minute cache, and
-                every request is charged.
-            handle: X handle, with or without a leading @: 1 to 15 letters, digits
-                or underscores. x.com's own page names (explore, home, search, ...)
-                are rejected. Send `handle` or `user_id`, not both.
-            user_id: Numeric X user id. It still finds the account after the handle
-                changes. Send `handle` or `user_id`, not both.
+            cache_max_age: Ignored. Profile data may use a two-minute cache.
+            handle: X handle, with or without a leading @. One of `handle` or
+                `user_id` is required.
+            user_id: Numeric X user id; it survives handle changes. One of `handle`
+                or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -324,7 +319,7 @@ class SyncTwitter(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterTrendingResponse:
-        """Returns the 20 posts trending today worldwide for logged-out visitors, in ranked order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor. Costs 2 credits.
+        """Returns the 20 posts trending worldwide today, in ranked order. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -349,8 +344,7 @@ class SyncTwitter(SyncAPIResource):
                 /<handle>/status/<id>, /i/status/<id> or /i/web/status/<id>.
                 Trailing segments such as /photo/1 and query strings such as ?s=20
                 are allowed.
-            cache_max_age: Ignored. Profile data may use a two-minute cache, and
-                every request is charged.
+            cache_max_age: Ignored. Profile data may use a two-minute cache.
             trim: Ignored. The response is the same either way.
             timeout: Overrides the client's timeout for this request.
 
@@ -368,7 +362,7 @@ class SyncTwitter(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterHighlightsResponse:
-        """Returns the posts an account added to its Highlights tab, 20 per page, with text, engagement, media, and author data. Pass `pagination.next_cursor` back as `cursor` for the next page. Costs 2 credits.
+        """Returns the posts on an account's Highlights tab, 20 per page. Costs 2 credits.
 
         Args:
             handle: X handle, with or without a leading @: 1 to 15 letters, digits

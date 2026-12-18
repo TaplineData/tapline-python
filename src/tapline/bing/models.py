@@ -3102,9 +3102,9 @@ class FlightSearchParams(BaseModel):
     """
     Destination airport IATA code.
     """
-    departure_date: date_aliased
+    departure_date: Annotated[date_aliased, Field(examples=["2027-02-15"])]
     """
-    Departure date, `YYYY-MM-DD`: from today at UTC-12, so today in every time zone, to a year ahead.
+    Departure date, `YYYY-MM-DD`: from today at UTC-12 to a year ahead.
     """
     return_date: date_aliased | None = None
     """
@@ -3187,9 +3187,9 @@ class PlaceReviewsParams(BaseModel):
 
 
 class ProductDescriptionParams(BaseModel):
-    offer_id: Annotated[str, Field(examples=["554565567352"], pattern="^\\d{6,20}$")]
+    offer_id: Annotated[str, Field(examples=["602909784709"], pattern="^\\d{6,20}$")]
     """
-    `products[].offer_id` from `/shopping` or `/shopping/trending`.
+    `products[].offer_id` from `/shopping` or `/shopping/trending`; ids expire.
     """
     query: Annotated[str, Field(examples=["laptop"], max_length=400, min_length=1, pattern="\\S")]
     """
@@ -3202,9 +3202,9 @@ class ProductDescriptionParams(BaseModel):
 
 
 class ProductParams(BaseModel):
-    offer_id: Annotated[str, Field(examples=["554565567352"], pattern="^\\d{6,20}$")]
+    offer_id: Annotated[str, Field(examples=["602909784709"], pattern="^\\d{6,20}$")]
     """
-    `products[].offer_id` from `/shopping` or `/shopping/trending`.
+    `products[].offer_id` from `/shopping` or `/shopping/trending`; ids expire.
     """
     query: Annotated[str, Field(examples=["laptop"], max_length=400, min_length=1, pattern="\\S")]
     """
@@ -3217,9 +3217,9 @@ class ProductParams(BaseModel):
 
 
 class ProductRatingsParams(BaseModel):
-    offer_id: Annotated[str, Field(examples=["554565567352"], pattern="^\\d{6,20}$")]
+    offer_id: Annotated[str, Field(examples=["602909784709"], pattern="^\\d{6,20}$")]
     """
-    `products[].offer_id` from `/shopping` or `/shopping/trending`.
+    `products[].offer_id` from `/shopping` or `/shopping/trending`; ids expire.
     """
     query: Annotated[str, Field(examples=["laptop"], max_length=400, min_length=1, pattern="\\S")]
     """
@@ -3267,11 +3267,11 @@ class SearchHotelsParams(BaseModel):
     """
     The place to stay in, e.g. `london`; a leading "hotels" or "hotels in" is dropped.
     """
-    check_in: date_aliased
+    check_in: Annotated[date_aliased, Field(examples=["2027-02-15"])]
     """
     Check-in date, `YYYY-MM-DD`: from today at UTC-12 to a year ahead.
     """
-    check_out: date_aliased
+    check_out: Annotated[date_aliased, Field(examples=["2027-02-18"])]
     """
     Check-out date, `YYYY-MM-DD`: 1 to 30 nights after `check_in`.
     """

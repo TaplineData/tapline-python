@@ -456,9 +456,9 @@ class ErrorResponse(BaseModel):
 
 
 class GetListingParams(BaseModel):
-    posting_id: Annotated[str, Field(examples=["3047460005"], pattern="^\\d{6,12}$")]
+    posting_id: Annotated[str, Field(examples=["3041513556"], pattern="^\\d{6,12}$")]
     """
-    imovelweb listing id: the number at the end of a listing URL (`...-3047460005.html`).
+    imovelweb listing id: the number at the end of a listing URL.
     """
 
 
@@ -1385,9 +1385,9 @@ class ImovelwebViewport(BaseModel):
 
 
 class ListListingPublishersParams(BaseModel):
-    posting_id: Annotated[str, Field(examples=["3047460005"], pattern="^\\d{6,12}$")]
+    posting_id: Annotated[str, Field(examples=["3041513556"], pattern="^\\d{6,12}$")]
     """
-    imovelweb listing id: the number at the end of a listing URL (`...-3047460005.html`).
+    imovelweb listing id: the number at the end of a listing URL.
     """
 
 
@@ -1405,10 +1405,11 @@ class ListListingsParams(BaseModel):
     `sale`, `rent`, `season` (short stays), `auction`, or `development` (new developments and launches, sold by their developer).
     """
     location_id: Annotated[
-        list[LocationIdItem] | None, Field(max_length=10, validate_default=True)
+        list[LocationIdItem] | None,
+        Field(examples=[["V1-C-109668"]], max_length=10, validate_default=True),
     ] = []
     """
-    Location `id` from `/v1/imovelweb/locations` (`V1-C-109668` is the city of São Paulo). Repeat the parameter for several locations; listings in any of them match. An id imovelweb does not know answers 400 `invalid_request` naming it (not charged).
+    Location `id` from `/v1/imovelweb/locations`; repeat for several.
     """
     property_type: Annotated[list[ImovelwebPropertyType] | None, Field(max_length=5)] = []
     """
@@ -1509,9 +1510,9 @@ class ListListingsParams(BaseModel):
 
 
 class ListLocationsParams(BaseModel):
-    query: Annotated[str, Field(max_length=100, min_length=2)]
+    query: Annotated[str, Field(examples=["pinheiros"], max_length=100, min_length=2)]
     """
-    Place name, such as `pinheiros` or `rio de janeiro`.
+    Place name.
     """
     limit: Annotated[int | None, Field(ge=1, le=10)] = 10
     """
@@ -1520,9 +1521,9 @@ class ListLocationsParams(BaseModel):
 
 
 class ListSimilarListingsParams(BaseModel):
-    posting_id: Annotated[str, Field(examples=["3047460005"], pattern="^\\d{6,12}$")]
+    posting_id: Annotated[str, Field(examples=["3041513556"], pattern="^\\d{6,12}$")]
     """
-    imovelweb listing id: the number at the end of a listing URL (`...-3047460005.html`).
+    imovelweb listing id: the number at the end of a listing URL.
     """
     limit: Annotated[int | None, Field(ge=1, le=20)] = 20
     """
@@ -1540,10 +1541,11 @@ class MapListingsParams(BaseModel):
     `sale`, `rent`, `season` (short stays), `auction`, or `development` (new developments and launches, sold by their developer).
     """
     location_id: Annotated[
-        list[LocationIdItem] | None, Field(max_length=10, validate_default=True)
+        list[LocationIdItem] | None,
+        Field(examples=[["V1-C-109668"]], max_length=10, validate_default=True),
     ] = []
     """
-    Location `id` from `/v1/imovelweb/locations` (`V1-C-109668` is the city of São Paulo). Repeat the parameter for several locations; listings in any of them match. An id imovelweb does not know answers 400 `invalid_request` naming it (not charged).
+    Location `id` from `/v1/imovelweb/locations`; repeat for several.
     """
     property_type: Annotated[list[ImovelwebPropertyType] | None, Field(max_length=5)] = []
     """

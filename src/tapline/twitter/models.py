@@ -14,7 +14,7 @@ from tapline._models import PREFER_ENUM, BaseModel
 
 class CacheMaxAge(str, Enum):
     """
-    Ignored. Profile data may use a two-minute cache, and every request is charged.
+    Ignored. Profile data may use a two-minute cache.
     """
 
     FIELD_1D = "1d"
@@ -95,19 +95,19 @@ class GetCommunityTweetsParams(BaseModel):
 class GetProfileParams(BaseModel):
     cache_max_age: CacheMaxAge | None = None
     """
-    Ignored. Profile data may use a two-minute cache, and every request is charged.
+    Ignored. Profile data may use a two-minute cache.
     """
     handle: Annotated[
         str | None, Field(examples=["shivanipod"], pattern="^@?[A-Za-z0-9_]{1,15}$")
     ] = None
     """
-    X handle, with or without a leading @: 1 to 15 letters, digits or underscores. x.com's own page names (explore, home, search, ...) are rejected. Send `handle` or `user_id`, not both.
+    X handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
     user_id: Annotated[
         str | None, Field(examples=["1952858158382428160"], pattern="^[0-9]{1,19}$")
     ] = None
     """
-    Numeric X user id. It still finds the account after the handle changes. Send `handle` or `user_id`, not both.
+    Numeric X user id; it survives handle changes. One of `handle` or `user_id` is required.
     """
 
 
@@ -122,7 +122,7 @@ class GetTweetParams(BaseModel):
     """
     cache_max_age: CacheMaxAge | None = None
     """
-    Ignored. Profile data may use a two-minute cache, and every request is charged.
+    Ignored. Profile data may use a two-minute cache.
     """
 
 

@@ -267,10 +267,8 @@ class Imovelweb(AsyncAPIResource):
                 development search cannot filter by `garden`.
             keyword: Free-text keyword matched against listing text, such as
                 `piscina`.
-            location_id: Location `id` from `/v1/imovelweb/locations` (`V1-C-109668`
-                is the city of São Paulo). Repeat the parameter for several
-                locations; listings in any of them match. An id imovelweb does not
-                know answers 400 `invalid_request` naming it (not charged).
+            location_id: Location `id` from `/v1/imovelweb/locations`; repeat for
+                several.
             max_age: Building age: `under_construction`, `launching_soon`, at most
                 `5_years` to `50_years`, or `over_50_years`.
             max_bedrooms: Maximum bedrooms. imovelweb's top bucket is 5 or more, so
@@ -387,7 +385,7 @@ class Imovelweb(AsyncAPIResource):
         without_guarantor: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingsMap:
-        """Returns map markers for the 100 most relevant listings, plus the matching count, viewport, and area boundary when available. Uses the filters from `/listings`; a search that matches a few million listings fails, so add a location. Costs 1 credit.
+        """Returns map markers for the top 100 listings; a sale search needs a `location_id`. Costs 1 credit.
 
         Args:
             development_stage: Development stage; repeat for several, a development
@@ -397,10 +395,8 @@ class Imovelweb(AsyncAPIResource):
                 development search cannot filter by `garden`.
             keyword: Free-text keyword matched against listing text, such as
                 `piscina`.
-            location_id: Location `id` from `/v1/imovelweb/locations` (`V1-C-109668`
-                is the city of São Paulo). Repeat the parameter for several
-                locations; listings in any of them match. An id imovelweb does not
-                know answers 400 `invalid_request` naming it (not charged).
+            location_id: Location `id` from `/v1/imovelweb/locations`; repeat for
+                several.
             max_age: Building age: `under_construction`, `launching_soon`, at most
                 `5_years` to `50_years`, or `over_50_years`.
             max_bedrooms: Maximum bedrooms. imovelweb's top bucket is 5 or more, so
@@ -487,8 +483,8 @@ class Imovelweb(AsyncAPIResource):
         """Returns one listing with its description, prices, fees, location, photos, floor plans, amenities, publisher, and development details when applicable. Costs 2 credits.
 
         Args:
-            posting_id: imovelweb listing id: the number at the end of a listing URL
-                (`...-3047460005.html`).
+            posting_id: imovelweb listing id: the number at the end of a listing
+                URL.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -502,11 +498,11 @@ class Imovelweb(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingPublishers:
-        """Returns every publisher advertising the same property, with each publisher's listing ID, URL, name, logo, and ad tier. Listings without duplicates return an empty list. Costs 1 credit.
+        """Returns every publisher advertising the same property as this listing. Costs 1 credit.
 
         Args:
-            posting_id: imovelweb listing id: the number at the end of a listing URL
-                (`...-3047460005.html`).
+            posting_id: imovelweb listing id: the number at the end of a listing
+                URL.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -524,8 +520,8 @@ class Imovelweb(AsyncAPIResource):
         """Returns listings with a similar area, property type, and price range. Each item includes its operation, price, rooms, area, address, and photos. Costs 1 credit.
 
         Args:
-            posting_id: imovelweb listing id: the number at the end of a listing URL
-                (`...-3047460005.html`).
+            posting_id: imovelweb listing id: the number at the end of a listing
+                URL.
             limit: Listings to return.
             timeout: Overrides the client's timeout for this request.
 
@@ -541,10 +537,10 @@ class Imovelweb(AsyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebLocations:
-        """Location autocomplete: states, cities and neighbourhoods matching the text, at most 10, each with its `level` and the `id` that `location_id` on `/listings` takes. A query with no match answers an empty list. Costs 1 credit.
+        """Returns up to 10 states, cities and neighbourhoods matching a place name. Costs 1 credit.
 
         Args:
-            query: Place name, such as `pinheiros` or `rio de janeiro`.
+            query: Place name.
             limit: Suggestions to return.
             timeout: Overrides the client's timeout for this request.
 
@@ -635,10 +631,8 @@ class SyncImovelweb(SyncAPIResource):
                 development search cannot filter by `garden`.
             keyword: Free-text keyword matched against listing text, such as
                 `piscina`.
-            location_id: Location `id` from `/v1/imovelweb/locations` (`V1-C-109668`
-                is the city of São Paulo). Repeat the parameter for several
-                locations; listings in any of them match. An id imovelweb does not
-                know answers 400 `invalid_request` naming it (not charged).
+            location_id: Location `id` from `/v1/imovelweb/locations`; repeat for
+                several.
             max_age: Building age: `under_construction`, `launching_soon`, at most
                 `5_years` to `50_years`, or `over_50_years`.
             max_bedrooms: Maximum bedrooms. imovelweb's top bucket is 5 or more, so
@@ -755,7 +749,7 @@ class SyncImovelweb(SyncAPIResource):
         without_guarantor: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingsMap:
-        """Returns map markers for the 100 most relevant listings, plus the matching count, viewport, and area boundary when available. Uses the filters from `/listings`; a search that matches a few million listings fails, so add a location. Costs 1 credit.
+        """Returns map markers for the top 100 listings; a sale search needs a `location_id`. Costs 1 credit.
 
         Args:
             development_stage: Development stage; repeat for several, a development
@@ -765,10 +759,8 @@ class SyncImovelweb(SyncAPIResource):
                 development search cannot filter by `garden`.
             keyword: Free-text keyword matched against listing text, such as
                 `piscina`.
-            location_id: Location `id` from `/v1/imovelweb/locations` (`V1-C-109668`
-                is the city of São Paulo). Repeat the parameter for several
-                locations; listings in any of them match. An id imovelweb does not
-                know answers 400 `invalid_request` naming it (not charged).
+            location_id: Location `id` from `/v1/imovelweb/locations`; repeat for
+                several.
             max_age: Building age: `under_construction`, `launching_soon`, at most
                 `5_years` to `50_years`, or `over_50_years`.
             max_bedrooms: Maximum bedrooms. imovelweb's top bucket is 5 or more, so
@@ -855,8 +847,8 @@ class SyncImovelweb(SyncAPIResource):
         """Returns one listing with its description, prices, fees, location, photos, floor plans, amenities, publisher, and development details when applicable. Costs 2 credits.
 
         Args:
-            posting_id: imovelweb listing id: the number at the end of a listing URL
-                (`...-3047460005.html`).
+            posting_id: imovelweb listing id: the number at the end of a listing
+                URL.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -870,11 +862,11 @@ class SyncImovelweb(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingPublishers:
-        """Returns every publisher advertising the same property, with each publisher's listing ID, URL, name, logo, and ad tier. Listings without duplicates return an empty list. Costs 1 credit.
+        """Returns every publisher advertising the same property as this listing. Costs 1 credit.
 
         Args:
-            posting_id: imovelweb listing id: the number at the end of a listing URL
-                (`...-3047460005.html`).
+            posting_id: imovelweb listing id: the number at the end of a listing
+                URL.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -892,8 +884,8 @@ class SyncImovelweb(SyncAPIResource):
         """Returns listings with a similar area, property type, and price range. Each item includes its operation, price, rooms, area, address, and photos. Costs 1 credit.
 
         Args:
-            posting_id: imovelweb listing id: the number at the end of a listing URL
-                (`...-3047460005.html`).
+            posting_id: imovelweb listing id: the number at the end of a listing
+                URL.
             limit: Listings to return.
             timeout: Overrides the client's timeout for this request.
 
@@ -909,10 +901,10 @@ class SyncImovelweb(SyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebLocations:
-        """Location autocomplete: states, cities and neighbourhoods matching the text, at most 10, each with its `level` and the `id` that `location_id` on `/listings` takes. A query with no match answers an empty list. Costs 1 credit.
+        """Returns up to 10 states, cities and neighbourhoods matching a place name. Costs 1 credit.
 
         Args:
-            query: Place name, such as `pinheiros` or `rio de janeiro`.
+            query: Place name.
             limit: Suggestions to return.
             timeout: Overrides the client's timeout for this request.
 

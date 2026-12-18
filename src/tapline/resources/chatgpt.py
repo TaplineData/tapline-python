@@ -50,13 +50,14 @@ class Chatgpt(AsyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> ChatGPTAnswer:
-        """Ask ChatGPT a question and get its answer with every source it cites or lists. A failed answer is not charged. Costs 6 credits.
+        """Ask ChatGPT a question and get its answer with every source it cites. Can take up to 120 s. Costs 6 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
             country: Country to ask from, any letter case, such as `us`.
             retry_on_refusal: Ask once more when moderation blocks ChatGPT's answer.
-                Each answered attempt is charged, so a retried refusal costs twice.
+                A refused answer is free, so a retry never costs more than one
+                answer.
             timeout: Overrides the 120-second timeout this method uses instead of
                 the client's.
 
@@ -89,13 +90,14 @@ class SyncChatgpt(SyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> ChatGPTAnswer:
-        """Ask ChatGPT a question and get its answer with every source it cites or lists. A failed answer is not charged. Costs 6 credits.
+        """Ask ChatGPT a question and get its answer with every source it cites. Can take up to 120 s. Costs 6 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
             country: Country to ask from, any letter case, such as `us`.
             retry_on_refusal: Ask once more when moderation blocks ChatGPT's answer.
-                Each answered attempt is charged, so a retried refusal costs twice.
+                A refused answer is free, so a retry never costs more than one
+                answer.
             timeout: Overrides the 120-second timeout this method uses instead of
                 the client's.
 

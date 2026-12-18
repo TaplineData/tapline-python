@@ -93,7 +93,7 @@ class AnswerParams(BaseModel):
     """
     retry_on_refusal: bool | None = False
     """
-    Ask once more when moderation blocks ChatGPT's answer. Each answered attempt is charged, so a retried refusal costs twice.
+    Ask once more when moderation blocks ChatGPT's answer. A refused answer is free, so a retry never costs more than one answer.
     """
 
 

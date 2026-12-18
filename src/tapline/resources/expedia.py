@@ -393,9 +393,8 @@ class Expedia(AsyncAPIResource):
         Args:
             departure_date: Departure date. Must be today or within 330 days.
             destination: IATA airport or city code from
-                `/v1/expedia/flights/airports`, such as `JFK` or `NYC`.
-            origin: IATA airport or city code from `/v1/expedia/flights/airports`,
-                such as `JFK` or `NYC`.
+                `/v1/expedia/flights/airports`.
+            origin: IATA airport or city code from `/v1/expedia/flights/airports`.
             adults: Number of adults.
             airlines: Only flights marketed by this airline, a two-letter code such
                 as `DL`. Repeat for up to 10.
@@ -467,9 +466,8 @@ class Expedia(AsyncAPIResource):
         Args:
             departure_date: Departure date. Must be today or within 330 days.
             destination: IATA airport or city code from
-                `/v1/expedia/flights/airports`, such as `JFK` or `NYC`.
-            origin: IATA airport or city code from `/v1/expedia/flights/airports`,
-                such as `JFK` or `NYC`.
+                `/v1/expedia/flights/airports`.
+            origin: IATA airport or city code from `/v1/expedia/flights/airports`.
             cabin: Cabin class.
             return_date: Return date for a round trip, on or after the departure
                 date. Leave out for one way.
@@ -507,8 +505,8 @@ class Expedia(AsyncAPIResource):
         """Search a multi-city trip's first flight with its fares, up to 25 per call. Costs 10 credits.
 
         Args:
-            legs: A flight as `ORIGIN-DESTINATION-YYYY-MM-DD`, such as `JFK-
-                CDG-2026-11-10`. Repeat once per flight, 2 to 5.
+            legs: A flight as `ORIGIN-DESTINATION-YYYY-MM-DD`. Repeat once per
+                flight, 2 to 5.
             adults: Number of adults.
             airlines: Only flights marketed by this airline, a two-letter code such
                 as `DL`. Repeat for up to 10.
@@ -555,7 +553,8 @@ class Expedia(AsyncAPIResource):
         """Get the next flight of a trip after a chosen fare, priced as the whole trip. Costs 10 credits.
 
         Args:
-            token: A fare's `next_leg_token` from the previous leg's results.
+            token: A fare's `next_leg_token` from a round-trip `/flights` or a
+                `/flights/multi-city` search.
             airlines: Only flights marketed by this airline, a two-letter code such
                 as `DL`. Repeat for up to 10.
             departure_time: Departure time of day, in the origin's time zone.
@@ -898,9 +897,8 @@ class SyncExpedia(SyncAPIResource):
         Args:
             departure_date: Departure date. Must be today or within 330 days.
             destination: IATA airport or city code from
-                `/v1/expedia/flights/airports`, such as `JFK` or `NYC`.
-            origin: IATA airport or city code from `/v1/expedia/flights/airports`,
-                such as `JFK` or `NYC`.
+                `/v1/expedia/flights/airports`.
+            origin: IATA airport or city code from `/v1/expedia/flights/airports`.
             adults: Number of adults.
             airlines: Only flights marketed by this airline, a two-letter code such
                 as `DL`. Repeat for up to 10.
@@ -972,9 +970,8 @@ class SyncExpedia(SyncAPIResource):
         Args:
             departure_date: Departure date. Must be today or within 330 days.
             destination: IATA airport or city code from
-                `/v1/expedia/flights/airports`, such as `JFK` or `NYC`.
-            origin: IATA airport or city code from `/v1/expedia/flights/airports`,
-                such as `JFK` or `NYC`.
+                `/v1/expedia/flights/airports`.
+            origin: IATA airport or city code from `/v1/expedia/flights/airports`.
             cabin: Cabin class.
             return_date: Return date for a round trip, on or after the departure
                 date. Leave out for one way.
@@ -1012,8 +1009,8 @@ class SyncExpedia(SyncAPIResource):
         """Search a multi-city trip's first flight with its fares, up to 25 per call. Costs 10 credits.
 
         Args:
-            legs: A flight as `ORIGIN-DESTINATION-YYYY-MM-DD`, such as `JFK-
-                CDG-2026-11-10`. Repeat once per flight, 2 to 5.
+            legs: A flight as `ORIGIN-DESTINATION-YYYY-MM-DD`. Repeat once per
+                flight, 2 to 5.
             adults: Number of adults.
             airlines: Only flights marketed by this airline, a two-letter code such
                 as `DL`. Repeat for up to 10.
@@ -1060,7 +1057,8 @@ class SyncExpedia(SyncAPIResource):
         """Get the next flight of a trip after a chosen fare, priced as the whole trip. Costs 10 credits.
 
         Args:
-            token: A fare's `next_leg_token` from the previous leg's results.
+            token: A fare's `next_leg_token` from a round-trip `/flights` or a
+                `/flights/multi-city` search.
             airlines: Only flights marketed by this airline, a two-letter code such
                 as `DL`. Repeat for up to 10.
             departure_time: Departure time of day, in the origin's time zone.

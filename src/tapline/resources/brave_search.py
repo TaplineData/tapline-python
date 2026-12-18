@@ -312,7 +312,8 @@ class BraveSearch(AsyncAPIResource):
         """Get the AI-written answer to a search, with its cited sources. Costs 5 credits.
 
         Args:
-            conversation_id: `ai_answer.conversation_id` from `/search`.
+            conversation_id: `ai_answer.conversation_id` from `/search`; it expires,
+                so take a fresh one.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -880,7 +881,8 @@ class SyncBraveSearch(SyncAPIResource):
         """Get the AI-written answer to a search, with its cited sources. Costs 5 credits.
 
         Args:
-            conversation_id: `ai_answer.conversation_id` from `/search`.
+            conversation_id: `ai_answer.conversation_id` from `/search`; it expires,
+                so take a fresh one.
             timeout: Overrides the client's timeout for this request.
 
         Returns:

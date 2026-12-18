@@ -578,7 +578,7 @@ class Duckduckgo(AsyncAPIResource):
         strict_bbox: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoPlacesPage:
-        """Search places and businesses around a point or inside a map box. Costs 1 credit.
+        """Search places and businesses around a point or in a map box; send one of the two. Costs 1 credit.
 
         Args:
             query: What to find, such as `coffee shops`; search around a point or
@@ -873,12 +873,13 @@ class Duckduckgo(AsyncAPIResource):
         place: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoWeather:
-        """Get the weather and forecast for a place or a point. Metric units: °C, km/h, metres, millibars, millimetres; chances and cover are 0 to 1. Costs 3 credits.
+        """Get the weather and forecast for a place or a point, in metric units. Costs 3 credits.
 
         Args:
             latitude: Latitude; send with `longitude`.
             longitude: Longitude; send with `latitude`.
-            place: English place name; send this or `latitude` and `longitude`.
+            place: English place name. One of `place` or `latitude` and `longitude`
+                is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1148,7 +1149,7 @@ class SyncDuckduckgo(SyncAPIResource):
         strict_bbox: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoPlacesPage:
-        """Search places and businesses around a point or inside a map box. Costs 1 credit.
+        """Search places and businesses around a point or in a map box; send one of the two. Costs 1 credit.
 
         Args:
             query: What to find, such as `coffee shops`; search around a point or
@@ -1443,12 +1444,13 @@ class SyncDuckduckgo(SyncAPIResource):
         place: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoWeather:
-        """Get the weather and forecast for a place or a point. Metric units: °C, km/h, metres, millibars, millimetres; chances and cover are 0 to 1. Costs 3 credits.
+        """Get the weather and forecast for a place or a point, in metric units. Costs 3 credits.
 
         Args:
             latitude: Latitude; send with `longitude`.
             longitude: Longitude; send with `latitude`.
-            place: English place name; send this or `latitude` and `longitude`.
+            place: English place name. One of `place` or `latitude` and `longitude`
+                is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:

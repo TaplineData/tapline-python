@@ -78,7 +78,7 @@ class AnswerParams(BaseModel):
     prompt: Annotated[
         str,
         Field(
-            examples=["Buy wireless noise cancelling earbuds under $100"],
+            examples=["What are the best CRM tools for a small startup?"],
             max_length=1500,
             min_length=1,
             pattern="\\S",
@@ -93,7 +93,7 @@ class AnswerParams(BaseModel):
     """
     retry_on_refusal: bool | None = False
     """
-    Ask once more when Gemini refuses the prompt. Each answered attempt is charged, so a retried refusal costs twice.
+    Ask once more when Gemini refuses the prompt. A refused answer is free, so a retry never costs more than one answer.
     """
 
 

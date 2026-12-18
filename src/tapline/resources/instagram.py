@@ -61,6 +61,7 @@ def _get_post(
     url: str,
     cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
     download_media: Literal[False] | None = None,
+    include_older_play_count: bool = False,
     include_play_count: bool = True,
     region: str | None = None,
     trim: bool = False,
@@ -72,6 +73,7 @@ def _get_post(
             "url": url,
             "cache_max_age": cache_max_age,
             "download_media": download_media,
+            "include_older_play_count": include_older_play_count,
             "include_play_count": include_play_count,
             "region": region,
             "trim": trim,
@@ -93,12 +95,13 @@ def _get_profile(
     *,
     handle: str,
     cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
+    media: Literal["full", "compact"] = "compact",
     trim: bool = False,
 ) -> Request[InstagramProfileResponse]:
     return Request(
         _PREFIX + "/profile",
         InstagramProfileResponse,
-        {"handle": handle, "cache_max_age": cache_max_age, "trim": trim},
+        {"handle": handle, "cache_max_age": cache_max_age, "media": media, "trim": trim},
     )
 
 
@@ -235,8 +238,7 @@ class Instagram(AsyncAPIResource):
 
         Args:
             user_id: Numeric Instagram user id.
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
+            cache_max_age: Ignored. Every request fetches a fresh response.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -252,6 +254,7 @@ class Instagram(AsyncAPIResource):
         url: str,
         cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
         download_media: Literal[False] | None = None,
+        include_older_play_count: bool = False,
         include_play_count: bool = True,
         region: str | None = None,
         trim: bool = False,
@@ -262,11 +265,14 @@ class Instagram(AsyncAPIResource):
         Args:
             url: Instagram post or reel URL:
                 https://www.instagram.com/p/<shortcode>/, /reel/<shortcode>/,
-                /reels/<shortcode>/ or /tv/<shortcode>/, on instagram.com or
-                instagr.am. Query strings are allowed.
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
+                /reels/<shortcode>/, /tv/<shortcode>/ or a /share/<code> link, on
+                instagram.com or instagr.am. Query strings are allowed.
+            cache_max_age: Ignored. Every request fetches a fresh response.
             download_media: Must be false. Tapline does not re-host media.
+            include_older_play_count: Set to true to find the play count of an older
+                reel: the lookup reads up to 20 pages (240 reels) of the owner's
+                reels tab instead of 3. Each extra page is one more upstream
+                request, about 1 second. Defaults to false.
             include_play_count: Set to false to return the `metrics` play and view
                 counts as null and skip the extra lookup they need. Defaults to
                 true. Only reels carry a play count.
@@ -283,6 +289,7 @@ class Instagram(AsyncAPIResource):
                 url=url,
                 cache_max_age=cache_max_age,
                 download_media=download_media,
+                include_older_play_count=include_older_play_count,
                 include_play_count=include_play_count,
                 region=region,
                 trim=trim,
@@ -303,8 +310,8 @@ class Instagram(AsyncAPIResource):
         Args:
             url: Instagram post or reel URL:
                 https://www.instagram.com/p/<shortcode>/, /reel/<shortcode>/,
-                /reels/<shortcode>/ or /tv/<shortcode>/, on instagram.com or
-                instagr.am. Query strings are allowed.
+                /reels/<shortcode>/, /tv/<shortcode>/ or a /share/<code> link, on
+                instagram.com or instagr.am. Query strings are allowed.
             cursor: The `cursor` from the previous page. Omit it for the first page.
             include_replies: Must be false. Comment replies are not returned.
             timeout: Overrides the client's timeout for this request.
@@ -322,15 +329,17 @@ class Instagram(AsyncAPIResource):
         *,
         handle: str,
         cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
+        media: Literal["full", "compact"] = "compact",
         trim: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramProfileResponse:
-        """Returns an account's profile with its 12 newest posts, 12 newest reels and story highlights. Costs 3 credits.
+        """Returns an account's profile with its 12 newest posts, 12 newest reels and story highlights. Media holds one image and one video URL per item; set `media=full` for every size. Costs 3 credits.
 
         Args:
             handle: Instagram handle, with or without a leading @.
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
+            cache_max_age: Ignored. Every request fetches a fresh response.
+            media: Defaults to `compact`: the largest image and best video per media
+                item. Set to `full` for every size.
             trim: Set to true to return fewer fields per item.
             timeout: Overrides the client's timeout for this request.
 
@@ -338,7 +347,8 @@ class Instagram(AsyncAPIResource):
             A :class:`~tapline.instagram.InstagramProfileResponse`.
         """
         return await self._send(
-            _get_profile(handle=handle, cache_max_age=cache_max_age, trim=trim), timeout=timeout
+            _get_profile(handle=handle, cache_max_age=cache_max_age, media=media, trim=trim),
+            timeout=timeout,
         )
 
     async def get_post_count(
@@ -480,10 +490,10 @@ class Instagram(AsyncAPIResource):
         """Returns normalized story highlight summaries for a profile. Costs 1 credit.
 
         Args:
-            handle: Instagram handle, with or without a leading @. Send this or
-                `user_id`.
-            user_id: Numeric Instagram user id. Send this or `handle`; when both are
-                sent, `user_id` wins.
+            handle: Instagram handle, with or without a leading @. One of `handle`
+                or `user_id` is required.
+            user_id: Numeric Instagram user id; wins over `handle`. One of `handle`
+                or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -525,17 +535,17 @@ class Instagram(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramUserReelsResponse:
-        """Returns normalized reels. Pass `pagination.next_cursor` as `max_id` while `pagination.has_more` is true. `trim` is accepted for compatibility and does not remove fields. Costs 2 credits.
+        """Returns an account's reels, one page at a time. Costs 5 credits.
 
         Args:
-            handle: Instagram handle, with or without a leading @. Send this or
-                `user_id`.
+            handle: Instagram handle, with or without a leading @. One of `handle`
+                or `user_id` is required.
             max_id: The `pagination.next_cursor` from the previous page. Omit it for
                 the first page. It is base64, so percent-encode `+` and `/` in a
                 hand-built URL.
             trim: Set to true to return fewer fields per item.
-            user_id: Numeric Instagram user id. Send this or `handle`; when both are
-                sent, `user_id` wins.
+            user_id: Numeric Instagram user id; wins over `handle`. One of `handle`
+                or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -590,8 +600,7 @@ class SyncInstagram(SyncAPIResource):
 
         Args:
             user_id: Numeric Instagram user id.
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
+            cache_max_age: Ignored. Every request fetches a fresh response.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -607,6 +616,7 @@ class SyncInstagram(SyncAPIResource):
         url: str,
         cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
         download_media: Literal[False] | None = None,
+        include_older_play_count: bool = False,
         include_play_count: bool = True,
         region: str | None = None,
         trim: bool = False,
@@ -617,11 +627,14 @@ class SyncInstagram(SyncAPIResource):
         Args:
             url: Instagram post or reel URL:
                 https://www.instagram.com/p/<shortcode>/, /reel/<shortcode>/,
-                /reels/<shortcode>/ or /tv/<shortcode>/, on instagram.com or
-                instagr.am. Query strings are allowed.
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
+                /reels/<shortcode>/, /tv/<shortcode>/ or a /share/<code> link, on
+                instagram.com or instagr.am. Query strings are allowed.
+            cache_max_age: Ignored. Every request fetches a fresh response.
             download_media: Must be false. Tapline does not re-host media.
+            include_older_play_count: Set to true to find the play count of an older
+                reel: the lookup reads up to 20 pages (240 reels) of the owner's
+                reels tab instead of 3. Each extra page is one more upstream
+                request, about 1 second. Defaults to false.
             include_play_count: Set to false to return the `metrics` play and view
                 counts as null and skip the extra lookup they need. Defaults to
                 true. Only reels carry a play count.
@@ -638,6 +651,7 @@ class SyncInstagram(SyncAPIResource):
                 url=url,
                 cache_max_age=cache_max_age,
                 download_media=download_media,
+                include_older_play_count=include_older_play_count,
                 include_play_count=include_play_count,
                 region=region,
                 trim=trim,
@@ -658,8 +672,8 @@ class SyncInstagram(SyncAPIResource):
         Args:
             url: Instagram post or reel URL:
                 https://www.instagram.com/p/<shortcode>/, /reel/<shortcode>/,
-                /reels/<shortcode>/ or /tv/<shortcode>/, on instagram.com or
-                instagr.am. Query strings are allowed.
+                /reels/<shortcode>/, /tv/<shortcode>/ or a /share/<code> link, on
+                instagram.com or instagr.am. Query strings are allowed.
             cursor: The `cursor` from the previous page. Omit it for the first page.
             include_replies: Must be false. Comment replies are not returned.
             timeout: Overrides the client's timeout for this request.
@@ -677,15 +691,17 @@ class SyncInstagram(SyncAPIResource):
         *,
         handle: str,
         cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
+        media: Literal["full", "compact"] = "compact",
         trim: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramProfileResponse:
-        """Returns an account's profile with its 12 newest posts, 12 newest reels and story highlights. Costs 3 credits.
+        """Returns an account's profile with its 12 newest posts, 12 newest reels and story highlights. Media holds one image and one video URL per item; set `media=full` for every size. Costs 3 credits.
 
         Args:
             handle: Instagram handle, with or without a leading @.
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
+            cache_max_age: Ignored. Every request fetches a fresh response.
+            media: Defaults to `compact`: the largest image and best video per media
+                item. Set to `full` for every size.
             trim: Set to true to return fewer fields per item.
             timeout: Overrides the client's timeout for this request.
 
@@ -693,7 +709,8 @@ class SyncInstagram(SyncAPIResource):
             A :class:`~tapline.instagram.InstagramProfileResponse`.
         """
         return self._send(
-            _get_profile(handle=handle, cache_max_age=cache_max_age, trim=trim), timeout=timeout
+            _get_profile(handle=handle, cache_max_age=cache_max_age, media=media, trim=trim),
+            timeout=timeout,
         )
 
     def get_post_count(
@@ -835,10 +852,10 @@ class SyncInstagram(SyncAPIResource):
         """Returns normalized story highlight summaries for a profile. Costs 1 credit.
 
         Args:
-            handle: Instagram handle, with or without a leading @. Send this or
-                `user_id`.
-            user_id: Numeric Instagram user id. Send this or `handle`; when both are
-                sent, `user_id` wins.
+            handle: Instagram handle, with or without a leading @. One of `handle`
+                or `user_id` is required.
+            user_id: Numeric Instagram user id; wins over `handle`. One of `handle`
+                or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -880,17 +897,17 @@ class SyncInstagram(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramUserReelsResponse:
-        """Returns normalized reels. Pass `pagination.next_cursor` as `max_id` while `pagination.has_more` is true. `trim` is accepted for compatibility and does not remove fields. Costs 2 credits.
+        """Returns an account's reels, one page at a time. Costs 5 credits.
 
         Args:
-            handle: Instagram handle, with or without a leading @. Send this or
-                `user_id`.
+            handle: Instagram handle, with or without a leading @. One of `handle`
+                or `user_id` is required.
             max_id: The `pagination.next_cursor` from the previous page. Omit it for
                 the first page. It is base64, so percent-encode `+` and `/` in a
                 hand-built URL.
             trim: Set to true to return fewer fields per item.
-            user_id: Numeric Instagram user id. Send this or `handle`; when both are
-                sent, `user_id` wins.
+            user_id: Numeric Instagram user id; wins over `handle`. One of `handle`
+                or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:

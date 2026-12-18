@@ -411,6 +411,10 @@ class FacebookAdSearchPage(BaseModel):
     """
 
     ads: list[FacebookAdCard]
+    total_count: int | None
+    """
+    Number of ads that match, as Facebook counts them; Facebook stops counting at 50,001. Null unless `include_total_count` is true and this is the first page.
+    """
     pagination: FacebookCursorPagination
 
 
@@ -1028,9 +1032,9 @@ class ListAdReportAdvertisersParams(BaseModel):
 
 
 class ListAdVersionsParams(BaseModel):
-    collation_id: Annotated[str, Field(examples=["1648698556891618"], pattern="^\\d{1,20}$")]
+    collation_id: Annotated[str, Field(examples=["969859782041558"], pattern="^\\d{1,20}$")]
     """
-    `collation.id` of an ad.
+    `collation.id` of an ad from `/ad-library/ads`.
     """
     country: Annotated[str | None, Field(examples=["US"], pattern="^(?:[A-Z]{2}|ALL)$")] = "ALL"
     """
@@ -1047,6 +1051,10 @@ class SearchAdsParams(BaseModel):
     """
     `pagination.next_cursor` from the previous page; empty for the first page.
     """
+    include_total_count: bool | None = False
+    """
+    Set to true to fill `total_count` on the first page of a search sorted by relevance. That first page then holds up to 30 ads. Defaults to false.
+    """
     query: Annotated[
         str | None,
         Field(examples=["nike"], max_length=100, min_length=1, pattern="\\S"),
@@ -1056,7 +1064,7 @@ class SearchAdsParams(BaseModel):
     """
     page_id: Annotated[str | None, Field(examples=["15087023444"], pattern="^\\d{1,20}$")] = None
     """
-    Only this advertiser's ads: `advertisers[].page.page_id` from `/ad-library/advertisers/search`. Send this or `query`.
+    Advertiser id from `/ad-library/advertisers/search`. One of `query` or `page_id` is required.
     """
     match: AdMatch | None = AdMatch.ANY_WORDS
     """
@@ -1114,7 +1122,7 @@ class SearchAdsWithTransparencyParams(BaseModel):
     """
     page_id: Annotated[str | None, Field(examples=["15087023444"], pattern="^\\d{1,20}$")] = None
     """
-    Only this advertiser's ads: `advertisers[].page.page_id` from `/ad-library/advertisers/search`. Send this or `query`.
+    Advertiser id from `/ad-library/advertisers/search`. One of `query` or `page_id` is required.
     """
     match: AdMatch | None = AdMatch.ANY_WORDS
     """

@@ -143,13 +143,13 @@ class GetFollowersParams(BaseModel):
         Field(examples=["stoolpresidente"], pattern="^@?[A-Za-z0-9_.]{1,30}$"),
     ] = None
     """
-    The TikTok handle, with or without a leading @. Send `handle` or `user_id`, not both.
+    TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
     user_id: Annotated[
         str | None, Field(examples=["6659752019493208069"], pattern="^[0-9]{1,20}$")
     ] = None
     """
-    The numeric TikTok user id (`user.id` from `/v1/tiktok/profile`). Send `handle` or `user_id`, not both.
+    Numeric TikTok user id (`user.id`). One of `handle` or `user_id` is required.
     """
 
 
@@ -171,20 +171,20 @@ class GetFollowingParams(BaseModel):
 class GetProfileParams(BaseModel):
     cache_max_age: GetProfileParamsCacheMaxAge | None = None
     """
-    Ignored. Every request fetches a fresh response and is charged.
+    Ignored. Every request fetches a fresh response.
     """
     handle: Annotated[
         str | None,
         Field(examples=["stoolpresidente"], pattern="^@?[A-Za-z0-9_.]{1,30}$"),
     ] = None
     """
-    The TikTok handle, with or without a leading @. Send `handle` or `user_id`, not both.
+    TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
     user_id: Annotated[
         str | None, Field(examples=["6659752019493208069"], pattern="^[0-9]{1,20}$")
     ] = None
     """
-    The numeric TikTok user id (`user.id` from `/v1/tiktok/profile`). Send `handle` or `user_id`, not both.
+    Numeric TikTok user id (`user.id`). One of `handle` or `user_id` is required.
     """
 
 
@@ -210,13 +210,13 @@ class GetProfileVideosParams(BaseModel):
         Field(examples=["stoolpresidente"], pattern="^@?[A-Za-z0-9_.]{1,30}$"),
     ] = None
     """
-    The TikTok handle, with or without a leading @. Send `handle` or `user_id`, not both.
+    TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
     user_id: Annotated[
         str | None, Field(examples=["6659752019493208069"], pattern="^[0-9]{1,20}$")
     ] = None
     """
-    The numeric TikTok user id (`user.id` from `/v1/tiktok/profile`). Send `handle` or `user_id`, not both.
+    Numeric TikTok user id (`user.id`). One of `handle` or `user_id` is required.
     """
     sec_uid: Annotated[
         str | None,
@@ -305,7 +305,7 @@ class GetVideoParams(BaseModel):
     """
     cache_max_age: GetVideoParamsCacheMaxAge | None = None
     """
-    Ignored. Every request fetches a fresh response and is charged.
+    Ignored. Every request fetches a fresh response.
     """
     url: Annotated[
         str,
@@ -332,6 +332,10 @@ class SearchHashtagParams(BaseModel):
     trim: bool | None = None
     """
     Retained for compatibility. Both values return the same complete cleaned response.
+    """
+    page_size: Annotated[int | None, Field(ge=1, le=30)] = None
+    """
+    Videos per page, up to 30 (the default). Pages of 20 or fewer are faster.
     """
 
 

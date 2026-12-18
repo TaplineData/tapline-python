@@ -223,11 +223,10 @@ class Linkedin(AsyncAPIResource):
         start_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinAdsSearchResponse:
-        """Searches the Ad Library by advertiser, keyword, payer, country or date, 24 ads per page, newest first. Costs 3 credits.
+        """Search the Ad Library, 24 ads per page, newest first. Send at least one filter. Costs 3 credits.
 
         Args:
-            advertiser: The advertiser's name as LinkedIn shows it; LinkedIn matches
-                pages whose name contains it.
+            advertiser: Advertiser name; LinkedIn matches names that contain it.
             countries: Comma-separated ISO country codes, up to 50: only ads shown
                 in these countries.
             cursor: The `pagination.next_cursor` from the previous page. Omit it, or
@@ -290,7 +289,7 @@ class Linkedin(AsyncAPIResource):
         seniority: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinCompanyEmployeesResponse:
-        """Lists a company's current employees from the Bing and DuckDuckGo web indexes, optionally by seniority. About 10 people per page. Costs 20 credits.
+        """Lists a company's current employees, optionally by seniority, each confirmed on their own profile. About 10 people per page. Costs 20 credits, plus 1 per 1 profile checked.
 
         Args:
             url: A LinkedIn company, school or showcase page URL:
@@ -305,10 +304,12 @@ class Linkedin(AsyncAPIResource):
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same url and seniority.
             seniority: Comma-separated seniority levels, any letter case: only
-                people whose headline names one. `owner` (founder, owner, partner),
-                `cxo`, `vp`, `director` (director, head of), `manager` (manager,
-                lead), `senior` (senior, staff, principal), `entry` (junior,
-                associate, assistant), `training` (intern, trainee, apprentice).
+                people whose headline, or role at the company in the description,
+                names one; a founder who is also CEO or VP counts for that level
+                too. `owner` (founder, owner, partner), `cxo`, `vp`, `director`
+                (director, head of), `manager` (manager, lead), `senior` (senior,
+                staff, principal), `entry` (junior, associate, assistant),
+                `training` (intern, trainee, apprentice).
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -623,11 +624,10 @@ class SyncLinkedin(SyncAPIResource):
         start_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinAdsSearchResponse:
-        """Searches the Ad Library by advertiser, keyword, payer, country or date, 24 ads per page, newest first. Costs 3 credits.
+        """Search the Ad Library, 24 ads per page, newest first. Send at least one filter. Costs 3 credits.
 
         Args:
-            advertiser: The advertiser's name as LinkedIn shows it; LinkedIn matches
-                pages whose name contains it.
+            advertiser: Advertiser name; LinkedIn matches names that contain it.
             countries: Comma-separated ISO country codes, up to 50: only ads shown
                 in these countries.
             cursor: The `pagination.next_cursor` from the previous page. Omit it, or
@@ -690,7 +690,7 @@ class SyncLinkedin(SyncAPIResource):
         seniority: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinCompanyEmployeesResponse:
-        """Lists a company's current employees from the Bing and DuckDuckGo web indexes, optionally by seniority. About 10 people per page. Costs 20 credits.
+        """Lists a company's current employees, optionally by seniority, each confirmed on their own profile. About 10 people per page. Costs 20 credits, plus 1 per 1 profile checked.
 
         Args:
             url: A LinkedIn company, school or showcase page URL:
@@ -705,10 +705,12 @@ class SyncLinkedin(SyncAPIResource):
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first. Send it with the same url and seniority.
             seniority: Comma-separated seniority levels, any letter case: only
-                people whose headline names one. `owner` (founder, owner, partner),
-                `cxo`, `vp`, `director` (director, head of), `manager` (manager,
-                lead), `senior` (senior, staff, principal), `entry` (junior,
-                associate, assistant), `training` (intern, trainee, apprentice).
+                people whose headline, or role at the company in the description,
+                names one; a founder who is also CEO or VP counts for that level
+                too. `owner` (founder, owner, partner), `cxo`, `vp`, `director`
+                (director, head of), `manager` (manager, lead), `senior` (senior,
+                staff, principal), `entry` (junior, associate, assistant),
+                `training` (intern, trainee, apprentice).
             timeout: Overrides the client's timeout for this request.
 
         Returns:

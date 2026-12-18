@@ -1396,17 +1396,23 @@ class ChainTradesParams(BaseModel):
     """
     `nextCursor` from the previous page; omit for the first page.
     """
-    before: Annotated[str | None, Field(pattern="^\\d{1,20}-\\d{1,10}-\\d{1,10}-\\d{1,15}$")] = None
+    before: Annotated[
+        str | None,
+        Field(deprecated=True, pattern="^\\d{1,20}-\\d{1,10}-\\d{1,10}-\\d{1,15}$"),
+    ] = None
     """
-    Trades older than this `ordinalKey`.
+    Refused with a 400 (not charged): pump.fun pages trades by `cursor` only.
     """
-    after: Annotated[str | None, Field(pattern="^\\d{1,20}-\\d{1,10}-\\d{1,10}-\\d{1,15}$")] = None
+    after: Annotated[
+        str | None,
+        Field(deprecated=True, pattern="^\\d{1,20}-\\d{1,10}-\\d{1,10}-\\d{1,15}$"),
+    ] = None
     """
-    Trades newer than this `ordinalKey`.
+    Refused with a 400 (not charged): pump.fun pages trades by `cursor` only.
     """
-    kinds: list[TradeKind] | None = None
+    kinds: Annotated[list[TradeKind] | None, Field(deprecated=True)] = None
     """
-    Trade kinds to keep. HyperCore coins default to `perp_fill`.
+    Refused with a 400 (not charged): pump.fun no longer filters by kind. HyperCore coins return `perp_fill` rows, other chains `swap` rows.
     """
     min_usd: Annotated[float | None, Field(ge=0.0)] = None
     """
@@ -3371,72 +3377,72 @@ class GetHomeFeedResponseCoin(BaseModel):
 
 class GetInMemoryCoinResponse(BaseModel):
     mint: str
-    chain: str
-    name: str
-    ticker: str
-    dev: str
-    program: str
-    platform: str
-    creationTime: int
+    chain: str | None = None
+    name: str | None = None
+    ticker: str | None = None
+    dev: str | None = None
+    program: str | None = None
+    platform: str | None = None
+    creationTime: int | None = None
     quoteMint: str | None = None
-    pair: str
-    marketCapUsd: float
-    volumeSol: float
-    volumeUsd: float
-    progress: int
-    graduationDate: int
-    athMarketCapUsd: float
-    currentMarketPrice: int
-    sniperCount: int
-    numKolsTraded: int
-    txCount: int
-    buyCount: int
-    sellCount: int
-    priorityFeeSol: float
-    priorityFeeUsd: float
-    builderTipSol: int
-    builderTipUsd: int
-    tradingAppFeeSol: int
-    tradingAppFeeUsd: int
-    builderTipSolV2: float
-    builderTipUsdV2: float
-    tradingAppFeeSolV2: float
-    tradingAppFeeUsdV2: float
-    txFeeSolV2: float
-    txFeeUsdV2: float
-    feeSeedSol: int
-    feeSeedUsd: int
-    isMayhemMode: bool
-    mayhemState: None
-    mayhemMode: None
+    pair: str | None = None
+    marketCapUsd: float | None = None
+    volumeSol: float | None = None
+    volumeUsd: float | None = None
+    progress: int | None = None
+    graduationDate: int | None = None
+    athMarketCapUsd: float | None = None
+    currentMarketPrice: int | None = None
+    sniperCount: int | None = None
+    numKolsTraded: int | None = None
+    txCount: int | None = None
+    buyCount: int | None = None
+    sellCount: int | None = None
+    priorityFeeSol: float | None = None
+    priorityFeeUsd: float | None = None
+    builderTipSol: int | None = None
+    builderTipUsd: int | None = None
+    tradingAppFeeSol: int | None = None
+    tradingAppFeeUsd: int | None = None
+    builderTipSolV2: float | None = None
+    builderTipUsdV2: float | None = None
+    tradingAppFeeSolV2: float | None = None
+    tradingAppFeeUsdV2: float | None = None
+    txFeeSolV2: float | None = None
+    txFeeUsdV2: float | None = None
+    feeSeedSol: int | None = None
+    feeSeedUsd: int | None = None
+    isMayhemMode: bool | None = None
+    mayhemState: Annotated[None, Field(None)] = None
+    mayhemMode: Annotated[None, Field(None)] = None
     isMultiplayer: bool | None = None
-    mayhemBotCoinSupplied: int
-    isCashbackEnabled: bool
+    mayhemBotCoinSupplied: int | None = None
+    isCashbackEnabled: bool | None = None
     isHolderReward: bool | None = None
-    isCurrentlyLive: bool
-    numLiveParticipants: int
-    isCharity: bool
-    isNsfw: bool
-    isBanned: bool
-    imageUrl: str
-    description: str
-    videoUri: str
-    hasSocial: bool
-    hasTwitter: bool
-    hasWebsite: bool
-    hasTelegram: bool
-    twitterReuseCount: int
-    telegramReuseCount: int
-    websiteReuseCount: int
-    numHolders: int
-    top10HoldersPercent: float
-    devHoldingsPercent: float
-    snipersOwnedPercent: float
-    bundlerOwnedPercentageV2: float
-    coinCreatedSupply: int
-    lastRecommendedAt: int
-    totalFees: float
-    totalFeesUSD: float
+    isCurrentlyLive: bool | None = None
+    numLiveParticipants: int | None = None
+    isCharity: bool | None = None
+    isNsfw: bool | None = None
+    isBanned: bool | None = None
+    imageUrl: str | None = None
+    description: str | None = None
+    videoUri: str | None = None
+    hasSocial: bool | None = None
+    hasTwitter: bool | None = None
+    hasWebsite: bool | None = None
+    hasTelegram: bool | None = None
+    twitterReuseCount: int | None = None
+    telegramReuseCount: int | None = None
+    websiteReuseCount: int | None = None
+    numHolders: int | None = None
+    top10HoldersPercent: float | None = None
+    devHoldingsPercent: float | None = None
+    snipersOwnedPercent: float | None = None
+    bundlerOwnedPercentageV2: float | None = None
+    coinCreatedSupply: int | None = None
+    lastRecommendedAt: int | None = None
+    totalFees: float | None = None
+    totalFeesUSD: float | None = None
     field_lastTradeTs: Annotated[int | None, Field(alias="_lastTradeTs")] = None
     field_lastUpdated: Annotated[int | None, Field(alias="_lastUpdated")] = None
     field_lastLruTouchTs: Annotated[int | None, Field(alias="_lastLruTouchTs")] = None
@@ -3588,52 +3594,52 @@ class GetMoversBoardResponse(BaseModel):
 class GetMoversBoardResponseEntry(BaseModel):
     m: str
     c: str
-    n: str
-    t: str
-    i: str
-    mc: float
-    v: float
-    vUsd: float
-    p: float
-    v5: float
-    v15: float
-    v1h: float
-    v24h: float
-    vUsd5: float
-    vUsd15: float
-    vUsd1h: float
-    vUsd24h: float
-    tx5: int
-    age: int
-    kol: int
-    sn: int
+    n: str | None = None
+    t: str | None = None
+    i: str | None = None
+    mc: float | None = None
+    v: float | None = None
+    vUsd: float | None = None
+    p: float | None = None
+    v5: float | None = None
+    v15: float | None = None
+    v1h: float | None = None
+    v24h: float | None = None
+    vUsd5: float | None = None
+    vUsd15: float | None = None
+    vUsd1h: float | None = None
+    vUsd24h: float | None = None
+    tx5: int | None = None
+    age: int | None = None
+    kol: int | None = None
+    sn: int | None = None
     mh: bool
-    hs: bool
+    hs: bool | None = None
     pg: str
-    pl: str
+    pl: str | None = None
     lp: str | None = None
     gd: int
-    ath: float
-    bc: int
-    sc: int
-    txc: int
+    ath: float | None = None
+    bc: int | None = None
+    sc: int | None = None
+    txc: int | None = None
     nh: int | None = None
-    t10: float
-    dh: float
+    t10: float | None = None
+    dh: float | None = None
     tw: bool
     ws: bool
     tg: bool
-    cb: bool
+    cb: bool | None = None
     hr: bool | None = None
-    dw: str
+    dw: str | None = None
     lv: bool
-    np: int
+    np: int | None = None
     ic: bool
     so: float | None = None
     bo: float | None = None
     pa: str | None = None
     vid: str | None = None
-    ih: bool
+    ih: bool | None = None
     tf: float | None = None
     tfUsd: float | None = None
     rid: str | None = None
@@ -8422,7 +8428,7 @@ class UserCalloutsParams(BaseModel):
     """
     limit: Annotated[int | None, Field(ge=1, le=200)] = 100
     """
-    Maximum callouts to return. pump.fun pages in sizes 1, 4, 10, 20, 30 and 50, so other values round down.
+    Maximum callouts to return. pump.fun pages in sizes 20, 30 and 50 (20 and 30 with `sort_by=MULTIPLE`, 20 with a `window`), so other values round down.
     """
     sort_by: CalloutSort | None = CalloutSort.TIMESTAMP
     """
@@ -9469,3 +9475,22 @@ NonMonadChainParam: TypeAlias = TokenChainParam
 
 PredictionGameTeam: TypeAlias = PredictionTeam
 """Deprecated: use ``PredictionTeam``."""
+
+
+Coin1: TypeAlias = PerpNewsCoin
+"""Deprecated: use ``PerpNewsCoin``."""
+
+Mint: TypeAlias = SolanaOrEvmAddress
+"""Deprecated: use ``SolanaOrEvmAddress``."""
+
+Mint2: TypeAlias = SolanaAddress
+"""Deprecated: use ``SolanaAddress``."""
+
+RewardMint: TypeAlias = SolanaAddress
+"""Deprecated: use ``SolanaAddress``."""
+
+Wallet: TypeAlias = SolanaOrEvmAddress
+"""Deprecated: use ``SolanaOrEvmAddress``."""
+
+Wallet1: TypeAlias = SolanaAddress
+"""Deprecated: use ``SolanaAddress``."""

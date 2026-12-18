@@ -748,7 +748,7 @@ class GoogleMaps(AsyncAPIResource):
         hl: str = "en",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleMapsWeather:
-        """Get the current weather at a coordinate. Costs 1 credit.
+        """Get the current weather at a coordinate: the area name from Google Maps, the conditions from MET Norway (data CC BY 4.0, Norwegian Meteorological Institute). Costs 1 credit.
 
         Args:
             latitude: Latitude, within the ±85.05° the map covers.
@@ -1260,7 +1260,7 @@ class SyncGoogleMaps(SyncAPIResource):
         hl: str = "en",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleMapsWeather:
-        """Get the current weather at a coordinate. Costs 1 credit.
+        """Get the current weather at a coordinate: the area name from Google Maps, the conditions from MET Norway (data CC BY 4.0, Norwegian Meteorological Institute). Costs 1 credit.
 
         Args:
             latitude: Latitude, within the ±85.05° the map covers.

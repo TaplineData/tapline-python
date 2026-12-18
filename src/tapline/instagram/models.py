@@ -44,6 +44,11 @@ class GetProfileParamsCacheMaxAge(str, Enum):
     FIELD_30D = "30d"
 
 
+class GetProfileParamsMedia(str, Enum):
+    FULL = "full"
+    COMPACT = "compact"
+
+
 class IncludeRepliesEnum(Enum):
     """
     Must be false. Comment replies are not returned.
@@ -202,7 +207,7 @@ class GetBasicProfileParams(BaseModel):
     """
     cache_max_age: GetBasicProfileParamsCacheMaxAge | None = None
     """
-    Ignored. Every request fetches a fresh response and is charged.
+    Ignored. Every request fetches a fresh response.
     """
 
 
@@ -226,24 +231,24 @@ class GetHighlightDetailParams(BaseModel):
 class GetHighlightsParams1(BaseModel):
     user_id: Annotated[str | None, Field(examples=["13460080"], pattern="^[0-9]{1,20}$")] = None
     """
-    Numeric Instagram user id. Send this or `handle`; when both are sent, `user_id` wins.
+    Numeric Instagram user id; wins over `handle`. One of `handle` or `user_id` is required.
     """
     handle: Annotated[str, Field(examples=["nike", "nike"], pattern="^@?[A-Za-z0-9._]{1,30}$")]
     """
-    Instagram handle, with or without a leading @. Send this or `user_id`.
+    Instagram handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
 
 
 class GetHighlightsParams2(BaseModel):
     user_id: Annotated[str, Field(examples=["13460080", "13460080"], pattern="^[0-9]{1,20}$")]
     """
-    Numeric Instagram user id. Send this or `handle`; when both are sent, `user_id` wins.
+    Numeric Instagram user id; wins over `handle`. One of `handle` or `user_id` is required.
     """
     handle: Annotated[str | None, Field(examples=["nike"], pattern="^@?[A-Za-z0-9._]{1,30}$")] = (
         None
     )
     """
-    Instagram handle, with or without a leading @. Send this or `user_id`.
+    Instagram handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
 
 
@@ -252,10 +257,6 @@ class GetHighlightsParams(RootModel[GetHighlightsParams1 | GetHighlightsParams2]
 
 
 class GetPostCommentsParams(BaseModel):
-    url: Annotated[str, Field(examples=["https://www.instagram.com/reel/Dd9Etk7R91I/"])]
-    """
-    Instagram post or reel URL: https://www.instagram.com/p/<shortcode>/, /reel/<shortcode>/, /reels/<shortcode>/ or /tv/<shortcode>/, on instagram.com or instagr.am. Query strings are allowed.
-    """
     cursor: Annotated[
         str | None, Field(max_length=512, pattern="^[A-Za-z0-9+/=_\\-:.]{1,512}$")
     ] = None
@@ -265,6 +266,10 @@ class GetPostCommentsParams(BaseModel):
     include_replies: IncludeReplies | None = None
     """
     Must be false. Comment replies are not returned.
+    """
+    url: Annotated[str, Field(examples=["https://www.instagram.com/reel/Dd9Etk7R91I/"])]
+    """
+    Instagram post or reel URL: https://www.instagram.com/p/<shortcode>/, /reel/<shortcode>/, /reels/<shortcode>/, /tv/<shortcode>/ or a /share/<code> link, on instagram.com or instagr.am. Query strings are allowed.
     """
 
 
@@ -280,10 +285,6 @@ class GetPostCountParams(BaseModel):
 
 
 class GetPostParams(BaseModel):
-    url: Annotated[str, Field(examples=["https://www.instagram.com/reel/Dd9Etk7R91I/"])]
-    """
-    Instagram post or reel URL: https://www.instagram.com/p/<shortcode>/, /reel/<shortcode>/, /reels/<shortcode>/ or /tv/<shortcode>/, on instagram.com or instagr.am. Query strings are allowed.
-    """
     region: Annotated[str | None, Field(examples=["US"], pattern="^[A-Za-z]{2}$")] = None
     """
     Two-letter country code for the exit the request leaves from. Defaults to US, where Instagram shows licensed music.
@@ -300,9 +301,17 @@ class GetPostParams(BaseModel):
     """
     Set to false to return the `metrics` play and view counts as null and skip the extra lookup they need. Defaults to true. Only reels carry a play count.
     """
+    include_older_play_count: bool | None = False
+    """
+    Set to true to find the play count of an older reel: the lookup reads up to 20 pages (240 reels) of the owner's reels tab instead of 3. Each extra page is one more upstream request, about 1 second. Defaults to false.
+    """
     cache_max_age: GetPostParamsCacheMaxAge | None = None
     """
-    Ignored. Every request fetches a fresh response and is charged.
+    Ignored. Every request fetches a fresh response.
+    """
+    url: Annotated[str, Field(examples=["https://www.instagram.com/reel/Dd9Etk7R91I/"])]
+    """
+    Instagram post or reel URL: https://www.instagram.com/p/<shortcode>/, /reel/<shortcode>/, /reels/<shortcode>/, /tv/<shortcode>/ or a /share/<code> link, on instagram.com or instagr.am. Query strings are allowed.
     """
 
 
@@ -315,9 +324,13 @@ class GetProfileParams(BaseModel):
     """
     Set to true to return fewer fields per item.
     """
+    media: GetProfileParamsMedia | None = GetProfileParamsMedia.COMPACT
+    """
+    Defaults to `compact`: the largest image and best video per media item. Set to `full` for every size.
+    """
     cache_max_age: GetProfileParamsCacheMaxAge | None = None
     """
-    Ignored. Every request fetches a fresh response and is charged.
+    Ignored. Every request fetches a fresh response.
     """
 
 
@@ -351,11 +364,11 @@ class GetUserReelsParams1(BaseModel):
     """
     user_id: Annotated[str | None, Field(examples=["13460080"], pattern="^[0-9]{1,20}$")] = None
     """
-    Numeric Instagram user id. Send this or `handle`; when both are sent, `user_id` wins.
+    Numeric Instagram user id; wins over `handle`. One of `handle` or `user_id` is required.
     """
     handle: Annotated[str, Field(examples=["nike", "nike"], pattern="^@?[A-Za-z0-9._]{1,30}$")]
     """
-    Instagram handle, with or without a leading @. Send this or `user_id`.
+    Instagram handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
 
 
@@ -372,13 +385,13 @@ class GetUserReelsParams2(BaseModel):
     """
     user_id: Annotated[str, Field(examples=["13460080", "13460080"], pattern="^[0-9]{1,20}$")]
     """
-    Numeric Instagram user id. Send this or `handle`; when both are sent, `user_id` wins.
+    Numeric Instagram user id; wins over `handle`. One of `handle` or `user_id` is required.
     """
     handle: Annotated[str | None, Field(examples=["nike"], pattern="^@?[A-Za-z0-9._]{1,30}$")] = (
         None
     )
     """
-    Instagram handle, with or without a leading @. Send this or `user_id`.
+    Instagram handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
 
 
@@ -673,11 +686,11 @@ class InstagramMedia(BaseModel):
     preview_placeholder: str | None = None
     images: list[InstagramMediaImage]
     """
-    Image: the photo, or a video's cover (thumbnail), in each size Instagram sends.
+    Image: the photo, or a video's cover (thumbnail), in each size Instagram sends. The profile route sends the largest only unless `media=full`.
     """
     videos: list[InstagramVideo]
     """
-    Video files, in each size Instagram sends.
+    Video files, in each size Instagram sends. The profile route sends the best only unless `media=full`.
     """
     audio_url: str | None = None
 

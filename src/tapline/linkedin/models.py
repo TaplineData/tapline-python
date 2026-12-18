@@ -494,7 +494,7 @@ class LinkedinCompanyEmployee(BaseModel):
 
 class LinkedinCompanyEmployeeProfile(BaseModel):
     """
-    A public LinkedIn profile web search found that names the company as its current employer.
+    A public LinkedIn profile web search found that names the company as its current employer, which company holds.
     """
 
     url: str
@@ -533,7 +533,7 @@ class LinkedinCompanyEmployeeProfile(BaseModel):
     """
     seniority: SeniorityValue | None
     """
-    Sales Navigator's seniority level, read from the headline: `owner`, `cxo`, `vp`, `director`, `manager`, `senior`, `entry` or `training`; null when the headline names no level.
+    Sales Navigator's seniority level, read from the headline, or else from the role the description names at the company (`Chief Revenue Officer of Acme`): `owner`, `cxo`, `vp`, `director`, `manager`, `senior`, `entry` or `training`; null when neither names a level.
     """
 
 
@@ -559,7 +559,26 @@ class LinkedinCompanyEmployeesResponse(BaseModel):
     About 10 current employees, most relevant first. A later page can repeat a person.
     """
     company: LinkedinCompanyEmployeesCompany
+    verification: LinkedinCompanyEmployeesVerification
+    """
+    Every person's profile was read; only those whose current job links to this company are listed.
+    """
     pagination: LinkedinCompanyEmployeesPagination
+
+
+class LinkedinCompanyEmployeesVerification(BaseModel):
+    """
+    The LinkedIn profiles read on this page; each costs a credit.
+    """
+
+    profiles_checked: int
+    """
+    People whose profile was read; each costs 1 credit.
+    """
+    people_dropped: int
+    """
+    People left out because their profile's current job is at another company.
+    """
 
 
 class LinkedinCompanyLocation(BaseModel):
@@ -1646,7 +1665,7 @@ class SearchAdsParams(BaseModel):
         str | None, Field(examples=["microsoft"], max_length=200, min_length=1)
     ] = None
     """
-    The advertiser's name as LinkedIn shows it; LinkedIn matches pages whose name contains it.
+    Advertiser name; LinkedIn matches names that contain it.
     """
     keyword: Annotated[
         str | None, Field(examples=["cloud security"], max_length=200, min_length=1)
@@ -1685,7 +1704,7 @@ class SearchJobsParams(BaseModel):
     The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
     """
     keywords: Annotated[
-        str | None, Field(examples=["python developer"], max_length=200, min_length=1)
+        str | None, Field(examples=["python developer"], max_length=500, min_length=1)
     ] = None
     """
     Words to search job titles, companies and descriptions for. Omit to list every job in `location`.
@@ -1726,7 +1745,7 @@ class SearchJobsWithDetailsParams(BaseModel):
     The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
     """
     keywords: Annotated[
-        str | None, Field(examples=["python developer"], max_length=200, min_length=1)
+        str | None, Field(examples=["python developer"], max_length=500, min_length=1)
     ] = None
     """
     Words to search job titles, companies and descriptions for. Omit to list every job in `location`.
@@ -1782,7 +1801,7 @@ class SearchLinkedinCompanyEmployeesParams(BaseModel):
         ),
     ] = None
     """
-    Comma-separated seniority levels, any letter case: only people whose headline names one. `owner` (founder, owner, partner), `cxo`, `vp`, `director` (director, head of), `manager` (manager, lead), `senior` (senior, staff, principal), `entry` (junior, associate, assistant), `training` (intern, trainee, apprentice).
+    Comma-separated seniority levels, any letter case: only people whose headline, or role at the company in the description, names one; a founder who is also CEO or VP counts for that level too. `owner` (founder, owner, partner), `cxo`, `vp`, `director` (director, head of), `manager` (manager, lead), `senior` (senior, staff, principal), `entry` (junior, associate, assistant), `training` (intern, trainee, apprentice).
     """
 
 

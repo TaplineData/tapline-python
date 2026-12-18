@@ -4113,10 +4113,10 @@ class ErrorResponse(BaseModel):
 class GetAiAnswerParams(BaseModel):
     conversation_id: Annotated[
         str,
-        Field(examples=["09b64333799dd4431e3cd962f93f72f65875"], pattern="^[0-9a-f]{36}$"),
+        Field(examples=["09eea1cd6a337b1b4cfd9c2e1cc4e82fd8a8"], pattern="^[0-9a-f]{36}$"),
     ]
     """
-    `ai_answer.conversation_id` from `/search`.
+    `ai_answer.conversation_id` from `/search`; it expires, so take a fresh one.
     """
 
 
@@ -4134,7 +4134,7 @@ class GetDirectionsParams(BaseModel):
     destination: Annotated[
         str,
         Field(
-            examples=["41.8781,-87.6298"],
+            examples=["41.8493,-87.6406"],
             pattern="^-?\\d{1,3}(\\.\\d+)?,-?\\d{1,3}(\\.\\d+)?$",
         ),
     ]
@@ -4264,7 +4264,7 @@ class GetTransitDirectionsParams(BaseModel):
     destination: Annotated[
         str,
         Field(
-            examples=["41.8781,-87.6298"],
+            examples=["41.8493,-87.6406"],
             pattern="^-?\\d{1,3}(\\.\\d+)?,-?\\d{1,3}(\\.\\d+)?$",
         ),
     ]

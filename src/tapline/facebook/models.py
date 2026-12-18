@@ -32,6 +32,8 @@ class EventDateRange(str, Enum):
 class GroupSort(str, Enum):
     TOP = "top"
     NEWEST = "newest"
+    RECENT_ACTIVITY = "recent_activity"
+    NEWEST_LISTINGS = "newest_listings"
 
 
 class PublicError(str, Enum):
@@ -777,6 +779,12 @@ class FacebookPageRating(BaseModel):
     recommend_percent: int | None
 
 
+class FacebookPageReelsPage(BaseModel):
+    profile_id: str
+    reels: list[FacebookReel]
+    pagination: FacebookCursorPagination
+
+
 class FacebookPageSectionSummary(BaseModel):
     id: str | None
     name: str | None
@@ -1008,6 +1016,7 @@ class FacebookReaction(BaseModel):
 class FacebookReel(BaseModel):
     post_id: str | None
     creation_story_id: str | None
+    feedback_id: str | None
     seo_title: str | None
     text: str | None
     seo_summary: str | None
@@ -1028,6 +1037,7 @@ class FacebookReel(BaseModel):
 
 
 class FacebookReelAudio(BaseModel):
+    id: str | None
     track_title: str | None
     is_original_audio: bool | None
     album_art_url: str | None
@@ -1253,17 +1263,21 @@ class GetPageAboutParams(BaseModel):
         str,
         Field(
             examples=[
-                "YXBwX2NvbGxlY3Rpb246cGZiaWQwN0Y5WWt1eTFaUjFtb2twQW03aGo4MkxZdzN0bVRZamt4RU5HeWFKVVc2dEVtZUEzR2RYWHpiVnc4MzRiVjZzcEgxcFBOVTZnb2E0YjRzUmZwTWdwZjUyNnIxd1lBbA=="
+                "YXBwX2NvbGxlY3Rpb246cGZiaWQwWTk3NmpSbkU4OGVzYnFpTUpXRmY1ZFkzcEdRUUpNY25rdUJyNHk1QVBEVHBSMUpIbXQ2dmdSam00MlhXNllnRHlRSE55V3BQMWJUUTdxbzFNZ1VHU2JSVjliaXVmaGw="
             ],
             pattern="^[A-Za-z0-9+/=_-]{8,400}$",
         ),
     ]
     """
-    `collection_id` of the tab, from `/resolve` on the tab's URL or the page's `tabs[].collections`.
+    `collection_id` of an About section, from `tabs[].collections` on `/pages/{profile_id}`.
     """
 
 
 class GetPageByUrlParams(BaseModel):
+    include_like_count: bool | None = False
+    """
+    Set to true to fill `page.metrics.like_count` from the page's Ad Library entry, one more lookup. Defaults to false. A profile with no Ad Library page id keeps it null.
+    """
     url: Annotated[
         str,
         Field(examples=["https://www.facebook.com/NASA"], max_length=2000, min_length=1),
@@ -1339,7 +1353,7 @@ class ListCommentRepliesParams(BaseModel):
     """
     cursor: Annotated[str, Field(min_length=1)]
     """
-    The comment's `replies_cursor`, then `pagination.next_cursor`.
+    `replies_cursor` of a comment from `/comments`, then `pagination.next_cursor`.
     """
 
 
@@ -1391,7 +1405,7 @@ class ListGroupPostsParams(BaseModel):
     """
     sort: GroupSort | None = GroupSort.TOP
     """
-    Top posts or newest first.
+    Top posts, newest first, recent activity first, or newest sale listings first.
     """
     cursor: str | None = ""
     """
@@ -1473,6 +1487,17 @@ class ListPagePostsParams(BaseModel):
     """
 
 
+class ListPageReelsParams(BaseModel):
+    profile_id: Annotated[str, Field(examples=["100044561550831"], pattern="^\\d{1,20}$")]
+    """
+    The page or profile's `profile_id`, such as `100044561550831`, from `/resolve` on its URL or `page.profile_id` in any answer.
+    """
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first page.
+    """
+
+
 class ListPageVideosParams(BaseModel):
     page_id: Annotated[str, Field(examples=["54971236771"], pattern="^\\d{1,20}$")]
     """
@@ -1497,7 +1522,7 @@ class ResolveUrlParams(BaseModel):
         Field(examples=["https://www.facebook.com/NASA"], max_length=2000, min_length=1),
     ]
     """
-    A facebook.com URL or path, such as `https://www.facebook.com/NASA/posts/pfbid0...`.
+    A facebook.com URL or path, such as `https://www.facebook.com/NASA/posts/pfbid0...`, or a `/share/` or fb.watch link, which is followed to the post it names.
     """
 
 
@@ -1550,7 +1575,9 @@ EventDateRangeParam: TypeAlias = (
         "today", "tomorrow", "this_week", "this_weekend", "next_week", "next_weekend", "next_month"
     ]
 )
-GroupSortParam: TypeAlias = GroupSort | Literal["top", "newest"]
+GroupSortParam: TypeAlias = (
+    GroupSort | Literal["top", "newest", "recent_activity", "newest_listings"]
+)
 PublicErrorValue: TypeAlias = Annotated[PublicError | str, PREFER_ENUM]
 
 

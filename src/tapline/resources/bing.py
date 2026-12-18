@@ -449,8 +449,8 @@ class Bing(AsyncAPIResource):
         """Start a flight search; fetch its offers with `/flights/search/{search_id}`. Costs 5 credits.
 
         Args:
-            departure_date: Departure date, `YYYY-MM-DD`: from today at UTC-12, so
-                today in every time zone, to a year ahead.
+            departure_date: Departure date, `YYYY-MM-DD`: from today at UTC-12 to a
+                year ahead.
             destination: Destination airport IATA code.
             origin: Origin airport IATA code.
             adults: Passengers aged 12 and over.
@@ -892,7 +892,7 @@ class Bing(AsyncAPIResource):
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
-                `/shopping/trending`.
+                `/shopping/trending`; ids expire.
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
@@ -917,7 +917,7 @@ class Bing(AsyncAPIResource):
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
-                `/shopping/trending`.
+                `/shopping/trending`; ids expire.
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
@@ -944,7 +944,7 @@ class Bing(AsyncAPIResource):
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
-                `/shopping/trending`.
+                `/shopping/trending`; ids expire.
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
@@ -1157,8 +1157,8 @@ class SyncBing(SyncAPIResource):
         """Start a flight search; fetch its offers with `/flights/search/{search_id}`. Costs 5 credits.
 
         Args:
-            departure_date: Departure date, `YYYY-MM-DD`: from today at UTC-12, so
-                today in every time zone, to a year ahead.
+            departure_date: Departure date, `YYYY-MM-DD`: from today at UTC-12 to a
+                year ahead.
             destination: Destination airport IATA code.
             origin: Origin airport IATA code.
             adults: Passengers aged 12 and over.
@@ -1596,7 +1596,7 @@ class SyncBing(SyncAPIResource):
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
-                `/shopping/trending`.
+                `/shopping/trending`; ids expire.
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
@@ -1621,7 +1621,7 @@ class SyncBing(SyncAPIResource):
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
-                `/shopping/trending`.
+                `/shopping/trending`; ids expire.
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.
@@ -1648,7 +1648,7 @@ class SyncBing(SyncAPIResource):
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
-                `/shopping/trending`.
+                `/shopping/trending`; ids expire.
             query: The `/shopping` search the offer came from; for a
                 `/shopping/trending` offer, its `title`. Bing's product page needs
                 it.

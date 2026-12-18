@@ -50,13 +50,13 @@ class Gemini(AsyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> GeminiAnswer:
-        """Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 5 credits.
+        """Ask Gemini a question and get its answer with its sources. Can take up to 120 s. Costs 5 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
             country: Country to ask from, any letter case, such as `us`.
-            retry_on_refusal: Ask once more when Gemini refuses the prompt. Each
-                answered attempt is charged, so a retried refusal costs twice.
+            retry_on_refusal: Ask once more when Gemini refuses the prompt. A
+                refused answer is free, so a retry never costs more than one answer.
             timeout: Overrides the 120-second timeout this method uses instead of
                 the client's.
 
@@ -89,13 +89,13 @@ class SyncGemini(SyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> GeminiAnswer:
-        """Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 5 credits.
+        """Ask Gemini a question and get its answer with its sources. Can take up to 120 s. Costs 5 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
             country: Country to ask from, any letter case, such as `us`.
-            retry_on_refusal: Ask once more when Gemini refuses the prompt. Each
-                answered attempt is charged, so a retried refusal costs twice.
+            retry_on_refusal: Ask once more when Gemini refuses the prompt. A
+                refused answer is free, so a retry never costs more than one answer.
             timeout: Overrides the 120-second timeout this method uses instead of
                 the client's.
 

@@ -92,12 +92,23 @@ def _get_profile_videos(
 
 
 def _search_hashtag(
-    *, hashtag: str, cursor: int | None = None, region: str | None = None, trim: bool | None = None
+    *,
+    hashtag: str,
+    cursor: int | None = None,
+    page_size: int | None = None,
+    region: str | None = None,
+    trim: bool | None = None,
 ) -> Request[TikTokHashtagSearchResponse]:
     return Request(
         _PREFIX + "/search/hashtag",
         TikTokHashtagSearchResponse,
-        {"hashtag": hashtag, "cursor": cursor, "region": region, "trim": trim},
+        {
+            "hashtag": hashtag,
+            "cursor": cursor,
+            "page_size": page_size,
+            "region": region,
+            "trim": trim,
+        },
     )
 
 
@@ -270,15 +281,14 @@ class Tiktok(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileResponse:
-        """Returns a profile by handle or numeric user ID, including its bio, website, category, avatars, verification, privacy, follower count, following count, likes, and video count. Costs 1 credit.
+        """Returns a profile by handle or numeric user ID. Costs 1 credit.
 
         Args:
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
-            handle: The TikTok handle, with or without a leading @. Send `handle` or
-                `user_id`, not both.
-            user_id: The numeric TikTok user id (`user.id` from
-                `/v1/tiktok/profile`). Send `handle` or `user_id`, not both.
+            cache_max_age: Ignored. Every request fetches a fresh response.
+            handle: TikTok handle, with or without a leading @. One of `handle` or
+                `user_id` is required.
+            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
+                `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -301,11 +311,11 @@ class Tiktok(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileVideosResponse:
-        """Returns up to 35 videos per page from a profile, named by handle, user ID or secUid, newest or most popular first; send `max_cursor` for the next page. Costs 1 credit.
+        """Returns up to 35 videos per page from a profile; send `max_cursor` for the next page. Costs 1 credit.
 
         Args:
-            handle: The TikTok handle, with or without a leading @. Send `handle` or
-                `user_id`, not both.
+            handle: TikTok handle, with or without a leading @. One of `handle` or
+                `user_id` is required.
             max_cursor: The `max_cursor` from the previous page. Omit it for the
                 first page.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
@@ -317,8 +327,8 @@ class Tiktok(AsyncAPIResource):
             sort_by: `latest` (default) or `popular`, most viewed first.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
-            user_id: The numeric TikTok user id (`user.id` from
-                `/v1/tiktok/profile`). Send `handle` or `user_id`, not both.
+            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
+                `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -342,15 +352,18 @@ class Tiktok(AsyncAPIResource):
         *,
         hashtag: str,
         cursor: int | None = None,
+        page_size: int | None = None,
         region: str | None = None,
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokHashtagSearchResponse:
-        """Videos under a hashtag, 30 per page. `create_time` is in Unix seconds and `media.duration_ms` in milliseconds. Pass `cursor` back while `has_more` is true; a video may repeat across pages. Costs 1 credit.
+        """Videos under a hashtag, up to 30 per page (`page_size`). `create_time` is in Unix seconds and `media.duration_ms` in milliseconds. Pass `cursor` back while `has_more` is true; a video may repeat across pages. Costs 1 credit.
 
         Args:
             hashtag: The hashtag, with or without a leading #.
             cursor: The `cursor` from the previous page. Omit it for the first page.
+            page_size: Videos per page, up to 30 (the default). Pages of 20 or fewer
+                are faster.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
                 `PH`. TikTok answers as it does to a viewer in that country; it does
                 not filter results to that country.
@@ -362,7 +375,9 @@ class Tiktok(AsyncAPIResource):
             A :class:`~tapline.tiktok.TikTokHashtagSearchResponse`.
         """
         return await self._send(
-            _search_hashtag(hashtag=hashtag, cursor=cursor, region=region, trim=trim),
+            _search_hashtag(
+                hashtag=hashtag, cursor=cursor, page_size=page_size, region=region, trim=trim
+            ),
             timeout=timeout,
         )
 
@@ -468,17 +483,17 @@ class Tiktok(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokFollowersResponse:
-        """Returns accounts following a user, newest first, 30 per page. Pass `min_time` back while `has_more` is true. Costs 1 credit.
+        """Returns accounts following a user, newest first, 30 per page. Costs 1 credit.
 
         Args:
-            handle: The TikTok handle, with or without a leading @. Send `handle` or
-                `user_id`, not both.
+            handle: TikTok handle, with or without a leading @. One of `handle` or
+                `user_id` is required.
             min_time: The `min_time` from the previous page. Omit it for the first
                 page.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
-            user_id: The numeric TikTok user id (`user.id` from
-                `/v1/tiktok/profile`). Send `handle` or `user_id`, not both.
+            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
+                `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -530,8 +545,7 @@ class Tiktok(AsyncAPIResource):
             url: A TikTok video or photo post URL:
                 `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
                 `https://vm.tiktok.com/<code>/` share link.
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
+            cache_max_age: Ignored. Every request fetches a fresh response.
             get_transcript: Set to `true` to add `transcript`, the video's WEBVTT
                 captions, or `null` when it has none.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
@@ -695,15 +709,14 @@ class SyncTiktok(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileResponse:
-        """Returns a profile by handle or numeric user ID, including its bio, website, category, avatars, verification, privacy, follower count, following count, likes, and video count. Costs 1 credit.
+        """Returns a profile by handle or numeric user ID. Costs 1 credit.
 
         Args:
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
-            handle: The TikTok handle, with or without a leading @. Send `handle` or
-                `user_id`, not both.
-            user_id: The numeric TikTok user id (`user.id` from
-                `/v1/tiktok/profile`). Send `handle` or `user_id`, not both.
+            cache_max_age: Ignored. Every request fetches a fresh response.
+            handle: TikTok handle, with or without a leading @. One of `handle` or
+                `user_id` is required.
+            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
+                `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -726,11 +739,11 @@ class SyncTiktok(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileVideosResponse:
-        """Returns up to 35 videos per page from a profile, named by handle, user ID or secUid, newest or most popular first; send `max_cursor` for the next page. Costs 1 credit.
+        """Returns up to 35 videos per page from a profile; send `max_cursor` for the next page. Costs 1 credit.
 
         Args:
-            handle: The TikTok handle, with or without a leading @. Send `handle` or
-                `user_id`, not both.
+            handle: TikTok handle, with or without a leading @. One of `handle` or
+                `user_id` is required.
             max_cursor: The `max_cursor` from the previous page. Omit it for the
                 first page.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
@@ -742,8 +755,8 @@ class SyncTiktok(SyncAPIResource):
             sort_by: `latest` (default) or `popular`, most viewed first.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
-            user_id: The numeric TikTok user id (`user.id` from
-                `/v1/tiktok/profile`). Send `handle` or `user_id`, not both.
+            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
+                `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -767,15 +780,18 @@ class SyncTiktok(SyncAPIResource):
         *,
         hashtag: str,
         cursor: int | None = None,
+        page_size: int | None = None,
         region: str | None = None,
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokHashtagSearchResponse:
-        """Videos under a hashtag, 30 per page. `create_time` is in Unix seconds and `media.duration_ms` in milliseconds. Pass `cursor` back while `has_more` is true; a video may repeat across pages. Costs 1 credit.
+        """Videos under a hashtag, up to 30 per page (`page_size`). `create_time` is in Unix seconds and `media.duration_ms` in milliseconds. Pass `cursor` back while `has_more` is true; a video may repeat across pages. Costs 1 credit.
 
         Args:
             hashtag: The hashtag, with or without a leading #.
             cursor: The `cursor` from the previous page. Omit it for the first page.
+            page_size: Videos per page, up to 30 (the default). Pages of 20 or fewer
+                are faster.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
                 `PH`. TikTok answers as it does to a viewer in that country; it does
                 not filter results to that country.
@@ -787,7 +803,9 @@ class SyncTiktok(SyncAPIResource):
             A :class:`~tapline.tiktok.TikTokHashtagSearchResponse`.
         """
         return self._send(
-            _search_hashtag(hashtag=hashtag, cursor=cursor, region=region, trim=trim),
+            _search_hashtag(
+                hashtag=hashtag, cursor=cursor, page_size=page_size, region=region, trim=trim
+            ),
             timeout=timeout,
         )
 
@@ -891,17 +909,17 @@ class SyncTiktok(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokFollowersResponse:
-        """Returns accounts following a user, newest first, 30 per page. Pass `min_time` back while `has_more` is true. Costs 1 credit.
+        """Returns accounts following a user, newest first, 30 per page. Costs 1 credit.
 
         Args:
-            handle: The TikTok handle, with or without a leading @. Send `handle` or
-                `user_id`, not both.
+            handle: TikTok handle, with or without a leading @. One of `handle` or
+                `user_id` is required.
             min_time: The `min_time` from the previous page. Omit it for the first
                 page.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
-            user_id: The numeric TikTok user id (`user.id` from
-                `/v1/tiktok/profile`). Send `handle` or `user_id`, not both.
+            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
+                `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -953,8 +971,7 @@ class SyncTiktok(SyncAPIResource):
             url: A TikTok video or photo post URL:
                 `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
                 `https://vm.tiktok.com/<code>/` share link.
-            cache_max_age: Ignored. Every request fetches a fresh response and is
-                charged.
+            cache_max_age: Ignored. Every request fetches a fresh response.
             get_transcript: Set to `true` to add `transcript`, the video's WEBVTT
                 captions, or `null` when it has none.
             region: Two-letter country code for the proxy, such as `US`, `GB` or

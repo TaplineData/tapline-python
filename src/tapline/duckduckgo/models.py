@@ -1532,15 +1532,10 @@ class GetStockQuoteParams(BaseModel):
 class GetWeatherParams(BaseModel):
     place: Annotated[
         str | None,
-        Field(
-            examples=["new york, new york, united states"],
-            max_length=100,
-            min_length=1,
-            pattern="\\S",
-        ),
+        Field(examples=["new york"], max_length=100, min_length=1, pattern="\\S"),
     ] = None
     """
-    English place name; send this or `latitude` and `longitude`.
+    English place name. One of `place` or `latitude` and `longitude` is required.
     """
     latitude: Annotated[float | None, Field(examples=[40.7128], ge=-90.0, le=90.0)] = None
     """

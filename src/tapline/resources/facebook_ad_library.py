@@ -47,6 +47,7 @@ def _search_ads(
     cursor: str = "",
     delivered_after: str | None = None,
     delivered_before: str | None = None,
+    include_total_count: bool = False,
     languages: Sequence[str] = (),
     match: AdMatchParam = "any_words",
     media_type: AdMediaTypeParam = "all",
@@ -65,6 +66,7 @@ def _search_ads(
             "cursor": cursor,
             "delivered_after": delivered_after,
             "delivered_before": delivered_before,
+            "include_total_count": include_total_count,
             "languages": languages,
             "match": match,
             "media_type": media_type,
@@ -221,6 +223,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         cursor: str = "",
         delivered_after: str | None = None,
         delivered_before: str | None = None,
+        include_total_count: bool = False,
         languages: Sequence[str] = (),
         match: AdMatchParam = "any_words",
         media_type: AdMediaTypeParam = "all",
@@ -240,12 +243,15 @@ class FacebookAdLibrary(AsyncAPIResource):
                 first page.
             delivered_after: Only ads shown on this day or later.
             delivered_before: Only ads shown on this day or earlier.
+            include_total_count: Set to true to fill `total_count` on the first page
+                of a search sorted by relevance. That first page then holds up to 30
+                ads. Defaults to false.
             languages: Only ads in these ISO 639-1 languages, such as `en`; repeat
                 for several.
             match: Match any of the words or the exact phrase.
             media_type: Creative format.
-            page_id: Only this advertiser's ads: `advertisers[].page.page_id` from
-                `/ad-library/advertisers/search`. Send this or `query`.
+            page_id: Advertiser id from `/ad-library/advertisers/search`. One of
+                `query` or `page_id` is required.
             platforms: Only ads shown on these platforms; repeat the parameter for
                 several.
             query: Search text.
@@ -263,6 +269,7 @@ class FacebookAdLibrary(AsyncAPIResource):
                 cursor=cursor,
                 delivered_after=delivered_after,
                 delivered_before=delivered_before,
+                include_total_count=include_total_count,
                 languages=languages,
                 match=match,
                 media_type=media_type,
@@ -306,8 +313,8 @@ class FacebookAdLibrary(AsyncAPIResource):
                 for several.
             match: Match any of the words or the exact phrase.
             media_type: Creative format.
-            page_id: Only this advertiser's ads: `advertisers[].page.page_id` from
-                `/ad-library/advertisers/search`. Send this or `query`.
+            page_id: Advertiser id from `/ad-library/advertisers/search`. One of
+                `query` or `page_id` is required.
             platforms: Only ads shown on these platforms; repeat the parameter for
                 several.
             query: Search text.
@@ -459,7 +466,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         """List every version of an ad that ran under one creative. Costs 3 credits.
 
         Args:
-            collation_id: `collation.id` of an ad.
+            collation_id: `collation.id` of an ad from `/ad-library/ads`.
             country: ISO 3166-1 alpha-2 country, upper case, or `ALL`.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page.
@@ -480,7 +487,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         period: ReportPeriodParam = "last_7_days",
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> FacebookAdReport:
-        """Get the Ad Library report on political and issue ads in a country. Costs 3 credits.
+        """Get the Ad Library report on political and issue ads in a country. Can take up to 120 s. Costs 3 credits.
 
         Args:
             country: ISO 3166-1 alpha-2 country, upper case.
@@ -551,6 +558,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         cursor: str = "",
         delivered_after: str | None = None,
         delivered_before: str | None = None,
+        include_total_count: bool = False,
         languages: Sequence[str] = (),
         match: AdMatchParam = "any_words",
         media_type: AdMediaTypeParam = "all",
@@ -570,12 +578,15 @@ class SyncFacebookAdLibrary(SyncAPIResource):
                 first page.
             delivered_after: Only ads shown on this day or later.
             delivered_before: Only ads shown on this day or earlier.
+            include_total_count: Set to true to fill `total_count` on the first page
+                of a search sorted by relevance. That first page then holds up to 30
+                ads. Defaults to false.
             languages: Only ads in these ISO 639-1 languages, such as `en`; repeat
                 for several.
             match: Match any of the words or the exact phrase.
             media_type: Creative format.
-            page_id: Only this advertiser's ads: `advertisers[].page.page_id` from
-                `/ad-library/advertisers/search`. Send this or `query`.
+            page_id: Advertiser id from `/ad-library/advertisers/search`. One of
+                `query` or `page_id` is required.
             platforms: Only ads shown on these platforms; repeat the parameter for
                 several.
             query: Search text.
@@ -593,6 +604,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
                 cursor=cursor,
                 delivered_after=delivered_after,
                 delivered_before=delivered_before,
+                include_total_count=include_total_count,
                 languages=languages,
                 match=match,
                 media_type=media_type,
@@ -636,8 +648,8 @@ class SyncFacebookAdLibrary(SyncAPIResource):
                 for several.
             match: Match any of the words or the exact phrase.
             media_type: Creative format.
-            page_id: Only this advertiser's ads: `advertisers[].page.page_id` from
-                `/ad-library/advertisers/search`. Send this or `query`.
+            page_id: Advertiser id from `/ad-library/advertisers/search`. One of
+                `query` or `page_id` is required.
             platforms: Only ads shown on these platforms; repeat the parameter for
                 several.
             query: Search text.
@@ -787,7 +799,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         """List every version of an ad that ran under one creative. Costs 3 credits.
 
         Args:
-            collation_id: `collation.id` of an ad.
+            collation_id: `collation.id` of an ad from `/ad-library/ads`.
             country: ISO 3166-1 alpha-2 country, upper case, or `ALL`.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page.
@@ -808,7 +820,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         period: ReportPeriodParam = "last_7_days",
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> FacebookAdReport:
-        """Get the Ad Library report on political and issue ads in a country. Costs 3 credits.
+        """Get the Ad Library report on political and issue ads in a country. Can take up to 120 s. Costs 3 credits.
 
         Args:
             country: ISO 3166-1 alpha-2 country, upper case.

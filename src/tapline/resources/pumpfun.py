@@ -2695,16 +2695,20 @@ class Pumpfun(AsyncAPIResource):
         wallets: Sequence[str] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetChainTradesResponse:
-        """Returns a coin's trades, newest first, with running buy and sell totals. Pass `nextCursor` as `cursor`, or use `before` and `after` with a trade's `ordinalKey`. A token queried on a chain it does not trade on answers 503 (not charged). Costs 1 credit.
+        """Returns a coin's trades, newest first, with running buy and sell totals. Pass `nextCursor` as `cursor` for the next page. A token queried on a chain it does not trade on answers 503 (not charged). Costs 1 credit.
 
         Args:
             chain: Chain the coin trades on; `hypercore` for HyperCore perps.
             address: Coin address on the chosen chain: a base58 mint on Solana, a 0x
                 token on an EVM chain, or the coin name (such as BTC) on hypercore.
-            after: Trades newer than this `ordinalKey`.
-            before: Trades older than this `ordinalKey`.
+            after: Refused with a 400 (not charged): pump.fun pages trades by
+                `cursor` only.
+            before: Refused with a 400 (not charged): pump.fun pages trades by
+                `cursor` only.
             cursor: `nextCursor` from the previous page; omit for the first page.
-            kinds: Trade kinds to keep. HyperCore coins default to `perp_fill`.
+            kinds: Refused with a 400 (not charged): pump.fun no longer filters by
+                kind. HyperCore coins return `perp_fill` rows, other chains `swap`
+                rows.
             limit: Maximum trades to return.
             min_usd: Drop trades smaller than this in USD.
             pool: Keep trades in this pool only.
@@ -2754,7 +2758,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[VideoFeed]:
-        """Curated video feed of livestream clips, with each clip's coin. Costs 1 credit.
+        """The week's most watched livestream highlight clips, each with its coin. Costs 5 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -3484,7 +3488,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetInMemoryCoinResponse:
-        """The indexer's in-memory snapshot of a coin, refreshed faster than the coin record. Keys starting with `_` are the indexer's cache bookkeeping and appear on some answers only. Costs 1 credit.
+        """A coin's live holder snapshot: holder count, top-10, dev, sniper and bundler share of supply, and lifetime trader fees. A figure the source does not report is left out. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3781,7 +3785,7 @@ class Pumpfun(AsyncAPIResource):
         per_member_limit: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionHighlightsResponse:
-        """The competition's biggest winning trades across every ranked entry, with coin and trader details. Each trader is capped at `per_member_limit` rows. Costs 1 credit.
+        """The biggest winning trades of the competition's top `limit` ranked entries, with coin and trader details. Each trader is capped at `per_member_limit` rows. Costs 10 credits.
 
         Args:
             competition_id: Competition UUID. Slugs work on
@@ -5043,8 +5047,9 @@ class Pumpfun(AsyncAPIResource):
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
-            limit: Maximum callouts to return. pump.fun pages in sizes 1, 4, 10, 20,
-                30 and 50, so other values round down.
+            limit: Maximum callouts to return. pump.fun pages in sizes 20, 30 and 50
+                (20 and 30 with `sort_by=MULTIPLE`, 20 with a `window`), so other
+                values round down.
             page_token: `nextPageToken` from the previous page.
             sort_by: Ranking column.
             sort_order: Sort direction. pump.fun serves `DESC` only.
@@ -6480,16 +6485,20 @@ class SyncPumpfun(SyncAPIResource):
         wallets: Sequence[str] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetChainTradesResponse:
-        """Returns a coin's trades, newest first, with running buy and sell totals. Pass `nextCursor` as `cursor`, or use `before` and `after` with a trade's `ordinalKey`. A token queried on a chain it does not trade on answers 503 (not charged). Costs 1 credit.
+        """Returns a coin's trades, newest first, with running buy and sell totals. Pass `nextCursor` as `cursor` for the next page. A token queried on a chain it does not trade on answers 503 (not charged). Costs 1 credit.
 
         Args:
             chain: Chain the coin trades on; `hypercore` for HyperCore perps.
             address: Coin address on the chosen chain: a base58 mint on Solana, a 0x
                 token on an EVM chain, or the coin name (such as BTC) on hypercore.
-            after: Trades newer than this `ordinalKey`.
-            before: Trades older than this `ordinalKey`.
+            after: Refused with a 400 (not charged): pump.fun pages trades by
+                `cursor` only.
+            before: Refused with a 400 (not charged): pump.fun pages trades by
+                `cursor` only.
             cursor: `nextCursor` from the previous page; omit for the first page.
-            kinds: Trade kinds to keep. HyperCore coins default to `perp_fill`.
+            kinds: Refused with a 400 (not charged): pump.fun no longer filters by
+                kind. HyperCore coins return `perp_fill` rows, other chains `swap`
+                rows.
             limit: Maximum trades to return.
             min_usd: Drop trades smaller than this in USD.
             pool: Keep trades in this pool only.
@@ -6539,7 +6548,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[VideoFeed]:
-        """Curated video feed of livestream clips, with each clip's coin. Costs 1 credit.
+        """The week's most watched livestream highlight clips, each with its coin. Costs 5 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -7267,7 +7276,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetInMemoryCoinResponse:
-        """The indexer's in-memory snapshot of a coin, refreshed faster than the coin record. Keys starting with `_` are the indexer's cache bookkeeping and appear on some answers only. Costs 1 credit.
+        """A coin's live holder snapshot: holder count, top-10, dev, sniper and bundler share of supply, and lifetime trader fees. A figure the source does not report is left out. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7564,7 +7573,7 @@ class SyncPumpfun(SyncAPIResource):
         per_member_limit: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionHighlightsResponse:
-        """The competition's biggest winning trades across every ranked entry, with coin and trader details. Each trader is capped at `per_member_limit` rows. Costs 1 credit.
+        """The biggest winning trades of the competition's top `limit` ranked entries, with coin and trader details. Each trader is capped at `per_member_limit` rows. Costs 10 credits.
 
         Args:
             competition_id: Competition UUID. Slugs work on
@@ -8820,8 +8829,9 @@ class SyncPumpfun(SyncAPIResource):
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
-            limit: Maximum callouts to return. pump.fun pages in sizes 1, 4, 10, 20,
-                30 and 50, so other values round down.
+            limit: Maximum callouts to return. pump.fun pages in sizes 20, 30 and 50
+                (20 and 30 with `sort_by=MULTIPLE`, 20 with a `window`), so other
+                values round down.
             page_token: `nextPageToken` from the previous page.
             sort_by: Ranking column.
             sort_order: Sort direction. pump.fun serves `DESC` only.
