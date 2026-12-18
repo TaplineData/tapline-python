@@ -1062,9 +1062,9 @@ class SearchAdsParams(BaseModel):
     """
     Search text.
     """
-    page_id: Annotated[str | None, Field(examples=["15087023444"], pattern="^\\d{1,20}$")] = None
+    page_id: Annotated[str | None, Field(pattern="^\\d{1,20}$")] = None
     """
-    Advertiser id from `/ad-library/advertisers/search`. One of `query` or `page_id` is required.
+    Numeric advertiser id, such as `15087023444`, from `/ad-library/advertisers/search`. One of `query` or `page_id` is required.
     """
     match: AdMatch | None = AdMatch.ANY_WORDS
     """
@@ -1120,9 +1120,9 @@ class SearchAdsWithTransparencyParams(BaseModel):
     """
     Search text.
     """
-    page_id: Annotated[str | None, Field(examples=["15087023444"], pattern="^\\d{1,20}$")] = None
+    page_id: Annotated[str | None, Field(pattern="^\\d{1,20}$")] = None
     """
-    Advertiser id from `/ad-library/advertisers/search`. One of `query` or `page_id` is required.
+    Numeric advertiser id, such as `15087023444`, from `/ad-library/advertisers/search`. One of `query` or `page_id` is required.
     """
     match: AdMatch | None = AdMatch.ANY_WORDS
     """

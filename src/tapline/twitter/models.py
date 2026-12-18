@@ -103,11 +103,9 @@ class GetProfileParams(BaseModel):
     """
     X handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
-    user_id: Annotated[
-        str | None, Field(examples=["1952858158382428160"], pattern="^[0-9]{1,19}$")
-    ] = None
+    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,19}$")] = None
     """
-    Numeric X user id; it survives handle changes. One of `handle` or `user_id` is required.
+    Numeric X user id, such as `1952858158382428160`; it survives handle changes. One of `handle` or `user_id` is required.
     """
 
 
@@ -475,6 +473,10 @@ class TwitterPost(BaseModel):
     author: TwitterUser | None = None
     entities: TwitterEntities
     quoted_post: TwitterPostReference | None = None
+    reposted_post: TwitterPostReference | None = None
+    """
+    Reposted post: the post this repost shares; set when `is_repost` is true.
+    """
     reply_to: TwitterReplyReference | None = None
     card: TwitterCard | None = None
     article: TwitterArticle | None = None
@@ -503,7 +505,7 @@ class TwitterPost(BaseModel):
     """
     is_repost: bool
     """
-    Is repost: always false, since the logged-out x.com pages this API reads hold original posts only.
+    Is repost: the post shares another account's post, which `reposted_post` holds.
     """
     is_note_post: bool
     """
@@ -856,6 +858,10 @@ class TwitterTweetResponse(BaseModel):
     author: TwitterUser | None = None
     entities: TwitterEntities
     quoted_post: TwitterPostReference | None = None
+    reposted_post: TwitterPostReference | None = None
+    """
+    Reposted post: the post this repost shares; set when `is_repost` is true.
+    """
     reply_to: TwitterReplyReference | None = None
     card: TwitterCard | None = None
     article: TwitterArticle | None = None
@@ -884,7 +890,7 @@ class TwitterTweetResponse(BaseModel):
     """
     is_repost: bool
     """
-    Is repost: always false, since the logged-out x.com pages this API reads hold original posts only.
+    Is repost: the post shares another account's post, which `reposted_post` holds.
     """
     is_note_post: bool
     """

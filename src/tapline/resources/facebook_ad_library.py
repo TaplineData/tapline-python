@@ -250,8 +250,9 @@ class FacebookAdLibrary(AsyncAPIResource):
                 for several.
             match: Match any of the words or the exact phrase.
             media_type: Creative format.
-            page_id: Advertiser id from `/ad-library/advertisers/search`. One of
-                `query` or `page_id` is required.
+            page_id: Numeric advertiser id, such as `15087023444`, from `/ad-
+                library/advertisers/search`. One of `query` or `page_id` is
+                required.
             platforms: Only ads shown on these platforms; repeat the parameter for
                 several.
             query: Search text.
@@ -313,8 +314,9 @@ class FacebookAdLibrary(AsyncAPIResource):
                 for several.
             match: Match any of the words or the exact phrase.
             media_type: Creative format.
-            page_id: Advertiser id from `/ad-library/advertisers/search`. One of
-                `query` or `page_id` is required.
+            page_id: Numeric advertiser id, such as `15087023444`, from `/ad-
+                library/advertisers/search`. One of `query` or `page_id` is
+                required.
             platforms: Only ads shown on these platforms; repeat the parameter for
                 several.
             query: Search text.
@@ -585,8 +587,9 @@ class SyncFacebookAdLibrary(SyncAPIResource):
                 for several.
             match: Match any of the words or the exact phrase.
             media_type: Creative format.
-            page_id: Advertiser id from `/ad-library/advertisers/search`. One of
-                `query` or `page_id` is required.
+            page_id: Numeric advertiser id, such as `15087023444`, from `/ad-
+                library/advertisers/search`. One of `query` or `page_id` is
+                required.
             platforms: Only ads shown on these platforms; repeat the parameter for
                 several.
             query: Search text.
@@ -648,8 +651,9 @@ class SyncFacebookAdLibrary(SyncAPIResource):
                 for several.
             match: Match any of the words or the exact phrase.
             media_type: Creative format.
-            page_id: Advertiser id from `/ad-library/advertisers/search`. One of
-                `query` or `page_id` is required.
+            page_id: Numeric advertiser id, such as `15087023444`, from `/ad-
+                library/advertisers/search`. One of `query` or `page_id` is
+                required.
             platforms: Only ads shown on these platforms; repeat the parameter for
                 several.
             query: Search text.

@@ -4343,7 +4343,8 @@ class Pumpfun(AsyncAPIResource):
         """The trader leaderboard for one mayhem-mode coin. A coin that never ran an agent answers 404. Costs 1 credit.
 
         Args:
-            mint: Coin address: a Solana mint or an EVM token (0x).
+            mint: Mint of a coin that ran a mayhem-mode agent, from
+                `/v1/pumpfun/mayhem/coins`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -8127,7 +8128,8 @@ class SyncPumpfun(SyncAPIResource):
         """The trader leaderboard for one mayhem-mode coin. A coin that never ran an agent answers 404. Costs 1 credit.
 
         Args:
-            mint: Coin address: a Solana mint or an EVM token (0x).
+            mint: Mint of a coin that ran a mayhem-mode agent, from
+                `/v1/pumpfun/mayhem/coins`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:

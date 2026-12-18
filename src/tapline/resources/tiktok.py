@@ -69,6 +69,7 @@ def _get_profile(
 def _get_profile_videos(
     *,
     handle: str | None = None,
+    include_exact_stats: bool = False,
     max_cursor: str | None = None,
     region: str | None = None,
     sec_uid: str | None = None,
@@ -81,6 +82,7 @@ def _get_profile_videos(
         TikTokProfileVideosResponse,
         {
             "handle": handle,
+            "include_exact_stats": include_exact_stats,
             "max_cursor": max_cursor,
             "region": region,
             "sec_uid": sec_uid,
@@ -123,12 +125,23 @@ def _get_search_suggestions(
 
 
 def _search_users(
-    *, query: str, cursor: int | None = None, region: str | None = None, trim: bool | None = None
+    *,
+    query: str,
+    cursor: int | None = None,
+    include_full_profiles: bool = False,
+    region: str | None = None,
+    trim: bool | None = None,
 ) -> Request[TikTokUserSearchResponse]:
     return Request(
         _PREFIX + "/search/users",
         TikTokUserSearchResponse,
-        {"query": query, "cursor": cursor, "region": region, "trim": trim},
+        {
+            "query": query,
+            "cursor": cursor,
+            "include_full_profiles": include_full_profiles,
+            "region": region,
+            "trim": trim,
+        },
     )
 
 
@@ -200,12 +213,21 @@ def _get_comment_replies(
 
 
 def _get_comments(
-    *, url: str, cursor: int | None = None, trim: bool | None = None
+    *,
+    url: str,
+    cursor: int | None = None,
+    include_author_region: bool = False,
+    trim: bool | None = None,
 ) -> Request[TikTokCommentsResponse]:
     return Request(
         _PREFIX + "/video/comments",
         TikTokCommentsResponse,
-        {"url": url, "cursor": cursor, "trim": trim},
+        {
+            "url": url,
+            "cursor": cursor,
+            "include_author_region": include_author_region,
+            "trim": trim,
+        },
     )
 
 
@@ -287,8 +309,8 @@ class Tiktok(AsyncAPIResource):
             cache_max_age: Ignored. Every request fetches a fresh response.
             handle: TikTok handle, with or without a leading @. One of `handle` or
                 `user_id` is required.
-            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
-                `user_id` is required.
+            user_id: Numeric TikTok user id (`user.id`), such as
+                `6659752019493208069`. One of `handle` or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -303,6 +325,7 @@ class Tiktok(AsyncAPIResource):
         self,
         *,
         handle: str | None = None,
+        include_exact_stats: bool = False,
         max_cursor: str | None = None,
         region: str | None = None,
         sec_uid: str | None = None,
@@ -311,24 +334,32 @@ class Tiktok(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileVideosResponse:
-        """Returns up to 35 videos per page from a profile; send `max_cursor` for the next page. Costs 1 credit.
+        """Returns up to 35 videos per page from a profile, named by handle, user ID or secUid, newest or most popular first; send `max_cursor` for the next page. `include_exact_stats=true` reads exact counts, downloads and region. Costs 1 credit, plus 1 per 1 app feed page read with `include_exact_stats=true`.
 
         Args:
             handle: TikTok handle, with or without a leading @. One of `handle` or
                 `user_id` is required.
+            include_exact_stats: Set to `true` to read each video's exact counts
+                from TikTok's app: `statistics` then holds unrounded play, like,
+                comment, share and save counts (the web rounds counts above 10,000)
+                plus `download_count`, and the video gains `region` and its tagged
+                place's `location.latitude`/`longitude`. One more upstream read per
+                20 videos.
             max_cursor: The `max_cursor` from the previous page. Omit it for the
                 first page.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
                 `PH`. TikTok answers as it does to a viewer in that country; it does
                 not filter results to that country.
             sec_uid: The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`),
-                instead of `handle` or `user_id`; it skips the profile lookup, so a
-                private account answers an empty page instead of a 403.
+                such as `MS4wLjABAAAAINC_ElRR-l1RCcnEjOZhNO-9wOzAMf-
+                YHXqRY8vvG9bEhMRa6iu23TaE3JPZYXBD`, instead of `handle` or
+                `user_id`; it skips the profile lookup, so a private account answers
+                an empty page instead of a 403.
             sort_by: `latest` (default) or `popular`, most viewed first.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
-            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
-                `user_id` is required.
+            user_id: Numeric TikTok user id (`user.id`), such as
+                `6659752019493208069`. One of `handle` or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -337,6 +368,7 @@ class Tiktok(AsyncAPIResource):
         return await self._send(
             _get_profile_videos(
                 handle=handle,
+                include_exact_stats=include_exact_stats,
                 max_cursor=max_cursor,
                 region=region,
                 sec_uid=sec_uid,
@@ -409,16 +441,21 @@ class Tiktok(AsyncAPIResource):
         *,
         query: str,
         cursor: int | None = None,
+        include_full_profiles: bool = False,
         region: str | None = None,
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokUserSearchResponse:
-        """Accounts matching a query, 10 per page. Pass `cursor` back while `has_more` is true. Costs 1 credit.
+        """Accounts matching a query, 10 per page. Pass `cursor` back while `has_more` is true. `include_full_profiles=true` adds following and video counts, country and linked accounts. Costs 1 credit, plus 2 per 1 page read with `include_full_profiles=true`.
 
         Args:
             query: What to search TikTok for.
             cursor: The `cursor` from the previous page of the same search. It
                 expires 30 minutes after it is issued. Omit it for the first page.
+            include_full_profiles: Set to `true` to add each account's
+                `following_count`, `aweme_count`, `region` and linked
+                `instagram_id`/`youtube_channel`. About one more upstream read per
+                account.
             region: Two-letter country code TikTok searches from, `US` by default.
                 Supported: `AR`, `AT`, `AU`, `BD`, `BR`, `CA`, `CH`, `CL`, `DE`,
                 `ES`, `FR`, `GB`, `IE`, `IT`, `JP`, `NL`, `PL`, `PT`, `SE`, `SG`,
@@ -431,7 +468,14 @@ class Tiktok(AsyncAPIResource):
             A :class:`~tapline.tiktok.TikTokUserSearchResponse`.
         """
         return await self._send(
-            _search_users(query=query, cursor=cursor, region=region, trim=trim), timeout=timeout
+            _search_users(
+                query=query,
+                cursor=cursor,
+                include_full_profiles=include_full_profiles,
+                region=region,
+                trim=trim,
+            ),
+            timeout=timeout,
         )
 
     async def get_song(
@@ -492,8 +536,8 @@ class Tiktok(AsyncAPIResource):
                 page.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
-            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
-                `user_id` is required.
+            user_id: Numeric TikTok user id (`user.id`), such as
+                `6659752019493208069`. One of `handle` or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -599,16 +643,20 @@ class Tiktok(AsyncAPIResource):
         *,
         url: str,
         cursor: int | None = None,
+        include_author_region: bool = False,
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokCommentsResponse:
-        """Comments on a video, up to 50 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. Costs 1 credit.
+        """Comments on a video, up to 50 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. `include_author_region=true` adds commenters' countries. Costs 1 credit, plus 4 per 1 page read with `include_author_region=true`.
 
         Args:
             url: A TikTok video or photo post URL:
                 `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
                 `https://vm.tiktok.com/<code>/` share link.
             cursor: The `cursor` from the previous page. Omit it for the first page.
+            include_author_region: Set to `true` to add each commenter's country as
+                `user.region`, when the commenter has a public video. About one more
+                upstream read per commenter.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
             timeout: Overrides the client's timeout for this request.
@@ -616,7 +664,12 @@ class Tiktok(AsyncAPIResource):
         Returns:
             A :class:`~tapline.tiktok.TikTokCommentsResponse`.
         """
-        return await self._send(_get_comments(url=url, cursor=cursor, trim=trim), timeout=timeout)
+        return await self._send(
+            _get_comments(
+                url=url, cursor=cursor, include_author_region=include_author_region, trim=trim
+            ),
+            timeout=timeout,
+        )
 
     async def get_transcript(
         self,
@@ -715,8 +768,8 @@ class SyncTiktok(SyncAPIResource):
             cache_max_age: Ignored. Every request fetches a fresh response.
             handle: TikTok handle, with or without a leading @. One of `handle` or
                 `user_id` is required.
-            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
-                `user_id` is required.
+            user_id: Numeric TikTok user id (`user.id`), such as
+                `6659752019493208069`. One of `handle` or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -731,6 +784,7 @@ class SyncTiktok(SyncAPIResource):
         self,
         *,
         handle: str | None = None,
+        include_exact_stats: bool = False,
         max_cursor: str | None = None,
         region: str | None = None,
         sec_uid: str | None = None,
@@ -739,24 +793,32 @@ class SyncTiktok(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileVideosResponse:
-        """Returns up to 35 videos per page from a profile; send `max_cursor` for the next page. Costs 1 credit.
+        """Returns up to 35 videos per page from a profile, named by handle, user ID or secUid, newest or most popular first; send `max_cursor` for the next page. `include_exact_stats=true` reads exact counts, downloads and region. Costs 1 credit, plus 1 per 1 app feed page read with `include_exact_stats=true`.
 
         Args:
             handle: TikTok handle, with or without a leading @. One of `handle` or
                 `user_id` is required.
+            include_exact_stats: Set to `true` to read each video's exact counts
+                from TikTok's app: `statistics` then holds unrounded play, like,
+                comment, share and save counts (the web rounds counts above 10,000)
+                plus `download_count`, and the video gains `region` and its tagged
+                place's `location.latitude`/`longitude`. One more upstream read per
+                20 videos.
             max_cursor: The `max_cursor` from the previous page. Omit it for the
                 first page.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
                 `PH`. TikTok answers as it does to a viewer in that country; it does
                 not filter results to that country.
             sec_uid: The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`),
-                instead of `handle` or `user_id`; it skips the profile lookup, so a
-                private account answers an empty page instead of a 403.
+                such as `MS4wLjABAAAAINC_ElRR-l1RCcnEjOZhNO-9wOzAMf-
+                YHXqRY8vvG9bEhMRa6iu23TaE3JPZYXBD`, instead of `handle` or
+                `user_id`; it skips the profile lookup, so a private account answers
+                an empty page instead of a 403.
             sort_by: `latest` (default) or `popular`, most viewed first.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
-            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
-                `user_id` is required.
+            user_id: Numeric TikTok user id (`user.id`), such as
+                `6659752019493208069`. One of `handle` or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -765,6 +827,7 @@ class SyncTiktok(SyncAPIResource):
         return self._send(
             _get_profile_videos(
                 handle=handle,
+                include_exact_stats=include_exact_stats,
                 max_cursor=max_cursor,
                 region=region,
                 sec_uid=sec_uid,
@@ -835,16 +898,21 @@ class SyncTiktok(SyncAPIResource):
         *,
         query: str,
         cursor: int | None = None,
+        include_full_profiles: bool = False,
         region: str | None = None,
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokUserSearchResponse:
-        """Accounts matching a query, 10 per page. Pass `cursor` back while `has_more` is true. Costs 1 credit.
+        """Accounts matching a query, 10 per page. Pass `cursor` back while `has_more` is true. `include_full_profiles=true` adds following and video counts, country and linked accounts. Costs 1 credit, plus 2 per 1 page read with `include_full_profiles=true`.
 
         Args:
             query: What to search TikTok for.
             cursor: The `cursor` from the previous page of the same search. It
                 expires 30 minutes after it is issued. Omit it for the first page.
+            include_full_profiles: Set to `true` to add each account's
+                `following_count`, `aweme_count`, `region` and linked
+                `instagram_id`/`youtube_channel`. About one more upstream read per
+                account.
             region: Two-letter country code TikTok searches from, `US` by default.
                 Supported: `AR`, `AT`, `AU`, `BD`, `BR`, `CA`, `CH`, `CL`, `DE`,
                 `ES`, `FR`, `GB`, `IE`, `IT`, `JP`, `NL`, `PL`, `PT`, `SE`, `SG`,
@@ -857,7 +925,14 @@ class SyncTiktok(SyncAPIResource):
             A :class:`~tapline.tiktok.TikTokUserSearchResponse`.
         """
         return self._send(
-            _search_users(query=query, cursor=cursor, region=region, trim=trim), timeout=timeout
+            _search_users(
+                query=query,
+                cursor=cursor,
+                include_full_profiles=include_full_profiles,
+                region=region,
+                trim=trim,
+            ),
+            timeout=timeout,
         )
 
     def get_song(
@@ -918,8 +993,8 @@ class SyncTiktok(SyncAPIResource):
                 page.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
-            user_id: Numeric TikTok user id (`user.id`). One of `handle` or
-                `user_id` is required.
+            user_id: Numeric TikTok user id (`user.id`), such as
+                `6659752019493208069`. One of `handle` or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1025,16 +1100,20 @@ class SyncTiktok(SyncAPIResource):
         *,
         url: str,
         cursor: int | None = None,
+        include_author_region: bool = False,
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokCommentsResponse:
-        """Comments on a video, up to 50 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. Costs 1 credit.
+        """Comments on a video, up to 50 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. `include_author_region=true` adds commenters' countries. Costs 1 credit, plus 4 per 1 page read with `include_author_region=true`.
 
         Args:
             url: A TikTok video or photo post URL:
                 `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
                 `https://vm.tiktok.com/<code>/` share link.
             cursor: The `cursor` from the previous page. Omit it for the first page.
+            include_author_region: Set to `true` to add each commenter's country as
+                `user.region`, when the commenter has a public video. About one more
+                upstream read per commenter.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
             timeout: Overrides the client's timeout for this request.
@@ -1042,7 +1121,12 @@ class SyncTiktok(SyncAPIResource):
         Returns:
             A :class:`~tapline.tiktok.TikTokCommentsResponse`.
         """
-        return self._send(_get_comments(url=url, cursor=cursor, trim=trim), timeout=timeout)
+        return self._send(
+            _get_comments(
+                url=url, cursor=cursor, include_author_region=include_author_region, trim=trim
+            ),
+            timeout=timeout,
+        )
 
     def get_transcript(
         self,

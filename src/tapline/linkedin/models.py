@@ -479,6 +479,10 @@ class LinkedinAdsSearchResponse(BaseModel):
     """
     Up to 24 ads, newest first; pass `pagination.next_cursor` as `cursor` for the next page.
     """
+    total_count: int | None
+    """
+    Ads that match the search, as LinkedIn counts them on the first page; null on later pages.
+    """
     pagination: LinkedinAdSearchPagination
 
 
@@ -1666,6 +1670,12 @@ class SearchAdsParams(BaseModel):
     ] = None
     """
     Advertiser name; LinkedIn matches names that contain it.
+    """
+    company_ids: Annotated[
+        str | None, Field(examples=["1586"], pattern="^\\d{1,12}(,\\d{1,12}){0,19}$")
+    ] = None
+    """
+    Comma-separated LinkedIn numeric company ids, up to 20 (the company `id` from `/v1/linkedin/company`).
     """
     keyword: Annotated[
         str | None, Field(examples=["cloud security"], max_length=200, min_length=1)

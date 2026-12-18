@@ -4545,9 +4545,9 @@ class ZillowV2SearchHomesParams(BaseModel):
     """
     Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required.
     """
-    region_id: Annotated[int | None, Field(examples=[20330], ge=1, le=1000000000)] = None
+    region_id: Annotated[int | None, Field(ge=1, le=1000000000)] = None
     """
-    `region_id` from `/v2/zillow/locations`; send with `region_type`, not `location`.
+    `region_id` from `/v2/zillow/locations`, such as `20330`; send with `region_type`, not `location`.
     """
     region_type: ZillowV2RegionType | None = None
     """

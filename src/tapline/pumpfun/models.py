@@ -5392,12 +5392,12 @@ class MayhemCoinTopTradersParams(BaseModel):
     mint: Annotated[
         str,
         Field(
-            examples=["7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump"],
+            examples=["9DFna3teQ4K2RtjuDn9MFLo1fz8kR9msebLugzJQqBFh"],
             pattern="^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|0x[0-9a-fA-F]{40})$",
         ),
     ]
     """
-    Coin address: a Solana mint or an EVM token (0x).
+    Mint of a coin that ran a mayhem-mode agent, from `/v1/pumpfun/mayhem/coins`.
     """
 
 

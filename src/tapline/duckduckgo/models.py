@@ -1537,13 +1537,13 @@ class GetWeatherParams(BaseModel):
     """
     English place name. One of `place` or `latitude` and `longitude` is required.
     """
-    latitude: Annotated[float | None, Field(examples=[40.7128], ge=-90.0, le=90.0)] = None
+    latitude: Annotated[float | None, Field(ge=-90.0, le=90.0)] = None
     """
-    Latitude; send with `longitude`.
+    Latitude, such as `40.7128`; send with `longitude`, not `place`.
     """
-    longitude: Annotated[float | None, Field(examples=[-74.006], ge=-180.0, le=180.0)] = None
+    longitude: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
     """
-    Longitude; send with `latitude`.
+    Longitude, such as `-74.006`; send with `latitude`, not `place`.
     """
 
 

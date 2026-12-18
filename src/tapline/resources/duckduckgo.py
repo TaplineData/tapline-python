@@ -876,8 +876,10 @@ class Duckduckgo(AsyncAPIResource):
         """Get the weather and forecast for a place or a point, in metric units. Costs 3 credits.
 
         Args:
-            latitude: Latitude; send with `longitude`.
-            longitude: Longitude; send with `latitude`.
+            latitude: Latitude, such as `40.7128`; send with `longitude`, not
+                `place`.
+            longitude: Longitude, such as `-74.006`; send with `latitude`, not
+                `place`.
             place: English place name. One of `place` or `latitude` and `longitude`
                 is required.
             timeout: Overrides the client's timeout for this request.
@@ -1447,8 +1449,10 @@ class SyncDuckduckgo(SyncAPIResource):
         """Get the weather and forecast for a place or a point, in metric units. Costs 3 credits.
 
         Args:
-            latitude: Latitude; send with `longitude`.
-            longitude: Longitude; send with `latitude`.
+            latitude: Latitude, such as `40.7128`; send with `longitude`, not
+                `place`.
+            longitude: Longitude, such as `-74.006`; send with `latitude`, not
+                `place`.
             place: English place name. One of `place` or `latitude` and `longitude`
                 is required.
             timeout: Overrides the client's timeout for this request.

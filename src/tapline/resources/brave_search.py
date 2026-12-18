@@ -338,8 +338,8 @@ class BraveSearch(AsyncAPIResource):
         Args:
             destination: `latitude,longitude`.
             origin: `latitude,longitude`.
-            arrival_time: Local arrival time, `YYYY-MM-DDTHH:MM`. Not with
-                `departure_time`.
+            arrival_time: Local arrival time, `YYYY-MM-DDTHH:MM`, such as
+                `2026-11-03T09:00`. Not with `departure_time`.
             avoid: Features to avoid; walking and cycling routes take only
                 `ferries`, which they otherwise may use. Repeat for several.
             departure_time: Local departure time, `YYYY-MM-DDTHH:MM`. Not with
@@ -383,8 +383,8 @@ class BraveSearch(AsyncAPIResource):
         Args:
             destination: `latitude,longitude`.
             origin: `latitude,longitude`.
-            arrival_time: Local arrival time, `YYYY-MM-DDTHH:MM`. Not with
-                `departure_time`.
+            arrival_time: Local arrival time, `YYYY-MM-DDTHH:MM`, such as
+                `2026-11-03T09:00`. Not with `departure_time`.
             departure_time: Local departure time, `YYYY-MM-DDTHH:MM`. Not with
                 `arrival_time`.
             exclude_modes: Transit modes to leave out; repeat for several.
@@ -907,8 +907,8 @@ class SyncBraveSearch(SyncAPIResource):
         Args:
             destination: `latitude,longitude`.
             origin: `latitude,longitude`.
-            arrival_time: Local arrival time, `YYYY-MM-DDTHH:MM`. Not with
-                `departure_time`.
+            arrival_time: Local arrival time, `YYYY-MM-DDTHH:MM`, such as
+                `2026-11-03T09:00`. Not with `departure_time`.
             avoid: Features to avoid; walking and cycling routes take only
                 `ferries`, which they otherwise may use. Repeat for several.
             departure_time: Local departure time, `YYYY-MM-DDTHH:MM`. Not with
@@ -952,8 +952,8 @@ class SyncBraveSearch(SyncAPIResource):
         Args:
             destination: `latitude,longitude`.
             origin: `latitude,longitude`.
-            arrival_time: Local arrival time, `YYYY-MM-DDTHH:MM`. Not with
-                `departure_time`.
+            arrival_time: Local arrival time, `YYYY-MM-DDTHH:MM`, such as
+                `2026-11-03T09:00`. Not with `departure_time`.
             departure_time: Local departure time, `YYYY-MM-DDTHH:MM`. Not with
                 `arrival_time`.
             exclude_modes: Transit modes to leave out; repeat for several.

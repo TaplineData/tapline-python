@@ -42,6 +42,7 @@ def _get_ad(*, url: str) -> Request[LinkedinAdResponse]:
 def _search_ads(
     *,
     advertiser: str | None = None,
+    company_ids: str | None = None,
     countries: str | None = None,
     cursor: str | None = None,
     date_range: LinkedinAdDateRangeParam | None = None,
@@ -55,6 +56,7 @@ def _search_ads(
         LinkedinAdsSearchResponse,
         {
             "advertiser": advertiser,
+            "company_ids": company_ids,
             "countries": countries,
             "cursor": cursor,
             "date_range": date_range,
@@ -214,6 +216,7 @@ class Linkedin(AsyncAPIResource):
         self,
         *,
         advertiser: str | None = None,
+        company_ids: str | None = None,
         countries: str | None = None,
         cursor: str | None = None,
         date_range: LinkedinAdDateRangeParam | None = None,
@@ -227,6 +230,8 @@ class Linkedin(AsyncAPIResource):
 
         Args:
             advertiser: Advertiser name; LinkedIn matches names that contain it.
+            company_ids: Comma-separated LinkedIn numeric company ids, up to 20 (the
+                company `id` from `/v1/linkedin/company`).
             countries: Comma-separated ISO country codes, up to 50: only ads shown
                 in these countries.
             cursor: The `pagination.next_cursor` from the previous page. Omit it, or
@@ -246,6 +251,7 @@ class Linkedin(AsyncAPIResource):
         return await self._send(
             _search_ads(
                 advertiser=advertiser,
+                company_ids=company_ids,
                 countries=countries,
                 cursor=cursor,
                 date_range=date_range,
@@ -615,6 +621,7 @@ class SyncLinkedin(SyncAPIResource):
         self,
         *,
         advertiser: str | None = None,
+        company_ids: str | None = None,
         countries: str | None = None,
         cursor: str | None = None,
         date_range: LinkedinAdDateRangeParam | None = None,
@@ -628,6 +635,8 @@ class SyncLinkedin(SyncAPIResource):
 
         Args:
             advertiser: Advertiser name; LinkedIn matches names that contain it.
+            company_ids: Comma-separated LinkedIn numeric company ids, up to 20 (the
+                company `id` from `/v1/linkedin/company`).
             countries: Comma-separated ISO country codes, up to 50: only ads shown
                 in these countries.
             cursor: The `pagination.next_cursor` from the previous page. Omit it, or
@@ -647,6 +656,7 @@ class SyncLinkedin(SyncAPIResource):
         return self._send(
             _search_ads(
                 advertiser=advertiser,
+                company_ids=company_ids,
                 countries=countries,
                 cursor=cursor,
                 date_range=date_range,

@@ -95,11 +95,11 @@ class CandlesticksParams(BaseModel):
     """
     GeckoTerminal numeric pair id, from the pool's `pairs` relationship.
     """
-    from_timestamp: Annotated[int, Field(ge=0)]
+    from_timestamp: Annotated[int, Field(examples=[1796083200], ge=0)]
     """
     Unix timestamp for the start of the window.
     """
-    to_timestamp: Annotated[int, Field(ge=0)]
+    to_timestamp: Annotated[int, Field(examples=[1796104800], ge=0)]
     """
     Unix timestamp for the end of the window.
     """
@@ -1070,11 +1070,11 @@ class PoolSenderSwapsParams(BaseModel):
     """
     On-chain pool address.
     """
-    from_timestamp: Annotated[int, Field(ge=0)]
+    from_timestamp: Annotated[int, Field(examples=[1796083200], ge=0)]
     """
     Unix timestamp for the start of the window.
     """
-    to_timestamp: Annotated[int, Field(ge=0)]
+    to_timestamp: Annotated[int, Field(examples=[1796104800], ge=0)]
     """
     Unix timestamp for the end of the window.
     """

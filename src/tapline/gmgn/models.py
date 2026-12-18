@@ -2355,7 +2355,7 @@ class RuggedToken(BaseModel):
 
 class SearchParams(BaseModel):
     chain: Annotated[Chain, Field(examples=["sol"])]
-    q: str
+    q: Annotated[str, Field(examples=["bonk"])]
     """
     Name, symbol, contract address or wallet address.
     """

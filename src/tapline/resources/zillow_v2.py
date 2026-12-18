@@ -2001,8 +2001,8 @@ class ZillowV2(AsyncAPIResource):
             pets: Rentals that allow all these pets (`pets=cats,small_dogs`).
             pool: Homes with a pool only.
             price_reduced: Homes with a price cut only. Homes for sale only.
-            region_id: `region_id` from `/v2/zillow/locations`; send with
-                `region_type`, not `location`.
+            region_id: `region_id` from `/v2/zillow/locations`, such as `20330`;
+                send with `region_type`, not `location`.
             region_type: The region suggestion's `region_type`; required with
                 `region_id`.
             rental_amenities: Rentals with all these amenities
@@ -3881,8 +3881,8 @@ class SyncZillowV2(SyncAPIResource):
             pets: Rentals that allow all these pets (`pets=cats,small_dogs`).
             pool: Homes with a pool only.
             price_reduced: Homes with a price cut only. Homes for sale only.
-            region_id: `region_id` from `/v2/zillow/locations`; send with
-                `region_type`, not `location`.
+            region_id: `region_id` from `/v2/zillow/locations`, such as `20330`;
+                send with `region_type`, not `location`.
             region_type: The region suggestion's `region_type`; required with
                 `region_id`.
             rental_amenities: Rentals with all these amenities

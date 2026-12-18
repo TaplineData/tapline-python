@@ -4163,15 +4163,11 @@ class GetDirectionsParams(BaseModel):
     """
     Local departure time, `YYYY-MM-DDTHH:MM`. Not with `arrival_time`.
     """
-    arrival_time: Annotated[
-        str | None,
-        Field(
-            examples=["2026-11-03T09:00"],
-            pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
-        ),
-    ] = None
+    arrival_time: Annotated[str | None, Field(pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$")] = (
+        None
+    )
     """
-    Local arrival time, `YYYY-MM-DDTHH:MM`. Not with `departure_time`.
+    Local arrival time, `YYYY-MM-DDTHH:MM`, such as `2026-11-03T09:00`. Not with `departure_time`.
     """
 
 
@@ -4297,15 +4293,11 @@ class GetTransitDirectionsParams(BaseModel):
     """
     Local departure time, `YYYY-MM-DDTHH:MM`. Not with `arrival_time`.
     """
-    arrival_time: Annotated[
-        str | None,
-        Field(
-            examples=["2026-11-03T09:00"],
-            pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
-        ),
-    ] = None
+    arrival_time: Annotated[str | None, Field(pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$")] = (
+        None
+    )
     """
-    Local arrival time, `YYYY-MM-DDTHH:MM`. Not with `departure_time`.
+    Local arrival time, `YYYY-MM-DDTHH:MM`, such as `2026-11-03T09:00`. Not with `departure_time`.
     """
 
 

@@ -804,7 +804,7 @@ class Facebook(AsyncAPIResource):
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
-                `100044561550831`, from `/resolve` on its URL or `page.profile_id`
+                `100064671764885`, from `/resolve` on its URL or `page.profile_id`
                 in any answer.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page.
@@ -1460,7 +1460,7 @@ class SyncFacebook(SyncAPIResource):
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
-                `100044561550831`, from `/resolve` on its URL or `page.profile_id`
+                `100064671764885`, from `/resolve` on its URL or `page.profile_id`
                 in any answer.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page.

@@ -127,6 +127,10 @@ class GetCommentsParams(BaseModel):
     """
     A TikTok video or photo post URL: `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a `https://vm.tiktok.com/<code>/` share link.
     """
+    include_author_region: bool | None = False
+    """
+    Set to `true` to add each commenter's country as `user.region`, when the commenter has a public video. About one more upstream read per commenter.
+    """
 
 
 class GetFollowersParams(BaseModel):
@@ -145,11 +149,9 @@ class GetFollowersParams(BaseModel):
     """
     TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
-    user_id: Annotated[
-        str | None, Field(examples=["6659752019493208069"], pattern="^[0-9]{1,20}$")
-    ] = None
+    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
     """
-    Numeric TikTok user id (`user.id`). One of `handle` or `user_id` is required.
+    Numeric TikTok user id (`user.id`), such as `6659752019493208069`. One of `handle` or `user_id` is required.
     """
 
 
@@ -180,11 +182,9 @@ class GetProfileParams(BaseModel):
     """
     TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
-    user_id: Annotated[
-        str | None, Field(examples=["6659752019493208069"], pattern="^[0-9]{1,20}$")
-    ] = None
+    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
     """
-    Numeric TikTok user id (`user.id`). One of `handle` or `user_id` is required.
+    Numeric TikTok user id (`user.id`), such as `6659752019493208069`. One of `handle` or `user_id` is required.
     """
 
 
@@ -212,23 +212,17 @@ class GetProfileVideosParams(BaseModel):
     """
     TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
-    user_id: Annotated[
-        str | None, Field(examples=["6659752019493208069"], pattern="^[0-9]{1,20}$")
-    ] = None
+    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
     """
-    Numeric TikTok user id (`user.id`). One of `handle` or `user_id` is required.
+    Numeric TikTok user id (`user.id`), such as `6659752019493208069`. One of `handle` or `user_id` is required.
     """
-    sec_uid: Annotated[
-        str | None,
-        Field(
-            examples=[
-                "MS4wLjABAAAAINC_ElRR-l1RCcnEjOZhNO-9wOzAMf-YHXqRY8vvG9bEhMRa6iu23TaE3JPZYXBD"
-            ],
-            pattern="^MS4wLjAB[A-Za-z0-9_-]{1,120}$",
-        ),
-    ] = None
+    sec_uid: Annotated[str | None, Field(pattern="^MS4wLjAB[A-Za-z0-9_-]{1,120}$")] = None
     """
-    The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`), instead of `handle` or `user_id`; it skips the profile lookup, so a private account answers an empty page instead of a 403.
+    The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`), such as `MS4wLjABAAAAINC_ElRR-l1RCcnEjOZhNO-9wOzAMf-YHXqRY8vvG9bEhMRa6iu23TaE3JPZYXBD`, instead of `handle` or `user_id`; it skips the profile lookup, so a private account answers an empty page instead of a 403.
+    """
+    include_exact_stats: bool | None = False
+    """
+    Set to `true` to read each video's exact counts from TikTok's app: `statistics` then holds unrounded play, like, comment, share and save counts (the web rounds counts above 10,000) plus `download_count`, and the video gains `region` and its tagged place's `location.latitude`/`longitude`. One more upstream read per 20 videos.
     """
 
 
@@ -355,6 +349,10 @@ class SearchUsersParams(BaseModel):
     trim: bool | None = None
     """
     Retained for compatibility. Both values return the same complete cleaned response.
+    """
+    include_full_profiles: bool | None = False
+    """
+    Set to `true` to add each account's `following_count`, `aweme_count`, `region` and linked `instagram_id`/`youtube_channel`. About one more upstream read per account.
     """
 
 
@@ -977,7 +975,7 @@ class TikTokStatistics(BaseModel):
     """
     download_count: int | None = None
     """
-    Download count. App answers only.
+    Download count. App answers, and web answers with `include_exact_stats=true`.
     """
     forward_count: int | None = None
     whatsapp_share_count: int | None = None
@@ -1131,7 +1129,7 @@ class TikTokUser(BaseModel):
     twitter: TikTokLinkedTwitterAccount | None = None
     region: str | None = None
     """
-    Location: the account's country code. App answers only.
+    Location: the account's country code. App answers, `include_full_profiles=true` and `include_author_region=true`.
     """
     account_region: str | None = None
     comment_setting: int | None = None
@@ -1271,7 +1269,7 @@ class TikTokVideo(BaseModel):
     follow_up: TikTokFollowUpRelationship | None = None
     region: str | None = None
     """
-    Region: the poster's country code. App answers only.
+    Region: the poster's country code. App answers, and web answers with `include_exact_stats=true`.
     """
     content_type: str
     """
@@ -1289,6 +1287,10 @@ class TikTokVideo(BaseModel):
     branded_content_label: str | None = None
     """
     Paid partnership label, for example `Paid partnership`. App answers only.
+    """
+    is_paid_partnership: bool | None = None
+    """
+    Carries TikTok's `Paid partnership` label. Missing only when the app answer leaves out the branded content code.
     """
     ai_labels: TikTokAiLabels | None = None
     text_overlays: list[TikTokTextOverlay] | None = None

@@ -1488,9 +1488,9 @@ class ListPagePostsParams(BaseModel):
 
 
 class ListPageReelsParams(BaseModel):
-    profile_id: Annotated[str, Field(examples=["100044561550831"], pattern="^\\d{1,20}$")]
+    profile_id: Annotated[str, Field(examples=["100064671764885"], pattern="^\\d{1,20}$")]
     """
-    The page or profile's `profile_id`, such as `100044561550831`, from `/resolve` on its URL or `page.profile_id` in any answer.
+    The page or profile's `profile_id`, such as `100064671764885`, from `/resolve` on its URL or `page.profile_id` in any answer.
     """
     cursor: str | None = ""
     """

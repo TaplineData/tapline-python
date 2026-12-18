@@ -143,8 +143,8 @@ class Twitter(AsyncAPIResource):
             cache_max_age: Ignored. Profile data may use a two-minute cache.
             handle: X handle, with or without a leading @. One of `handle` or
                 `user_id` is required.
-            user_id: Numeric X user id; it survives handle changes. One of `handle`
-                or `user_id` is required.
+            user_id: Numeric X user id, such as `1952858158382428160`; it survives
+                handle changes. One of `handle` or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -302,8 +302,8 @@ class SyncTwitter(SyncAPIResource):
             cache_max_age: Ignored. Profile data may use a two-minute cache.
             handle: X handle, with or without a leading @. One of `handle` or
                 `user_id` is required.
-            user_id: Numeric X user id; it survives handle changes. One of `handle`
-                or `user_id` is required.
+            user_id: Numeric X user id, such as `1952858158382428160`; it survives
+                handle changes. One of `handle` or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
