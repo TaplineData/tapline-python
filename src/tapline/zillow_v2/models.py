@@ -4329,7 +4329,7 @@ class ZillowV2SearchHomesInBulkParams(BaseModel):
         Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
     ] = None
     """
-    Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`.
+    Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required.
     """
     region_id: Annotated[int | None, Field(ge=1, le=1000000000)] = None
     """
@@ -4543,11 +4543,11 @@ class ZillowV2SearchHomesParams(BaseModel):
         Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
     ] = None
     """
-    Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`.
+    Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required.
     """
     region_id: Annotated[int | None, Field(examples=[20330], ge=1, le=1000000000)] = None
     """
-    Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region.
+    `region_id` from `/v2/zillow/locations`; send with `region_type`, not `location`.
     """
     region_type: ZillowV2RegionType | None = None
     """

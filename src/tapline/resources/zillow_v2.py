@@ -1974,8 +1974,8 @@ class ZillowV2(AsyncAPIResource):
             listing_types: Keep only these listing types
                 (`listing_types=owner,auction`); all when omitted. Homes for sale
                 only.
-            location: Place to search as typed into Zillow (`Austin, TX`), or send
-                `region_id` with `region_type`.
+            location: Place as typed into Zillow, such as `94110`. One of `location`
+                or `region_id` is required.
             max_baths: Most bathrooms; a half bath counts as one.
             max_beds: Most bedrooms.
             max_hoa: Highest monthly HOA fee in USD. Homes for sale or sold only.
@@ -2001,9 +2001,8 @@ class ZillowV2(AsyncAPIResource):
             pets: Rentals that allow all these pets (`pets=cats,small_dogs`).
             pool: Homes with a pool only.
             price_reduced: Homes with a price cut only. Homes for sale only.
-            region_id: Zillow region id, the `region_id` of a `/v2/zillow/locations`
-                region suggestion. Send with `region_type`, instead of `location`,
-                to search exactly that region.
+            region_id: `region_id` from `/v2/zillow/locations`; send with
+                `region_type`, not `location`.
             region_type: The region suggestion's `region_type`; required with
                 `region_id`.
             rental_amenities: Rentals with all these amenities
@@ -2322,7 +2321,7 @@ class ZillowV2(AsyncAPIResource):
         west: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2BulkSearch:
-        """Returns up to about 500 homes of a place or map box as map pins. Costs 1 credit per 128 results.
+        """Returns up to about 500 homes of a place or map box as map pins. Costs 1 credit, plus 1 per 128 homes, at least 3 when any return.
 
         Args:
             air_conditioning: Homes with air conditioning only.
@@ -2347,8 +2346,8 @@ class ZillowV2(AsyncAPIResource):
             listing_types: Keep only these listing types
                 (`listing_types=owner,auction`); all when omitted. Homes for sale
                 only.
-            location: Place to search as typed into Zillow (`Austin, TX`), or send
-                `region_id` with `region_type`.
+            location: Place as typed into Zillow, such as `94110`. One of `location`
+                or `region_id` is required.
             max_baths: Most bathrooms; a half bath counts as one.
             max_beds: Most bedrooms.
             max_hoa: Highest monthly HOA fee in USD. Homes for sale or sold only.
@@ -2792,7 +2791,7 @@ class ZillowV2(AsyncAPIResource):
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2RadiusSearchPage:
-        """Searches homes within a radius of a point, with each home's distance. Each page is a page of the circle's bounding box with the homes outside the circle removed, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set; the totals count the box. Costs 3 credits.
+        """Searches homes within a radius of a point, with each home's distance. Pages walk the circle's bounding box minus homes outside the circle, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set. Costs 3 credits.
 
         Args:
             latitude: Center latitude.
@@ -3855,8 +3854,8 @@ class SyncZillowV2(SyncAPIResource):
             listing_types: Keep only these listing types
                 (`listing_types=owner,auction`); all when omitted. Homes for sale
                 only.
-            location: Place to search as typed into Zillow (`Austin, TX`), or send
-                `region_id` with `region_type`.
+            location: Place as typed into Zillow, such as `94110`. One of `location`
+                or `region_id` is required.
             max_baths: Most bathrooms; a half bath counts as one.
             max_beds: Most bedrooms.
             max_hoa: Highest monthly HOA fee in USD. Homes for sale or sold only.
@@ -3882,9 +3881,8 @@ class SyncZillowV2(SyncAPIResource):
             pets: Rentals that allow all these pets (`pets=cats,small_dogs`).
             pool: Homes with a pool only.
             price_reduced: Homes with a price cut only. Homes for sale only.
-            region_id: Zillow region id, the `region_id` of a `/v2/zillow/locations`
-                region suggestion. Send with `region_type`, instead of `location`,
-                to search exactly that region.
+            region_id: `region_id` from `/v2/zillow/locations`; send with
+                `region_type`, not `location`.
             region_type: The region suggestion's `region_type`; required with
                 `region_id`.
             rental_amenities: Rentals with all these amenities
@@ -4203,7 +4201,7 @@ class SyncZillowV2(SyncAPIResource):
         west: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2BulkSearch:
-        """Returns up to about 500 homes of a place or map box as map pins. Costs 1 credit per 128 results.
+        """Returns up to about 500 homes of a place or map box as map pins. Costs 1 credit, plus 1 per 128 homes, at least 3 when any return.
 
         Args:
             air_conditioning: Homes with air conditioning only.
@@ -4228,8 +4226,8 @@ class SyncZillowV2(SyncAPIResource):
             listing_types: Keep only these listing types
                 (`listing_types=owner,auction`); all when omitted. Homes for sale
                 only.
-            location: Place to search as typed into Zillow (`Austin, TX`), or send
-                `region_id` with `region_type`.
+            location: Place as typed into Zillow, such as `94110`. One of `location`
+                or `region_id` is required.
             max_baths: Most bathrooms; a half bath counts as one.
             max_beds: Most bedrooms.
             max_hoa: Highest monthly HOA fee in USD. Homes for sale or sold only.
@@ -4673,7 +4671,7 @@ class SyncZillowV2(SyncAPIResource):
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2RadiusSearchPage:
-        """Searches homes within a radius of a point, with each home's distance. Each page is a page of the circle's bounding box with the homes outside the circle removed, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set; the totals count the box. Costs 3 credits.
+        """Searches homes within a radius of a point, with each home's distance. Pages walk the circle's bounding box minus homes outside the circle, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set. Costs 3 credits.
 
         Args:
             latitude: Center latitude.
