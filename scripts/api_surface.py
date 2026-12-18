@@ -1,8 +1,9 @@
 """Print the public API of the ``tapline`` package under ``ROOT`` as JSON.
 
 One key per public module name, function signature, class method signature,
-model field and enum member, with its printed form. ``make api-diff`` compares
-the published wheel with the source tree::
+model field and enum member, with its printed form. A deprecated alias also
+gets an ``<name> (alias)`` key naming the type it points at. ``make api-diff``
+compares the published wheel with the source tree::
 
     uv run python scripts/api_surface.py src > surface.json
 """
@@ -14,10 +15,13 @@ import importlib
 import inspect
 import json
 import pkgutil
+import re
 import sys
 from types import ModuleType
 
 from pydantic import BaseModel
+
+DEPRECATED_ALIAS = re.compile(r'^(\w+): TypeAlias = (\w+)\n"""Deprecated: use ', re.MULTILINE)
 
 
 def is_public(name: str) -> bool:
@@ -67,6 +71,15 @@ def describe_class(key: str, cls: type, surface: dict[str, str]) -> None:
             surface[f"{key}.{name}: "] = str(annotation)
 
 
+def list_deprecated_aliases(module: ModuleType) -> list[tuple[str, str]]:
+    """``Old: TypeAlias = New`` lines marked deprecated in the module's own source."""
+    try:
+        source = inspect.getsource(module)
+    except (OSError, TypeError):
+        return []
+    return DEPRECATED_ALIAS.findall(source)
+
+
 def list_surface(root: str) -> dict[str, str]:
     sys.path.insert(0, root)
     package = importlib.import_module("tapline")
@@ -77,6 +90,8 @@ def list_surface(root: str) -> dict[str, str]:
         if all(is_public(part) for part in info.name.split(".")[1:])
     ]
     for module in modules:
+        for old, new in list_deprecated_aliases(module):
+            surface[f"{module.__name__}.{old} (alias)"] = new
         for name in list_public_names(module):
             value = getattr(module, name)
             key = f"{module.__name__}.{name}"
