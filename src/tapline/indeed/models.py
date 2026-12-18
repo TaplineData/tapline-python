@@ -1048,12 +1048,9 @@ class ListCompanyJobsParams(BaseModel):
     """
     Keywords to narrow the company's jobs; empty lists them all.
     """
-    location: Annotated[
-        str | None,
-        Field(examples=["Houston, TX"], max_length=200, min_length=1, pattern="\\S"),
-    ] = None
+    location: Annotated[str | None, Field(max_length=200, min_length=1, pattern="\\S")] = None
     """
-    City, state or postcode (`Austin, TX`); leave out to search the whole country.
+    City, state or postcode (`Houston, TX`); leave out for the company's jobs in the whole country.
     """
     radius: Annotated[int | None, Field(ge=0, le=100)] = 25
     """
@@ -1092,29 +1089,26 @@ class ListCompanyJobsParams(BaseModel):
     `entry`, `mid` or `senior`; repeat for jobs at any of them.
     """
     attribute: Annotated[
-        list[AttributeItem] | None,
-        Field(examples=[["7ZM5D"]], max_length=10, validate_default=True),
+        list[AttributeItem] | None, Field(max_length=10, validate_default=True)
     ] = []
     """
-    Attribute `code` from a job (skill, benefit, licence); repeat for jobs carrying every code.
+    Attribute `code` from a job (skill, benefit, licence), such as `7ZM5D`; repeat for jobs carrying every code.
     """
     occupation: Annotated[
-        list[OccupationItem] | None,
-        Field(examples=[["KWWHK"]], max_length=5, validate_default=True),
+        list[OccupationItem] | None, Field(max_length=5, validate_default=True)
     ] = []
     """
-    Occupation `code` from a job's `occupations`; repeat for jobs in every one.
+    Occupation `code` from a job's `occupations`, such as `KWWHK`; repeat for jobs in every one.
     """
     exclude_job_type: Annotated[list[IndeedJobType] | None, Field(max_length=9)] = []
     """
     Job types to leave out, from the `job_type` values.
     """
     exclude_attribute: Annotated[
-        list[ExcludeAttributeItem] | None,
-        Field(examples=[["AYY4J"]], max_length=10, validate_default=True),
+        list[ExcludeAttributeItem] | None, Field(max_length=10, validate_default=True)
     ] = []
     """
-    Attribute `code` to leave out; jobs carrying any of them drop.
+    Attribute `code` to leave out, such as `AYY4J`; jobs carrying any of them drop.
     """
     posted_within_days: IndeedPostedWithin | None = None
     """
@@ -1254,29 +1248,26 @@ class SearchJobsParams(BaseModel):
     `entry`, `mid` or `senior`; repeat for jobs at any of them.
     """
     attribute: Annotated[
-        list[AttributeItem] | None,
-        Field(examples=[["7ZM5D"]], max_length=10, validate_default=True),
+        list[AttributeItem] | None, Field(max_length=10, validate_default=True)
     ] = []
     """
-    Attribute `code` from a job (skill, benefit, licence); repeat for jobs carrying every code.
+    Attribute `code` from a job (skill, benefit, licence), such as `7ZM5D`; repeat for jobs carrying every code.
     """
     occupation: Annotated[
-        list[OccupationItem] | None,
-        Field(examples=[["KWWHK"]], max_length=5, validate_default=True),
+        list[OccupationItem] | None, Field(max_length=5, validate_default=True)
     ] = []
     """
-    Occupation `code` from a job's `occupations`; repeat for jobs in every one.
+    Occupation `code` from a job's `occupations`, such as `KWWHK`; repeat for jobs in every one.
     """
     exclude_job_type: Annotated[list[IndeedJobType] | None, Field(max_length=9)] = []
     """
     Job types to leave out, from the `job_type` values.
     """
     exclude_attribute: Annotated[
-        list[ExcludeAttributeItem] | None,
-        Field(examples=[["AYY4J"]], max_length=10, validate_default=True),
+        list[ExcludeAttributeItem] | None, Field(max_length=10, validate_default=True)
     ] = []
     """
-    Attribute `code` to leave out; jobs carrying any of them drop.
+    Attribute `code` to leave out, such as `AYY4J`; jobs carrying any of them drop.
     """
     exclude_company: Annotated[
         list[ExcludeCompanyItem] | None, Field(max_length=10, validate_default=True)

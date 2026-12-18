@@ -502,7 +502,7 @@ class Imovelweb(AsyncAPIResource):
 
         Args:
             posting_id: imovelweb listing id: the number at the end of a listing
-                URL.
+                URL. Listings with a `duplicate` have other publishers.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -866,7 +866,7 @@ class SyncImovelweb(SyncAPIResource):
 
         Args:
             posting_id: imovelweb listing id: the number at the end of a listing
-                URL.
+                URL. Listings with a `duplicate` have other publishers.
             timeout: Overrides the client's timeout for this request.
 
         Returns:

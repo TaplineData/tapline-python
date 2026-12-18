@@ -347,14 +347,14 @@ class Indeed(AsyncAPIResource):
         Args:
             company_key: Indeed company key, from `/v1/indeed/companies/search` or a
                 job's `company.key`.
-            attribute: Attribute `code` from a job (skill, benefit, licence); repeat
-                for jobs carrying every code.
+            attribute: Attribute `code` from a job (skill, benefit, licence), such
+                as `7ZM5D`; repeat for jobs carrying every code.
             country: Indeed country site, as an ISO code, any letter case (`gb` is
                 the UK).
             cursor: `pagination.next_cursor` or `previous_cursor` of the last page;
                 send the same search and `limit` with it.
-            exclude_attribute: Attribute `code` to leave out; jobs carrying any of
-                them drop.
+            exclude_attribute: Attribute `code` to leave out, such as `AYY4J`; jobs
+                carrying any of them drop.
             exclude_job_type: Job types to leave out, from the `job_type` values.
             experience_level: `entry`, `mid` or `senior`; repeat for jobs at any of
                 them.
@@ -362,12 +362,12 @@ class Indeed(AsyncAPIResource):
                 `temporary`, `temp_to_hire`, `internship`, `prn` or
                 `travel_nursing`; repeat for jobs of any of them.
             limit: Jobs to return, up to 25 per call.
-            location: City, state or postcode (`Austin, TX`); leave out to search
-                the whole country.
+            location: City, state or postcode (`Houston, TX`); leave out for the
+                company's jobs in the whole country.
             min_salary: Minimum yearly pay in the country's currency; Indeed
                 annualises hourly pay.
-            occupation: Occupation `code` from a job's `occupations`; repeat for
-                jobs in every one.
+            occupation: Occupation `code` from a job's `occupations`, such as
+                `KWWHK`; repeat for jobs in every one.
             posted_within_days: Only jobs that reached Indeed this many days ago or
                 less.
             query: Keywords to narrow the company's jobs; empty lists them all.
@@ -434,14 +434,14 @@ class Indeed(AsyncAPIResource):
 
         Args:
             query: Job title, skill or company, as typed into Indeed.
-            attribute: Attribute `code` from a job (skill, benefit, licence); repeat
-                for jobs carrying every code.
+            attribute: Attribute `code` from a job (skill, benefit, licence), such
+                as `7ZM5D`; repeat for jobs carrying every code.
             country: Indeed country site, as an ISO code, any letter case (`gb` is
                 the UK).
             cursor: `pagination.next_cursor` or `previous_cursor` of the last page;
                 send the same search and `limit` with it.
-            exclude_attribute: Attribute `code` to leave out; jobs carrying any of
-                them drop.
+            exclude_attribute: Attribute `code` to leave out, such as `AYY4J`; jobs
+                carrying any of them drop.
             exclude_company: Company `key` whose jobs to leave out.
             exclude_job_type: Job types to leave out, from the `job_type` values.
             experience_level: `entry`, `mid` or `senior`; repeat for jobs at any of
@@ -454,8 +454,8 @@ class Indeed(AsyncAPIResource):
                 the whole country.
             min_salary: Minimum yearly pay in the country's currency; Indeed
                 annualises hourly pay.
-            occupation: Occupation `code` from a job's `occupations`; repeat for
-                jobs in every one.
+            occupation: Occupation `code` from a job's `occupations`, such as
+                `KWWHK`; repeat for jobs in every one.
             posted_within_days: Only jobs that reached Indeed this many days ago or
                 less.
             radius: Distance around `location`; 0 keeps to that place. Ignored
@@ -749,14 +749,14 @@ class SyncIndeed(SyncAPIResource):
         Args:
             company_key: Indeed company key, from `/v1/indeed/companies/search` or a
                 job's `company.key`.
-            attribute: Attribute `code` from a job (skill, benefit, licence); repeat
-                for jobs carrying every code.
+            attribute: Attribute `code` from a job (skill, benefit, licence), such
+                as `7ZM5D`; repeat for jobs carrying every code.
             country: Indeed country site, as an ISO code, any letter case (`gb` is
                 the UK).
             cursor: `pagination.next_cursor` or `previous_cursor` of the last page;
                 send the same search and `limit` with it.
-            exclude_attribute: Attribute `code` to leave out; jobs carrying any of
-                them drop.
+            exclude_attribute: Attribute `code` to leave out, such as `AYY4J`; jobs
+                carrying any of them drop.
             exclude_job_type: Job types to leave out, from the `job_type` values.
             experience_level: `entry`, `mid` or `senior`; repeat for jobs at any of
                 them.
@@ -764,12 +764,12 @@ class SyncIndeed(SyncAPIResource):
                 `temporary`, `temp_to_hire`, `internship`, `prn` or
                 `travel_nursing`; repeat for jobs of any of them.
             limit: Jobs to return, up to 25 per call.
-            location: City, state or postcode (`Austin, TX`); leave out to search
-                the whole country.
+            location: City, state or postcode (`Houston, TX`); leave out for the
+                company's jobs in the whole country.
             min_salary: Minimum yearly pay in the country's currency; Indeed
                 annualises hourly pay.
-            occupation: Occupation `code` from a job's `occupations`; repeat for
-                jobs in every one.
+            occupation: Occupation `code` from a job's `occupations`, such as
+                `KWWHK`; repeat for jobs in every one.
             posted_within_days: Only jobs that reached Indeed this many days ago or
                 less.
             query: Keywords to narrow the company's jobs; empty lists them all.
@@ -836,14 +836,14 @@ class SyncIndeed(SyncAPIResource):
 
         Args:
             query: Job title, skill or company, as typed into Indeed.
-            attribute: Attribute `code` from a job (skill, benefit, licence); repeat
-                for jobs carrying every code.
+            attribute: Attribute `code` from a job (skill, benefit, licence), such
+                as `7ZM5D`; repeat for jobs carrying every code.
             country: Indeed country site, as an ISO code, any letter case (`gb` is
                 the UK).
             cursor: `pagination.next_cursor` or `previous_cursor` of the last page;
                 send the same search and `limit` with it.
-            exclude_attribute: Attribute `code` to leave out; jobs carrying any of
-                them drop.
+            exclude_attribute: Attribute `code` to leave out, such as `AYY4J`; jobs
+                carrying any of them drop.
             exclude_company: Company `key` whose jobs to leave out.
             exclude_job_type: Job types to leave out, from the `job_type` values.
             experience_level: `entry`, `mid` or `senior`; repeat for jobs at any of
@@ -856,8 +856,8 @@ class SyncIndeed(SyncAPIResource):
                 the whole country.
             min_salary: Minimum yearly pay in the country's currency; Indeed
                 annualises hourly pay.
-            occupation: Occupation `code` from a job's `occupations`; repeat for
-                jobs in every one.
+            occupation: Occupation `code` from a job's `occupations`, such as
+                `KWWHK`; repeat for jobs in every one.
             posted_within_days: Only jobs that reached Indeed this many days ago or
                 less.
             radius: Distance around `location`; 0 keeps to that place. Ignored

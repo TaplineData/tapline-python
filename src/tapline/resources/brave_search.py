@@ -342,8 +342,8 @@ class BraveSearch(AsyncAPIResource):
                 `2026-11-03T09:00`. Not with `departure_time`.
             avoid: Features to avoid; walking and cycling routes take only
                 `ferries`, which they otherwise may use. Repeat for several.
-            departure_time: Local departure time, `YYYY-MM-DDTHH:MM`. Not with
-                `arrival_time`.
+            departure_time: Local departure time, `YYYY-MM-DDTHH:MM`, such as
+                `2026-11-03T08:30`. Not with `arrival_time`.
             profile: How you travel.
             via: A stop on the way, `latitude,longitude`; repeat the parameter for
                 several.
@@ -385,8 +385,8 @@ class BraveSearch(AsyncAPIResource):
             origin: `latitude,longitude`.
             arrival_time: Local arrival time, `YYYY-MM-DDTHH:MM`, such as
                 `2026-11-03T09:00`. Not with `departure_time`.
-            departure_time: Local departure time, `YYYY-MM-DDTHH:MM`. Not with
-                `arrival_time`.
+            departure_time: Local departure time, `YYYY-MM-DDTHH:MM`, such as
+                `2026-11-03T08:30`. Not with `arrival_time`.
             exclude_modes: Transit modes to leave out; repeat for several.
             max_changes: Most changes between vehicles.
             max_walking_meters: Longest walk in meters.
@@ -911,8 +911,8 @@ class SyncBraveSearch(SyncAPIResource):
                 `2026-11-03T09:00`. Not with `departure_time`.
             avoid: Features to avoid; walking and cycling routes take only
                 `ferries`, which they otherwise may use. Repeat for several.
-            departure_time: Local departure time, `YYYY-MM-DDTHH:MM`. Not with
-                `arrival_time`.
+            departure_time: Local departure time, `YYYY-MM-DDTHH:MM`, such as
+                `2026-11-03T08:30`. Not with `arrival_time`.
             profile: How you travel.
             via: A stop on the way, `latitude,longitude`; repeat the parameter for
                 several.
@@ -954,8 +954,8 @@ class SyncBraveSearch(SyncAPIResource):
             origin: `latitude,longitude`.
             arrival_time: Local arrival time, `YYYY-MM-DDTHH:MM`, such as
                 `2026-11-03T09:00`. Not with `departure_time`.
-            departure_time: Local departure time, `YYYY-MM-DDTHH:MM`. Not with
-                `arrival_time`.
+            departure_time: Local departure time, `YYYY-MM-DDTHH:MM`, such as
+                `2026-11-03T08:30`. Not with `arrival_time`.
             exclude_modes: Transit modes to leave out; repeat for several.
             max_changes: Most changes between vehicles.
             max_walking_meters: Longest walk in meters.

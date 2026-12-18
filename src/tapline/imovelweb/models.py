@@ -1385,9 +1385,9 @@ class ImovelwebViewport(BaseModel):
 
 
 class ListListingPublishersParams(BaseModel):
-    posting_id: Annotated[str, Field(examples=["3041513556"], pattern="^\\d{6,12}$")]
+    posting_id: Annotated[str, Field(examples=["3040225048"], pattern="^\\d{6,12}$")]
     """
-    imovelweb listing id: the number at the end of a listing URL.
+    imovelweb listing id: the number at the end of a listing URL. Listings with a `duplicate` have other publishers.
     """
 
 

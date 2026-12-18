@@ -447,7 +447,8 @@ class FacebookAdLibrary(AsyncAPIResource):
         """Get how an advertiser targeted its political and issue ads. Other advertisers answer empty lists. Costs 3 credits.
 
         Args:
-            page_id: The advertiser's `page_id`: `page.page_id` of an ad or
+            page_id: The `page_id` of an advertiser that runs political or issue
+                ads, such as Planned Parenthood: `page.page_id` of an ad or
                 `advertisers[].page.page_id` from `/ad-library/advertisers/search`.
             period: Time window.
             timeout: Overrides the client's timeout for this request.
@@ -782,7 +783,8 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         """Get how an advertiser targeted its political and issue ads. Other advertisers answer empty lists. Costs 3 credits.
 
         Args:
-            page_id: The advertiser's `page_id`: `page.page_id` of an ad or
+            page_id: The `page_id` of an advertiser that runs political or issue
+                ads, such as Planned Parenthood: `page.page_id` of an ad or
                 `advertisers[].page.page_id` from `/ad-library/advertisers/search`.
             period: Time window.
             timeout: Overrides the client's timeout for this request.

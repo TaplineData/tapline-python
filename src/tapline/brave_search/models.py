@@ -4153,15 +4153,11 @@ class GetDirectionsParams(BaseModel):
     """
     Features to avoid; walking and cycling routes take only `ferries`, which they otherwise may use. Repeat for several.
     """
-    departure_time: Annotated[
-        str | None,
-        Field(
-            examples=["2026-11-03T08:30"],
-            pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
-        ),
-    ] = None
+    departure_time: Annotated[str | None, Field(pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$")] = (
+        None
+    )
     """
-    Local departure time, `YYYY-MM-DDTHH:MM`. Not with `arrival_time`.
+    Local departure time, `YYYY-MM-DDTHH:MM`, such as `2026-11-03T08:30`. Not with `arrival_time`.
     """
     arrival_time: Annotated[str | None, Field(pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$")] = (
         None
@@ -4283,15 +4279,11 @@ class GetTransitDirectionsParams(BaseModel):
     """
     Only wheelchair-accessible routes.
     """
-    departure_time: Annotated[
-        str | None,
-        Field(
-            examples=["2026-11-03T08:30"],
-            pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
-        ),
-    ] = None
+    departure_time: Annotated[str | None, Field(pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$")] = (
+        None
+    )
     """
-    Local departure time, `YYYY-MM-DDTHH:MM`. Not with `arrival_time`.
+    Local departure time, `YYYY-MM-DDTHH:MM`, such as `2026-11-03T08:30`. Not with `arrival_time`.
     """
     arrival_time: Annotated[str | None, Field(pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$")] = (
         None

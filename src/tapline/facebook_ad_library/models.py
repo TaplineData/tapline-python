@@ -976,9 +976,9 @@ class GetAdTransparencyParams(BaseModel):
 
 
 class GetAdvertiserAudienceParams(BaseModel):
-    page_id: Annotated[str, Field(examples=["15087023444"], pattern="^\\d{1,20}$")]
+    page_id: Annotated[str, Field(examples=["342294162453301"], pattern="^\\d{1,20}$")]
     """
-    The advertiser's `page_id`: `page.page_id` of an ad or `advertisers[].page.page_id` from `/ad-library/advertisers/search`.
+    The `page_id` of an advertiser that runs political or issue ads, such as Planned Parenthood: `page.page_id` of an ad or `advertisers[].page.page_id` from `/ad-library/advertisers/search`.
     """
     period: AudiencePeriod | None = AudiencePeriod.LAST_30_DAYS
     """
