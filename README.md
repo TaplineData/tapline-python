@@ -1,6 +1,6 @@
 # tapline
 
-Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Zillow v2, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, DuckDuckGo, Gemini, and ChatGPT in Python.
+Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Zillow v2, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, DuckDuckGo, Gemini, ChatGPT, and Unsplash in Python.
 
 [![PyPI](https://img.shields.io/pypi/v/tapline)](https://pypi.org/project/tapline/)
 [![Python](https://img.shields.io/pypi/pyversions/tapline)](https://pypi.org/project/tapline/)
@@ -37,6 +37,7 @@ Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, Go
 | Google Maps | Search places, read a place with its reviews, photos, owner posts and popular times, get directions and search suggestions, find the address at a point, and read contributors, shared lists, Street View panoramas, area traffic and weather | [Google Maps guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/google_maps/README.md) |
 | DuckDuckGo | Search the web, images, videos, news, shopping and places, get instant and AI answers, search Hacker News, and look up weather, currency and crypto rates, stocks and translations | [DuckDuckGo guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/duckduckgo/README.md) |
 | ChatGPT | Ask ChatGPT a question from one of 34 countries and get its answer in markdown with the sources it cites | [ChatGPT guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/chatgpt/README.md) |
+| Unsplash | Search Unsplash photos, illustrations, collections and users, and read photos, profiles, collections, topics and their view and download statistics | [Unsplash guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/unsplash/README.md) |
 | Gemini | Ask Gemini a question from one of 34 countries and get its answer in markdown with the sources it cites | [Gemini guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/gemini/README.md) |
 
 One API key and credit balance work across every service above.
@@ -249,6 +250,7 @@ Use the [Tapline API reference](https://tapline.sh/docs?utm_source=python_client
 - [DuckDuckGo](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/duckduckgo/README.md)
 - [Gemini](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/gemini/README.md)
 - [ChatGPT](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/chatgpt/README.md)
+- [Unsplash](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/unsplash/README.md)
 
 ## License
 

@@ -8,8 +8,8 @@ the key's credit balance, and one namespace per service (``airbnb``,
 ``bing``, ``birdeye``, ``brave_search``, ``chatgpt``, ``duckduckgo``, ``expedia``, ``facebook``,
 ``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gemini``, ``gmgn``,
 ``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pinterest``,
-``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``, ``zillow``,
-``zillow_v2``),
+``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``unsplash``, ``youtube``,
+``zillow``, ``zillow_v2``),
 all sharing its API key, connection pool and retry policy.
 """
 
@@ -73,11 +73,13 @@ from .resources import (
     SyncPumpfun,
     SyncTiktok,
     SyncTwitter,
+    SyncUnsplash,
     SyncYouTube,
     SyncZillow,
     SyncZillowV2,
     Tiktok,
     Twitter,
+    Unsplash,
     YouTube,
     Zillow,
     ZillowV2,
@@ -188,6 +190,9 @@ class TaplineClient(AsyncAPIClient):
     twitter: Twitter
     """The Twitter (X) endpoints."""
 
+    unsplash: Unsplash
+    """The Unsplash endpoints."""
+
     youtube: YouTube
     """The YouTube endpoints."""
 
@@ -268,6 +273,7 @@ class TaplineClient(AsyncAPIClient):
         self.pumpfun = Pumpfun(self)
         self.tiktok = Tiktok(self)
         self.twitter = Twitter(self)
+        self.unsplash = Unsplash(self)
         self.youtube = YouTube(self)
         self.zillow = Zillow(self)
         self.zillow_v2 = ZillowV2(self)
@@ -368,6 +374,9 @@ class SyncTaplineClient(SyncAPIClient):
     twitter: SyncTwitter
     """The Twitter (X) endpoints."""
 
+    unsplash: SyncUnsplash
+    """The Unsplash endpoints."""
+
     youtube: SyncYouTube
     """The YouTube endpoints."""
 
@@ -448,6 +457,7 @@ class SyncTaplineClient(SyncAPIClient):
         self.pumpfun = SyncPumpfun(self)
         self.tiktok = SyncTiktok(self)
         self.twitter = SyncTwitter(self)
+        self.unsplash = SyncUnsplash(self)
         self.youtube = SyncYouTube(self)
         self.zillow = SyncZillow(self)
         self.zillow_v2 = SyncZillowV2(self)

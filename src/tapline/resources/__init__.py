@@ -28,6 +28,7 @@ from .ponsfamily import Ponsfamily, SyncPonsfamily
 from .pumpfun import Pumpfun, SyncPumpfun
 from .tiktok import SyncTiktok, Tiktok
 from .twitter import SyncTwitter, Twitter
+from .unsplash import SyncUnsplash, Unsplash
 from .youtube import SyncYouTube, YouTube
 from .zillow import SyncZillow, Zillow
 from .zillow_v2 import SyncZillowV2, ZillowV2
@@ -83,11 +84,13 @@ __all__ = [
     "SyncPumpfun",
     "SyncTiktok",
     "SyncTwitter",
+    "SyncUnsplash",
     "SyncYouTube",
     "SyncZillow",
     "SyncZillowV2",
     "Tiktok",
     "Twitter",
+    "Unsplash",
     "YouTube",
     "Zillow",
     "ZillowV2",

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tapline"
-description = "Typed Python SDK for Tapline's web scraping APIs for YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, DuckDuckGo, Gemini and ChatGPT."
+description = "Typed Python SDK for Tapline's web scraping APIs for YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, DuckDuckGo, Gemini, ChatGPT and Unsplash."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -42,6 +42,7 @@ keywords = [
   "duckduckgo",
   "gemini",
   "chatgpt",
+  "unsplash",
   "api",
   "client",
   "sdk",
