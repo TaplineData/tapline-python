@@ -17,6 +17,7 @@ from .geckoterminal import Geckoterminal, SyncGeckoterminal
 from .gemini import Gemini, SyncGemini
 from .gmgn import Gmgn, SyncGmgn
 from .google_maps import GoogleMaps, SyncGoogleMaps
+from .google_news import GoogleNews, SyncGoogleNews
 from .goplus import Goplus, SyncGoplus
 from .imovelweb import Imovelweb, SyncImovelweb
 from .indeed import Indeed, SyncIndeed
@@ -48,6 +49,7 @@ __all__ = [
     "Gemini",
     "Gmgn",
     "GoogleMaps",
+    "GoogleNews",
     "Goplus",
     "Imovelweb",
     "Indeed",
@@ -72,6 +74,7 @@ __all__ = [
     "SyncGemini",
     "SyncGmgn",
     "SyncGoogleMaps",
+    "SyncGoogleNews",
     "SyncGoplus",
     "SyncImovelweb",
     "SyncIndeed",
