@@ -596,7 +596,7 @@ class SearchParams(BaseModel):
     """
     include_snippets: bool | None = False
     """
-    Fill `snippet` on the first 20 articles from each publisher page's description, within 2 seconds.
+    Fill `snippet` on the first 20 articles from each publisher page's description, within 1 second, at no extra cost.
     """
 
 
