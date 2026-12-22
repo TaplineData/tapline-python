@@ -7,9 +7,9 @@ always wants several in flight at once. Each client carries ``account``, for
 the key's credit balance, and one namespace per service (``airbnb``,
 ``bing``, ``birdeye``, ``brave_search``, ``chatgpt``, ``duckduckgo``, ``expedia``, ``facebook``,
 ``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gemini``, ``gmgn``,
-``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pinterest``,
-``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``, ``zillow``,
-``zillow_v2``),
+``google_maps``, ``google_trends``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``,
+``linkedin``, ``pinterest``, ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``,
+``twitter``, ``youtube``, ``zillow``, ``zillow_v2``),
 all sharing its API key, connection pool and retry policy.
 """
 
@@ -38,6 +38,7 @@ from .resources import (
     Gemini,
     Gmgn,
     GoogleMaps,
+    GoogleTrends,
     Goplus,
     Imovelweb,
     Indeed,
@@ -62,6 +63,7 @@ from .resources import (
     SyncGemini,
     SyncGmgn,
     SyncGoogleMaps,
+    SyncGoogleTrends,
     SyncGoplus,
     SyncImovelweb,
     SyncIndeed,
@@ -154,6 +156,9 @@ class TaplineClient(AsyncAPIClient):
 
     google_maps: GoogleMaps
     """The Google Maps endpoints."""
+
+    google_trends: GoogleTrends
+    """The Google Trends endpoints."""
 
     goplus: Goplus
     """The GoPlus Security endpoints."""
@@ -257,6 +262,7 @@ class TaplineClient(AsyncAPIClient):
         self.facebook_marketplace = FacebookMarketplace(self)
         self.gmgn = Gmgn(self)
         self.google_maps = GoogleMaps(self)
+        self.google_trends = GoogleTrends(self)
         self.goplus = Goplus(self)
         self.imovelweb = Imovelweb(self)
         self.indeed = Indeed(self)
@@ -334,6 +340,9 @@ class SyncTaplineClient(SyncAPIClient):
 
     google_maps: SyncGoogleMaps
     """The Google Maps endpoints."""
+
+    google_trends: SyncGoogleTrends
+    """The Google Trends endpoints."""
 
     goplus: SyncGoplus
     """The GoPlus Security endpoints."""
@@ -437,6 +446,7 @@ class SyncTaplineClient(SyncAPIClient):
         self.facebook_marketplace = SyncFacebookMarketplace(self)
         self.gmgn = SyncGmgn(self)
         self.google_maps = SyncGoogleMaps(self)
+        self.google_trends = SyncGoogleTrends(self)
         self.goplus = SyncGoplus(self)
         self.imovelweb = SyncImovelweb(self)
         self.indeed = SyncIndeed(self)
