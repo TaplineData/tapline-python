@@ -56,6 +56,15 @@ class GoogleTrendsTrendingWindow(IntEnum):
     INTEGER_168 = 168
 
 
+class GoogleTrendsValueType(str, Enum):
+    """
+    What a place's value means: its own interest index, or a term's share of the compared terms.
+    """
+
+    INDEX = "index"
+    SHARE = "share"
+
+
 class PublicError(str, Enum):
     BLOCKED = "blocked"
     CONCURRENCY_EXCEEDED = "concurrency_exceeded"
@@ -109,10 +118,10 @@ class GetInterestByRegionParams(BaseModel):
     """
     geo: Annotated[
         str | None,
-        Field(examples=["US"], pattern="^[A-Za-z]{2}(-[A-Za-z0-9]{1,3}){0,2}$"),
+        Field(examples=["US"], pattern="^([A-Za-z]{2}|[Uu][Ss]-[A-Za-z]{2})$"),
     ] = None
     """
-    Country `US` or US state `US-CA`. Default worldwide. Places without regions or metros (SG, US-DC) answer 422.
+    Country `US` or US state `US-CA`; no other regions, no metros. Default worldwide. Places without regions or metros (SG, US-DC) answer 422.
     """
     timeframe: Annotated[str | None, Field(examples=["today 12-m"])] = "today 12-m"
     """
@@ -143,12 +152,13 @@ class GetInterestByRegionParams(BaseModel):
     """
 
 
-class GetInterestOverTimeParams(BaseModel):
-    query: Annotated[list[QueryItem] | None, Field(examples=[["coffee", "tea"]], max_length=5)] = (
-        None
-    )
+class GetInterestOverTimeParams1(BaseModel):
+    query: Annotated[
+        list[QueryItem],
+        Field(examples=[["coffee", "tea"], ["coffee", "tea"]], max_length=5),
+    ]
     """
-    Up to 5 terms, comma-separated. Search text or a Google topic id (`/m/05p0rrx`). Optional when `category` is set.
+    Up to 5 terms, comma-separated. Search text or a Google topic id (`/m/05p0rrx`). One of `query` or `category` is required.
     """
     geo: Annotated[list[GeoItem] | None, Field(examples=[["US"]], max_length=5)] = None
     """
@@ -158,9 +168,9 @@ class GetInterestOverTimeParams(BaseModel):
     """
     `today 12-m` (past 12 months, default), `today 1-m`, `today 3-m`, `today 5-y`, `now 1-H` (past hour), `now 4-H`, `now 1-d`, `now 7-d`, `all` (since 2004), dates `2025-01-01 2025-03-31`, or UTC hours up to 7 days apart `2026-12-10T00 2026-12-12T00`. One for all terms, or one per term, comma-separated in `query` order. Ranges must be about equally long.
     """
-    category: Annotated[int | None, Field(examples=[0], ge=0)] = 0
+    category: Annotated[int | None, Field(examples=[0], ge=0)] = None
     """
-    Category id from `/categories`; 0 (default) is all categories.
+    Category id from `/categories`; 0 (default) is all categories and needs a `query`. One of `query` or `category` is required.
     """
     property: GoogleTrendsProperty | None = GoogleTrendsProperty.WEB
     """
@@ -177,6 +187,46 @@ class GetInterestOverTimeParams(BaseModel):
     """
     Minutes behind UTC for the time labels (`360` = UTC-6); `time` stays UTC. Default 0.
     """
+
+
+class GetInterestOverTimeParams2(BaseModel):
+    query: Annotated[list[QueryItem] | None, Field(examples=[["coffee", "tea"]], max_length=5)] = (
+        None
+    )
+    """
+    Up to 5 terms, comma-separated. Search text or a Google topic id (`/m/05p0rrx`). One of `query` or `category` is required.
+    """
+    geo: Annotated[list[GeoItem] | None, Field(examples=[["US"]], max_length=5)] = None
+    """
+    Place code from `/locations`: country `US`, region `US-CA` or metro `US-CA-807`. Default worldwide. One for all terms, or one per term, comma-separated in `query` order.
+    """
+    timeframe: Annotated[list[str] | None, Field(examples=[["today 12-m"]], max_length=5)] = None
+    """
+    `today 12-m` (past 12 months, default), `today 1-m`, `today 3-m`, `today 5-y`, `now 1-H` (past hour), `now 4-H`, `now 1-d`, `now 7-d`, `all` (since 2004), dates `2025-01-01 2025-03-31`, or UTC hours up to 7 days apart `2026-12-10T00 2026-12-12T00`. One for all terms, or one per term, comma-separated in `query` order. Ranges must be about equally long.
+    """
+    category: Annotated[int, Field(examples=[0, 0], ge=0)]
+    """
+    Category id from `/categories`; 0 (default) is all categories and needs a `query`. One of `query` or `category` is required.
+    """
+    property: GoogleTrendsProperty | None = GoogleTrendsProperty.WEB
+    """
+    Which Google search to read. Default `web`.
+    """
+    hl: Annotated[
+        str | None,
+        Field(examples=["en-US"], pattern="^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,4})?$"),
+    ] = "en-US"
+    """
+    Language of names and labels (`en-US`, `de`). Default `en-US`.
+    """
+    tz: Annotated[int | None, Field(examples=[0], ge=-1439, le=1439)] = 0
+    """
+    Minutes behind UTC for the time labels (`360` = UTC-6); `time` stays UTC. Default 0.
+    """
+
+
+class GetInterestOverTimeParams(RootModel[GetInterestOverTimeParams1 | GetInterestOverTimeParams2]):
+    root: GetInterestOverTimeParams1 | GetInterestOverTimeParams2
 
 
 class GetYearInSearchParams(BaseModel):
@@ -212,11 +262,11 @@ class GoogleTrendsInterestByRegion(BaseModel):
     """
     Places with data first, in Google's order.
     """
-    value_type: str
+    value_type: GoogleTrendsValueTypeValue
     """
     "index": 0–100 interest per place (one term). "share": each term's percentage of the place's searches for all the terms (2+ terms).
     """
-    resolution: str
+    resolution: GoogleTrendsResolution
     """
     COUNTRY, REGION or DMA (US metro area).
     """
@@ -265,7 +315,7 @@ class GoogleTrendsLocation(BaseModel):
     The id under its parent: `CA`, `807`.
     """
     geo_name: str
-    type: str
+    type: GoogleTrendsResolution
     """
     COUNTRY, REGION or DMA (US metro area).
     """
@@ -607,13 +657,13 @@ class ListLocationsParams(BaseModel):
     """
 
 
-class ListRelatedQueriesParams(BaseModel):
+class ListRelatedQueriesParams1(BaseModel):
     query: Annotated[
-        str | None,
-        Field(examples=["coffee"], max_length=100, min_length=1, pattern="\\S"),
-    ] = None
+        str,
+        Field(examples=["coffee", "coffee"], max_length=100, min_length=1, pattern="\\S"),
+    ]
     """
-    One term, no comma. Search text or a Google topic id (`/m/05p0rrx`). Optional when `category` is set.
+    One term, no comma. Search text or a Google topic id (`/m/05p0rrx`). One of `query` or `category` is required.
     """
     geo: Annotated[
         str | None,
@@ -626,9 +676,9 @@ class ListRelatedQueriesParams(BaseModel):
     """
     `today 12-m` (past 12 months, default), `today 1-m`, `today 3-m`, `today 5-y`, `now 1-H` (past hour), `now 4-H`, `now 1-d`, `now 7-d`, `all` (since 2004), dates `2025-01-01 2025-03-31`, or UTC hours up to 7 days apart `2026-12-10T00 2026-12-12T00`.
     """
-    category: Annotated[int | None, Field(examples=[0], ge=0)] = 0
+    category: Annotated[int | None, Field(examples=[0], ge=0)] = None
     """
-    Category id from `/categories`; 0 (default) is all categories.
+    Category id from `/categories`; 0 (default) is all categories and needs a `query`. One of `query` or `category` is required.
     """
     property: GoogleTrendsProperty | None = GoogleTrendsProperty.WEB
     """
@@ -643,12 +693,52 @@ class ListRelatedQueriesParams(BaseModel):
     """
 
 
+class ListRelatedQueriesParams2(BaseModel):
+    query: Annotated[
+        str | None,
+        Field(examples=["coffee"], max_length=100, min_length=1, pattern="\\S"),
+    ] = None
+    """
+    One term, no comma. Search text or a Google topic id (`/m/05p0rrx`). One of `query` or `category` is required.
+    """
+    geo: Annotated[
+        str | None,
+        Field(examples=["US"], pattern="^[A-Za-z]{2}(-[A-Za-z0-9]{1,3}){0,2}$"),
+    ] = None
+    """
+    Place code from `/locations`: country `US`, region `US-CA` or metro `US-CA-807`. Default worldwide.
+    """
+    timeframe: Annotated[str | None, Field(examples=["today 12-m"])] = "today 12-m"
+    """
+    `today 12-m` (past 12 months, default), `today 1-m`, `today 3-m`, `today 5-y`, `now 1-H` (past hour), `now 4-H`, `now 1-d`, `now 7-d`, `all` (since 2004), dates `2025-01-01 2025-03-31`, or UTC hours up to 7 days apart `2026-12-10T00 2026-12-12T00`.
+    """
+    category: Annotated[int, Field(examples=[0, 0], ge=0)]
+    """
+    Category id from `/categories`; 0 (default) is all categories and needs a `query`. One of `query` or `category` is required.
+    """
+    property: GoogleTrendsProperty | None = GoogleTrendsProperty.WEB
+    """
+    Which Google search to read. Default `web`.
+    """
+    hl: Annotated[
+        str | None,
+        Field(examples=["en-US"], pattern="^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,4})?$"),
+    ] = "en-US"
+    """
+    Language of names and labels (`en-US`, `de`). Default `en-US`.
+    """
+
+
+class ListRelatedQueriesParams(RootModel[ListRelatedQueriesParams1 | ListRelatedQueriesParams2]):
+    root: ListRelatedQueriesParams1 | ListRelatedQueriesParams2
+
+
 class ListTrendingNewsParams(BaseModel):
     geo: Annotated[
         str | None, Field(examples=["US"], pattern="^[A-Za-z]{2}(-[A-Za-z0-9]{1,3})?$")
     ] = "US"
     """
-    Country `US` or region `US-CA`. Default `US`.
+    Country `US` or region `US-CA`, no metros. Default `US`.
     """
 
 
@@ -657,7 +747,7 @@ class ListTrendingNowParams(BaseModel):
         str | None, Field(examples=["US"], pattern="^[A-Za-z]{2}(-[A-Za-z0-9]{1,3})?$")
     ] = "US"
     """
-    Country `US` or region `US-CA`. Default `US`.
+    Country `US` or region `US-CA`, no metros. Default `US`.
     """
     hours: GoogleTrendsTrendingWindow | None = GoogleTrendsTrendingWindow.INTEGER_24
     """
@@ -698,4 +788,5 @@ GoogleTrendsTrendingSortParam: TypeAlias = (
     GoogleTrendsTrendingSort | Literal["relevance", "search_volume", "recency", "title"]
 )
 GoogleTrendsTrendingWindowParam: TypeAlias = GoogleTrendsTrendingWindow | Literal[4, 24, 48, 168]
+GoogleTrendsValueTypeValue: TypeAlias = Annotated[GoogleTrendsValueType | str, PREFER_ENUM]
 PublicErrorValue: TypeAlias = Annotated[PublicError | str, PREFER_ENUM]

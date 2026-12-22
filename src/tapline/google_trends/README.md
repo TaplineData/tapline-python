@@ -36,9 +36,17 @@ The async `TaplineClient` accepts the same `api_key=` argument. If you omit it, 
 | `list_trending_news` | List the latest trending searches with the news articles behind each | `geo` | 1 |
 | `get_year_in_search` | Read a country's Year in Search lists | `year`, `country` | 2 |
 | `list_locations` | List the place codes for `geo` | `country`, `hl` | 1 |
-| `list_categories` | List the category ids for `category` | `hl` | 1 |
+| `list_categories` | List the category ids for `get_interest_over_time`, `get_interest_by_region` and `list_related_queries` | `hl` | 1 |
 
-A term is search text or a Google topic id such as `/m/05p0rrx`.
+A term is search text or a Google topic id such as `/m/05p0rrx`. `get_interest_over_time` and `list_related_queries` need a `query` or a `category`.
+
+`geo` takes codes from `list_locations`, at these levels:
+
+| Method | `geo` |
+| --- | --- |
+| `get_interest_over_time`, `list_related_queries` | Any country, region or US metro |
+| `get_interest_by_region` | A country or a US state |
+| `list_trending_now`, `list_trending_news` | A country or a region, no metros |
 
 ## Compare terms over time
 
@@ -47,8 +55,9 @@ interest = tapline.google_trends.get_interest_over_time(
     query=["chatgpt", "gemini"], geo=["US"], timeframe=["today 3-m"]
 )
 for series in interest.series:
-    latest = series.points[-1]
-    print(series.query, series.average, latest.time, latest.value)
+    if series.points:
+        latest = series.points[-1]
+        print(series.query, series.average, latest.time, latest.value)
 ```
 
 Values run from 0 to 100, relative to the highest point of all series in the answer. Send one `geo` or `timeframe` for all terms, or one per term.
@@ -81,6 +90,8 @@ if trending.trends:
 ```
 
 `hours` takes 4, 24, 48 or 168. `list_trending_news` returns the latest trends with their news articles.
+
+`list_trending_now` has its own `category` ids. Do not send ids from `list_categories`: 1 Autos and Vehicles, 2 Beauty and Fashion, 3 Business and Finance, 4 Entertainment, 5 Food and Drink, 6 Games, 7 Health, 8 Hobbies and Leisure, 9 Jobs and Education, 10 Law and Government, 11 Other, 13 Pets and Animals, 14 Politics, 15 Science, 16 Shopping, 17 Sports, 18 Technology, 19 Travel and Transportation, 20 Climate.
 
 ## Handle errors and check costs
 

@@ -65,7 +65,7 @@ def _get_interest_by_region(
 
 def _get_interest_over_time(
     *,
-    category: int = 0,
+    category: int | None = None,
     geo: Sequence[str] | None = None,
     hl: str = "en-US",
     property: GoogleTrendsPropertyParam = "web",
@@ -73,6 +73,8 @@ def _get_interest_over_time(
     timeframe: Sequence[str] | None = None,
     tz: int = 0,
 ) -> Request[GoogleTrendsInterestOverTime]:
+    if query is None and category is None:
+        raise ValueError("one of query, category is required")
     return Request(
         _PREFIX + "/interest-over-time",
         GoogleTrendsInterestOverTime,
@@ -96,13 +98,15 @@ def _list_locations(
 
 def _list_related_queries(
     *,
-    category: int = 0,
+    category: int | None = None,
     geo: str | None = None,
     hl: str = "en-US",
     property: GoogleTrendsPropertyParam = "web",
     query: str | None = None,
     timeframe: str = "today 12-m",
 ) -> Request[GoogleTrendsRelatedQueries]:
+    if query is None and category is None:
+        raise ValueError("one of query, category is required")
     return Request(
         _PREFIX + "/related-queries",
         GoogleTrendsRelatedQueries,
@@ -168,7 +172,7 @@ class GoogleTrends(AsyncAPIResource):
         hl: str = "en-US",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleTrendsCategories:
-        """List the Google Trends categories, with the ids the `category` parameter takes. Costs 1 credit.
+        """List the categories, with the ids the `category` parameter of the interest and related-queries routes takes. `/trending-now` has its own ids, listed in its `category` parameter. Costs 1 credit.
 
         Args:
             hl: Language of names and labels (`en-US`, `de`). Default `en-US`.
@@ -198,8 +202,9 @@ class GoogleTrends(AsyncAPIResource):
             query: Up to 5 terms, comma-separated; 2+ give each term's share per
                 place. Search text or a Google topic id (`/m/05p0rrx`).
             category: Category id from `/categories`; 0 (default) is all categories.
-            geo: Country `US` or US state `US-CA`. Default worldwide. Places without
-                regions or metros (SG, US-DC) answer 422.
+            geo: Country `US` or US state `US-CA`; no other regions, no metros.
+                Default worldwide. Places without regions or metros (SG, US-DC)
+                answer 422.
             hl: Language of names and labels (`en-US`, `de`). Default `en-US`.
             include_low_volume: Include places with little search volume.
             property: Which Google search to read. Default `web`.
@@ -231,7 +236,7 @@ class GoogleTrends(AsyncAPIResource):
     async def get_interest_over_time(
         self,
         *,
-        category: int = 0,
+        category: int | None = None,
         geo: Sequence[str] | None = None,
         hl: str = "en-US",
         property: GoogleTrendsPropertyParam = "web",
@@ -243,14 +248,15 @@ class GoogleTrends(AsyncAPIResource):
         """Get search interest over time for up to 5 terms, optionally each in its own place and time range. A result where no point has data counts as empty. Costs 1 credit.
 
         Args:
-            category: Category id from `/categories`; 0 (default) is all categories.
+            category: Category id from `/categories`; 0 (default) is all categories
+                and needs a `query`. One of `query` or `category` is required.
             geo: Place code from `/locations`: country `US`, region `US-CA` or metro
                 `US-CA-807`. Default worldwide. One for all terms, or one per term,
                 comma-separated in `query` order.
             hl: Language of names and labels (`en-US`, `de`). Default `en-US`.
             property: Which Google search to read. Default `web`.
             query: Up to 5 terms, comma-separated. Search text or a Google topic id
-                (`/m/05p0rrx`). Optional when `category` is set.
+                (`/m/05p0rrx`). One of `query` or `category` is required.
             timeframe: `today 12-m` (past 12 months, default), `today 1-m`, `today
                 3-m`, `today 5-y`, `now 1-H` (past hour), `now 4-H`, `now 1-d`, `now
                 7-d`, `all` (since 2004), dates `2025-01-01 2025-03-31`, or UTC
@@ -284,7 +290,7 @@ class GoogleTrends(AsyncAPIResource):
         hl: str = "en-US",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleTrendsLocations:
-        """List the countries, regions and US metros Google Trends covers, with the codes the `geo` parameters take. Costs 1 credit.
+        """List the countries, regions and US metros Google Trends covers, with their `geo` codes. `/interest-over-time` and `/related-queries` take any of them, `/interest-by-region` a country or US state, the trending routes a country or region. Costs 1 credit.
 
         Args:
             country: Two-letter country code: only that country with its regions and
@@ -300,7 +306,7 @@ class GoogleTrends(AsyncAPIResource):
     async def list_related_queries(
         self,
         *,
-        category: int = 0,
+        category: int | None = None,
         geo: str | None = None,
         hl: str = "en-US",
         property: GoogleTrendsPropertyParam = "web",
@@ -311,13 +317,14 @@ class GoogleTrends(AsyncAPIResource):
         """List the top and rising searches related to a term. Costs 1 credit.
 
         Args:
-            category: Category id from `/categories`; 0 (default) is all categories.
+            category: Category id from `/categories`; 0 (default) is all categories
+                and needs a `query`. One of `query` or `category` is required.
             geo: Place code from `/locations`: country `US`, region `US-CA` or metro
                 `US-CA-807`. Default worldwide.
             hl: Language of names and labels (`en-US`, `de`). Default `en-US`.
             property: Which Google search to read. Default `web`.
             query: One term, no comma. Search text or a Google topic id
-                (`/m/05p0rrx`). Optional when `category` is set.
+                (`/m/05p0rrx`). One of `query` or `category` is required.
             timeframe: `today 12-m` (past 12 months, default), `today 1-m`, `today
                 3-m`, `today 5-y`, `now 1-H` (past hour), `now 4-H`, `now 1-d`, `now
                 7-d`, `all` (since 2004), dates `2025-01-01 2025-03-31`, or UTC
@@ -348,7 +355,7 @@ class GoogleTrends(AsyncAPIResource):
         """List the latest trending searches in a country or region, newest first, with the news articles behind each. Costs 1 credit.
 
         Args:
-            geo: Country `US` or region `US-CA`. Default `US`.
+            geo: Country `US` or region `US-CA`, no metros. Default `US`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -377,7 +384,7 @@ class GoogleTrends(AsyncAPIResource):
                 Leisure, 9 Jobs and Education, 10 Law and Government, 11 Other, 13
                 Pets and Animals, 14 Politics, 15 Science, 16 Shopping, 17 Sports,
                 18 Technology, 19 Travel and Transportation, 20 Climate.
-            geo: Country `US` or region `US-CA`. Default `US`.
+            geo: Country `US` or region `US-CA`, no metros. Default `US`.
             hl: Language of names and labels (`en-US`, `de`). Default `en-US`.
             hours: Past hours to cover: 4 (realtime), 24 (daily, default), 48 or
                 168.
@@ -434,7 +441,7 @@ class SyncGoogleTrends(SyncAPIResource):
         hl: str = "en-US",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleTrendsCategories:
-        """List the Google Trends categories, with the ids the `category` parameter takes. Costs 1 credit.
+        """List the categories, with the ids the `category` parameter of the interest and related-queries routes takes. `/trending-now` has its own ids, listed in its `category` parameter. Costs 1 credit.
 
         Args:
             hl: Language of names and labels (`en-US`, `de`). Default `en-US`.
@@ -464,8 +471,9 @@ class SyncGoogleTrends(SyncAPIResource):
             query: Up to 5 terms, comma-separated; 2+ give each term's share per
                 place. Search text or a Google topic id (`/m/05p0rrx`).
             category: Category id from `/categories`; 0 (default) is all categories.
-            geo: Country `US` or US state `US-CA`. Default worldwide. Places without
-                regions or metros (SG, US-DC) answer 422.
+            geo: Country `US` or US state `US-CA`; no other regions, no metros.
+                Default worldwide. Places without regions or metros (SG, US-DC)
+                answer 422.
             hl: Language of names and labels (`en-US`, `de`). Default `en-US`.
             include_low_volume: Include places with little search volume.
             property: Which Google search to read. Default `web`.
@@ -497,7 +505,7 @@ class SyncGoogleTrends(SyncAPIResource):
     def get_interest_over_time(
         self,
         *,
-        category: int = 0,
+        category: int | None = None,
         geo: Sequence[str] | None = None,
         hl: str = "en-US",
         property: GoogleTrendsPropertyParam = "web",
@@ -509,14 +517,15 @@ class SyncGoogleTrends(SyncAPIResource):
         """Get search interest over time for up to 5 terms, optionally each in its own place and time range. A result where no point has data counts as empty. Costs 1 credit.
 
         Args:
-            category: Category id from `/categories`; 0 (default) is all categories.
+            category: Category id from `/categories`; 0 (default) is all categories
+                and needs a `query`. One of `query` or `category` is required.
             geo: Place code from `/locations`: country `US`, region `US-CA` or metro
                 `US-CA-807`. Default worldwide. One for all terms, or one per term,
                 comma-separated in `query` order.
             hl: Language of names and labels (`en-US`, `de`). Default `en-US`.
             property: Which Google search to read. Default `web`.
             query: Up to 5 terms, comma-separated. Search text or a Google topic id
-                (`/m/05p0rrx`). Optional when `category` is set.
+                (`/m/05p0rrx`). One of `query` or `category` is required.
             timeframe: `today 12-m` (past 12 months, default), `today 1-m`, `today
                 3-m`, `today 5-y`, `now 1-H` (past hour), `now 4-H`, `now 1-d`, `now
                 7-d`, `all` (since 2004), dates `2025-01-01 2025-03-31`, or UTC
@@ -550,7 +559,7 @@ class SyncGoogleTrends(SyncAPIResource):
         hl: str = "en-US",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleTrendsLocations:
-        """List the countries, regions and US metros Google Trends covers, with the codes the `geo` parameters take. Costs 1 credit.
+        """List the countries, regions and US metros Google Trends covers, with their `geo` codes. `/interest-over-time` and `/related-queries` take any of them, `/interest-by-region` a country or US state, the trending routes a country or region. Costs 1 credit.
 
         Args:
             country: Two-letter country code: only that country with its regions and
@@ -566,7 +575,7 @@ class SyncGoogleTrends(SyncAPIResource):
     def list_related_queries(
         self,
         *,
-        category: int = 0,
+        category: int | None = None,
         geo: str | None = None,
         hl: str = "en-US",
         property: GoogleTrendsPropertyParam = "web",
@@ -577,13 +586,14 @@ class SyncGoogleTrends(SyncAPIResource):
         """List the top and rising searches related to a term. Costs 1 credit.
 
         Args:
-            category: Category id from `/categories`; 0 (default) is all categories.
+            category: Category id from `/categories`; 0 (default) is all categories
+                and needs a `query`. One of `query` or `category` is required.
             geo: Place code from `/locations`: country `US`, region `US-CA` or metro
                 `US-CA-807`. Default worldwide.
             hl: Language of names and labels (`en-US`, `de`). Default `en-US`.
             property: Which Google search to read. Default `web`.
             query: One term, no comma. Search text or a Google topic id
-                (`/m/05p0rrx`). Optional when `category` is set.
+                (`/m/05p0rrx`). One of `query` or `category` is required.
             timeframe: `today 12-m` (past 12 months, default), `today 1-m`, `today
                 3-m`, `today 5-y`, `now 1-H` (past hour), `now 4-H`, `now 1-d`, `now
                 7-d`, `all` (since 2004), dates `2025-01-01 2025-03-31`, or UTC
@@ -614,7 +624,7 @@ class SyncGoogleTrends(SyncAPIResource):
         """List the latest trending searches in a country or region, newest first, with the news articles behind each. Costs 1 credit.
 
         Args:
-            geo: Country `US` or region `US-CA`. Default `US`.
+            geo: Country `US` or region `US-CA`, no metros. Default `US`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -643,7 +653,7 @@ class SyncGoogleTrends(SyncAPIResource):
                 Leisure, 9 Jobs and Education, 10 Law and Government, 11 Other, 13
                 Pets and Animals, 14 Politics, 15 Science, 16 Shopping, 17 Sports,
                 18 Technology, 19 Travel and Transportation, 20 Climate.
-            geo: Country `US` or region `US-CA`. Default `US`.
+            geo: Country `US` or region `US-CA`, no metros. Default `US`.
             hl: Language of names and labels (`en-US`, `de`). Default `en-US`.
             hours: Past hours to cover: 4 (realtime), 24 (daily, default), 48 or
                 168.
