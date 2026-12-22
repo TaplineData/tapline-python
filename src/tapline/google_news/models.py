@@ -9,7 +9,7 @@ from typing import Annotated, Any, TypeAlias
 
 from pydantic import Field
 
-from tapline._models import PREFER_ENUM, BaseModel
+from tapline._models import PREFER_ENUM, BaseModel, RootModel
 
 
 class PublicError(str, Enum):
@@ -156,14 +156,17 @@ class GetStoryParams(BaseModel):
     """
 
 
-class GetTopicParams(BaseModel):
+class GetTopicParams1(BaseModel):
     topic_token: Annotated[
-        str | None,
+        str,
         Field(
-            examples=["CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB"],
+            examples=[
+                "CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB",
+                "CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB",
+            ],
             pattern="^[A-Za-z0-9_-]{20,400}$",
         ),
-    ] = None
+    ]
     """
     Topic token: `topic_token` from a menu, an article's `related_topics`, a URL `/topics/<token>` or `/local-topic`. Send this or `kgmid`.
     """
@@ -190,6 +193,46 @@ class GetTopicParams(BaseModel):
     """
     Language code (`en`, `es`, `pt-BR`, `zh-TW`); when the country has no edition in it, the language's own edition is used. Default: the country's main language.
     """
+
+
+class GetTopicParams2(BaseModel):
+    topic_token: Annotated[
+        str | None,
+        Field(
+            examples=["CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB"],
+            pattern="^[A-Za-z0-9_-]{20,400}$",
+        ),
+    ] = None
+    """
+    Topic token: `topic_token` from a menu, an article's `related_topics`, a URL `/topics/<token>` or `/local-topic`. Send this or `kgmid`.
+    """
+    kgmid: Annotated[str, Field(pattern="^/[mg]/[0-9a-z_]{2,30}$")]
+    """
+    Knowledge Graph id of the topic (`/m/09s1f`), instead of `topic_token`.
+    """
+    section_token: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{20,400}$")] = None
+    """
+    Section token from this route's `sections`.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=300)] = 300
+    """
+    Articles to return, up to 300.
+    """
+    gl: Annotated[str | None, Field(examples=["us"], pattern="^[A-Za-z]{2}$")] = None
+    """
+    Two-letter country code, any case; it picks the Google News edition, in its main language unless `hl` is sent. Default `us`.
+    """
+    hl: Annotated[
+        str | None,
+        Field(examples=["en"], pattern="^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$"),
+    ] = None
+    """
+    Language code (`en`, `es`, `pt-BR`, `zh-TW`); when the country has no edition in it, the language's own edition is used. Default: the country's main language.
+    """
+
+
+class GetTopicParams(RootModel[GetTopicParams1 | GetTopicParams2]):
+    root: GetTopicParams1 | GetTopicParams2
 
 
 class GoogleNewsArticle(BaseModel):

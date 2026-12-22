@@ -132,6 +132,8 @@ def _get_topic(
     section_token: str | None = None,
     topic_token: str | None = None,
 ) -> Request[GoogleNewsTopicPage]:
+    if topic_token is None and kgmid is None:
+        raise ValueError("one of topic_token, kgmid is required")
     return Request(
         _PREFIX + "/topic",
         GoogleNewsTopicPage,
@@ -299,7 +301,7 @@ class GoogleNews(AsyncAPIResource):
         timeframe: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsSearchPage:
-        """Search Google News articles by text, in any country and language edition. Costs 1 credit, plus 1 per 1 search with `include_snippets=true`.
+        """Search Google News articles by text, in any country and language edition. Costs 1 credit, plus 1 per search with `include_snippets=true`.
 
         Args:
             query: Search text; `-word`, `OR`, `site:`, `"exact phrase"`, `when:`,
@@ -567,7 +569,7 @@ class SyncGoogleNews(SyncAPIResource):
         timeframe: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsSearchPage:
-        """Search Google News articles by text, in any country and language edition. Costs 1 credit, plus 1 per 1 search with `include_snippets=true`.
+        """Search Google News articles by text, in any country and language edition. Costs 1 credit, plus 1 per search with `include_snippets=true`.
 
         Args:
             query: Search text; `-word`, `OR`, `site:`, `"exact phrase"`, `when:`,

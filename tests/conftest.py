@@ -49,11 +49,29 @@ def captured(name: str) -> Any:
     return json.loads((CAPTURES / f"{name}.json").read_text())
 
 
-CAPTURE_PATH_STEP = re.compile(r"([^.\[\]]+)|\[(\d+)\]")
+CAPTURE_PATH_STEP = re.compile(r"([^.\[\]]+)|\[(\d+|\*)\]")
 
 
 def find_utc_today() -> date:
     return datetime.now(timezone.utc).date()
+
+
+def read_capture_path(value: Any, steps: list[tuple[str, str]]) -> Any:
+    """The value at a capture path; ``[*]`` takes the first item whose rest of it is set."""
+    for position, (key, index) in enumerate(steps):
+        if index == "*":
+            rest = steps[position + 1 :]
+            found = (read_present_capture_path(item, rest) for item in value)
+            return next(item for item in found if item is not None)
+        value = value[int(index)] if index else value[key]
+    return value
+
+
+def read_present_capture_path(value: Any, steps: list[tuple[str, str]]) -> Any:
+    try:
+        return read_capture_path(value, steps)
+    except (KeyError, IndexError, TypeError, StopIteration):
+        return None
 
 
 def resolve_derived(request: dict[str, Any], produce: Callable[[str], Any]) -> dict[str, Any]:
@@ -74,8 +92,7 @@ def resolve_derived(request: dict[str, Any], produce: Callable[[str], Any]) -> d
         value: Any = pydantic.TypeAdapter(Any).dump_python(
             produce(source["$from"]), mode="json", by_alias=True
         )
-        for key, index in CAPTURE_PATH_STEP.findall(source["path"]):
-            value = value[int(index)] if index else value[key]
+        value = read_capture_path(value, CAPTURE_PATH_STEP.findall(source["path"]))
         resolved[name] = str(value) if isinstance(captured_params.get(name), str) else value
     return resolved
 

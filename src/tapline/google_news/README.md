@@ -54,10 +54,13 @@ Queries take `-word`, `OR`, `site:`, quotes, `when:`, `after:` and `before:`. `i
 
 ```python
 home = tapline.google_news.get_headlines(gl="gb")
-story_token = next(a.story.story_token for a in home.articles if a.story and a.story.story_token)
-story = tapline.google_news.get_story(story_token=story_token)
-for article in story.articles:
-    print(article.source.name, article.title)
+story_token = next(
+    (a.story.story_token for a in home.articles if a.story and a.story.story_token), None
+)
+if story_token:
+    story = tapline.google_news.get_story(story_token=story_token)
+    for article in story.articles:
+        print(article.source.name, article.title)
 ```
 
 Tokens come from earlier answers: `story.story_token` and `source.publication_token` on articles, `section_token` on `sections`, `topic_token` on topics. Story tokens expire when Google News drops the story.
@@ -65,9 +68,8 @@ Tokens come from earlier answers: `story.story_token` and `source.publication_to
 ```python
 bbc = "CAAqIAgKIhpDQklTRFFnTWFna0tCMkppWXk1amIyMG9BQVAB"
 sections = tapline.google_news.list_publication_sections(publication_token=bbc)
-feed = tapline.google_news.get_publication(
-    publication_token=bbc, section_token=sections.sections[0].section_token
-)
+first_section = sections.sections[0].section_token if sections.sections else None
+feed = tapline.google_news.get_publication(publication_token=bbc, section_token=first_section)
 ```
 
 ## Handle errors and check costs
