@@ -232,6 +232,10 @@ class BraveSearchAiAnswer(BaseModel):
     main_entity: BraveSearchUnobservedObject | None
     main_entity_infobox: BraveSearchUnobservedObject | None
     predicate: BraveSearchUnobservedObject | None
+    highlight: str | None
+    """
+    The answer's lead sentence as Brave highlights it, in plain text.
+    """
     tool_calls: list[BraveSearchAiAnswerToolCallsItem]
     usage: BraveSearchAiAnswerUsage | None
     other_events: list[BraveSearchAiAnswerOtherEvent]

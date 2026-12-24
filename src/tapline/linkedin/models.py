@@ -719,6 +719,18 @@ class LinkedinCompanyPost(BaseModel):
     """
     The page that reposted it, when the card is a plain repost.
     """
+    repostId: str | None
+    """
+    The repost's own activity id; null when the card is not a repost.
+    """
+    repostedAt: str | None
+    """
+    When it was reposted, read from `repostId`; null when the card is not a repost.
+    """
+    originalPostUrl: str | None
+    """
+    The reposted post's URL; null when the card is not a repost.
+    """
     images: list[str]
     """
     The post's images.
@@ -1218,6 +1230,10 @@ class LinkedinPostLinkPreview(BaseModel):
     The linked site or the article's byline.
     """
     url: str
+    image: str | None
+    """
+    The preview's cover image.
+    """
 
 
 class LinkedinPostMention(BaseModel):
