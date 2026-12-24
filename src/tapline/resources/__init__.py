@@ -24,6 +24,7 @@ from .imovelweb import Imovelweb, SyncImovelweb
 from .indeed import Indeed, SyncIndeed
 from .instagram import Instagram, SyncInstagram
 from .linkedin import Linkedin, SyncLinkedin
+from .pexels import Pexels, SyncPexels
 from .pinterest import Pinterest, SyncPinterest
 from .pinterest_v2 import PinterestV2, SyncPinterestV2
 from .ponsfamily import Ponsfamily, SyncPonsfamily
@@ -57,6 +58,7 @@ __all__ = [
     "Indeed",
     "Instagram",
     "Linkedin",
+    "Pexels",
     "Pinterest",
     "PinterestV2",
     "Ponsfamily",
@@ -83,6 +85,7 @@ __all__ = [
     "SyncIndeed",
     "SyncInstagram",
     "SyncLinkedin",
+    "SyncPexels",
     "SyncPinterest",
     "SyncPinterestV2",
     "SyncPonsfamily",

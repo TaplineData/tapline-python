@@ -11,6 +11,9 @@ the key's credit balance, and one namespace per service (``airbnb``,
 ``google_maps``, ``google_trends``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``,
 ``linkedin``, ``pinterest``, ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``,
 ``twitter``, ``youtube``, ``zillow``, ``zillow_v2``),
+``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pexels``,
+``pinterest``, ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``,
+``zillow``, ``zillow_v2``),
 all sharing its API key, connection pool and retry policy.
 """
 
@@ -46,6 +49,7 @@ from .resources import (
     Indeed,
     Instagram,
     Linkedin,
+    Pexels,
     Pinterest,
     PinterestV2,
     Ponsfamily,
@@ -72,6 +76,7 @@ from .resources import (
     SyncIndeed,
     SyncInstagram,
     SyncLinkedin,
+    SyncPexels,
     SyncPinterest,
     SyncPinterestV2,
     SyncPonsfamily,
@@ -180,6 +185,9 @@ class TaplineClient(AsyncAPIClient):
     linkedin: Linkedin
     """The LinkedIn endpoints."""
 
+    pexels: Pexels
+    """The Pexels endpoints."""
+
     pinterest: Pinterest
     """The Pinterest endpoints."""
 
@@ -274,6 +282,7 @@ class TaplineClient(AsyncAPIClient):
         self.indeed = Indeed(self)
         self.instagram = Instagram(self)
         self.linkedin = Linkedin(self)
+        self.pexels = Pexels(self)
         self.pinterest = Pinterest(self)
         self.pinterest_v2 = PinterestV2(self)
         self.ponsfamily = Ponsfamily(self)
@@ -366,6 +375,9 @@ class SyncTaplineClient(SyncAPIClient):
 
     linkedin: SyncLinkedin
     """The LinkedIn endpoints."""
+
+    pexels: SyncPexels
+    """The Pexels endpoints."""
 
     pinterest: SyncPinterest
     """The Pinterest endpoints."""
@@ -461,6 +473,7 @@ class SyncTaplineClient(SyncAPIClient):
         self.indeed = SyncIndeed(self)
         self.instagram = SyncInstagram(self)
         self.linkedin = SyncLinkedin(self)
+        self.pexels = SyncPexels(self)
         self.pinterest = SyncPinterest(self)
         self.pinterest_v2 = SyncPinterestV2(self)
         self.ponsfamily = SyncPonsfamily(self)
