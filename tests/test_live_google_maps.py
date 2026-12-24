@@ -21,6 +21,7 @@ from drift import dump_as_sent
 from schema_drift import assert_matches_schema
 from tapline import APIStatusError, SyncTaplineClient
 from tapline.google_maps import (
+    GoogleMapsContactsSearchPage,
     GoogleMapsContributor,
     GoogleMapsDirections,
     GoogleMapsList,
@@ -74,6 +75,7 @@ RESPONSES: dict[str, type[Any]] = {
     "get_popular_times": GoogleMapsPopularTimes,
     "reverse_geocode": GoogleMapsReverseGeocode,
     "search": GoogleMapsSearchPage,
+    "search_contacts": GoogleMapsContactsSearchPage,
     "get_share_link": GoogleMapsShareLink,
     "list_panoramas_near": GoogleMapsPanoramaArea,
     "get_panorama": GoogleMapsPanorama,

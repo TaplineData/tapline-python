@@ -2,51 +2,51 @@
   "channel_by_handle": {
     "method": "channel",
     "model": "ChannelResponse",
-    "source": "http://localhost:8590",
-    "url": "http://localhost:8590/v1/youtube/channels/%40mkbhd",
-    "captured_at": "2026-11-24T20:09:43+00:00"
+    "source": "https://api.tapline.sh",
+    "url": "https://api.tapline.sh/v1/youtube/channels/%40mkbhd",
+    "captured_at": "2026-12-24T04:49:05+00:00"
   },
   "channel_by_id": {
     "method": "channel",
     "model": "ChannelResponse",
-    "source": "http://localhost:8590",
-    "url": "http://localhost:8590/v1/youtube/channels/UCHnyfMqiRRG1u-2MsSQLbXA",
-    "captured_at": "2026-11-24T20:09:24+00:00"
+    "source": "https://api.tapline.sh",
+    "url": "https://api.tapline.sh/v1/youtube/channels/UCHnyfMqiRRG1u-2MsSQLbXA",
+    "captured_at": "2026-12-24T04:48:51+00:00"
   },
   "channel_videos": {
     "method": "channel_videos",
     "model": "ChannelVideosResponse",
-    "source": "http://localhost:8590",
-    "url": "http://localhost:8590/v1/youtube/channels/%40veritasium/videos?limit=5",
-    "captured_at": "2026-11-24T20:09:26+00:00"
+    "source": "https://api.tapline.sh",
+    "url": "https://api.tapline.sh/v1/youtube/channels/%40veritasium/videos",
+    "captured_at": "2026-12-24T04:48:53+00:00"
   },
   "channel_videos_shorts": {
     "method": "channel_videos",
     "model": "ChannelVideosResponse",
-    "source": "http://localhost:8590",
-    "url": "http://localhost:8590/v1/youtube/channels/UCBJycsmduvYEL83R_U4JriQ/videos?content_type=shorts&limit=5",
-    "captured_at": "2026-11-24T20:09:44+00:00"
+    "source": "https://api.tapline.sh",
+    "url": "https://api.tapline.sh/v1/youtube/channels/UCBJycsmduvYEL83R_U4JriQ/videos?content_type=shorts",
+    "captured_at": "2026-12-24T04:49:06+00:00"
   },
   "channel_videos_streams": {
     "method": "channel_videos",
     "model": "ChannelVideosResponse",
-    "source": "http://localhost:8590",
-    "url": "http://localhost:8590/v1/youtube/channels/UCBJycsmduvYEL83R_U4JriQ/videos?content_type=streams&limit=5",
-    "captured_at": "2026-11-24T20:09:50+00:00"
+    "source": "https://api.tapline.sh",
+    "url": "https://api.tapline.sh/v1/youtube/channels/UCBJycsmduvYEL83R_U4JriQ/videos?content_type=streams",
+    "captured_at": "2026-12-24T04:49:09+00:00"
   },
   "comment_replies": {
     "method": "comment_replies",
     "model": "RepliesResponse",
-    "source": "local call of YouTubeInteractor.get_comment_replies (no demo route exists)",
-    "url": "/v1/youtube/videos/wt4p2oalmRY/comments/Ugwl2cofVZZNYHwhqah4AaABAg/replies?cursor=\u2026&limit=20",
-    "captured_at": "2026-08-07T17:38:29+00:00"
+    "source": "https://api.tapline.sh, with a replies_cursor from comments.json",
+    "url": "https://api.tapline.sh/v1/youtube/videos/wt4p2oalmRY/comments/Ugwl2cofVZZNYHwhqah4AaABAg/replies?cursor=…",
+    "captured_at": "2026-12-24T04:49:22+00:00"
   },
   "comments": {
     "method": "comments",
     "model": "CommentsResponse",
-    "source": "http://localhost:8590",
-    "url": "http://localhost:8590/v1/youtube/videos/wt4p2oalmRY/comments?sort=top&limit=10",
-    "captured_at": "2026-11-24T20:09:35+00:00"
+    "source": "https://api.tapline.sh",
+    "url": "https://api.tapline.sh/v1/youtube/videos/wt4p2oalmRY/comments?sort=top",
+    "captured_at": "2026-12-24T04:49:03+00:00"
   },
   "formats": {
     "method": "formats",
@@ -101,26 +101,26 @@
     "method": "playlist",
     "model": "PlaylistResponse",
     "source": "https://api.tapline.sh",
-    "url": "https://api.tapline.sh/v1/youtube/demo/playlist/UUHnyfMqiRRG1u-2MsSQLbXA?limit=5",
-    "captured_at": "2026-08-07T17:18:46+00:00"
+    "url": "https://api.tapline.sh/v1/youtube/playlist/UUHnyfMqiRRG1u-2MsSQLbXA",
+    "captured_at": "2026-12-24T04:48:55+00:00"
   },
   "search": {
     "method": "search",
-    "model": "SearchResponse",
+    "model": "YoutubeSearchResponse",
     "source": "http://localhost:8590",
     "url": "http://localhost:8590/v1/youtube/search?query=veritasium",
     "captured_at": "2026-11-24T20:09:21+00:00"
   },
   "search_filtered": {
     "method": "search",
-    "model": "SearchResponse",
+    "model": "YoutubeSearchResponse",
     "source": "http://localhost:8590",
     "url": "http://localhost:8590/v1/youtube/search?query=drone+footage&sort=view_count&search_type=video&duration=over_20_min&features=hd&features=4k",
     "captured_at": "2026-11-24T20:09:37+00:00"
   },
   "search_movies": {
     "method": "search",
-    "model": "SearchResponse",
+    "model": "YoutubeSearchResponse",
     "source": "http://localhost:8590",
     "url": "http://localhost:8590/v1/youtube/search?query=the+matrix&search_type=movie&country=US",
     "captured_at": "2026-11-24T20:09:48+00:00"
@@ -135,22 +135,22 @@
   "subtitles_json3": {
     "method": "subtitles",
     "model": "SubtitleResponse",
-    "source": "http://localhost:8590",
-    "url": "http://localhost:8590/v1/youtube/videos/jNQXAC9IVRw/subtitles?language=en&subtitle_format=json3&source=manual",
-    "captured_at": "2026-11-24T20:09:47+00:00"
+    "source": "https://api.tapline.sh",
+    "url": "https://api.tapline.sh/v1/youtube/videos/jNQXAC9IVRw/subtitles?language=en&subtitle_format=json3&source=manual",
+    "captured_at": "2026-12-24T04:49:08+00:00"
   },
   "subtitles_json3_auto": {
     "method": "subtitles",
     "model": "SubtitleResponse",
-    "source": "http://localhost:8590",
-    "url": "http://localhost:8590/v1/youtube/videos/bo4ebVkhp28/subtitles?language=en&subtitle_format=json3&source=auto",
-    "captured_at": "2026-11-24T20:09:52+00:00"
+    "source": "https://api.tapline.sh",
+    "url": "https://api.tapline.sh/v1/youtube/videos/bo4ebVkhp28/subtitles?language=en&subtitle_format=json3&source=auto",
+    "captured_at": "2026-12-24T04:49:10+00:00"
   },
   "subtitles_srt": {
     "method": "subtitles",
     "model": "SubtitleResponse",
-    "source": "http://localhost:8590",
-    "url": "http://localhost:8590/v1/youtube/videos/wt4p2oalmRY/subtitles?language=en&subtitle_format=srt&source=manual",
-    "captured_at": "2026-11-24T20:09:34+00:00"
+    "source": "https://api.tapline.sh",
+    "url": "https://api.tapline.sh/v1/youtube/videos/wt4p2oalmRY/subtitles?language=en&subtitle_format=srt&source=manual",
+    "captured_at": "2026-12-24T04:48:57+00:00"
   }
 }

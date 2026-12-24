@@ -472,7 +472,7 @@ class Unsplash(AsyncAPIResource):
         collection_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashCollection:
-        """Get one collection with its owner, cover and preview photos. Costs 5 credits.
+        """Unsplash collection details by collection id: title, description, photo count, owner, cover photo and preview photos. Costs 5 credits.
 
         Args:
             collection_id: Collection id, as `id` in a collection result.
@@ -493,7 +493,7 @@ class Unsplash(AsyncAPIResource):
         orientation: UnsplashOrientationParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List the photos in a collection. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash photos in a collection, by collection id, with image URLs, description, likes, downloads and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             collection_id: Collection id, as `id` in a collection result.
@@ -525,7 +525,7 @@ class Unsplash(AsyncAPIResource):
         collection_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashSimilarCollections:
-        """List collections and keywords similar to a collection. Costs 4 credits.
+        """Unsplash collections similar to a collection, by collection id, with title, photo count, owner and cover photo, plus related keywords. Costs 4 credits.
 
         Args:
             collection_id: Collection id, as `id` in a collection result.
@@ -543,7 +543,7 @@ class Unsplash(AsyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashCollectionListResponse:
-        """List Unsplash's feed of recently updated collections. Costs 4 credits.
+        """Unsplash feed of recently updated collections: title, description, photo count, owner, cover photo and preview photos. Costs 4 credits.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -564,7 +564,7 @@ class Unsplash(AsyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List Unsplash's feed of new illustrations. Costs 1 credit, plus 4 per 1 result.
+        """Unsplash feed of new illustrations, with image URLs, description, likes, downloads and creator. Costs 1 credit, plus 4 per result.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -586,7 +586,7 @@ class Unsplash(AsyncAPIResource):
         subcategory: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashLandingPage:
-        """Get one landing page with its photos, copy and linked pages. Costs 4 credits.
+        """Unsplash landing page by type, category and subcategory: title, description, photos, cover photo, and related and popular pages. Costs 4 credits.
 
         Args:
             type: Landing page type, as `ancestry.type.slug` in `/landing-pages`.
@@ -607,7 +607,7 @@ class Unsplash(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashLandingPagesResponse:
-        """List Unsplash's featured landing pages by type and category. Build `/landing-page` params from each entry's `ancestry` slugs. Costs 2 credits.
+        """Unsplash featured landing pages by type and category: title, slug, ancestry and child pages. For one page with its photos use Unsplash landing page. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -623,7 +623,7 @@ class Unsplash(AsyncAPIResource):
         photo_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoDetail:
-        """Get one photo or illustration with its camera data, location, tags, views and downloads. Viewer fields such as `liked_by_user` are always empty. Costs 4 credits.
+        """Unsplash photo or illustration details by id or slug: image URLs, description, camera EXIF, location, tags, views, downloads and photographer. Viewer fields such as `liked_by_user` are always empty. Costs 4 credits.
 
         Args:
             photo_id: Photo id or slug, as `id` or `slug` in any photo result.
@@ -639,7 +639,7 @@ class Unsplash(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoDetail:
-        """Get Unsplash's photo of the day. Costs 4 credits.
+        """Unsplash photo of the day: image URLs, description, tags, location, views, downloads and photographer. Costs 4 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -655,7 +655,7 @@ class Unsplash(AsyncAPIResource):
         photo_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashRelatedPhotosResponse:
-        """List the 20 photos Unsplash shows as related to a photo. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash related photos for a photo id or slug: the 20 similar photos Unsplash shows, with image URLs, description, likes and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             photo_id: Photo id or slug, as `id` or `slug` in any photo result.
@@ -672,7 +672,7 @@ class Unsplash(AsyncAPIResource):
         photo_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoArrayResponse:
-        """List the other photos of the series a photo belongs to. Costs 4 credits.
+        """Unsplash photo series by photo id or slug: the other photos of the series it belongs to, with image URLs, description and photographer. Costs 4 credits.
 
         Args:
             photo_id: Photo id or slug, as `id` or `slug` in any photo result.
@@ -690,7 +690,7 @@ class Unsplash(AsyncAPIResource):
         days: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoStatistics:
-        """Get a photo's total views and downloads with daily counts. Costs 4 credits.
+        """Unsplash photo statistics by id or slug: total views and downloads, with daily view and download counts. Costs 4 credits.
 
         Args:
             photo_id: Photo id or slug, as `id` or `slug` in any photo result.
@@ -709,7 +709,7 @@ class Unsplash(AsyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List Unsplash's editorial feed of new photos. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash editorial feed of new photos, with image URLs, description, likes, downloads and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -735,7 +735,7 @@ class Unsplash(AsyncAPIResource):
         username: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoArrayResponse:
-        """Draw random photos, optionally matching a keyword, photographer, topic or collection. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash random photos, optionally matching a keyword, photographer, topic or collection, with image URLs, description, likes and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             collection_ids: Comma-separated collection ids. Unsplash ignores unknown
@@ -773,7 +773,7 @@ class Unsplash(AsyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashCollectionSearchResponse:
-        """Search Unsplash collections by keyword. Costs 4 credits.
+        """Unsplash collection search by keyword: each collection's title, description, photo count, owner, cover photo and preview photos. Costs 4 credits.
 
         Args:
             query: Search text.
@@ -804,7 +804,7 @@ class Unsplash(AsyncAPIResource):
         user: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoSearchResponse:
-        """Search Unsplash illustrations by keyword and style. Costs 1 credit, plus 4 per 1 result.
+        """Unsplash illustration search by keyword and style. Returns each illustration's image URLs, description, size, likes, downloads, tags and creator. Costs 1 credit, plus 4 per result.
 
         Args:
             query: Search text.
@@ -847,7 +847,7 @@ class Unsplash(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoPreviewArrayResponse:
-        """List the illustrations Unsplash suggests next to a keyword's results. Costs 1 credit.
+        """Unsplash related illustrations for a keyword: the illustrations shown next to its search results, with id, slug and image URLs. Costs 1 credit.
 
         Args:
             query: Search text.
@@ -868,7 +868,7 @@ class Unsplash(AsyncAPIResource):
         user: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashSearchMeta:
-        """Count a keyword's photos, illustrations, collections and users, with related searches. Costs 1 credit.
+        """Unsplash result counts for a keyword: number of photos, illustrations, collections and users, with related searches. Costs 1 credit.
 
         Args:
             query: Search text.
@@ -904,7 +904,7 @@ class Unsplash(AsyncAPIResource):
         user: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoSearchResponse:
-        """Search Unsplash photos by keyword, with Unsplash's own filters. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash free stock photo search by keyword, with orientation, colour and license filters. Returns each photo's image URLs, description, size, likes, downloads, tags and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             query: Search text.
@@ -945,7 +945,7 @@ class Unsplash(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashSearchTrendsResponse:
-        """List trending search categories with their top keywords, demand and growth. Costs 1 credit.
+        """Unsplash trending searches: search categories with their top keywords, search views, demand and growth. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -963,7 +963,7 @@ class Unsplash(AsyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserSearchResponse:
-        """Search Unsplash photographers and illustrators by name or keyword. Costs 4 credits.
+        """Unsplash photographer and illustrator search by name or keyword: username, name, bio, location, photo and like totals, and social links. Costs 4 credits.
 
         Args:
             query: Search text.
@@ -985,7 +985,7 @@ class Unsplash(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashSiteMonth:
-        """Get Unsplash's totals for the last 30 days. Costs 1 credit.
+        """Unsplash totals for the last 30 days: new photos, downloads, views, new photographers, developers and applications. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1000,7 +1000,7 @@ class Unsplash(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashSiteTotals:
-        """Get Unsplash's all-time totals: photos, downloads, views, photographers and developers. Costs 1 credit.
+        """Unsplash all-time site totals: photos, downloads, views, photographers, developers, applications and API requests. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1016,7 +1016,7 @@ class Unsplash(AsyncAPIResource):
         topic: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashTopic:
-        """Get one topic with its owners and top contributors. Costs 1 credit.
+        """Unsplash topic details by slug or id: title, description, photo count, owners, top contributors and cover photo. Costs 1 credit.
 
         Args:
             topic: Topic slug or id, as `slug` or `id` in `/topics`.
@@ -1037,7 +1037,7 @@ class Unsplash(AsyncAPIResource):
         orientation: UnsplashOrientationParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List the photos in a topic. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash photos in a topic, by topic slug or id, with image URLs, description, likes, downloads and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             topic: Topic slug or id, as `slug` or `id` in `/topics`.
@@ -1068,7 +1068,7 @@ class Unsplash(AsyncAPIResource):
         order_by: UnsplashTopicOrderParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashTopicListResponse:
-        """List Unsplash's topics with their owners, cover and preview photos. Costs 1 credit.
+        """Unsplash topics: title, description, photo count, owners, cover photo and preview photos. For a topic's photos use Unsplash topic photos. Costs 1 credit.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -1092,7 +1092,7 @@ class Unsplash(AsyncAPIResource):
         username: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUser:
-        """Get a photographer's or illustrator's profile, totals, tags and social links. Unsplash sends `downloads` as 0 here; `/user/statistics` has the real total. Costs 5 credits.
+        """Unsplash photographer or illustrator profile by username: name, bio, location, photo, like and collection totals, tags and social links. `downloads` is always 0 here; Unsplash user statistics has the real total. Costs 5 credits.
 
         Args:
             username: Unsplash username without `@`.
@@ -1111,7 +1111,7 @@ class Unsplash(AsyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashCollectionListResponse:
-        """List a user's public collections. Costs 4 credits.
+        """Unsplash public collections of a user, by username: title, description, photo count, cover photo and preview photos. Costs 4 credits.
 
         Args:
             username: Unsplash username without `@`.
@@ -1137,7 +1137,7 @@ class Unsplash(AsyncAPIResource):
         order_by: UnsplashUserIllustrationOrderParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List a user's illustrations. Costs 1 credit, plus 4 per 1 result.
+        """Unsplash illustrations published by a user, by username, with image URLs, description, likes and downloads. Costs 1 credit, plus 4 per result.
 
         Args:
             username: Unsplash username without `@`.
@@ -1166,7 +1166,7 @@ class Unsplash(AsyncAPIResource):
         orientation: UnsplashOrientationParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List the photos a user liked. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash photos a user liked, by username, with image URLs, description, likes and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             username: Unsplash username without `@`.
@@ -1198,7 +1198,7 @@ class Unsplash(AsyncAPIResource):
         username: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserMilestones:
-        """Get a user's milestones: first upload, featured photos, views and downloads. Costs 1 credit.
+        """Unsplash user milestones by username: first upload, featured photos, and view and download milestones. Costs 1 credit.
 
         Args:
             username: Unsplash username without `@`.
@@ -1220,7 +1220,7 @@ class Unsplash(AsyncAPIResource):
         stats_days: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List a user's photos, optionally with each photo's daily views and downloads. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash photos uploaded by a user, by username, with image URLs, description, likes and downloads, optionally with each photo's daily views and downloads. Costs 1 credit, plus 4 per photo.
 
         Args:
             username: Unsplash username without `@`.
@@ -1256,7 +1256,7 @@ class Unsplash(AsyncAPIResource):
         days: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserStatistics:
-        """Get a user's total views and downloads with daily counts. Costs 4 credits.
+        """Unsplash user statistics by username: total views and downloads of their photos, with daily view and download counts. Costs 4 credits.
 
         Args:
             username: Unsplash username without `@`.
@@ -1279,7 +1279,7 @@ class Unsplash(AsyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserAppUsesResponse:
-        """List each use one app made of a user's photos. Costs 1 credit.
+        """Unsplash app uses of a user's photos: each use one app made, with title, URL, date and photo. Costs 1 credit.
 
         Args:
             app_id: Application `id` from `/user/statistics/apps`.
@@ -1316,7 +1316,7 @@ class Unsplash(AsyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserAppsResponse:
-        """List the apps that use a user's photos, with use counts. Costs 1 credit.
+        """Apps that use an Unsplash user's photos, by username: app name, URL, use count, last activity and last used photo. Costs 1 credit.
 
         Args:
             username: Unsplash username without `@`.
@@ -1343,7 +1343,7 @@ class Unsplash(AsyncAPIResource):
         username: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserStatisticsViews:
-        """Get a user's views and downloads for the last 30 days and all time, with top photos and apps. Costs 1 credit.
+        """Unsplash user views and downloads by username for the last 30 days and all time, with rank, daily counts, top photos and top apps. Costs 1 credit.
 
         Args:
             username: Unsplash username without `@`.
@@ -1373,7 +1373,7 @@ class SyncUnsplash(SyncAPIResource):
         collection_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashCollection:
-        """Get one collection with its owner, cover and preview photos. Costs 5 credits.
+        """Unsplash collection details by collection id: title, description, photo count, owner, cover photo and preview photos. Costs 5 credits.
 
         Args:
             collection_id: Collection id, as `id` in a collection result.
@@ -1394,7 +1394,7 @@ class SyncUnsplash(SyncAPIResource):
         orientation: UnsplashOrientationParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List the photos in a collection. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash photos in a collection, by collection id, with image URLs, description, likes, downloads and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             collection_id: Collection id, as `id` in a collection result.
@@ -1426,7 +1426,7 @@ class SyncUnsplash(SyncAPIResource):
         collection_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashSimilarCollections:
-        """List collections and keywords similar to a collection. Costs 4 credits.
+        """Unsplash collections similar to a collection, by collection id, with title, photo count, owner and cover photo, plus related keywords. Costs 4 credits.
 
         Args:
             collection_id: Collection id, as `id` in a collection result.
@@ -1444,7 +1444,7 @@ class SyncUnsplash(SyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashCollectionListResponse:
-        """List Unsplash's feed of recently updated collections. Costs 4 credits.
+        """Unsplash feed of recently updated collections: title, description, photo count, owner, cover photo and preview photos. Costs 4 credits.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -1465,7 +1465,7 @@ class SyncUnsplash(SyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List Unsplash's feed of new illustrations. Costs 1 credit, plus 4 per 1 result.
+        """Unsplash feed of new illustrations, with image URLs, description, likes, downloads and creator. Costs 1 credit, plus 4 per result.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -1487,7 +1487,7 @@ class SyncUnsplash(SyncAPIResource):
         subcategory: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashLandingPage:
-        """Get one landing page with its photos, copy and linked pages. Costs 4 credits.
+        """Unsplash landing page by type, category and subcategory: title, description, photos, cover photo, and related and popular pages. Costs 4 credits.
 
         Args:
             type: Landing page type, as `ancestry.type.slug` in `/landing-pages`.
@@ -1508,7 +1508,7 @@ class SyncUnsplash(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashLandingPagesResponse:
-        """List Unsplash's featured landing pages by type and category. Build `/landing-page` params from each entry's `ancestry` slugs. Costs 2 credits.
+        """Unsplash featured landing pages by type and category: title, slug, ancestry and child pages. For one page with its photos use Unsplash landing page. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1524,7 +1524,7 @@ class SyncUnsplash(SyncAPIResource):
         photo_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoDetail:
-        """Get one photo or illustration with its camera data, location, tags, views and downloads. Viewer fields such as `liked_by_user` are always empty. Costs 4 credits.
+        """Unsplash photo or illustration details by id or slug: image URLs, description, camera EXIF, location, tags, views, downloads and photographer. Viewer fields such as `liked_by_user` are always empty. Costs 4 credits.
 
         Args:
             photo_id: Photo id or slug, as `id` or `slug` in any photo result.
@@ -1540,7 +1540,7 @@ class SyncUnsplash(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoDetail:
-        """Get Unsplash's photo of the day. Costs 4 credits.
+        """Unsplash photo of the day: image URLs, description, tags, location, views, downloads and photographer. Costs 4 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1556,7 +1556,7 @@ class SyncUnsplash(SyncAPIResource):
         photo_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashRelatedPhotosResponse:
-        """List the 20 photos Unsplash shows as related to a photo. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash related photos for a photo id or slug: the 20 similar photos Unsplash shows, with image URLs, description, likes and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             photo_id: Photo id or slug, as `id` or `slug` in any photo result.
@@ -1573,7 +1573,7 @@ class SyncUnsplash(SyncAPIResource):
         photo_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoArrayResponse:
-        """List the other photos of the series a photo belongs to. Costs 4 credits.
+        """Unsplash photo series by photo id or slug: the other photos of the series it belongs to, with image URLs, description and photographer. Costs 4 credits.
 
         Args:
             photo_id: Photo id or slug, as `id` or `slug` in any photo result.
@@ -1591,7 +1591,7 @@ class SyncUnsplash(SyncAPIResource):
         days: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoStatistics:
-        """Get a photo's total views and downloads with daily counts. Costs 4 credits.
+        """Unsplash photo statistics by id or slug: total views and downloads, with daily view and download counts. Costs 4 credits.
 
         Args:
             photo_id: Photo id or slug, as `id` or `slug` in any photo result.
@@ -1610,7 +1610,7 @@ class SyncUnsplash(SyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List Unsplash's editorial feed of new photos. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash editorial feed of new photos, with image URLs, description, likes, downloads and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -1636,7 +1636,7 @@ class SyncUnsplash(SyncAPIResource):
         username: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoArrayResponse:
-        """Draw random photos, optionally matching a keyword, photographer, topic or collection. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash random photos, optionally matching a keyword, photographer, topic or collection, with image URLs, description, likes and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             collection_ids: Comma-separated collection ids. Unsplash ignores unknown
@@ -1674,7 +1674,7 @@ class SyncUnsplash(SyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashCollectionSearchResponse:
-        """Search Unsplash collections by keyword. Costs 4 credits.
+        """Unsplash collection search by keyword: each collection's title, description, photo count, owner, cover photo and preview photos. Costs 4 credits.
 
         Args:
             query: Search text.
@@ -1705,7 +1705,7 @@ class SyncUnsplash(SyncAPIResource):
         user: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoSearchResponse:
-        """Search Unsplash illustrations by keyword and style. Costs 1 credit, plus 4 per 1 result.
+        """Unsplash illustration search by keyword and style. Returns each illustration's image URLs, description, size, likes, downloads, tags and creator. Costs 1 credit, plus 4 per result.
 
         Args:
             query: Search text.
@@ -1748,7 +1748,7 @@ class SyncUnsplash(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoPreviewArrayResponse:
-        """List the illustrations Unsplash suggests next to a keyword's results. Costs 1 credit.
+        """Unsplash related illustrations for a keyword: the illustrations shown next to its search results, with id, slug and image URLs. Costs 1 credit.
 
         Args:
             query: Search text.
@@ -1769,7 +1769,7 @@ class SyncUnsplash(SyncAPIResource):
         user: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashSearchMeta:
-        """Count a keyword's photos, illustrations, collections and users, with related searches. Costs 1 credit.
+        """Unsplash result counts for a keyword: number of photos, illustrations, collections and users, with related searches. Costs 1 credit.
 
         Args:
             query: Search text.
@@ -1805,7 +1805,7 @@ class SyncUnsplash(SyncAPIResource):
         user: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoSearchResponse:
-        """Search Unsplash photos by keyword, with Unsplash's own filters. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash free stock photo search by keyword, with orientation, colour and license filters. Returns each photo's image URLs, description, size, likes, downloads, tags and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             query: Search text.
@@ -1846,7 +1846,7 @@ class SyncUnsplash(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashSearchTrendsResponse:
-        """List trending search categories with their top keywords, demand and growth. Costs 1 credit.
+        """Unsplash trending searches: search categories with their top keywords, search views, demand and growth. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1864,7 +1864,7 @@ class SyncUnsplash(SyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserSearchResponse:
-        """Search Unsplash photographers and illustrators by name or keyword. Costs 4 credits.
+        """Unsplash photographer and illustrator search by name or keyword: username, name, bio, location, photo and like totals, and social links. Costs 4 credits.
 
         Args:
             query: Search text.
@@ -1884,7 +1884,7 @@ class SyncUnsplash(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashSiteMonth:
-        """Get Unsplash's totals for the last 30 days. Costs 1 credit.
+        """Unsplash totals for the last 30 days: new photos, downloads, views, new photographers, developers and applications. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1899,7 +1899,7 @@ class SyncUnsplash(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashSiteTotals:
-        """Get Unsplash's all-time totals: photos, downloads, views, photographers and developers. Costs 1 credit.
+        """Unsplash all-time site totals: photos, downloads, views, photographers, developers, applications and API requests. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1915,7 +1915,7 @@ class SyncUnsplash(SyncAPIResource):
         topic: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashTopic:
-        """Get one topic with its owners and top contributors. Costs 1 credit.
+        """Unsplash topic details by slug or id: title, description, photo count, owners, top contributors and cover photo. Costs 1 credit.
 
         Args:
             topic: Topic slug or id, as `slug` or `id` in `/topics`.
@@ -1936,7 +1936,7 @@ class SyncUnsplash(SyncAPIResource):
         orientation: UnsplashOrientationParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List the photos in a topic. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash photos in a topic, by topic slug or id, with image URLs, description, likes, downloads and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             topic: Topic slug or id, as `slug` or `id` in `/topics`.
@@ -1967,7 +1967,7 @@ class SyncUnsplash(SyncAPIResource):
         order_by: UnsplashTopicOrderParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashTopicListResponse:
-        """List Unsplash's topics with their owners, cover and preview photos. Costs 1 credit.
+        """Unsplash topics: title, description, photo count, owners, cover photo and preview photos. For a topic's photos use Unsplash topic photos. Costs 1 credit.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -1991,7 +1991,7 @@ class SyncUnsplash(SyncAPIResource):
         username: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUser:
-        """Get a photographer's or illustrator's profile, totals, tags and social links. Unsplash sends `downloads` as 0 here; `/user/statistics` has the real total. Costs 5 credits.
+        """Unsplash photographer or illustrator profile by username: name, bio, location, photo, like and collection totals, tags and social links. `downloads` is always 0 here; Unsplash user statistics has the real total. Costs 5 credits.
 
         Args:
             username: Unsplash username without `@`.
@@ -2010,7 +2010,7 @@ class SyncUnsplash(SyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashCollectionListResponse:
-        """List a user's public collections. Costs 4 credits.
+        """Unsplash public collections of a user, by username: title, description, photo count, cover photo and preview photos. Costs 4 credits.
 
         Args:
             username: Unsplash username without `@`.
@@ -2036,7 +2036,7 @@ class SyncUnsplash(SyncAPIResource):
         order_by: UnsplashUserIllustrationOrderParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List a user's illustrations. Costs 1 credit, plus 4 per 1 result.
+        """Unsplash illustrations published by a user, by username, with image URLs, description, likes and downloads. Costs 1 credit, plus 4 per result.
 
         Args:
             username: Unsplash username without `@`.
@@ -2065,7 +2065,7 @@ class SyncUnsplash(SyncAPIResource):
         orientation: UnsplashOrientationParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List the photos a user liked. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash photos a user liked, by username, with image URLs, description, likes and photographer. Costs 1 credit, plus 4 per photo.
 
         Args:
             username: Unsplash username without `@`.
@@ -2097,7 +2097,7 @@ class SyncUnsplash(SyncAPIResource):
         username: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserMilestones:
-        """Get a user's milestones: first upload, featured photos, views and downloads. Costs 1 credit.
+        """Unsplash user milestones by username: first upload, featured photos, and view and download milestones. Costs 1 credit.
 
         Args:
             username: Unsplash username without `@`.
@@ -2119,7 +2119,7 @@ class SyncUnsplash(SyncAPIResource):
         stats_days: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashPhotoListResponse:
-        """List a user's photos, optionally with each photo's daily views and downloads. Costs 1 credit, plus 4 per 1 photo.
+        """Unsplash photos uploaded by a user, by username, with image URLs, description, likes and downloads, optionally with each photo's daily views and downloads. Costs 1 credit, plus 4 per photo.
 
         Args:
             username: Unsplash username without `@`.
@@ -2155,7 +2155,7 @@ class SyncUnsplash(SyncAPIResource):
         days: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserStatistics:
-        """Get a user's total views and downloads with daily counts. Costs 4 credits.
+        """Unsplash user statistics by username: total views and downloads of their photos, with daily view and download counts. Costs 4 credits.
 
         Args:
             username: Unsplash username without `@`.
@@ -2178,7 +2178,7 @@ class SyncUnsplash(SyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserAppUsesResponse:
-        """List each use one app made of a user's photos. Costs 1 credit.
+        """Unsplash app uses of a user's photos: each use one app made, with title, URL, date and photo. Costs 1 credit.
 
         Args:
             app_id: Application `id` from `/user/statistics/apps`.
@@ -2215,7 +2215,7 @@ class SyncUnsplash(SyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserAppsResponse:
-        """List the apps that use a user's photos, with use counts. Costs 1 credit.
+        """Apps that use an Unsplash user's photos, by username: app name, URL, use count, last activity and last used photo. Costs 1 credit.
 
         Args:
             username: Unsplash username without `@`.
@@ -2242,7 +2242,7 @@ class SyncUnsplash(SyncAPIResource):
         username: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> UnsplashUserStatisticsViews:
-        """Get a user's views and downloads for the last 30 days and all time, with top photos and apps. Costs 1 credit.
+        """Unsplash user views and downloads by username for the last 30 days and all time, with rank, daily counts, top photos and top apps. Costs 1 credit.
 
         Args:
             username: Unsplash username without `@`.

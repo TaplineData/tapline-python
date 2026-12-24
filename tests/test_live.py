@@ -135,10 +135,10 @@ async def test_channel_videos(tapline: TaplineClient) -> None:
 
 
 async def test_playlist(tapline: TaplineClient) -> None:
-    playlist = await tapline.youtube.playlist(PLAYLIST, limit=2)
+    playlist = await tapline.youtube.playlist(PLAYLIST)
 
     assert playlist.playlist_id == PLAYLIST
-    assert playlist.returned_count == len(playlist.entries) <= 2
+    assert playlist.returned_count == len(playlist.entries)
     assert playlist.total_count is None or playlist.total_count >= playlist.returned_count
 
 
@@ -261,7 +261,7 @@ EVERY_PARAMETER: dict[str, Callable[[YouTube], Awaitable[BaseModel]]] = {
     "channel_videos": lambda yt: yt.channel_videos(
         CHANNEL, content_type=ChannelContentType.SHORTS, cursor=""
     ),
-    "playlist": lambda yt: yt.playlist(PLAYLIST, limit=1),
+    "playlist": lambda yt: yt.playlist(PLAYLIST),
     "metadata": lambda yt: yt.metadata(VIDEO, fields="title,view_count,duration", country="US"),
     "subtitle_tracks": lambda yt: yt.subtitle_tracks(VIDEO, country="US"),
     "subtitles": lambda yt: yt.subtitles(
@@ -322,9 +322,9 @@ async def test_a_cursor_bound_to_another_video_is_rejected(tapline: TaplineClien
         await tapline.youtube.comments(REPLAYED_VIDEO, cursor=page.pagination.next_cursor)
 
 
-async def test_a_limit_out_of_range_raises_unprocessable(tapline: TaplineClient) -> None:
+async def test_a_malformed_playlist_id_raises_unprocessable(tapline: TaplineClient) -> None:
     with pytest.raises(UnprocessableEntityError) as caught:
-        await tapline.youtube.playlist(PLAYLIST, limit=999)
+        await tapline.youtube.playlist("not a playlist!")
 
     assert caught.value.status_code == 422
     assert caught.value.code == "invalid_request"

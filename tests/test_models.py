@@ -30,7 +30,6 @@ from tapline.youtube import (
     PlaylistResponse,
     Protocol,
     RepliesResponse,
-    SearchResponse,
     SearchResultType,
     SubtitleFormat,
     SubtitleLanguages,
@@ -39,6 +38,7 @@ from tapline.youtube import (
     SubtitleTracksResponse,
     VideoListItem,
     VideoMetadataResponse,
+    YoutubeSearchResponse,
 )
 
 VIDEO_ID = "dQw4w9WgXcQ"
@@ -83,6 +83,7 @@ CHANNEL = {
     "handle_url": "https://www.youtube.com/@RickAstleyYT",
     "description": "Official YouTube channel.",
     "links": ["https://www.rickastley.co.uk/"],
+    "titled_links": [{"title": "Website", "url": "https://www.rickastley.co.uk/"}],
     "facebook_profile_id": "RickAstley",
     "channel_follower_count": 4_600_000,
     "video_count": 340,
@@ -119,6 +120,7 @@ CHANNEL_VIDEOS = {
             "thumbnail": THUMBNAIL["url"],
             "thumbnails": [THUMBNAIL],
             "channel_thumbnail": THUMBNAIL["url"],
+            "like_count": None,
             "live_status": None,
             "channel_is_verified": None,
         }
@@ -143,6 +145,7 @@ PLAYLIST = {
     "webpage_url": "https://www.youtube.com/playlist?list=PLbpi6ZahtOH6Blw3RGYpWkSByi_T7Rygb",
     "returned_count": 0,
     "entries": [],
+    "pagination": {"next_cursor": None, "completion": None},
 }
 
 METADATA = {
@@ -193,13 +196,19 @@ SUBTITLE_METADATA = {
 
 SUBTITLE_LANGUAGES = {"manual": ["en"], "auto": ["en", "pt-BR"]}
 
+SUBTITLE_AVAILABLE_TRACKS = [
+    {"track_id": "en", "language": "en", "language_name": "English", "is_auto_generated": False}
+]
+
 SUBTITLES = {
     "transcript": "1\n00:00:01,040 --> 00:00:03,040\nWe're no strangers\n",
     "language": "en",
     "track_id": "en",
     "is_auto_generated": True,
+    "is_fallback": False,
     "metadata": SUBTITLE_METADATA,
     "available_languages": SUBTITLE_LANGUAGES,
+    "available_tracks": SUBTITLE_AVAILABLE_TRACKS,
 }
 
 JSON3_TRANSCRIPT = {
@@ -230,6 +239,8 @@ COMMENTS = {
                 "dislike_count": None,
                 "timestamp": 1_699_000_000,
                 "published_at": "3 years ago",
+                "published_time_text": "3 years ago",
+                "reply_count": 0,
                 "is_pinned": False,
                 "is_favorited": True,
                 "author": "@someone",
@@ -338,7 +349,7 @@ HEATMAP = {
 }
 
 RESPONSES: dict[str, tuple[type[BaseModel], dict[str, Any]]] = {
-    "search": (SearchResponse, SEARCH),
+    "search": (YoutubeSearchResponse, SEARCH),
     "channel": (ChannelResponse, CHANNEL),
     "channel_videos": (ChannelVideosResponse, CHANNEL_VIDEOS),
     "playlist": (PlaylistResponse, PLAYLIST),
@@ -368,7 +379,7 @@ class TestEveryResponse:
         assert_matches_schema(f"youtube {endpoint}", model, payload)
 
     def test_search_results_arrive_typed(self) -> None:
-        result = SearchResponse.model_validate(SEARCH).results[0]
+        result = YoutubeSearchResponse.model_validate(SEARCH).results[0]
 
         assert result.result_type is SearchResultType.VIDEO
         assert result.live_status is LiveStatus.NOT_LIVE
@@ -377,7 +388,7 @@ class TestEveryResponse:
         assert result.thumbnails[0].width == 480
 
     def test_a_search_page_says_where_the_next_one_starts(self) -> None:
-        pagination = SearchResponse.model_validate(SEARCH).pagination
+        pagination = YoutubeSearchResponse.model_validate(SEARCH).pagination
 
         assert pagination.next_cursor == SEARCH_CURSOR
         assert pagination.completion is None
@@ -414,12 +425,12 @@ class TestEveryResponse:
         assert video.published_time_text is None
 
     def test_a_search_result_carries_its_published_time_label(self) -> None:
-        result = SearchResponse.model_validate(SEARCH).results[0]
+        result = YoutubeSearchResponse.model_validate(SEARCH).results[0]
 
         assert result.published_time_text == "16 years ago"
 
     def test_a_search_result_names_its_channel_handle_and_picture(self) -> None:
-        result = SearchResponse.model_validate(SEARCH).results[0]
+        result = YoutubeSearchResponse.model_validate(SEARCH).results[0]
 
         assert result.channel_handle == "@RickAstleyYT"
         assert result.channel_thumbnail == CHANNEL_AVATAR
@@ -545,8 +556,10 @@ class TestSubtitleTranscript:
                 "language": "en",
                 "track_id": "en",
                 "is_auto_generated": True,
+                "is_fallback": False,
                 "metadata": SUBTITLE_METADATA,
                 "available_languages": SUBTITLE_LANGUAGES,
+                "available_tracks": SUBTITLE_AVAILABLE_TRACKS,
             }
         )
 
@@ -600,7 +613,7 @@ class TestUpstreamChange:
     def test_a_new_search_result_type_does_not_reject_the_search(self) -> None:
         payload = {**SEARCH, "results": [{**SEARCH_RESULT, "result_type": "podcast"}]}
 
-        result = SearchResponse.model_validate(payload).results[0]
+        result = YoutubeSearchResponse.model_validate(payload).results[0]
 
         assert result.result_type == "podcast"
         assert type(result.result_type) is str

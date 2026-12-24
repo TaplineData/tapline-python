@@ -9,7 +9,7 @@ from typing import Annotated, Any, TypeAlias
 
 from pydantic import Field
 
-from tapline._models import PREFER_ENUM, BaseModel
+from tapline._models import PREFER_ENUM, BaseModel, RootModel
 
 
 class GetProfileParamsCacheMaxAge(str, Enum):
@@ -78,7 +78,7 @@ class ErrorResponse(BaseModel):
 class GetCollectionVideosParams(BaseModel):
     cursor: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
     """
-    The `max_cursor` from the previous page, sent as `cursor`. Omit it for the first page.
+    The `max_cursor` from the previous page, sent as `cursor` while `has_more` is true. Omit it for the first page.
     """
     url: Annotated[
         str,
@@ -100,21 +100,21 @@ class GetCommentRepliesParams(BaseModel):
     """
     cursor: Annotated[int | None, Field(ge=0)] = None
     """
-    The `cursor` from the previous page. Omit it for the first page.
+    The `cursor` from the previous page, while `has_more` is true. Omit it for the first page.
     """
     url: Annotated[
         str,
         Field(examples=["https://www.tiktok.com/@stoolpresidente/video/7517114944362499342"]),
     ]
     """
-    A TikTok video or photo post URL: `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a `https://vm.tiktok.com/<code>/` share link.
+    A TikTok video or photo post URL: `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an embed, player or `/share/video/<id>` link, or a `https://vm.tiktok.com/<code>/` share link.
     """
 
 
 class GetCommentsParams(BaseModel):
     cursor: Annotated[int | None, Field(ge=0)] = None
     """
-    The `cursor` from the previous page. Omit it for the first page.
+    The `cursor` from the previous page, while `has_more` is true. Omit it for the first page.
     """
     trim: bool | None = None
     """
@@ -125,7 +125,7 @@ class GetCommentsParams(BaseModel):
         Field(examples=["https://www.tiktok.com/@stoolpresidente/video/7517114944362499342"]),
     ]
     """
-    A TikTok video or photo post URL: `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a `https://vm.tiktok.com/<code>/` share link.
+    A TikTok video or photo post URL: `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an embed, player or `/share/video/<id>` link, or a `https://vm.tiktok.com/<code>/` share link.
     """
     include_author_region: bool | None = False
     """
@@ -133,10 +133,35 @@ class GetCommentsParams(BaseModel):
     """
 
 
-class GetFollowersParams(BaseModel):
+class GetFollowersParams1(BaseModel):
     min_time: Annotated[int | None, Field(ge=0)] = None
     """
-    The `min_time` from the previous page. Omit it for the first page.
+    The `min_time` from the previous page, while `has_more` is true. Omit it for the first page.
+    """
+    trim: bool | None = None
+    """
+    Retained for compatibility. Both values return the same complete cleaned response.
+    """
+    handle: Annotated[
+        str,
+        Field(
+            examples=["stoolpresidente", "stoolpresidente"],
+            pattern="^@?[A-Za-z0-9_.]{1,30}$",
+        ),
+    ]
+    """
+    TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
+    """
+    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
+    """
+    Numeric TikTok user id (`user.id`), such as `6659752019493208069`. One of `handle` or `user_id` is required.
+    """
+
+
+class GetFollowersParams2(BaseModel):
+    min_time: Annotated[int | None, Field(ge=0)] = None
+    """
+    The `min_time` from the previous page, while `has_more` is true. Omit it for the first page.
     """
     trim: bool | None = None
     """
@@ -149,10 +174,14 @@ class GetFollowersParams(BaseModel):
     """
     TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
-    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
+    user_id: Annotated[str, Field(pattern="^[0-9]{1,20}$")]
     """
     Numeric TikTok user id (`user.id`), such as `6659752019493208069`. One of `handle` or `user_id` is required.
     """
+
+
+class GetFollowersParams(RootModel[GetFollowersParams1 | GetFollowersParams2]):
+    root: GetFollowersParams1 | GetFollowersParams2
 
 
 class GetFollowingParams(BaseModel):
@@ -162,7 +191,7 @@ class GetFollowingParams(BaseModel):
     """
     min_time: Annotated[int | None, Field(ge=0)] = None
     """
-    The `min_time` from the previous page. Omit it for the first page.
+    The `min_time` from the previous page, while `has_more` is true. Omit it for the first page.
     """
     trim: bool | None = None
     """
@@ -170,7 +199,28 @@ class GetFollowingParams(BaseModel):
     """
 
 
-class GetProfileParams(BaseModel):
+class GetProfileParams1(BaseModel):
+    cache_max_age: GetProfileParamsCacheMaxAge | None = None
+    """
+    Ignored. Every request fetches a fresh response.
+    """
+    handle: Annotated[
+        str,
+        Field(
+            examples=["stoolpresidente", "stoolpresidente"],
+            pattern="^@?[A-Za-z0-9_.]{1,30}$",
+        ),
+    ]
+    """
+    TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
+    """
+    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
+    """
+    Numeric TikTok user id (`user.id`), such as `6659752019493208069`. One of `handle` or `user_id` is required.
+    """
+
+
+class GetProfileParams2(BaseModel):
     cache_max_age: GetProfileParamsCacheMaxAge | None = None
     """
     Ignored. Every request fetches a fresh response.
@@ -182,20 +232,65 @@ class GetProfileParams(BaseModel):
     """
     TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
-    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
+    user_id: Annotated[str, Field(pattern="^[0-9]{1,20}$")]
     """
     Numeric TikTok user id (`user.id`), such as `6659752019493208069`. One of `handle` or `user_id` is required.
     """
 
 
-class GetProfileVideosParams(BaseModel):
+class GetProfileParams(RootModel[GetProfileParams1 | GetProfileParams2]):
+    root: GetProfileParams1 | GetProfileParams2
+
+
+class GetProfileVideosParams1(BaseModel):
     sort_by: GetProfileVideosParamsSortBy | None = None
     """
     `latest` (default) or `popular`, most viewed first.
     """
     max_cursor: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
     """
-    The `max_cursor` from the previous page. Omit it for the first page.
+    The `max_cursor` from the previous page, while `has_more` is true. Omit it for the first page.
+    """
+    region: Annotated[str | None, Field(examples=["US"], pattern="^[A-Za-z]{2}$")] = None
+    """
+    Two-letter country code for the proxy, such as `US`, `GB` or `PH`. TikTok answers as it does to a viewer in that country; it does not filter results to that country.
+    """
+    trim: bool | None = None
+    """
+    Retained for compatibility. Both values return the same complete cleaned response.
+    """
+    handle: Annotated[
+        str,
+        Field(
+            examples=["stoolpresidente", "stoolpresidente"],
+            pattern="^@?[A-Za-z0-9_.]{1,30}$",
+        ),
+    ]
+    """
+    TikTok handle, with or without a leading @. Send one of `handle`, `user_id` or `sec_uid`.
+    """
+    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
+    """
+    Numeric TikTok user id (`user.id`), such as `6659752019493208069`. Send one of `handle`, `user_id` or `sec_uid`.
+    """
+    sec_uid: Annotated[str | None, Field(pattern="^MS4wLjAB[A-Za-z0-9_-]{1,120}$")] = None
+    """
+    The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`), such as `MS4wLjABAAAAINC_ElRR-l1RCcnEjOZhNO-9wOzAMf-YHXqRY8vvG9bEhMRa6iu23TaE3JPZYXBD`, instead of `handle` or `user_id`; it skips the profile lookup, so a private account answers an empty page instead of a 403.
+    """
+    include_exact_stats: bool | None = False
+    """
+    Set to `true` to read each video's exact counts from TikTok's app: `statistics` then holds unrounded play, like, comment, share and save counts (the web rounds counts above 10,000) plus `download_count`, and the video gains `region` and its tagged place's `location.latitude`/`longitude`. `music.title` and `music.play` become the app's English title and the sound's own audio file. One more upstream read per 20 videos.
+    """
+
+
+class GetProfileVideosParams2(BaseModel):
+    sort_by: GetProfileVideosParamsSortBy | None = None
+    """
+    `latest` (default) or `popular`, most viewed first.
+    """
+    max_cursor: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
+    """
+    The `max_cursor` from the previous page, while `has_more` is true. Omit it for the first page.
     """
     region: Annotated[str | None, Field(examples=["US"], pattern="^[A-Za-z]{2}$")] = None
     """
@@ -210,11 +305,11 @@ class GetProfileVideosParams(BaseModel):
         Field(examples=["stoolpresidente"], pattern="^@?[A-Za-z0-9_.]{1,30}$"),
     ] = None
     """
-    TikTok handle, with or without a leading @. One of `handle` or `user_id` is required.
+    TikTok handle, with or without a leading @. Send one of `handle`, `user_id` or `sec_uid`.
     """
-    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
+    user_id: Annotated[str, Field(pattern="^[0-9]{1,20}$")]
     """
-    Numeric TikTok user id (`user.id`), such as `6659752019493208069`. One of `handle` or `user_id` is required.
+    Numeric TikTok user id (`user.id`), such as `6659752019493208069`. Send one of `handle`, `user_id` or `sec_uid`.
     """
     sec_uid: Annotated[str | None, Field(pattern="^MS4wLjAB[A-Za-z0-9_-]{1,120}$")] = None
     """
@@ -222,8 +317,52 @@ class GetProfileVideosParams(BaseModel):
     """
     include_exact_stats: bool | None = False
     """
-    Set to `true` to read each video's exact counts from TikTok's app: `statistics` then holds unrounded play, like, comment, share and save counts (the web rounds counts above 10,000) plus `download_count`, and the video gains `region` and its tagged place's `location.latitude`/`longitude`. One more upstream read per 20 videos.
+    Set to `true` to read each video's exact counts from TikTok's app: `statistics` then holds unrounded play, like, comment, share and save counts (the web rounds counts above 10,000) plus `download_count`, and the video gains `region` and its tagged place's `location.latitude`/`longitude`. `music.title` and `music.play` become the app's English title and the sound's own audio file. One more upstream read per 20 videos.
     """
+
+
+class GetProfileVideosParams3(BaseModel):
+    sort_by: GetProfileVideosParamsSortBy | None = None
+    """
+    `latest` (default) or `popular`, most viewed first.
+    """
+    max_cursor: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
+    """
+    The `max_cursor` from the previous page, while `has_more` is true. Omit it for the first page.
+    """
+    region: Annotated[str | None, Field(examples=["US"], pattern="^[A-Za-z]{2}$")] = None
+    """
+    Two-letter country code for the proxy, such as `US`, `GB` or `PH`. TikTok answers as it does to a viewer in that country; it does not filter results to that country.
+    """
+    trim: bool | None = None
+    """
+    Retained for compatibility. Both values return the same complete cleaned response.
+    """
+    handle: Annotated[
+        str | None,
+        Field(examples=["stoolpresidente"], pattern="^@?[A-Za-z0-9_.]{1,30}$"),
+    ] = None
+    """
+    TikTok handle, with or without a leading @. Send one of `handle`, `user_id` or `sec_uid`.
+    """
+    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,20}$")] = None
+    """
+    Numeric TikTok user id (`user.id`), such as `6659752019493208069`. Send one of `handle`, `user_id` or `sec_uid`.
+    """
+    sec_uid: Annotated[str, Field(pattern="^MS4wLjAB[A-Za-z0-9_-]{1,120}$")]
+    """
+    The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`), such as `MS4wLjABAAAAINC_ElRR-l1RCcnEjOZhNO-9wOzAMf-YHXqRY8vvG9bEhMRa6iu23TaE3JPZYXBD`, instead of `handle` or `user_id`; it skips the profile lookup, so a private account answers an empty page instead of a 403.
+    """
+    include_exact_stats: bool | None = False
+    """
+    Set to `true` to read each video's exact counts from TikTok's app: `statistics` then holds unrounded play, like, comment, share and save counts (the web rounds counts above 10,000) plus `download_count`, and the video gains `region` and its tagged place's `location.latitude`/`longitude`. `music.title` and `music.play` become the app's English title and the sound's own audio file. One more upstream read per 20 videos.
+    """
+
+
+class GetProfileVideosParams(
+    RootModel[GetProfileVideosParams1 | GetProfileVideosParams2 | GetProfileVideosParams3]
+):
+    root: GetProfileVideosParams1 | GetProfileVideosParams2 | GetProfileVideosParams3
 
 
 class GetSearchSuggestionsParams(BaseModel):
@@ -251,7 +390,7 @@ class GetSongVideosParams(BaseModel):
     """
     cursor: Annotated[int | None, Field(ge=0)] = None
     """
-    The `cursor` from the previous page. Omit it for the first page.
+    The `cursor` from the previous page, while `has_more` is true. Omit it for the first page.
     """
 
 
@@ -269,7 +408,7 @@ class GetTranscriptParams(BaseModel):
         Field(examples=["https://www.tiktok.com/@stoolpresidente/video/7517114944362499342"]),
     ]
     """
-    A TikTok video or photo post URL: `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a `https://vm.tiktok.com/<code>/` share link.
+    A TikTok video or photo post URL: `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an embed, player or `/share/video/<id>` link, or a `https://vm.tiktok.com/<code>/` share link.
     """
 
 
@@ -306,7 +445,7 @@ class GetVideoParams(BaseModel):
         Field(examples=["https://www.tiktok.com/@stoolpresidente/video/7517114944362499342"]),
     ]
     """
-    A TikTok video or photo post URL: `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a `https://vm.tiktok.com/<code>/` share link.
+    A TikTok video or photo post URL: `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an embed, player or `/share/video/<id>` link, or a `https://vm.tiktok.com/<code>/` share link.
     """
 
 
@@ -321,7 +460,7 @@ class SearchHashtagParams(BaseModel):
     """
     cursor: Annotated[int | None, Field(ge=0)] = None
     """
-    The `cursor` from the previous page. Omit it for the first page.
+    The `cursor` from the previous page, while `has_more` is true. Omit it for the first page.
     """
     trim: bool | None = None
     """
@@ -344,7 +483,7 @@ class SearchUsersParams(BaseModel):
     """
     cursor: Annotated[int | None, Field(ge=0, le=9007199254740991)] = None
     """
-    The `cursor` from the previous page of the same search. It expires 30 minutes after it is issued. Omit it for the first page.
+    The `cursor` from the previous page of the same search, while `has_more` is true. It expires 30 minutes after it is issued. Omit it for the first page.
     """
     trim: bool | None = None
     """

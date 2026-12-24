@@ -51,6 +51,18 @@ def _search_ads(
     payer: str | None = None,
     start_date: str | None = None,
 ) -> Request[LinkedinAdsSearchResponse]:
+    if (
+        advertiser is None
+        and company_ids is None
+        and keyword is None
+        and payer is None
+        and countries is None
+        and date_range is None
+        and start_date is None
+    ):
+        raise ValueError(
+            "one of advertiser, company_ids, keyword, payer, countries, date_range, start_date is required"
+        )
     return Request(
         _PREFIX + "/ads/search",
         LinkedinAdsSearchResponse,
@@ -74,15 +86,24 @@ def _get_company(*, url: str) -> Request[LinkedinCompanyResponse]:
 
 def _search_linkedin_company_employees(
     *,
-    url: str,
+    company: str | None = None,
     country: LinkedinPeopleSearchCountryParam = "us",
     cursor: str = "",
     seniority: str | None = None,
+    title: str | None = None,
+    url: str | None = None,
 ) -> Request[LinkedinCompanyEmployeesResponse]:
     return Request(
         _PREFIX + "/company/employees",
         LinkedinCompanyEmployeesResponse,
-        {"url": url, "country": country, "cursor": cursor, "seniority": seniority},
+        {
+            "company": company,
+            "country": country,
+            "cursor": cursor,
+            "seniority": seniority,
+            "title": title,
+            "url": url,
+        },
     )
 
 
@@ -92,12 +113,17 @@ def _get_company_posts(*, url: str, page: int = 1) -> Request[LinkedinCompanyPos
     )
 
 
-def _get_job(*, url: str) -> Request[LinkedinJobResponse]:
-    return Request(_PREFIX + "/job", LinkedinJobResponse, {"url": url})
+def _get_job(*, url: str, include_posted_time: bool = False) -> Request[LinkedinJobResponse]:
+    return Request(
+        _PREFIX + "/job",
+        LinkedinJobResponse,
+        {"url": url, "include_posted_time": include_posted_time},
+    )
 
 
 def _search_jobs(
     *,
+    company: str | None = None,
     company_ids: str | None = None,
     cursor: str | None = None,
     distance: int | None = None,
@@ -106,11 +132,13 @@ def _search_jobs(
     keywords: str | None = None,
     location: str | None = None,
     posted_within: PostedWithinParam | None = None,
+    under_10_applicants: bool = False,
 ) -> Request[LinkedinJobsSearchResponse]:
     return Request(
         _PREFIX + "/jobs/search",
         LinkedinJobsSearchResponse,
         {
+            "company": company,
             "company_ids": company_ids,
             "cursor": cursor,
             "distance": distance,
@@ -119,33 +147,40 @@ def _search_jobs(
             "keywords": keywords,
             "location": location,
             "posted_within": posted_within,
+            "under_10_applicants": under_10_applicants,
         },
     )
 
 
 def _search_jobs_with_details(
     *,
+    company: str | None = None,
     company_ids: str | None = None,
     cursor: str | None = None,
     distance: int | None = None,
     easy_apply: bool = False,
     geo_id: int | None = None,
+    include_posted_time: bool = False,
     keywords: str | None = None,
     location: str | None = None,
     posted_within: PostedWithinParam | None = None,
+    under_10_applicants: bool = False,
 ) -> Request[LinkedinJobsSearchWithDetailsResponse]:
     return Request(
         _PREFIX + "/jobs/search/with-details",
         LinkedinJobsSearchWithDetailsResponse,
         {
+            "company": company,
             "company_ids": company_ids,
             "cursor": cursor,
             "distance": distance,
             "easy_apply": easy_apply,
             "geo_id": geo_id,
+            "include_posted_time": include_posted_time,
             "keywords": keywords,
             "location": location,
             "posted_within": posted_within,
+            "under_10_applicants": under_10_applicants,
         },
     )
 
@@ -200,7 +235,7 @@ class Linkedin(AsyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinAdResponse:
-        """Returns one Ad Library ad with its creative, call to action, run dates, impressions by country and targeting. Costs 3 credits.
+        """LinkedIn ad details by URL: one LinkedIn Ad Library ad with its advertiser, headline, text, creative, CTA, destination URL, run dates, impressions by country and targeting. Costs 3 credits.
 
         Args:
             url: A LinkedIn Ad Library ad URL, `https://www.linkedin.com/ad-
@@ -226,21 +261,33 @@ class Linkedin(AsyncAPIResource):
         start_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinAdsSearchResponse:
-        """Search the Ad Library, 24 ads per page, newest first. Send at least one filter. Costs 3 credits.
+        """LinkedIn Ad Library search: find LinkedIn ads by advertiser, keyword, payer, country or date range. Returns each ad's advertiser, headline, text, creative type, media and ad URL. Costs 3 credits.
 
         Args:
             advertiser: Advertiser name; LinkedIn matches names that contain it.
-            company_ids: Comma-separated LinkedIn numeric company ids, up to 20 (the
-                company `id` from `/v1/linkedin/company`).
+                Send at least one of `advertiser`, `company_ids`, `keyword`,
+                `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+            company_ids: Comma-separated LinkedIn numeric company ids, up to 20,
+                such as `1035`: the company `id` from `/v1/linkedin/company`. Send
+                at least one of `advertiser`, `company_ids`, `keyword`, `payer`,
+                `countries`, `date_range`, or `start_date` with `end_date`.
             countries: Comma-separated ISO country codes, up to 50: only ads shown
-                in these countries.
+                in these countries. Send at least one of `advertiser`,
+                `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or
+                `start_date` with `end_date`.
             cursor: The `pagination.next_cursor` from the previous page. Omit it, or
                 send it empty, for the first page.
-            date_range: Only ads that ran in this window.
+            date_range: Only ads that ran in this window. Send at least one of
+                `advertiser`, `company_ids`, `keyword`, `payer`, `countries`,
+                `date_range`, or `start_date` with `end_date`.
             end_date: End of a custom range, `YYYY-MM-DD`, before today; send with
                 `start_date`.
-            keyword: A word or phrase in the ad.
-            payer: The name on the ad's `Paid for by` line.
+            keyword: A word or phrase in the ad. Send at least one of `advertiser`,
+                `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or
+                `start_date` with `end_date`.
+            payer: The name on the ad's `Paid for by` line. Send at least one of
+                `advertiser`, `company_ids`, `keyword`, `payer`, `countries`,
+                `date_range`, or `start_date` with `end_date`.
             start_date: Start of a custom range, `YYYY-MM-DD`, within the past year;
                 send with `end_date`.
             timeout: Overrides the client's timeout for this request.
@@ -269,15 +316,14 @@ class Linkedin(AsyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinCompanyResponse:
-        """Returns a company, school, or showcase page with its headcount, similar pages and newest 10 posts. Costs 1 credit.
+        """LinkedIn company page by URL: a company, school or showcase page with industry, headcount, followers, website, headquarters, similar pages and newest 10 posts. Costs 1 credit.
 
         Args:
             url: A LinkedIn company, school or showcase page URL:
                 `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or
                 `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as
-                `/about/` are ignored. Use the page's name URL: LinkedIn does not
-                show numeric-id URLs such as `/company/1035/` to logged-out
-                visitors, so those are rejected with 422. The scheme is optional
+                `/about/` are ignored. A numeric-id URL such as `/company/1035/` is
+                read as the page that id names. The scheme is optional
                 (`linkedin.com/company/shopify`).
             timeout: Overrides the client's timeout for this request.
 
@@ -289,26 +335,23 @@ class Linkedin(AsyncAPIResource):
     async def search_linkedin_company_employees(
         self,
         *,
-        url: str,
+        company: str | None = None,
         country: LinkedinPeopleSearchCountryParam = "us",
         cursor: str = "",
         seniority: str | None = None,
+        title: str | None = None,
+        url: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinCompanyEmployeesResponse:
-        """Lists a company's current employees, optionally by seniority, each confirmed on their own profile. About 10 people per page. Costs 20 credits, plus 1 per 1 profile checked.
+        """LinkedIn company employees by company URL or name: current employees, with a seniority filter such as director, VP or CXO. Returns each person's name, headline, location and profile URL. Costs 20 credits, plus 1 per profile checked.
 
         Args:
-            url: A LinkedIn company, school or showcase page URL:
-                `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or
-                `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as
-                `/about/` are ignored. Use the page's name URL: LinkedIn does not
-                show numeric-id URLs such as `/company/1035/` to logged-out
-                visitors, so those are rejected with 422. The scheme is optional
-                (`linkedin.com/company/shopify`).
+            company: A company name, such as `Goldman Sachs`, in place of `url`: the
+                company LinkedIn's company search suggests first for it.
             country: Country to search from, any letter case; local searches find
                 more people from that country.
             cursor: `pagination.next_cursor` from the previous page; empty for the
-                first. Send it with the same url and seniority.
+                first. Send it with the same company, seniority and title.
             seniority: Comma-separated seniority levels, any letter case: only
                 people whose headline, or role at the company in the description,
                 names one; a founder who is also CEO or VP counts for that level
@@ -316,6 +359,17 @@ class Linkedin(AsyncAPIResource):
                 (director, head of), `manager` (manager, lead), `senior` (senior,
                 staff, principal), `entry` (junior, associate, assistant),
                 `training` (intern, trainee, apprentice).
+            title: Only people whose headline, or role at the company in the
+                description, names this job title, any letter case. `OR`, `|` or a
+                comma separates alternatives; the words of one alternative must all
+                appear; quote a phrase (`"product manager"`); `NOT` or a leading `-`
+                leaves a word out.
+            url: A LinkedIn company, school or showcase page URL:
+                `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or
+                `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as
+                `/about/` are ignored. A numeric-id URL such as `/company/1035/` is
+                read as the page that id names. The scheme is optional
+                (`linkedin.com/company/shopify`). Send it or `company`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -323,7 +377,12 @@ class Linkedin(AsyncAPIResource):
         """
         return await self._send(
             _search_linkedin_company_employees(
-                url=url, country=country, cursor=cursor, seniority=seniority
+                company=company,
+                country=country,
+                cursor=cursor,
+                seniority=seniority,
+                title=title,
+                url=url,
             ),
             timeout=timeout,
         )
@@ -335,15 +394,14 @@ class Linkedin(AsyncAPIResource):
         page: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinCompanyPostsResponse:
-        """Lists a company, school, or showcase page's posts, 10 per page up to page 7, newest first. Costs 1 credit.
+        """LinkedIn company posts by page URL: recent posts from a company, school or showcase page, newest first. Returns each post's text, date, likes, comments, media and post URL. Up to 70 posts. Costs 1 credit.
 
         Args:
             url: A LinkedIn company, school or showcase page URL:
                 `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or
                 `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as
-                `/about/` are ignored. Use the page's name URL: LinkedIn does not
-                show numeric-id URLs such as `/company/1035/` to logged-out
-                visitors, so those are rejected with 422. The scheme is optional
+                `/about/` are ignored. A numeric-id URL such as `/company/1035/` is
+                read as the page that id names. The scheme is optional
                 (`linkedin.com/company/shopify`).
             page: The page of 10 posts, newest first. LinkedIn shows guests at most
                 7 pages (70 posts), so 1 to 7.
@@ -358,24 +416,31 @@ class Linkedin(AsyncAPIResource):
         self,
         *,
         url: str,
+        include_posted_time: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinJobResponse:
-        """Returns one job posting. Costs 1 credit.
+        """LinkedIn job details by URL: one job posting with its full description, salary, seniority, employment type, applicants, company, location, job poster and apply link. Costs 1 credit.
 
         Args:
             url: A LinkedIn job URL: `https://www.linkedin.com/jobs/view/<id>/`
                 (with or without the title slug), or any LinkedIn jobs URL carrying
                 `currentJobId=<id>`. The `url` of a `/jobs/search` result works.
+            include_posted_time: Fill `postedAt` with the time LinkedIn posted the
+                job, to the second, read from one more LinkedIn page per job. Off,
+                `postedAt` is null and the call is faster.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
             A :class:`~tapline.linkedin.LinkedinJobResponse`.
         """
-        return await self._send(_get_job(url=url), timeout=timeout)
+        return await self._send(
+            _get_job(url=url, include_posted_time=include_posted_time), timeout=timeout
+        )
 
     async def search_jobs(
         self,
         *,
+        company: str | None = None,
         company_ids: str | None = None,
         cursor: str | None = None,
         distance: int | None = None,
@@ -384,11 +449,15 @@ class Linkedin(AsyncAPIResource):
         keywords: str | None = None,
         location: str | None = None,
         posted_within: PostedWithinParam | None = None,
+        under_10_applicants: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinJobsSearchResponse:
-        """Returns jobs matching a keyword and location, 10 per page through a cursor, up to 1,000. Costs 1 credit.
+        """LinkedIn job search: find job openings by keyword, location, company and posting date. Returns title, company, location, posted date and job URL. For the full description use LinkedIn Job Details. Up to 1,000 results. Costs 1 credit.
 
         Args:
+            company: A company name, such as `Google`: only jobs at the company
+                LinkedIn suggests first for it. No jobs when LinkedIn knows no such
+                company.
             company_ids: Comma-separated LinkedIn numeric company ids, up to 20 (the
                 company `id` from `/v1/linkedin/company`).
             cursor: The `pagination.next_cursor` from the previous page. Omit it, or
@@ -403,6 +472,7 @@ class Linkedin(AsyncAPIResource):
                 region or city (`Austin, Texas, United States`). Omitted, LinkedIn
                 picks the country of our exit IP.
             posted_within: Only jobs posted within this window.
+            under_10_applicants: Only jobs with fewer than 10 applicants.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -410,6 +480,7 @@ class Linkedin(AsyncAPIResource):
         """
         return await self._send(
             _search_jobs(
+                company=company,
                 company_ids=company_ids,
                 cursor=cursor,
                 distance=distance,
@@ -418,6 +489,7 @@ class Linkedin(AsyncAPIResource):
                 keywords=keywords,
                 location=location,
                 posted_within=posted_within,
+                under_10_applicants=under_10_applicants,
             ),
             timeout=timeout,
         )
@@ -425,19 +497,25 @@ class Linkedin(AsyncAPIResource):
     async def search_jobs_with_details(
         self,
         *,
+        company: str | None = None,
         company_ids: str | None = None,
         cursor: str | None = None,
         distance: int | None = None,
         easy_apply: bool = False,
         geo_id: int | None = None,
+        include_posted_time: bool = False,
         keywords: str | None = None,
         location: str | None = None,
         posted_within: PostedWithinParam | None = None,
+        under_10_applicants: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinJobsSearchWithDetailsResponse:
-        """Returns jobs matching a keyword and location, 10 per page through a cursor, each with its job page. Costs 4 credits.
+        """LinkedIn job search with full job pages: find job openings by keyword and location, each with its description, salary, seniority, employment type, applicants and apply link. Costs 4 credits, plus 1 per page read with `include_posted_time=true`.
 
         Args:
+            company: A company name, such as `Google`: only jobs at the company
+                LinkedIn suggests first for it. No jobs when LinkedIn knows no such
+                company.
             company_ids: Comma-separated LinkedIn numeric company ids, up to 20 (the
                 company `id` from `/v1/linkedin/company`).
             cursor: The `pagination.next_cursor` from the previous page. Omit it, or
@@ -446,12 +524,16 @@ class Linkedin(AsyncAPIResource):
             easy_apply: Only jobs that accept LinkedIn Easy Apply.
             geo_id: LinkedIn's numeric geo id, the `geoId` in a LinkedIn jobs URL
                 (`103644278` is the United States).
+            include_posted_time: Fill `postedAt` with the time LinkedIn posted the
+                job, to the second, read from one more LinkedIn page per job. Off,
+                `postedAt` is null and the call is faster.
             keywords: Words to search job titles, companies and descriptions for.
                 Omit to list every job in `location`.
             location: A place as LinkedIn names it: a country (`United States`),
                 region or city (`Austin, Texas, United States`). Omitted, LinkedIn
                 picks the country of our exit IP.
             posted_within: Only jobs posted within this window.
+            under_10_applicants: Only jobs with fewer than 10 applicants.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -459,14 +541,17 @@ class Linkedin(AsyncAPIResource):
         """
         return await self._send(
             _search_jobs_with_details(
+                company=company,
                 company_ids=company_ids,
                 cursor=cursor,
                 distance=distance,
                 easy_apply=easy_apply,
                 geo_id=geo_id,
+                include_posted_time=include_posted_time,
                 keywords=keywords,
                 location=location,
                 posted_within=posted_within,
+                under_10_applicants=under_10_applicants,
             ),
             timeout=timeout,
         )
@@ -479,7 +564,7 @@ class Linkedin(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinPeopleSearchResponse:
-        """Finds public profiles by keyword, such as a role and a city, from the Bing and DuckDuckGo web indexes. About 15 people per page. Costs 20 credits.
+        """LinkedIn people search: find public LinkedIn member profiles by keyword, such as a name, job title, company or city. Returns name, headline, location, company and profile URL. Results come from web search. Costs 20 credits.
 
         Args:
             query: Words to find in public LinkedIn profiles, such as a role, an
@@ -503,7 +588,7 @@ class Linkedin(AsyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinPostResponse:
-        """Returns one post or Pulse article with its author, reactions, media and comments. Missing posts return 404. Costs 1 credit.
+        """LinkedIn post details by URL: one post or Pulse article with its text, author, date, likes, comment count, images, video and comments. Missing posts return 404. Costs 1 credit.
 
         Args:
             url: A LinkedIn post or article URL:
@@ -524,7 +609,7 @@ class Linkedin(AsyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinPostTranscriptResponse:
-        """Returns the auto-generated captions for a post's native video as plain text. Posts without captions return 404 `not_found`. Costs 1 credit.
+        """LinkedIn video transcript by post URL: the spoken words of a LinkedIn video post from its auto-generated captions, as plain text. Posts without captions return 404. Costs 1 credit.
 
         Args:
             url: A LinkedIn post URL with a native video:
@@ -547,7 +632,7 @@ class Linkedin(AsyncAPIResource):
         date_posted: LinkedinPostsDatePostedParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinPostsSearchResponse:
-        """Searches public posts by keyword, 20 per page, most relevant first. Costs 5 credits.
+        """LinkedIn post search by keyword: find public LinkedIn posts that mention words or topics. Returns author, date, matching text and post URL. Costs 5 credits.
 
         Args:
             query: Words to find in public LinkedIn posts. Quotes and `-term` work;
@@ -572,7 +657,7 @@ class Linkedin(AsyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinProfileResponse:
-        """Returns a public member profile with its jobs, schools, skills, posts, articles, recommendations and similar people. Missing profiles return 404. The logged-out page can mask the headline, About, connections (`500+`), job titles and dates. Costs 2 credits.
+        """LinkedIn profile by URL: a person's public profile with headline, about, location, followers, experience, education, skills and recent posts. The logged-out page can mask headline, about, connections, titles and dates. Missing profiles return 404. Costs 2 credits.
 
         Args:
             url: A LinkedIn profile URL, `https://www.linkedin.com/in/<username>/`,
@@ -605,7 +690,7 @@ class SyncLinkedin(SyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinAdResponse:
-        """Returns one Ad Library ad with its creative, call to action, run dates, impressions by country and targeting. Costs 3 credits.
+        """LinkedIn ad details by URL: one LinkedIn Ad Library ad with its advertiser, headline, text, creative, CTA, destination URL, run dates, impressions by country and targeting. Costs 3 credits.
 
         Args:
             url: A LinkedIn Ad Library ad URL, `https://www.linkedin.com/ad-
@@ -631,21 +716,33 @@ class SyncLinkedin(SyncAPIResource):
         start_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinAdsSearchResponse:
-        """Search the Ad Library, 24 ads per page, newest first. Send at least one filter. Costs 3 credits.
+        """LinkedIn Ad Library search: find LinkedIn ads by advertiser, keyword, payer, country or date range. Returns each ad's advertiser, headline, text, creative type, media and ad URL. Costs 3 credits.
 
         Args:
             advertiser: Advertiser name; LinkedIn matches names that contain it.
-            company_ids: Comma-separated LinkedIn numeric company ids, up to 20 (the
-                company `id` from `/v1/linkedin/company`).
+                Send at least one of `advertiser`, `company_ids`, `keyword`,
+                `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+            company_ids: Comma-separated LinkedIn numeric company ids, up to 20,
+                such as `1035`: the company `id` from `/v1/linkedin/company`. Send
+                at least one of `advertiser`, `company_ids`, `keyword`, `payer`,
+                `countries`, `date_range`, or `start_date` with `end_date`.
             countries: Comma-separated ISO country codes, up to 50: only ads shown
-                in these countries.
+                in these countries. Send at least one of `advertiser`,
+                `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or
+                `start_date` with `end_date`.
             cursor: The `pagination.next_cursor` from the previous page. Omit it, or
                 send it empty, for the first page.
-            date_range: Only ads that ran in this window.
+            date_range: Only ads that ran in this window. Send at least one of
+                `advertiser`, `company_ids`, `keyword`, `payer`, `countries`,
+                `date_range`, or `start_date` with `end_date`.
             end_date: End of a custom range, `YYYY-MM-DD`, before today; send with
                 `start_date`.
-            keyword: A word or phrase in the ad.
-            payer: The name on the ad's `Paid for by` line.
+            keyword: A word or phrase in the ad. Send at least one of `advertiser`,
+                `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or
+                `start_date` with `end_date`.
+            payer: The name on the ad's `Paid for by` line. Send at least one of
+                `advertiser`, `company_ids`, `keyword`, `payer`, `countries`,
+                `date_range`, or `start_date` with `end_date`.
             start_date: Start of a custom range, `YYYY-MM-DD`, within the past year;
                 send with `end_date`.
             timeout: Overrides the client's timeout for this request.
@@ -674,15 +771,14 @@ class SyncLinkedin(SyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinCompanyResponse:
-        """Returns a company, school, or showcase page with its headcount, similar pages and newest 10 posts. Costs 1 credit.
+        """LinkedIn company page by URL: a company, school or showcase page with industry, headcount, followers, website, headquarters, similar pages and newest 10 posts. Costs 1 credit.
 
         Args:
             url: A LinkedIn company, school or showcase page URL:
                 `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or
                 `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as
-                `/about/` are ignored. Use the page's name URL: LinkedIn does not
-                show numeric-id URLs such as `/company/1035/` to logged-out
-                visitors, so those are rejected with 422. The scheme is optional
+                `/about/` are ignored. A numeric-id URL such as `/company/1035/` is
+                read as the page that id names. The scheme is optional
                 (`linkedin.com/company/shopify`).
             timeout: Overrides the client's timeout for this request.
 
@@ -694,26 +790,23 @@ class SyncLinkedin(SyncAPIResource):
     def search_linkedin_company_employees(
         self,
         *,
-        url: str,
+        company: str | None = None,
         country: LinkedinPeopleSearchCountryParam = "us",
         cursor: str = "",
         seniority: str | None = None,
+        title: str | None = None,
+        url: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinCompanyEmployeesResponse:
-        """Lists a company's current employees, optionally by seniority, each confirmed on their own profile. About 10 people per page. Costs 20 credits, plus 1 per 1 profile checked.
+        """LinkedIn company employees by company URL or name: current employees, with a seniority filter such as director, VP or CXO. Returns each person's name, headline, location and profile URL. Costs 20 credits, plus 1 per profile checked.
 
         Args:
-            url: A LinkedIn company, school or showcase page URL:
-                `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or
-                `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as
-                `/about/` are ignored. Use the page's name URL: LinkedIn does not
-                show numeric-id URLs such as `/company/1035/` to logged-out
-                visitors, so those are rejected with 422. The scheme is optional
-                (`linkedin.com/company/shopify`).
+            company: A company name, such as `Goldman Sachs`, in place of `url`: the
+                company LinkedIn's company search suggests first for it.
             country: Country to search from, any letter case; local searches find
                 more people from that country.
             cursor: `pagination.next_cursor` from the previous page; empty for the
-                first. Send it with the same url and seniority.
+                first. Send it with the same company, seniority and title.
             seniority: Comma-separated seniority levels, any letter case: only
                 people whose headline, or role at the company in the description,
                 names one; a founder who is also CEO or VP counts for that level
@@ -721,6 +814,17 @@ class SyncLinkedin(SyncAPIResource):
                 (director, head of), `manager` (manager, lead), `senior` (senior,
                 staff, principal), `entry` (junior, associate, assistant),
                 `training` (intern, trainee, apprentice).
+            title: Only people whose headline, or role at the company in the
+                description, names this job title, any letter case. `OR`, `|` or a
+                comma separates alternatives; the words of one alternative must all
+                appear; quote a phrase (`"product manager"`); `NOT` or a leading `-`
+                leaves a word out.
+            url: A LinkedIn company, school or showcase page URL:
+                `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or
+                `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as
+                `/about/` are ignored. A numeric-id URL such as `/company/1035/` is
+                read as the page that id names. The scheme is optional
+                (`linkedin.com/company/shopify`). Send it or `company`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -728,7 +832,12 @@ class SyncLinkedin(SyncAPIResource):
         """
         return self._send(
             _search_linkedin_company_employees(
-                url=url, country=country, cursor=cursor, seniority=seniority
+                company=company,
+                country=country,
+                cursor=cursor,
+                seniority=seniority,
+                title=title,
+                url=url,
             ),
             timeout=timeout,
         )
@@ -740,15 +849,14 @@ class SyncLinkedin(SyncAPIResource):
         page: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinCompanyPostsResponse:
-        """Lists a company, school, or showcase page's posts, 10 per page up to page 7, newest first. Costs 1 credit.
+        """LinkedIn company posts by page URL: recent posts from a company, school or showcase page, newest first. Returns each post's text, date, likes, comments, media and post URL. Up to 70 posts. Costs 1 credit.
 
         Args:
             url: A LinkedIn company, school or showcase page URL:
                 `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or
                 `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as
-                `/about/` are ignored. Use the page's name URL: LinkedIn does not
-                show numeric-id URLs such as `/company/1035/` to logged-out
-                visitors, so those are rejected with 422. The scheme is optional
+                `/about/` are ignored. A numeric-id URL such as `/company/1035/` is
+                read as the page that id names. The scheme is optional
                 (`linkedin.com/company/shopify`).
             page: The page of 10 posts, newest first. LinkedIn shows guests at most
                 7 pages (70 posts), so 1 to 7.
@@ -763,24 +871,31 @@ class SyncLinkedin(SyncAPIResource):
         self,
         *,
         url: str,
+        include_posted_time: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinJobResponse:
-        """Returns one job posting. Costs 1 credit.
+        """LinkedIn job details by URL: one job posting with its full description, salary, seniority, employment type, applicants, company, location, job poster and apply link. Costs 1 credit.
 
         Args:
             url: A LinkedIn job URL: `https://www.linkedin.com/jobs/view/<id>/`
                 (with or without the title slug), or any LinkedIn jobs URL carrying
                 `currentJobId=<id>`. The `url` of a `/jobs/search` result works.
+            include_posted_time: Fill `postedAt` with the time LinkedIn posted the
+                job, to the second, read from one more LinkedIn page per job. Off,
+                `postedAt` is null and the call is faster.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
             A :class:`~tapline.linkedin.LinkedinJobResponse`.
         """
-        return self._send(_get_job(url=url), timeout=timeout)
+        return self._send(
+            _get_job(url=url, include_posted_time=include_posted_time), timeout=timeout
+        )
 
     def search_jobs(
         self,
         *,
+        company: str | None = None,
         company_ids: str | None = None,
         cursor: str | None = None,
         distance: int | None = None,
@@ -789,11 +904,15 @@ class SyncLinkedin(SyncAPIResource):
         keywords: str | None = None,
         location: str | None = None,
         posted_within: PostedWithinParam | None = None,
+        under_10_applicants: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinJobsSearchResponse:
-        """Returns jobs matching a keyword and location, 10 per page through a cursor, up to 1,000. Costs 1 credit.
+        """LinkedIn job search: find job openings by keyword, location, company and posting date. Returns title, company, location, posted date and job URL. For the full description use LinkedIn Job Details. Up to 1,000 results. Costs 1 credit.
 
         Args:
+            company: A company name, such as `Google`: only jobs at the company
+                LinkedIn suggests first for it. No jobs when LinkedIn knows no such
+                company.
             company_ids: Comma-separated LinkedIn numeric company ids, up to 20 (the
                 company `id` from `/v1/linkedin/company`).
             cursor: The `pagination.next_cursor` from the previous page. Omit it, or
@@ -808,6 +927,7 @@ class SyncLinkedin(SyncAPIResource):
                 region or city (`Austin, Texas, United States`). Omitted, LinkedIn
                 picks the country of our exit IP.
             posted_within: Only jobs posted within this window.
+            under_10_applicants: Only jobs with fewer than 10 applicants.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -815,6 +935,7 @@ class SyncLinkedin(SyncAPIResource):
         """
         return self._send(
             _search_jobs(
+                company=company,
                 company_ids=company_ids,
                 cursor=cursor,
                 distance=distance,
@@ -823,6 +944,7 @@ class SyncLinkedin(SyncAPIResource):
                 keywords=keywords,
                 location=location,
                 posted_within=posted_within,
+                under_10_applicants=under_10_applicants,
             ),
             timeout=timeout,
         )
@@ -830,19 +952,25 @@ class SyncLinkedin(SyncAPIResource):
     def search_jobs_with_details(
         self,
         *,
+        company: str | None = None,
         company_ids: str | None = None,
         cursor: str | None = None,
         distance: int | None = None,
         easy_apply: bool = False,
         geo_id: int | None = None,
+        include_posted_time: bool = False,
         keywords: str | None = None,
         location: str | None = None,
         posted_within: PostedWithinParam | None = None,
+        under_10_applicants: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinJobsSearchWithDetailsResponse:
-        """Returns jobs matching a keyword and location, 10 per page through a cursor, each with its job page. Costs 4 credits.
+        """LinkedIn job search with full job pages: find job openings by keyword and location, each with its description, salary, seniority, employment type, applicants and apply link. Costs 4 credits, plus 1 per page read with `include_posted_time=true`.
 
         Args:
+            company: A company name, such as `Google`: only jobs at the company
+                LinkedIn suggests first for it. No jobs when LinkedIn knows no such
+                company.
             company_ids: Comma-separated LinkedIn numeric company ids, up to 20 (the
                 company `id` from `/v1/linkedin/company`).
             cursor: The `pagination.next_cursor` from the previous page. Omit it, or
@@ -851,12 +979,16 @@ class SyncLinkedin(SyncAPIResource):
             easy_apply: Only jobs that accept LinkedIn Easy Apply.
             geo_id: LinkedIn's numeric geo id, the `geoId` in a LinkedIn jobs URL
                 (`103644278` is the United States).
+            include_posted_time: Fill `postedAt` with the time LinkedIn posted the
+                job, to the second, read from one more LinkedIn page per job. Off,
+                `postedAt` is null and the call is faster.
             keywords: Words to search job titles, companies and descriptions for.
                 Omit to list every job in `location`.
             location: A place as LinkedIn names it: a country (`United States`),
                 region or city (`Austin, Texas, United States`). Omitted, LinkedIn
                 picks the country of our exit IP.
             posted_within: Only jobs posted within this window.
+            under_10_applicants: Only jobs with fewer than 10 applicants.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -864,14 +996,17 @@ class SyncLinkedin(SyncAPIResource):
         """
         return self._send(
             _search_jobs_with_details(
+                company=company,
                 company_ids=company_ids,
                 cursor=cursor,
                 distance=distance,
                 easy_apply=easy_apply,
                 geo_id=geo_id,
+                include_posted_time=include_posted_time,
                 keywords=keywords,
                 location=location,
                 posted_within=posted_within,
+                under_10_applicants=under_10_applicants,
             ),
             timeout=timeout,
         )
@@ -884,7 +1019,7 @@ class SyncLinkedin(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinPeopleSearchResponse:
-        """Finds public profiles by keyword, such as a role and a city, from the Bing and DuckDuckGo web indexes. About 15 people per page. Costs 20 credits.
+        """LinkedIn people search: find public LinkedIn member profiles by keyword, such as a name, job title, company or city. Returns name, headline, location, company and profile URL. Results come from web search. Costs 20 credits.
 
         Args:
             query: Words to find in public LinkedIn profiles, such as a role, an
@@ -908,7 +1043,7 @@ class SyncLinkedin(SyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinPostResponse:
-        """Returns one post or Pulse article with its author, reactions, media and comments. Missing posts return 404. Costs 1 credit.
+        """LinkedIn post details by URL: one post or Pulse article with its text, author, date, likes, comment count, images, video and comments. Missing posts return 404. Costs 1 credit.
 
         Args:
             url: A LinkedIn post or article URL:
@@ -929,7 +1064,7 @@ class SyncLinkedin(SyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinPostTranscriptResponse:
-        """Returns the auto-generated captions for a post's native video as plain text. Posts without captions return 404 `not_found`. Costs 1 credit.
+        """LinkedIn video transcript by post URL: the spoken words of a LinkedIn video post from its auto-generated captions, as plain text. Posts without captions return 404. Costs 1 credit.
 
         Args:
             url: A LinkedIn post URL with a native video:
@@ -952,7 +1087,7 @@ class SyncLinkedin(SyncAPIResource):
         date_posted: LinkedinPostsDatePostedParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinPostsSearchResponse:
-        """Searches public posts by keyword, 20 per page, most relevant first. Costs 5 credits.
+        """LinkedIn post search by keyword: find public LinkedIn posts that mention words or topics. Returns author, date, matching text and post URL. Costs 5 credits.
 
         Args:
             query: Words to find in public LinkedIn posts. Quotes and `-term` work;
@@ -977,7 +1112,7 @@ class SyncLinkedin(SyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LinkedinProfileResponse:
-        """Returns a public member profile with its jobs, schools, skills, posts, articles, recommendations and similar people. Missing profiles return 404. The logged-out page can mask the headline, About, connections (`500+`), job titles and dates. Costs 2 credits.
+        """LinkedIn profile by URL: a person's public profile with headline, about, location, followers, experience, education, skills and recent posts. The logged-out page can mask headline, about, connections, titles and dates. Missing profiles return 404. Costs 2 credits.
 
         Args:
             url: A LinkedIn profile URL, `https://www.linkedin.com/in/<username>/`,

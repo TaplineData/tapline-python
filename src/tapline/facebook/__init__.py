@@ -8,6 +8,8 @@ the attribute on a client is where the methods live.
 from __future__ import annotations
 
 from .models import (
+    CityEventTime,
+    CityEventTimeParam,
     CommentSort,
     CommentSortParam,
     ErrorDetail,
@@ -150,6 +152,8 @@ from .models import (
 )
 
 __all__ = [
+    "CityEventTime",
+    "CityEventTimeParam",
     "CommentSort",
     "CommentSortParam",
     "ErrorDetail",

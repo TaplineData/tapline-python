@@ -152,72 +152,72 @@ class ErrorResponse(BaseModel):
 
 
 class GetCalendarRequest(BaseModel):
-    room_id: str
+    room_id: Annotated[str, Field(examples=["921866071804481858"])]
     """
     Airbnb listing ID
     """
-    month: Annotated[int, Field(ge=1, le=12)]
+    month: Annotated[int, Field(examples=[2], ge=1, le=12)]
     """
     Starting month (1-12)
     """
-    year: Annotated[int, Field(ge=2000)]
+    year: Annotated[int, Field(examples=[2027], ge=2000)]
     """
     Starting year
     """
-    count: Annotated[int | None, Field(ge=1, le=12)] = 12
+    count: Annotated[int | None, Field(examples=[12], ge=1, le=12)] = 12
     """
     Number of months to fetch
     """
-    currency: str | None = "USD"
+    currency: Annotated[str | None, Field(examples=["USD"])] = "USD"
     """
     Ignored. The calendar carries no prices. Any valid ISO 4217 code is still accepted.
     """
 
 
 class GetDetailsRequest(BaseModel):
-    room_id: str
+    room_id: Annotated[str, Field(examples=["921866071804481858"])]
     """
     Airbnb listing ID. Listings get delisted, so any given ID (including the example) can stop resolving.
     """
 
 
 class GetPriceRequest(BaseModel):
-    room_id: str
+    room_id: Annotated[str, Field(examples=["921866071804481858"])]
     """
     Airbnb listing ID
     """
-    check_in: str
+    check_in: Annotated[str, Field(examples=["2027-02-20"])]
     """
     Check-in date (YYYY-MM-DD)
     """
-    check_out: str
+    check_out: Annotated[str, Field(examples=["2027-02-26"])]
     """
     Check-out date (YYYY-MM-DD)
     """
-    adults: Annotated[int | None, Field(ge=1, le=16)] = 1
+    adults: Annotated[int | None, Field(examples=[1], ge=1, le=16)] = 1
     """
     Number of adults
     """
-    currency: str | None = "USD"
+    currency: Annotated[str | None, Field(examples=["USD"])] = "USD"
     """
     The currency used for prices. Airbnb may fall back to USD, so check the currency in the response.
     """
 
 
 class GetReviewsRequest(BaseModel):
-    room_id: str
+    room_id: Annotated[str, Field(examples=["921866071804481858"])]
     """
     Airbnb listing ID
     """
-    limit: Annotated[int | None, Field(ge=1, le=50)] = 50
+    limit: Annotated[int | None, Field(examples=[10], ge=1, le=50)] = 50
     """
     Number of reviews per page (max 50)
     """
-    offset: Annotated[int | None, Field(ge=0)] = 0
+    offset: Annotated[int | None, Field(examples=[0], ge=0)] = 0
     """
     Pagination offset
     """
-    sort: ReviewSort | None = None
+    sort: Annotated[ReviewSort | None, Field(examples=["MOST_RECENT"])] = None
     """
     Sort order (MOST_RECENT, RATING_DESC, RATING_ASC)
     """
@@ -602,53 +602,53 @@ class SearchLocationsParams(BaseModel):
 class SearchRequest(BaseModel):
     lat: Annotated[float | None, Field(ge=-90.0, le=90.0)] = None
     """
-    Center latitude for radius search
+    Center latitude for radius search, e.g. 51.51; send with `lon` and `radius_km`
     """
     lon: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
     """
-    Center longitude for radius search
+    Center longitude for radius search, e.g. -0.12; send with `lat` and `radius_km`
     """
     radius_km: Annotated[float | None, Field(gt=0.0)] = None
     """
-    Search radius in km around (lat, lon). Recommended way to set the area — the bounding box and map zoom are derived automatically.
+    Search radius in km around (lat, lon), e.g. 2. Recommended way to set the area — the bounding box and map zoom are derived automatically.
     """
-    ne_lat: Annotated[float | None, Field(ge=-90.0, le=90.0)] = None
+    ne_lat: Annotated[float | None, Field(examples=[51.52], ge=-90.0, le=90.0)] = None
     """
     Northeast latitude of bounding box
     """
-    ne_long: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
+    ne_long: Annotated[float | None, Field(examples=[-0.1], ge=-180.0, le=180.0)] = None
     """
     Northeast longitude of bounding box
     """
-    sw_lat: Annotated[float | None, Field(ge=-90.0, le=90.0)] = None
+    sw_lat: Annotated[float | None, Field(examples=[51.5], ge=-90.0, le=90.0)] = None
     """
     Southwest latitude of bounding box
     """
-    sw_long: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
+    sw_long: Annotated[float | None, Field(examples=[-0.14], ge=-180.0, le=180.0)] = None
     """
     Southwest longitude of bounding box
     """
-    zoom: Annotated[int | None, Field(ge=1, le=20)] = None
+    zoom: Annotated[int | None, Field(examples=[14], ge=1, le=20)] = None
     """
     Map zoom level, 1–20 (1 ≈ whole world, ~12 ≈ city, ~16 ≈ street, 20 ≈ building), same scale as Google Maps. Advanced: only needed with an explicit bounding box; auto-derived from `radius_km` otherwise.
     """
     place_id: str | None = None
     """
-    Google Place ID for the search area, from the `GET /v1/airbnb/locations` endpoint (`suggestions[].place_id`).
+    Google Place ID for the search area, e.g. ChIJdd4hrwug2EcRmSrV3Vo6llI, from the `GET /v1/airbnb/locations` endpoint (`suggestions[].place_id`).
     """
     query: str | None = None
     """
     Text location query (e.g. 'London, United Kingdom')
     """
-    check_in: str | None = None
+    check_in: Annotated[str | None, Field(examples=["2027-02-20"])] = None
     """
     Check-in date (YYYY-MM-DD)
     """
-    check_out: str | None = None
+    check_out: Annotated[str | None, Field(examples=["2027-02-26"])] = None
     """
     Check-out date (YYYY-MM-DD)
     """
-    currency: str | None = "USD"
+    currency: Annotated[str | None, Field(examples=["USD"])] = "USD"
     """
     The currency used for prices. Airbnb may fall back to USD, so check the currency in the response.
     """
@@ -672,7 +672,7 @@ class SearchRequest(BaseModel):
     """
     Filter for free cancellation listings
     """
-    adults: Annotated[int | None, Field(ge=0)] = None
+    adults: Annotated[int | None, Field(examples=[2], ge=0)] = None
     """
     Number of adults
     """

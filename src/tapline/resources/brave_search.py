@@ -309,7 +309,7 @@ class BraveSearch(AsyncAPIResource):
         conversation_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchAiAnswer:
-        """Get the AI-written answer to a search, with its cited sources. Costs 5 credits.
+        """Brave Search AI answer for a Brave web search: the AI-written answer as markdown and text, with tables, entities and cited sources with URLs. Costs 5 credits.
 
         Args:
             conversation_id: `ai_answer.conversation_id` from `/search`; it expires,
@@ -333,7 +333,7 @@ class BraveSearch(AsyncAPIResource):
         via: Sequence[str] = (),
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchDirections:
-        """Get driving, walking or cycling routes with turn-by-turn steps. Costs 1 credit.
+        """Brave Search directions: driving, walking or cycling routes between two points, with distance, duration, typical duration, roads and turn-by-turn steps. For public transport use Brave transit directions. Costs 1 credit.
 
         Args:
             destination: `latitude,longitude`.
@@ -378,7 +378,7 @@ class BraveSearch(AsyncAPIResource):
         wheelchair_accessible: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchDirections:
-        """Get public transit routes with lines, stops and departure times. Costs 1 credit.
+        """Brave Search public transit directions between two points: routes with lines, stops, departure times, distance and duration. Costs 1 credit.
 
         Args:
             destination: `latitude,longitude`.
@@ -415,7 +415,7 @@ class BraveSearch(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchGoggleList:
-        """List popular Goggles, the rule sets that re-rank `/search` results. Costs 1 credit.
+        """Brave Search Goggles: popular custom rule sets that re-rank Brave web search results, with name, description, author and popularity. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -431,7 +431,7 @@ class BraveSearch(AsyncAPIResource):
         goggle_url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchGoggle:
-        """Get one Goggle by its URL. Costs 1 credit.
+        """Brave Search Goggle details by its URL: name, description, author and its boost, downrank and discard rules. Costs 1 credit.
 
         Args:
             goggle_url: A Goggle's `url` from `/goggles` or `/goggles/search`.
@@ -448,7 +448,7 @@ class BraveSearch(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchGoggleList:
-        """Search Goggles by name. Costs 1 credit.
+        """Brave Search Goggles search by name: matching custom re-ranking rule sets, with name, description, author, URL and popularity. Costs 1 credit.
 
         Args:
             query: Search text. Operators such as `site:`, quotes and `-term` work.
@@ -467,7 +467,7 @@ class BraveSearch(AsyncAPIResource):
         safe_search: BraveSearchSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchImagesPage:
-        """Search images: up to 200 in one page. Costs 5 credits.
+        """Brave Search image search: up to 200 images for a query in one page, with title, image, thumbnail, source page and a token to find similar images. Costs 5 credits.
 
         Args:
             query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
@@ -490,7 +490,7 @@ class BraveSearch(AsyncAPIResource):
         token: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSimilarImages:
-        """List images that look like an image result. Costs 5 credits.
+        """Brave Search similar images: images that look like one result of Brave image search, with title, image, thumbnail and source page. Costs 5 credits.
 
         Args:
             token: `similar_images_token` of an image result from `/images`; it
@@ -515,7 +515,7 @@ class BraveSearch(AsyncAPIResource):
         search_language: BraveSearchLanguageParam = "en",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchNewsPage:
-        """Search news articles: up to 50 per page. Results carry a relative age, not a timestamp; the source sends none. Costs 5 credits.
+        """Brave Search news search: up to 50 news articles per page for a query, with headline, publisher, description, URL and thumbnail. Results carry a relative age, not a timestamp. Costs 5 credits.
 
         Args:
             query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
@@ -560,7 +560,7 @@ class BraveSearch(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchPlacesPage:
-        """Search places around a point: up to 100 businesses, addresses and areas within about 8 km, in one page. Costs 8 credits.
+        """Brave Search local search: up to 100 businesses, addresses and areas within about 8 km of a point, with rating, address, opening hours, contact and coordinates. Costs 8 credits.
 
         Args:
             latitude: Latitude of the search center.
@@ -583,7 +583,7 @@ class BraveSearch(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchPlaceSuggestions:
-        """Autocomplete a place search near a point. Costs 1 credit.
+        """Brave Search place autocomplete: place suggestions for partly typed text near a point, with name, category, address, coordinates and distance. Costs 1 credit.
 
         Args:
             latitude: Latitude of the search center.
@@ -605,7 +605,7 @@ class BraveSearch(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchPlace:
-        """Get one place with its contact details, hours, photos and reviews. Costs 5 credits.
+        """Brave Search place details by place ID: one business's address, contact details, opening hours, rating, reviews, photos and coordinates. Costs 5 credits.
 
         Args:
             place_id: A place id: `places[].id` from `/places` or
@@ -623,7 +623,7 @@ class BraveSearch(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchPlaceDescription:
-        """Get a place's AI-written description in markdown. Costs 1 credit.
+        """Brave Search place description by place ID: an AI-written summary of the place in markdown. Costs 1 credit.
 
         Args:
             place_id: A place id: `places[].id` from `/places` or
@@ -650,7 +650,7 @@ class BraveSearch(AsyncAPIResource):
         spellcheck: bool = True,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchWebPage:
-        """Search the web: 20 ranked web results per page with related news, videos, places, answers, cards and an ordered main sequence. A query the source only answers after a captcha gets a 422 naming the form to send instead. Costs 5 credits.
+        """Brave Search web search: up to 20 ranked organic web results per page for a query, with title, URL, description and publish date, plus news, videos, infobox and AI answer. A query that needs a captcha gets a 422 naming the form to send. Costs 5 credits.
 
         Args:
             query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
@@ -702,7 +702,7 @@ class BraveSearch(AsyncAPIResource):
         sport: BraveSearchFixtureSportParam,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSportsFixture:
-        """Get one game with its events, lineups and statistics. Costs 1 credit.
+        """Brave Search match details by fixture_id: one game's score, status, match events with player names, lineups and team statistics. Costs 1 credit.
 
         Args:
             fixture_id: A game `id` from a games answer.
@@ -729,7 +729,7 @@ class BraveSearch(AsyncAPIResource):
         date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSportsGames:
-        """List a league's games in one matchday window, which can span several weeks. Costs 1 credit.
+        """Brave Search sports games: a league's fixtures and results in one matchday window, which can span several weeks, with teams, start time, status and score. Costs 1 credit.
 
         Args:
             league_id: League id: `39` Premier League, `12` NBA, `1` MLB, `57` NHL,
@@ -757,7 +757,7 @@ class BraveSearch(AsyncAPIResource):
         sport: BraveSearchSportParam,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSportsStandings:
-        """Get a league's standings table. Costs 1 credit.
+        """Brave Search sports standings: a league's table for football, basketball, baseball, ice hockey or American football, with groups, teams and season. Costs 1 credit.
 
         Args:
             league_id: League id: `39` Premier League, `12` NBA, `1` MLB, `57` NHL,
@@ -782,7 +782,7 @@ class BraveSearch(AsyncAPIResource):
         sport: BraveSearchTeamSportParam,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSportsGames:
-        """List a team's games in a season. Costs 1 credit.
+        """Brave Search team games by team_id: a team's fixtures and results in one season, with teams, start time, status and score. Costs 1 credit.
 
         Args:
             team_id: A team `id` from a standings or games answer.
@@ -804,7 +804,7 @@ class BraveSearch(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSuggestions:
-        """Autocomplete a search query: up to 8 suggestions in one page. Costs 1 credit.
+        """Brave Search autocomplete: up to 8 query suggestions for partly typed text, with entity name, description, category and image. Costs 1 credit.
 
         Args:
             query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
@@ -828,7 +828,7 @@ class BraveSearch(AsyncAPIResource):
         search_language: BraveSearchLanguageParam = "en",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchVideosPage:
-        """Search videos: up to 50 per page. Costs 5 credits.
+        """Brave Search video search: up to 50 videos per page for a query, with title, URL, description, publisher, publish date and thumbnail. Costs 5 credits.
 
         Args:
             query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
@@ -878,7 +878,7 @@ class SyncBraveSearch(SyncAPIResource):
         conversation_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchAiAnswer:
-        """Get the AI-written answer to a search, with its cited sources. Costs 5 credits.
+        """Brave Search AI answer for a Brave web search: the AI-written answer as markdown and text, with tables, entities and cited sources with URLs. Costs 5 credits.
 
         Args:
             conversation_id: `ai_answer.conversation_id` from `/search`; it expires,
@@ -902,7 +902,7 @@ class SyncBraveSearch(SyncAPIResource):
         via: Sequence[str] = (),
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchDirections:
-        """Get driving, walking or cycling routes with turn-by-turn steps. Costs 1 credit.
+        """Brave Search directions: driving, walking or cycling routes between two points, with distance, duration, typical duration, roads and turn-by-turn steps. For public transport use Brave transit directions. Costs 1 credit.
 
         Args:
             destination: `latitude,longitude`.
@@ -947,7 +947,7 @@ class SyncBraveSearch(SyncAPIResource):
         wheelchair_accessible: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchDirections:
-        """Get public transit routes with lines, stops and departure times. Costs 1 credit.
+        """Brave Search public transit directions between two points: routes with lines, stops, departure times, distance and duration. Costs 1 credit.
 
         Args:
             destination: `latitude,longitude`.
@@ -984,7 +984,7 @@ class SyncBraveSearch(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchGoggleList:
-        """List popular Goggles, the rule sets that re-rank `/search` results. Costs 1 credit.
+        """Brave Search Goggles: popular custom rule sets that re-rank Brave web search results, with name, description, author and popularity. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1000,7 +1000,7 @@ class SyncBraveSearch(SyncAPIResource):
         goggle_url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchGoggle:
-        """Get one Goggle by its URL. Costs 1 credit.
+        """Brave Search Goggle details by its URL: name, description, author and its boost, downrank and discard rules. Costs 1 credit.
 
         Args:
             goggle_url: A Goggle's `url` from `/goggles` or `/goggles/search`.
@@ -1017,7 +1017,7 @@ class SyncBraveSearch(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchGoggleList:
-        """Search Goggles by name. Costs 1 credit.
+        """Brave Search Goggles search by name: matching custom re-ranking rule sets, with name, description, author, URL and popularity. Costs 1 credit.
 
         Args:
             query: Search text. Operators such as `site:`, quotes and `-term` work.
@@ -1036,7 +1036,7 @@ class SyncBraveSearch(SyncAPIResource):
         safe_search: BraveSearchSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchImagesPage:
-        """Search images: up to 200 in one page. Costs 5 credits.
+        """Brave Search image search: up to 200 images for a query in one page, with title, image, thumbnail, source page and a token to find similar images. Costs 5 credits.
 
         Args:
             query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
@@ -1059,7 +1059,7 @@ class SyncBraveSearch(SyncAPIResource):
         token: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSimilarImages:
-        """List images that look like an image result. Costs 5 credits.
+        """Brave Search similar images: images that look like one result of Brave image search, with title, image, thumbnail and source page. Costs 5 credits.
 
         Args:
             token: `similar_images_token` of an image result from `/images`; it
@@ -1084,7 +1084,7 @@ class SyncBraveSearch(SyncAPIResource):
         search_language: BraveSearchLanguageParam = "en",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchNewsPage:
-        """Search news articles: up to 50 per page. Results carry a relative age, not a timestamp; the source sends none. Costs 5 credits.
+        """Brave Search news search: up to 50 news articles per page for a query, with headline, publisher, description, URL and thumbnail. Results carry a relative age, not a timestamp. Costs 5 credits.
 
         Args:
             query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
@@ -1129,7 +1129,7 @@ class SyncBraveSearch(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchPlacesPage:
-        """Search places around a point: up to 100 businesses, addresses and areas within about 8 km, in one page. Costs 8 credits.
+        """Brave Search local search: up to 100 businesses, addresses and areas within about 8 km of a point, with rating, address, opening hours, contact and coordinates. Costs 8 credits.
 
         Args:
             latitude: Latitude of the search center.
@@ -1152,7 +1152,7 @@ class SyncBraveSearch(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchPlaceSuggestions:
-        """Autocomplete a place search near a point. Costs 1 credit.
+        """Brave Search place autocomplete: place suggestions for partly typed text near a point, with name, category, address, coordinates and distance. Costs 1 credit.
 
         Args:
             latitude: Latitude of the search center.
@@ -1174,7 +1174,7 @@ class SyncBraveSearch(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchPlace:
-        """Get one place with its contact details, hours, photos and reviews. Costs 5 credits.
+        """Brave Search place details by place ID: one business's address, contact details, opening hours, rating, reviews, photos and coordinates. Costs 5 credits.
 
         Args:
             place_id: A place id: `places[].id` from `/places` or
@@ -1192,7 +1192,7 @@ class SyncBraveSearch(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchPlaceDescription:
-        """Get a place's AI-written description in markdown. Costs 1 credit.
+        """Brave Search place description by place ID: an AI-written summary of the place in markdown. Costs 1 credit.
 
         Args:
             place_id: A place id: `places[].id` from `/places` or
@@ -1219,7 +1219,7 @@ class SyncBraveSearch(SyncAPIResource):
         spellcheck: bool = True,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchWebPage:
-        """Search the web: 20 ranked web results per page with related news, videos, places, answers, cards and an ordered main sequence. A query the source only answers after a captcha gets a 422 naming the form to send instead. Costs 5 credits.
+        """Brave Search web search: up to 20 ranked organic web results per page for a query, with title, URL, description and publish date, plus news, videos, infobox and AI answer. A query that needs a captcha gets a 422 naming the form to send. Costs 5 credits.
 
         Args:
             query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
@@ -1271,7 +1271,7 @@ class SyncBraveSearch(SyncAPIResource):
         sport: BraveSearchFixtureSportParam,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSportsFixture:
-        """Get one game with its events, lineups and statistics. Costs 1 credit.
+        """Brave Search match details by fixture_id: one game's score, status, match events with player names, lineups and team statistics. Costs 1 credit.
 
         Args:
             fixture_id: A game `id` from a games answer.
@@ -1298,7 +1298,7 @@ class SyncBraveSearch(SyncAPIResource):
         date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSportsGames:
-        """List a league's games in one matchday window, which can span several weeks. Costs 1 credit.
+        """Brave Search sports games: a league's fixtures and results in one matchday window, which can span several weeks, with teams, start time, status and score. Costs 1 credit.
 
         Args:
             league_id: League id: `39` Premier League, `12` NBA, `1` MLB, `57` NHL,
@@ -1326,7 +1326,7 @@ class SyncBraveSearch(SyncAPIResource):
         sport: BraveSearchSportParam,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSportsStandings:
-        """Get a league's standings table. Costs 1 credit.
+        """Brave Search sports standings: a league's table for football, basketball, baseball, ice hockey or American football, with groups, teams and season. Costs 1 credit.
 
         Args:
             league_id: League id: `39` Premier League, `12` NBA, `1` MLB, `57` NHL,
@@ -1351,7 +1351,7 @@ class SyncBraveSearch(SyncAPIResource):
         sport: BraveSearchTeamSportParam,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSportsGames:
-        """List a team's games in a season. Costs 1 credit.
+        """Brave Search team games by team_id: a team's fixtures and results in one season, with teams, start time, status and score. Costs 1 credit.
 
         Args:
             team_id: A team `id` from a standings or games answer.
@@ -1371,7 +1371,7 @@ class SyncBraveSearch(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchSuggestions:
-        """Autocomplete a search query: up to 8 suggestions in one page. Costs 1 credit.
+        """Brave Search autocomplete: up to 8 query suggestions for partly typed text, with entity name, description, category and image. Costs 1 credit.
 
         Args:
             query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,
@@ -1395,7 +1395,7 @@ class SyncBraveSearch(SyncAPIResource):
         search_language: BraveSearchLanguageParam = "en",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BraveSearchVideosPage:
-        """Search videos: up to 50 per page. Costs 5 credits.
+        """Brave Search video search: up to 50 videos per page for a query, with title, URL, description, publisher, publish date and thumbnail. Costs 5 credits.
 
         Args:
             query: Search text with Brave's operators: `site:`, quotes, `+`/`-`,

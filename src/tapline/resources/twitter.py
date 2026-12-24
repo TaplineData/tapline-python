@@ -41,6 +41,8 @@ def _get_profile(
     handle: str | None = None,
     user_id: str | None = None,
 ) -> Request[TwitterProfileResponse]:
+    if handle is None and user_id is None:
+        raise ValueError("one of handle, user_id is required")
     return Request(
         _PREFIX + "/profile",
         TwitterProfileResponse,
@@ -99,7 +101,7 @@ class Twitter(AsyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterCommunityResponse:
-        """Returns a Community with its name, description, member count, rules, topic, banners, creator, and member preview. Costs 1 credit.
+        """X (Twitter) Community details by community URL: a Community's name, description, member count, rules, topic and creator. Costs 1 credit.
 
         Args:
             url: Community URL on x.com, twitter.com, mobile.twitter.com or a www.
@@ -117,7 +119,7 @@ class Twitter(AsyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterCommunityTweetsResponse:
-        """Returns the 20 posts ranked by likes in a Community, with text, engagement, view count, and author data. This fixed window has no cursor. Costs 1 credit.
+        """X (Twitter) Community tweets by community URL: the 20 most-liked posts (tweets) in a Community, with text, likes, replies, reposts, views, media and author. This fixed window has no cursor. Costs 1 credit.
 
         Args:
             url: Community URL on x.com, twitter.com, mobile.twitter.com or a www.
@@ -137,7 +139,7 @@ class Twitter(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterProfileResponse:
-        """Returns a profile by `handle` or `user_id`, including its bio, follower counts, profile images, location, verification, and pinned post ID. Profile data may be cached for up to two minutes. Costs 1 credit.
+        """X (Twitter) profile by handle or user ID: a user account's bio, follower and following counts, post count, verification, location, website, join date and profile picture. Profile data may be cached for up to two minutes. Costs 1 credit.
 
         Args:
             cache_max_age: Ignored. Profile data may use a two-minute cache.
@@ -160,7 +162,7 @@ class Twitter(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterTrendingResponse:
-        """Returns the 20 posts trending worldwide today, in ranked order. Costs 2 credits.
+        """X (Twitter) trending tweets: the 20 posts (tweets) trending worldwide today, in ranked order, with text, likes, replies, reposts, views, media and author. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -178,7 +180,7 @@ class Twitter(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterTweetResponse:
-        """Returns one post with its text, engagement, media, author, long-form note, article, card, edit history, and quoted-post data. Costs 1 credit.
+        """X (Twitter) tweet details by URL: one post (tweet) with its text, likes, replies, reposts, views, media, author and quoted post. Costs 1 credit.
 
         Args:
             url: Post URL on x.com, twitter.com, mobile.twitter.com or a www. host:
@@ -203,7 +205,7 @@ class Twitter(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterHighlightsResponse:
-        """Returns the posts on an account's Highlights tab, 20 per page. Costs 2 credits.
+        """X (Twitter) user highlights by handle: the posts (tweets) on an account's Highlights tab, with text, likes, replies, reposts, views, media and author. Costs 2 credits.
 
         Args:
             handle: X handle, with or without a leading @: 1 to 15 letters, digits
@@ -225,7 +227,7 @@ class Twitter(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterUserTweetsResponse:
-        """Returns up to five posts from an account: its pinned post first, then its newest original posts. Protected accounts return no posts, and there are no additional pages. Costs 1 credit.
+        """X (Twitter) user tweets by handle: up to 5 recent posts (tweets), pinned post first, with text, likes, replies, reposts, views and media. Protected accounts return no posts; there are no more pages. Costs 1 credit.
 
         Args:
             handle: X handle, with or without a leading @: 1 to 15 letters, digits
@@ -258,7 +260,7 @@ class SyncTwitter(SyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterCommunityResponse:
-        """Returns a Community with its name, description, member count, rules, topic, banners, creator, and member preview. Costs 1 credit.
+        """X (Twitter) Community details by community URL: a Community's name, description, member count, rules, topic and creator. Costs 1 credit.
 
         Args:
             url: Community URL on x.com, twitter.com, mobile.twitter.com or a www.
@@ -276,7 +278,7 @@ class SyncTwitter(SyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterCommunityTweetsResponse:
-        """Returns the 20 posts ranked by likes in a Community, with text, engagement, view count, and author data. This fixed window has no cursor. Costs 1 credit.
+        """X (Twitter) Community tweets by community URL: the 20 most-liked posts (tweets) in a Community, with text, likes, replies, reposts, views, media and author. This fixed window has no cursor. Costs 1 credit.
 
         Args:
             url: Community URL on x.com, twitter.com, mobile.twitter.com or a www.
@@ -296,7 +298,7 @@ class SyncTwitter(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterProfileResponse:
-        """Returns a profile by `handle` or `user_id`, including its bio, follower counts, profile images, location, verification, and pinned post ID. Profile data may be cached for up to two minutes. Costs 1 credit.
+        """X (Twitter) profile by handle or user ID: a user account's bio, follower and following counts, post count, verification, location, website, join date and profile picture. Profile data may be cached for up to two minutes. Costs 1 credit.
 
         Args:
             cache_max_age: Ignored. Profile data may use a two-minute cache.
@@ -319,7 +321,7 @@ class SyncTwitter(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterTrendingResponse:
-        """Returns the 20 posts trending worldwide today, in ranked order. Costs 2 credits.
+        """X (Twitter) trending tweets: the 20 posts (tweets) trending worldwide today, in ranked order, with text, likes, replies, reposts, views, media and author. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -337,7 +339,7 @@ class SyncTwitter(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterTweetResponse:
-        """Returns one post with its text, engagement, media, author, long-form note, article, card, edit history, and quoted-post data. Costs 1 credit.
+        """X (Twitter) tweet details by URL: one post (tweet) with its text, likes, replies, reposts, views, media, author and quoted post. Costs 1 credit.
 
         Args:
             url: Post URL on x.com, twitter.com, mobile.twitter.com or a www. host:
@@ -362,7 +364,7 @@ class SyncTwitter(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterHighlightsResponse:
-        """Returns the posts on an account's Highlights tab, 20 per page. Costs 2 credits.
+        """X (Twitter) user highlights by handle: the posts (tweets) on an account's Highlights tab, with text, likes, replies, reposts, views, media and author. Costs 2 credits.
 
         Args:
             handle: X handle, with or without a leading @: 1 to 15 letters, digits
@@ -384,7 +386,7 @@ class SyncTwitter(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TwitterUserTweetsResponse:
-        """Returns up to five posts from an account: its pinned post first, then its newest original posts. Protected accounts return no posts, and there are no additional pages. Costs 1 credit.
+        """X (Twitter) user tweets by handle: up to 5 recent posts (tweets), pinned post first, with text, likes, replies, reposts, views and media. Protected accounts return no posts; there are no more pages. Costs 1 credit.
 
         Args:
             handle: X handle, with or without a leading @: 1 to 15 letters, digits

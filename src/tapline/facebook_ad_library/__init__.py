@@ -108,7 +108,11 @@ from .models import (
     ReportSort,
     ReportSortParam,
     SearchAdsParams,
+    SearchAdsParams1,
+    SearchAdsParams2,
     SearchAdsWithTransparencyParams,
+    SearchAdsWithTransparencyParams1,
+    SearchAdsWithTransparencyParams2,
     SearchAdvertisersParams,
 )
 
@@ -213,6 +217,10 @@ __all__ = [
     "ReportSort",
     "ReportSortParam",
     "SearchAdsParams",
+    "SearchAdsParams1",
+    "SearchAdsParams2",
     "SearchAdsWithTransparencyParams",
+    "SearchAdsWithTransparencyParams1",
+    "SearchAdsWithTransparencyParams2",
     "SearchAdvertisersParams",
 ]

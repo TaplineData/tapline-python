@@ -374,7 +374,7 @@ class GoogleTrends(AsyncAPIResource):
         sort: GoogleTrendsTrendingSortParam = "relevance",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleTrendsTrendingNow:
-        """List the searches trending now in a country or region, with volume, growth, start and end times. Costs 5 credits.
+        """List the searches trending now in a country or region, with volume, growth, start and end times. Costs 2 credits.
 
         Args:
             active_only: Only searches still trending.
@@ -643,7 +643,7 @@ class SyncGoogleTrends(SyncAPIResource):
         sort: GoogleTrendsTrendingSortParam = "relevance",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleTrendsTrendingNow:
-        """List the searches trending now in a country or region, with volume, growth, start and end times. Costs 5 credits.
+        """List the searches trending now in a country or region, with volume, growth, start and end times. Costs 2 credits.
 
         Args:
             active_only: Only searches still trending.

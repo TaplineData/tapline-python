@@ -26,6 +26,8 @@ from typing import Literal, TypeAlias
 __all__ = [
     "ChannelContentType",
     "ChannelContentTypeParam",
+    "ChannelVideoSort",
+    "ChannelVideoSortParam",
     "CommentSortOrder",
     "CommentSortOrderParam",
     "Feature",
@@ -172,6 +174,16 @@ class CommentSortOrder(str, Enum):
 
 
 CommentSortOrderParam: TypeAlias = CommentSortOrder | Literal["top", "new"]
+
+
+class ChannelVideoSort(str, Enum):
+    """Order of a channel's videos, shorts or streams tab."""
+
+    NEWEST = "newest"
+    POPULAR = "popular"
+
+
+ChannelVideoSortParam: TypeAlias = ChannelVideoSort | Literal["newest", "popular"]
 
 
 class ChannelContentType(str, Enum):

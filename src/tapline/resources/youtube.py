@@ -16,6 +16,8 @@ from ..youtube import (
     ChannelContentType,
     ChannelContentTypeParam,
     ChannelResponse,
+    ChannelVideoSort,
+    ChannelVideoSortParam,
     ChannelVideosResponse,
     CommentSortOrder,
     CommentSortOrderParam,
@@ -25,7 +27,6 @@ from ..youtube import (
     HeatmapResponse,
     PlaylistResponse,
     RepliesResponse,
-    SearchResponse,
     SearchSort,
     SearchSortParam,
     SearchTypeParam,
@@ -38,6 +39,7 @@ from ..youtube import (
     UploadDateParam,
     VideoDurationParam,
     VideoMetadataResponse,
+    YoutubeSearchResponse,
 )
 
 __all__ = ["SyncYouTube", "YouTube"]
@@ -55,10 +57,10 @@ def _search(
     duration: VideoDurationParam | None,
     features: Sequence[FeatureParam] | None,
     cursor: str,
-) -> Request[SearchResponse]:
+) -> Request[YoutubeSearchResponse]:
     return Request(
         _PREFIX + "/search",
-        SearchResponse,
+        YoutubeSearchResponse,
         {
             "query": query,
             "country": country,
@@ -83,20 +85,27 @@ def _channel_videos(
     channel_id: str,
     *,
     content_type: ChannelContentTypeParam,
+    sort: ChannelVideoSortParam,
+    shorts_length_and_likes: bool,
     cursor: str,
 ) -> Request[ChannelVideosResponse]:
     return Request(
         encode_path(_PREFIX + "/channels/{channel_id}/videos", channel_id=channel_id),
         ChannelVideosResponse,
-        {"content_type": content_type, "cursor": cursor or None},
+        {
+            "content_type": content_type,
+            "sort": None if sort == ChannelVideoSort.NEWEST else sort,
+            "shorts_length_and_likes": shorts_length_and_likes or None,
+            "cursor": cursor or None,
+        },
     )
 
 
-def _playlist(playlist_id: str, *, limit: int) -> Request[PlaylistResponse]:
+def _playlist(playlist_id: str, *, cursor: str) -> Request[PlaylistResponse]:
     return Request(
         encode_path(_PREFIX + "/playlist/{playlist_id}", playlist_id=playlist_id),
         PlaylistResponse,
-        {"limit": limit},
+        {"cursor": cursor or None},
     )
 
 
@@ -205,8 +214,8 @@ class YouTube(AsyncAPIResource):
     takes an enum it also takes that enum's value as a plain string, so
     ``sort=SearchSort.VIEW_COUNT`` and ``sort="view_count"`` are one call.
 
-    :meth:`search`, :meth:`channel_videos`, :meth:`comments`, and
-    :meth:`comment_replies` are cursor-paginated and return one page per call;
+    :meth:`search`, :meth:`channel_videos`, :meth:`playlist`, :meth:`comments`,
+    and :meth:`comment_replies` are cursor-paginated and return one page per call;
     :meth:`pages` walks one of them to its end.
 
     Every method raises ``AuthenticationError`` when the API key is rejected,
@@ -229,7 +238,7 @@ class YouTube(AsyncAPIResource):
         features: Sequence[FeatureParam] | None = None,
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> SearchResponse:
+    ) -> YoutubeSearchResponse:
         """Search YouTube and return matching results. Costs 3 credits.
 
         Args:
@@ -256,7 +265,7 @@ class YouTube(AsyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.youtube.SearchResponse`, one page of YouTube's
+            A :class:`~tapline.youtube.YoutubeSearchResponse`, one page of YouTube's
             results. Pass its ``pagination.next_cursor`` back as ``cursor``
             until that comes back ``None``, or hand the whole walk to
             :meth:`pages`. A search that matched nothing returns an empty
@@ -312,6 +321,8 @@ class YouTube(AsyncAPIResource):
         channel_id: str,
         *,
         content_type: ChannelContentTypeParam = ChannelContentType.VIDEOS,
+        sort: ChannelVideoSortParam = ChannelVideoSort.NEWEST,
+        shorts_length_and_likes: bool = False,
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ChannelVideosResponse:
@@ -323,6 +334,12 @@ class YouTube(AsyncAPIResource):
             content_type: Which tab to list — ``videos``, ``shorts``, or
                 ``streams``. Ignored when ``cursor`` is set, because the cursor
                 carries the walk's tab.
+            sort: ``newest`` first, or ``popular`` (most viewed first).
+                ``popular`` works on the videos and shorts tabs. Ignored when
+                ``cursor`` is set, because the cursor keeps the walk's order.
+            shorts_length_and_likes: Shorts tab only: add ``duration`` and
+                ``like_count`` to the page's first 15 Shorts, with one small
+                extra YouTube request per Short.
             cursor: ``pagination.next_cursor`` from the previous page. Leave
                 empty for the first page.
             timeout: Overrides the client's timeout for this request.
@@ -347,6 +364,8 @@ class YouTube(AsyncAPIResource):
             _channel_videos(
                 channel_id,
                 content_type=content_type,
+                sort=sort,
+                shorts_length_and_likes=shorts_length_and_likes,
                 cursor=cursor,
             ),
             timeout=timeout,
@@ -356,7 +375,7 @@ class YouTube(AsyncAPIResource):
         self,
         playlist_id: str,
         *,
-        limit: int = 50,
+        cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PlaylistResponse:
         """Get a public playlist and its videos. Costs 2 credits.
@@ -364,20 +383,22 @@ class YouTube(AsyncAPIResource):
         Args:
             playlist_id: Playlist ID, 2–150 characters of ``A-Z``, ``a-z``,
                 ``0-9``, ``_``, and ``-``.
-            limit: Maximum entries to return (1–100). ``total_count`` reports
-                how many the playlist actually holds.
+            cursor: ``pagination.next_cursor`` from the previous page. Leave
+                empty for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.youtube.PlaylistResponse`, with the videos in
-            ``entries``.
+            A :class:`~tapline.youtube.PlaylistResponse`, one page of the
+            playlist's videos in ``entries``. Pass its
+            ``pagination.next_cursor`` back as ``cursor`` until that comes back
+            ``None``, or hand the whole walk to :meth:`pages`.
 
         Raises:
             NotFoundError: No such playlist.
             PermissionDeniedError: The playlist is private.
             UnprocessableEntityError: ``playlist_id`` is malformed.
         """
-        return await self._send(_playlist(playlist_id, limit=limit), timeout=timeout)
+        return await self._send(_playlist(playlist_id, cursor=cursor), timeout=timeout)
 
     async def metadata(
         self,
@@ -652,8 +673,8 @@ class SyncYouTube(SyncAPIResource):
     takes an enum it also takes that enum's value as a plain string, so
     ``sort=SearchSort.VIEW_COUNT`` and ``sort="view_count"`` are one call.
 
-    :meth:`search`, :meth:`channel_videos`, :meth:`comments`, and
-    :meth:`comment_replies` are cursor-paginated and return one page per call;
+    :meth:`search`, :meth:`channel_videos`, :meth:`playlist`, :meth:`comments`,
+    and :meth:`comment_replies` are cursor-paginated and return one page per call;
     :meth:`pages` walks one of them to its end.
 
     Every method raises ``AuthenticationError`` when the API key is rejected,
@@ -676,7 +697,7 @@ class SyncYouTube(SyncAPIResource):
         features: Sequence[FeatureParam] | None = None,
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
-    ) -> SearchResponse:
+    ) -> YoutubeSearchResponse:
         """Search YouTube and return matching results. Costs 3 credits.
 
         Args:
@@ -703,7 +724,7 @@ class SyncYouTube(SyncAPIResource):
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.youtube.SearchResponse`, one page of YouTube's
+            A :class:`~tapline.youtube.YoutubeSearchResponse`, one page of YouTube's
             results. Pass its ``pagination.next_cursor`` back as ``cursor``
             until that comes back ``None``, or hand the whole walk to
             :meth:`pages`. A search that matched nothing returns an empty
@@ -759,6 +780,8 @@ class SyncYouTube(SyncAPIResource):
         channel_id: str,
         *,
         content_type: ChannelContentTypeParam = ChannelContentType.VIDEOS,
+        sort: ChannelVideoSortParam = ChannelVideoSort.NEWEST,
+        shorts_length_and_likes: bool = False,
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ChannelVideosResponse:
@@ -770,6 +793,12 @@ class SyncYouTube(SyncAPIResource):
             content_type: Which tab to list — ``videos``, ``shorts``, or
                 ``streams``. Ignored when ``cursor`` is set, because the cursor
                 carries the walk's tab.
+            sort: ``newest`` first, or ``popular`` (most viewed first).
+                ``popular`` works on the videos and shorts tabs. Ignored when
+                ``cursor`` is set, because the cursor keeps the walk's order.
+            shorts_length_and_likes: Shorts tab only: add ``duration`` and
+                ``like_count`` to the page's first 15 Shorts, with one small
+                extra YouTube request per Short.
             cursor: ``pagination.next_cursor`` from the previous page. Leave
                 empty for the first page.
             timeout: Overrides the client's timeout for this request.
@@ -794,6 +823,8 @@ class SyncYouTube(SyncAPIResource):
             _channel_videos(
                 channel_id,
                 content_type=content_type,
+                sort=sort,
+                shorts_length_and_likes=shorts_length_and_likes,
                 cursor=cursor,
             ),
             timeout=timeout,
@@ -803,7 +834,7 @@ class SyncYouTube(SyncAPIResource):
         self,
         playlist_id: str,
         *,
-        limit: int = 50,
+        cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PlaylistResponse:
         """Get a public playlist and its videos. Costs 2 credits.
@@ -811,20 +842,22 @@ class SyncYouTube(SyncAPIResource):
         Args:
             playlist_id: Playlist ID, 2–150 characters of ``A-Z``, ``a-z``,
                 ``0-9``, ``_``, and ``-``.
-            limit: Maximum entries to return (1–100). ``total_count`` reports
-                how many the playlist actually holds.
+            cursor: ``pagination.next_cursor`` from the previous page. Leave
+                empty for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
-            A :class:`~tapline.youtube.PlaylistResponse`, with the videos in
-            ``entries``.
+            A :class:`~tapline.youtube.PlaylistResponse`, one page of the
+            playlist's videos in ``entries``. Pass its
+            ``pagination.next_cursor`` back as ``cursor`` until that comes back
+            ``None``, or hand the whole walk to :meth:`pages`.
 
         Raises:
             NotFoundError: No such playlist.
             PermissionDeniedError: The playlist is private.
             UnprocessableEntityError: ``playlist_id`` is malformed.
         """
-        return self._send(_playlist(playlist_id, limit=limit), timeout=timeout)
+        return self._send(_playlist(playlist_id, cursor=cursor), timeout=timeout)
 
     def metadata(
         self,

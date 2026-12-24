@@ -2001,7 +2001,7 @@ class Pumpfun(AsyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetShareholderFeesResponse:
-        """Deprecated: this read was retired. This route now answers what `/shareholders/{address}/fees` answers: per-coin fee-sharing earnings with wallet totals. Costs 1 credit.
+        """Deprecated: Pump.fun fee sharing totals by wallet. Answers the same as Pump.fun Fee Sharing Earnings: per-coin earnings with wallet totals. The original read was retired. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -2018,7 +2018,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetAchievementCatalogResponse:
-        """Every achievement with its family, tier, name, threshold, and display data. Costs 1 credit.
+        """Pump.fun achievement catalog: every achievement with family, tier, name, description, metric, threshold and image. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -2035,7 +2035,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMoversBoardResponse:
-        """Returns the live movers board with ranked coin, market, and activity data. Costs 1 credit per 80 results.
+        """Pump.fun movers board: the live ranked board of coins moving now, with market cap, price and volume over 5m, 15m, 1h and 24h. Costs 1 credit per 80 results.
 
         Args:
             chains: Keep only coins on these chains. Repeat the parameter for
@@ -2055,7 +2055,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTrendingBoardResponse:
-        """Returns the trending board with ranked coin, market, and activity data. The body is labelled `board: movers`. Costs 1 credit per 80 results.
+        """Pump.fun trending board: the live ranked board of trending coins, with market cap, price and volume over 5m, 15m, 1h and 24h. The body is labelled `board: movers`. Costs 1 credit per 80 results.
 
         Args:
             chains: Keep only coins on these chains. Repeat the parameter for
@@ -2075,7 +2075,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 24,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyFeedRecentResponse:
-        """The most recent bounty submissions. Pass `cursor` from the previous page for more. Costs 1 credit per 40 results.
+        """Pump.fun recent bounty feed: the newest bounty submissions, newest first, each with its parent bounty and task. Costs 1 credit per 40 results.
 
         Args:
             cursor: `nextCursor` from the previous page; omit for the first page.
@@ -2093,7 +2093,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyFeedTrendingResponse:
-        """Returns the trending bounty feed. Costs 2 credits.
+        """Pump.fun trending bounty feed: trending bounties and submissions with score, the bounty, its parent task and the submission. Costs 2 credits.
 
         Args:
             limit: Maximum feed entries to return.
@@ -2110,7 +2110,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 12,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyRecentPayoutsResponse:
-        """Most recent bounty payouts. Costs 1 credit.
+        """Pump.fun recent bounty payouts: the latest bounty payouts with wallet address, USD amount, payout time, task ID and coin mint. Costs 1 credit.
 
         Args:
             limit: Maximum payouts to return.
@@ -2126,7 +2126,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyStatsResponse:
-        """Live bounty counts and unclaimed reward totals. Costs 1 credit.
+        """Pump.fun bounty stats: live bounty count, unclaimed reward total in USD, submission count and total USD paid out. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -2144,7 +2144,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 24,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountySubmissionsResponse:
-        """Submissions a wallet has made to bounties, with each bounty. Pass `cursor` from `nextCursor` for more; the last page has no `nextCursor`. Costs 1 credit.
+        """Pump.fun bounty submissions by wallet: the submissions a wallet made to bounties, each with the bounty it answers. Costs 1 credit.
 
         Args:
             requester_address: Solana wallet that made the submissions.
@@ -2165,7 +2165,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountySubmissionCountResponse:
-        """Returns the total number of bounty submissions. Costs 1 credit.
+        """Pump.fun bounty submission count: the total number of submissions made to Pump.fun bounties. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -2200,7 +2200,7 @@ class Pumpfun(AsyncAPIResource):
         submission_count_gte: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyTasksResponse:
-        """Bounty tasks with filters for phase, reward, expiry, engagement and distance. Sorting by `distance` needs `lat` and `lng`, which go together. Pass `cursor` from the previous page for more. Costs 1 credit.
+        """Pump.fun bounty tasks: bounties with title, body, reward legs and total USD reward, coin address, status, expiry, like count and location. Costs 1 credit.
 
         Args:
             coin_address: Restrict to bounties on one Solana coin.
@@ -2266,7 +2266,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 3,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyTopCoinsResponse:
-        """Coins with the largest bounty rewards attached. Costs 1 credit.
+        """Pump.fun bounty top coins: coins with the largest bounty rewards attached, with total USD reward and bounty count. Costs 1 credit.
 
         Args:
             limit: Maximum coins to return.
@@ -2283,7 +2283,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 3,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyTopEarnersResponse:
-        """Wallets that have earned the most from bounties. Costs 1 credit.
+        """Pump.fun bounty top earners: wallets that earned the most from bounties, with total USD earned, payout count and last payout time. Costs 1 credit.
 
         Args:
             limit: Maximum wallets to return.
@@ -2300,7 +2300,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 3,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyTopSpendersResponse:
-        """Wallets that have funded the most bounties. Costs 1 credit.
+        """Pump.fun bounty top spenders: wallets that funded the most bounties, with total USD spent, payout count and last payout time. Costs 1 credit.
 
         Args:
             limit: Maximum wallets to return.
@@ -2319,7 +2319,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetReplyLikersResponse:
-        """Profiles that liked a callout reply, newest first. Costs 1 credit.
+        """Pump.fun reply likers: profiles that liked a callout reply, newest first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             reply_id: Callout reply UUID.
@@ -2342,7 +2342,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetReplyRepostersResponse:
-        """Profiles that reposted a callout reply, newest first. Costs 1 credit.
+        """Pump.fun reply reposters: profiles that reposted a callout reply, newest first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             reply_id: Callout reply UUID.
@@ -2363,7 +2363,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetReplyThreadResponse:
-        """A reply with its ancestor replies up to the callout it belongs to. Costs 1 credit.
+        """Pump.fun reply thread by reply ID: a callout reply with its ancestor replies up to the callout it belongs to, with authors and text. Costs 1 credit.
 
         Args:
             reply_id: Callout reply UUID.
@@ -2380,7 +2380,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutResponse:
-        """A single callout with its author, thesis, performance and author updates. Costs 1 credit.
+        """Pump.fun callout by ID: a single coin callout with its author, thesis, market cap and price at the call, max multiple, likes, replies and author updates. Costs 1 credit.
 
         Args:
             callout_id: Callout UUID.
@@ -2399,7 +2399,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutLikersResponse:
-        """Profiles that liked a callout, newest first. Costs 1 credit.
+        """Pump.fun callout likers: profiles that liked a callout, newest first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             callout_id: Callout UUID.
@@ -2422,7 +2422,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutQuotesResponse:
-        """Quote posts of a callout: callouts and replies that quote it, newest first. Costs 1 credit.
+        """Pump.fun callout quotes: callouts and replies that quote a callout, newest first, with text, author, likes and the author's position. Costs 1 credit.
 
         Args:
             callout_id: Callout UUID.
@@ -2450,7 +2450,7 @@ class Pumpfun(AsyncAPIResource):
         sort: ReplySortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutRepliesResponse:
-        """Replies to a callout. Page newest-first with `before_id` (the last reply's id), or by `page` when sorting by `POSITION`. `parent_reply_id` lists one reply's children. Costs 1 credit.
+        """Pump.fun callout replies: replies to a callout with text, author, likes, reply counts and the author's position and PnL in the coin. Costs 1 credit.
 
         Args:
             callout_id: Callout UUID.
@@ -2490,7 +2490,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutRepostersResponse:
-        """Profiles that reposted a callout, newest first. Costs 1 credit.
+        """Pump.fun callout reposters: profiles that reposted a callout, newest first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             callout_id: Callout UUID.
@@ -2513,7 +2513,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutTailersResponse:
-        """Wallets that bought after a callout, oldest first, with their position and PnL. Costs 2 credits.
+        """Pump.fun callout tailers: wallets that bought after a callout, oldest first, with their position, PnL and PnL after 1h, 4h and 24h. Costs 2 credits.
 
         Args:
             callout_id: Callout UUID.
@@ -2539,7 +2539,7 @@ class Pumpfun(AsyncAPIResource):
         sort: CardListingSortParam = "price_asc",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCardListingsResponse:
-        """Graded trading cards listed for sale on the marketplace, with price and grade. An empty `nextCursor` marks the last page. Costs 2 credits.
+        """Pump.fun graded card listings: trading cards listed for sale on the marketplace, with name, set, grade, grader, estimated USD price and seller. Costs 2 credits.
 
         Args:
             category: Only cards of this category.
@@ -2570,7 +2570,7 @@ class Pumpfun(AsyncAPIResource):
         to: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetChainCandlesResponse:
-        """OHLCV bars for a coin on any supported chain, oldest first: Solana, the EVM chains, and HyperCore perps (`hypercore`, address = coin name such as `BTC`; perps serve `price_usd` and `price_quote` only). Prices are decimal strings. Costs 1 credit.
+        """Pump.fun price candles: OHLCV bars for a coin by chain and address on Solana, EVM chains or HyperCore perps, with open, high, low, close, volume and trade count. Perps serve `price_usd` and `price_quote` only; prices are decimal strings. Costs 1 credit.
 
         Args:
             chain: Chain the coin trades on; `hypercore` for HyperCore perps.
@@ -2602,7 +2602,7 @@ class Pumpfun(AsyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinFeeEventsResponse:
-        """A coin's creator-fee sharing setup and its fee events, newest first: creation, shareholder changes, claims. `sharing` appears only when the coin has a fee-sharing configuration. EVM coins answer with no events. Costs 1 credit.
+        """Pump.fun coin fee events: a coin's creator-fee sharing setup and its fee events, newest first: creation, shareholder changes and claims with recipients. `sharing` appears only with a fee-sharing setup; EVM coins answer with no events. Costs 1 credit.
 
         Args:
             chain: Chain the coin lives on.
@@ -2628,7 +2628,7 @@ class Pumpfun(AsyncAPIResource):
         to: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetChainPriceLineResponse:
-        """A coin's closing-price line on any chain, thinned to `max_points` with LTTB downsampling. Lighter than candles for sparklines. Costs 1 credit.
+        """Pump.fun price line: a coin's closing-price line on any chain as time and price points, downsampled for sparklines. Lighter than Pump.fun Price Candles. Costs 1 credit.
 
         Args:
             chain: Chain the coin trades on; `hypercore` for HyperCore perps.
@@ -2666,7 +2666,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetChainTopHoldersResponse:
-        """A coin's top holders on any token chain, each flagged as developer, sniper or bundler, with the coin's total holder count. Costs 1 credit.
+        """Pump.fun top holders by chain and address: a coin's largest holders with amount, each flagged as dev, sniper or bundler, plus the total holder count. Costs 1 credit.
 
         Args:
             chain: Chain the coin lives on.
@@ -2695,7 +2695,7 @@ class Pumpfun(AsyncAPIResource):
         wallets: Sequence[str] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetChainTradesResponse:
-        """Returns a coin's trades, newest first, with running buy and sell totals. Pass `nextCursor` as `cursor` for the next page. A token queried on a chain it does not trade on answers 503 (not charged). Costs 1 credit.
+        """Pump.fun coin trades by chain and address: a coin's trades, newest first, with side, wallet, price, USD value and venue, plus running buy and sell totals. A token queried on a chain it does not trade on answers 503. Costs 1 credit.
 
         Args:
             chain: Chain the coin trades on; `hypercore` for HyperCore perps.
@@ -2742,7 +2742,7 @@ class Pumpfun(AsyncAPIResource):
         clips: Sequence[ClipReferenceRequest],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[ClipsById]:
-        """Resolve clips by their room and clip id pairs. Costs 1 credit per 20 results.
+        """Pump.fun clips batch: look up many livestream clips at once by room and clip ID, with title, duration, MP4 URL, thumbnail and view count. Costs 1 credit per 20 results.
 
         Args:
             clips: Clips to resolve, 1 to 100, each addressed by room and clip id.
@@ -2758,7 +2758,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[VideoFeed]:
-        """The week's most watched livestream highlight clips, each with its coin. Costs 5 credits.
+        """Pump.fun video feed: the week's most watched livestream highlight clips, each with its MP4 URL, thumbnail, view count and the coin it belongs to. Costs 5 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -2778,7 +2778,7 @@ class Pumpfun(AsyncAPIResource):
         timestamp: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[TopVod]:
-        """Most watched clips in a window. Costs 1 credit.
+        """Pump.fun top clips: the most watched livestream clips in a time window, with clip ID, room name and total views. Costs 1 credit.
 
         Args:
             clip_type: Clip category as pump.fun labels it.
@@ -2815,7 +2815,7 @@ class Pumpfun(AsyncAPIResource):
         sort: CoinListSortParam = "created_timestamp",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[ListedCoin]:
-        """The paginated coin list behind the board views. Costs 1 credit.
+        """Pump.fun coin list: the paged list of coins behind the board views, with mint, name, symbol, creator, USD market cap and graduation status. For keyword search use Pump.fun Coin Search. Costs 1 credit.
 
         Args:
             boost_modes: Keep coins in these boost states. Repeat the parameter for
@@ -2855,7 +2855,7 @@ class Pumpfun(AsyncAPIResource):
         include_nsfw: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinsBatch]:
-        """Resolve many mints to full coin records in one call, Solana mints and EVM tokens alike. Unresolved addresses are omitted. Costs 1 credit per 20 results.
+        """Pump.fun coins batch: look up many coins at once from a list of Solana mints or EVM token addresses. Returns each full coin record with name, symbol, creator, market cap and reserves. Unresolved addresses are left out. Costs 1 credit per 20 results.
 
         Args:
             mints: Coin addresses (Solana mints or EVM tokens), at most 500.
@@ -2881,7 +2881,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinBoardResponse:
-        """One ranked coin board (new, graduating, graduated, movers, or charity), across every chain unless `chains` narrows it. Costs 1 credit per 75 results.
+        """Pump.fun coin boards: one ranked board of new, graduating, graduated, movers or charity coins across chains, with mint, name, symbol, market cap and graduation time. Costs 1 credit per 75 results.
 
         Args:
             board: Which ranked board to read.
@@ -2908,7 +2908,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinRow]:
-        """Coins ranked by how many callouts they got in the last 5 minutes or hour. Costs 2 credits.
+        """Pump.fun most called coins: coins ranked by how many callouts they got in the last 5 minutes or hour, with call and caller counts, top multiple, price and market cap. Costs 2 credits.
 
         Args:
             window: Window the callouts are counted over.
@@ -2931,7 +2931,7 @@ class Pumpfun(AsyncAPIResource):
         window: CallsWindowParam,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetExploreCallsStatsResponse:
-        """Callout counts per coin and in total for the last 5 minutes or hour. Costs 2 credits.
+        """Pump.fun callout counts: calls per coin and in total over the last 5 minutes or hour, with the number of coins called and when the counts were made. Costs 2 credits.
 
         Args:
             window: Window the callouts are counted over.
@@ -2950,7 +2950,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinRow]:
-        """Coins quoted in a token other than SOL, in the order the explore page lists them. Costs 3 credits.
+        """Pump.fun custom pair coins: coins quoted in a token other than SOL, in explore page order, with quote mint, USD price, market cap and 24h volume. Costs 3 credits.
 
         Args:
             include_nsfw: Include coins flagged not-safe-for-work.
@@ -2974,7 +2974,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[LiveCoin]:
-        """Coins whose creator is livestreaming right now. Costs 1 credit.
+        """Pump.fun live coins: coins whose creator is livestreaming right now, with mint address, name, symbol, market cap, live viewer count and stream title. Costs 1 credit.
 
         Args:
             include_nsfw: Include coins flagged not-safe-for-work.
@@ -2996,7 +2996,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinRow]:
-        """Major tokens such as SOL, ZEC and HYPE, in the order the explore page lists them. Costs 3 credits.
+        """Pump.fun major coins: large tokens such as SOL, ZEC and HYPE in explore page order, with USD price, market cap, 24h volume, 24h change and liquidity. Costs 3 credits.
 
         Args:
             limit: Maximum coins to return.
@@ -3016,7 +3016,7 @@ class Pumpfun(AsyncAPIResource):
         metrics: Sequence[MarketActivityMetricParam] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketActivityBatchResponse:
-        """Rolling market activity for many coins at once. Costs 1 credit per 20 results.
+        """Pump.fun market activity batch: rolling volume, transaction counts and price change for many coins at once, keyed by mint address. Costs 1 credit per 20 results.
 
         Args:
             mints: Coin addresses (Solana mints or EVM tokens), 1 to 50.
@@ -3040,7 +3040,7 @@ class Pumpfun(AsyncAPIResource):
         sort: PerpSortParam = "volume_24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[PerpMarket]:
-        """The HyperCore perpetuals screener: mark price, funding, open interest and 24h change per perp. Pass a perp's `mint` (such as `BTC`) with chain `hypercore` to the `/chains/{chain}/coins/{address}` routes for its candles and trades. Costs 1 credit per 75 results.
+        """Pump.fun perps screener: HyperCore perpetual futures with mark price, hourly funding rate, open interest, max leverage, 24h volume and 24h price change. Costs 1 credit per 75 results.
 
         Args:
             limit: Maximum perps to return.
@@ -3063,7 +3063,7 @@ class Pumpfun(AsyncAPIResource):
         since: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPerpsNewsResponse:
-        """News stories and scheduled events that move the given HyperCore perps. Costs 2 credits per 100 results.
+        """Pump.fun perps news: news stories and scheduled events that move the given HyperCore perps, with headline, impact, confidence, outlets and event time. Costs 2 credits per 100 results.
 
         Args:
             coins: Perp names such as `BTC` or `xyz:TSLA`, at most 200. Repeat the
@@ -3097,7 +3097,7 @@ class Pumpfun(AsyncAPIResource):
         kinds: Sequence[PriceLevelKindParam] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPerpPriceLevelsResponse:
-        """Price bands where traders hold entries, liquidations, take-profits, stop-losses and limits on a perp. Costs 2 credits.
+        """Pump.fun perp price levels: price bands where traders hold entries, liquidations, take-profits, stop-losses and limit orders on a HyperCore perp, with the mark price. Costs 2 credits.
 
         Args:
             coin: HyperCore perp name, case kept: `BTC`, `kPEPE`, or a builder perp
@@ -3128,7 +3128,7 @@ class Pumpfun(AsyncAPIResource):
         sort: PredictionSortParam = "volume_24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[PredictionRow]:
-        """Polymarket prediction markets, ranked or filtered by category, event, search or condition id. Costs 2 credits per 75 results.
+        """Pump.fun prediction markets: markets ranked or filtered by category, event or search text, with question, outcomes, 24h volume, liquidity, open interest and end date. Costs 2 credits per 75 results.
 
         Args:
             category: Topic slug from `/coins/predictions/topics`, such as `crypto`.
@@ -3166,7 +3166,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPredictionTopicsResponse:
-        """Prediction topic slugs per category, with how many events each has open. Costs 2 credits.
+        """Pump.fun prediction topics: topic slugs per prediction market category, with the number of open events in each topic. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -3182,7 +3182,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPredictionEventResponse:
-        """The Polymarket event a prediction market belongs to. Costs 2 credits.
+        """Pump.fun prediction event by condition ID: the event a prediction market belongs to, with title, description, resolution source, volume, liquidity and end date. Costs 2 credits.
 
         Args:
             condition_id: Polymarket condition id: the `mint` of a prediction row.
@@ -3198,7 +3198,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinQuoteAsset]:
-        """Tokens a new coin can be quoted in. Costs 2 credits.
+        """Pump.fun quote assets: tokens a new coin can be paired with, with symbol, USD price, market cap, liquidity and the minimum SOL or USDC buy. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -3215,7 +3215,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 5,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinRow]:
-        """Ranked coin picks for the search page or a first buy, best first. Costs 2 credits.
+        """Pump.fun coin recommendations: ranked coin picks for the search page or a first buy, best first, with USD price, market cap, 24h volume, liquidity and callout stats. Costs 2 credits.
 
         Args:
             surface: Which list of picks to read.
@@ -3238,7 +3238,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[SimilarCoinResult]:
-        """Coins similar to the given mint. Costs 1 credit.
+        """Pump.fun similar coins by mint address: coins like the given one, with mint, name, symbol, creator, market cap and socials. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3260,7 +3260,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetStocksResponse:
-        """Tokenized stocks and ETFs listed for trading. Costs 2 credits.
+        """Pump.fun tokenized stocks and ETFs: each listed token with underlying ticker, USD price, 24h change, 24h volume, liquidity, token market cap and issuer. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -3276,7 +3276,7 @@ class Pumpfun(AsyncAPIResource):
         sort_order: TopMintsSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTopTokenMintsResponse:
-        """Addresses of the top tokens, including Solana mints and EVM tokens alike. `/coins/top-mints/chains` adds the chains each one was vetted on. Costs 1 credit.
+        """Pump.fun top tokens: the mint and contract addresses of the top-ranked tokens on Solana and EVM chains. For the chains each one was vetted on, use Pump.fun Top Tokens By Chain. Costs 1 credit.
 
         Args:
             sort_order: Order of the list. Omit for pump.fun's curated order.
@@ -3293,7 +3293,7 @@ class Pumpfun(AsyncAPIResource):
         sort_order: TopMintsSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTopTokenMintChainsResponse:
-        """The top-token list plus, for each address, the CAIP-2 chains it was vetted on (`eip155:8453`, `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`). Costs 2 credits.
+        """Pump.fun top tokens with chains: the top token addresses plus, for each address, the CAIP-2 chains it was vetted on, such as Solana and Base. Costs 2 credits.
 
         Args:
             sort_order: Order of the list. Omit for pump.fun's curated order.
@@ -3310,7 +3310,7 @@ class Pumpfun(AsyncAPIResource):
         top_k: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[TrendingCoin]:
-        """Trending coins from the `great-coins` ranking. Costs 1 credit.
+        """Pump.fun trending coins: the current trending list with each coin's mint address, name, symbol, USD market cap, 24h volume and 24h price change. Costs 1 credit.
 
         Args:
             top_k: Number of trending coins to return. pump.fun returns fewer when
@@ -3330,7 +3330,7 @@ class Pumpfun(AsyncAPIResource):
         include_livestream_info: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinResponse:
-        """Full record for a single coin on a supported chain: a Solana mint or an EVM token address. `chain_id` in the answer is the coin's CAIP-2 chain. An unresolved address answers 404. Costs 1 credit.
+        """Pump.fun coin by mint address: full coin record with name, symbol, creator, market cap, USD price, 24h volume, bonding curve reserves and completion, and socials. Takes a Solana mint or EVM token address. An unresolved address answers 404. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3355,7 +3355,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetApprovedCreatorResponse:
-        """Whether the coin's creator is approved to livestream. Costs 1 credit.
+        """Pump.fun approved creator check by mint address: whether the coin's creator is approved to livestream, as true or false. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3373,7 +3373,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinTopCalloutsResponse:
-        """Top callouts on a coin, Solana mint or EVM token, each with the caller's position. Costs 1 credit.
+        """Pump.fun top callouts on a coin by mint address: the best callouts on a Solana mint or EVM token, each with the caller's position, PnL and profile. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3391,7 +3391,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetClipCountsResponse:
-        """How many clips a coin's livestreams produced: total, visible, hidden and deleted. Costs 1 credit.
+        """Pump.fun clip counts by mint address: how many clips a coin's livestreams produced, with total, visible, hidden and deleted counts. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3411,7 +3411,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinClipsResponse:
-        """Clips cut from a coin's livestreams. Pass `lastEvaluatedKey` back as `cursor` while `hasMore` is true. Costs 1 credit.
+        """Pump.fun clips by mint address: video clips cut from a coin's livestreams, with title, duration, MP4 and playlist URLs, thumbnail and view count. Costs 1 credit.
 
         Args:
             mint: Token mint address.
@@ -3435,7 +3435,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenHolderCountResponse:
-        """Number of wallets currently holding the coin. This is counted separately from `/coins/{mint}/holder-stats` and the top-holder routes, so the figures can differ by a few percent at the same moment. Costs 1 credit.
+        """Pump.fun token holder count by mint address: the number of wallets holding the coin right now, with chain. For holder shares use Pump.fun Holder Stats. Counted apart from holder stats and top holders, so figures can differ by a few percent. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3452,7 +3452,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetHolderStatsResponse:
-        """Holder distribution of a Solana coin: holder count, the share of supply held by the top 10, the developer, snipers and bundlers, and lifetime fees in SOL. Costs 1 credit.
+        """Pump.fun holder stats by mint address: holder count and the share of supply held by the top 10 holders, the dev, snipers and bundlers, plus lifetime fees in SOL. Costs 1 credit.
 
         Args:
             mint: Solana mint address. pump.fun refuses EVM tokens here.
@@ -3470,7 +3470,7 @@ class Pumpfun(AsyncAPIResource):
         holders: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinHolderPnlResponse:
-        """Realized and unrealized PnL on one coin for a set of holders. Costs 1 credit.
+        """Pump.fun holder PnL by mint address: realized and unrealized PnL on one coin for a set of holder wallets, with total buy spend, buy amount and fees. Costs 1 credit.
 
         Args:
             mint: Solana mint address. pump.fun refuses EVM tokens here.
@@ -3488,7 +3488,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetInMemoryCoinResponse:
-        """A coin's live holder snapshot: holder count, top-10, dev, sniper and bundler share of supply, and lifetime trader fees. A figure the source does not report is left out. Costs 1 credit.
+        """Pump.fun live coin snapshot by mint address: market cap, volume, bonding curve progress, buy and sell counts, holder count, top-10, dev, sniper and bundler shares, and total fees. A figure the source does not report is left out. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3506,7 +3506,7 @@ class Pumpfun(AsyncAPIResource):
         chain: TokenChainParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketActivityResponse:
-        """Rolling volume, transaction and trader counts for a coin over 5m, 1h, 6h and 24h. Trader counts are `null` on Solana coins. Costs 1 credit.
+        """Pump.fun market activity by mint address: rolling volume, buy and sell counts, buyers, sellers and price change for a coin over 5m, 1h, 6h and 24h. Trader counts are `null` on Solana coins. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3525,7 +3525,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinMayhemStateResponse:
-        """Mayhem-mode agent state for a coin. Answers `null` when the coin never ran an agent. Costs 1 credit.
+        """Pump.fun coin mayhem state by mint address: a coin's mayhem-mode agent state, mode, pause and complete reasons, and buy and sell stats. Answers `null` when the coin never ran an agent. Costs 1 credit.
 
         Args:
             mint: Token mint address.
@@ -3542,7 +3542,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMayhemStatsResponse:
-        """Buy/sell totals a mayhem-mode agent has accumulated on a coin. All zero for a coin that never ran mayhem mode. Costs 1 credit.
+        """Pump.fun mayhem stats by mint address: buy and sell counts, buy and sell volume in SOL and net SOL deployed by a coin's mayhem-mode agent. All zero for a coin that never ran mayhem mode. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3559,7 +3559,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinPoolsResponse:
-        """A Solana coin's trading pools with reserves and liquidity, the canonical pool first. Costs 1 credit.
+        """Pump.fun coin pools by mint address: a Solana coin's trading pools with pool address, USD liquidity, reserves, protocol and quote mint, the canonical pool first. Costs 1 credit.
 
         Args:
             mint: Solana mint address. pump.fun refuses EVM tokens here.
@@ -3585,7 +3585,7 @@ class Pumpfun(AsyncAPIResource):
         with_thesis: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMintPositionsResponse:
-        """Positions traders hold in a coin, with their callouts. `CLOSED_PNL` lists fully exited positions by realized PnL instead. Costs 1 credit.
+        """Pump.fun positions in a coin by mint address: traders holding it with their callouts, amount held, PnL, cost basis and profile, or fully exited positions by realized PnL. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3630,7 +3630,7 @@ class Pumpfun(AsyncAPIResource):
         chain: TokenChainParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinSummaryResponse:
-        """An AI summary of what a coin is about, with its sources; `summary` is often `null`. Costs 2 credits.
+        """Pump.fun coin AI summary by mint address: a short AI-written text on what a coin is about, with its sources, similar coins and generation time. `summary` is often `null`. Costs 2 credits.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3652,7 +3652,7 @@ class Pumpfun(AsyncAPIResource):
         to: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTopTraderTradesResponse:
-        """A coin's trades by accounts in the top 50 of any PnL leaderboard; with chain `hypercore`, a perp's trades. Costs 2 credits.
+        """Pump.fun top trader trades by mint address: a coin's trades by top-50 PnL leaderboard traders, with trader profile, buy or sell, USD amount, price and time. Also covers HyperCore perps. Costs 2 credits.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x); with chain
@@ -3680,7 +3680,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetVanityCheckResponse:
-        """Whether the mint's key came from the vanity key pool (`true` or `false`). Costs 1 credit.
+        """Pump.fun vanity mint check: whether a coin's mint address came from the vanity key pool, as true or false. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -3696,7 +3696,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListCompetitionsResponse:
-        """Trading competitions in three buckets: upcoming, live (registration open or running, with the current top entries) and past (the 50 latest, with winners). Costs 1 credit.
+        """Pump.fun trading competitions: upcoming, live and past competitions with title, prizes, start and end time, entry count, top entries and winners. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -3713,7 +3713,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionEntryResponse:
-        """One competition entry: its roster as frozen at the start, and each member's counted trades, PnL first. Entry ids come from the competition leaderboard. Costs 1 credit.
+        """Pump.fun competition entry: one entry's rank and PnL, its roster frozen at the start and each member's counted trades, PnL first. Costs 1 credit.
 
         Args:
             competition_id: Competition UUID. Slugs work on
@@ -3734,7 +3734,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionEntryHighlightsResponse:
-        """One entry's best tokens by PnL during the competition, with coin details. Costs 1 credit.
+        """Pump.fun competition entry highlights: one entry's best tokens by PnL during the competition, with symbol, name, PnL in USD and buy spend. Costs 1 credit.
 
         Args:
             competition_id: Competition UUID. Slugs work on
@@ -3759,7 +3759,7 @@ class Pumpfun(AsyncAPIResource):
         page_size: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionEntryPositionsResponse:
-        """One entry's scored positions per token, with the members holding each. Served only while the competition is live; otherwise 404, free. Costs 2 credits per 100 results.
+        """Pump.fun competition entry positions: one entry's scored positions per token while the competition is live, with PnL, value, cost basis and the members holding each. Otherwise it answers 404. Costs 2 credits per 100 results.
 
         Args:
             competition_id: Competition UUID. Slugs work on
@@ -3785,7 +3785,7 @@ class Pumpfun(AsyncAPIResource):
         per_member_limit: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionHighlightsResponse:
-        """The biggest winning trades of the competition's top `limit` ranked entries, with coin and trader details. Each trader is capped at `per_member_limit` rows. Costs 10 credits.
+        """Pump.fun competition highlights: the biggest winning trades of a competition's top entries, with coin, PnL in USD, trader username and wallet. Costs 10 credits.
 
         Args:
             competition_id: Competition UUID. Slugs work on
@@ -3810,7 +3810,7 @@ class Pumpfun(AsyncAPIResource):
         positions_limit: int = 3,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionResponse:
-        """One competition and its ranked leaderboard. An unknown id or slug answers 404. Costs 1 credit.
+        """Pump.fun competition by ID or slug: one trading competition with its prizes, phase and ranked leaderboard of entries. An unknown ID or slug answers 404. Costs 1 credit.
 
         Args:
             competition: Competition UUID or slug.
@@ -3834,7 +3834,7 @@ class Pumpfun(AsyncAPIResource):
         period: FeePeriodParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCreatorFeesResponse:
-        """Returns a creator's fee earnings per quote token, claimable status, and an earnings series grouped by `interval` over `period`. Costs 1 credit.
+        """Pump.fun creator fees by wallet: a coin creator's fee earnings per quote token in USD, claimable amount and an earnings time series. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -3857,7 +3857,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCreatorFeesResponse:
-        """Deprecated: the lifetime-total read was retired. This route now answers what `/creators/{address}/fees` answers for 30 days; `earned` holds the totals per quote token. Costs 1 credit.
+        """Deprecated: Pump.fun creator fee totals by wallet. Answers the same as Pump.fun Creator Fees over 30 days; `earned` holds the totals per quote token. The lifetime-total read was retired. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -3874,7 +3874,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCreatorUnsweptFeesResponse:
-        """A creator's coins with creator fees still in on-chain vaults, largest USD value first. Costs 2 credits.
+        """Pump.fun unswept creator fees by wallet: a creator's coins with creator fees still in on-chain vaults, with USD value per coin, largest first. Costs 2 credits.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -3897,7 +3897,7 @@ class Pumpfun(AsyncAPIResource):
         sort: HolderRewardSortParam = "accrued",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetHolderRewardsResponse:
-        """Returns holder-reward fees and payouts per coin, plus totals. Page with `page`, or pass a `cursor` from `next` to continue a previous result set. Costs 8 credits per 250 results.
+        """Pump.fun holder rewards: holder-reward fees accrued and paid out per coin, with market cap and graduation status, plus totals such as wallets rewarded and payout count. Costs 8 credits per 250 results.
 
         Args:
             cursor: `nextCursor` from the previous page; omit for the first page.
@@ -3930,7 +3930,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSwapFeeRatesResponse:
-        """Swap fee rates in basis points for the protocol and referrers, and the mints with reduced rates. Costs 2 credits.
+        """Pump.fun swap fee rates: protocol and referrer fee rates in basis points, and the mints with reduced rates. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -3946,7 +3946,7 @@ class Pumpfun(AsyncAPIResource):
         params_id: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetGlobalParamsResponse:
-        """Returns bonding-curve constants at a point in time. Costs 1 credit.
+        """Pump.fun bonding curve constants at a point in time: initial virtual and real token and SOL reserves, total token supply and fee basis points. Costs 1 credit.
 
         Args:
             params_id: Unix time in milliseconds to read the constants at. The
@@ -3966,7 +3966,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetGroupMembersResponse:
-        """A squad's active members, owner first, with each member's profile and role. Squad ids come from `/leaderboards/pnl/groups`. Costs 1 credit.
+        """Pump.fun squad members by group ID: a squad's active members, owner first, with each member's profile, role, status and join time. Costs 1 credit.
 
         Args:
             group_id: Squad (group) UUID.
@@ -3988,7 +3988,7 @@ class Pumpfun(AsyncAPIResource):
         period: RollingWindowParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetGroupMembersPnlResponse:
-        """A squad's active members ranked by PnL over the window. `rows` is empty until the window's ranking is published. Costs 1 credit.
+        """Pump.fun squad members PnL: a squad's active members ranked by PnL in USD over a window, with user ID and wallet address. `rows` is empty until the window's ranking is published. Costs 1 credit.
 
         Args:
             group_id: Squad (group) UUID.
@@ -4009,7 +4009,7 @@ class Pumpfun(AsyncAPIResource):
         updates_limit: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetHomeFeedResponse:
-        """The ranked home feed: trending coins with the callout position that put each one there, across Solana and the EVM chains. Page with `page`, from 0. Costs 3 credits.
+        """Pump.fun home feed: the ranked feed of trending coins across Solana and EVM chains, each with the callout position that put it there, market cap and narrative. Costs 3 credits.
 
         Args:
             chain: Restrict the feed to one chain.
@@ -4041,7 +4041,7 @@ class Pumpfun(AsyncAPIResource):
         updates_limit: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetNewCalloutsFeedResponse:
-        """Every new callout backed by a live position, newest first, unranked, over the last 24 hours. Page with `page_token` from `nextPageToken`; a short page does not mean the end. `headToken` is the value to pass to `/home-feed/new/count`. Costs 1 credit.
+        """Pump.fun new callouts feed: every new callout backed by a live position over the last 24 hours, newest first and unranked, with coin, market cap and position. A short page does not mean the end. Costs 1 credit.
 
         Args:
             chain: Restrict the feed to one chain.
@@ -4094,7 +4094,7 @@ class Pumpfun(AsyncAPIResource):
         min_market_cap_usd: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetNewCalloutsCountResponse:
-        """How many new callouts arrived after `since` under the same filters. `capped` is true once the count reaches the response limit. Costs 1 credit.
+        """Pump.fun new callouts count: how many new callouts arrived since a head token under the same filters, with a capped flag and the new head token. `capped` is true once the count reaches the response limit. Costs 1 credit.
 
         Args:
             since: `headToken` from `/home-feed/new`, kept until you reload the
@@ -4139,7 +4139,7 @@ class Pumpfun(AsyncAPIResource):
         period: RollingWindowParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPayoutsLeaderboardResponse:
-        """Top earners by creator payout. Costs 1 credit.
+        """Pump.fun payouts leaderboard: top earners by creator payout, with rank, username, wallet address, total USDC paid, payout count and last paid time. Costs 1 credit.
 
         Args:
             page: Zero-based page index.
@@ -4163,7 +4163,7 @@ class Pumpfun(AsyncAPIResource):
         sort: LeaderboardSortParam = "combined",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPnlLeaderboardResponse:
-        """Trader PnL leaderboard with the top 100 traders and no further pages. Costs 2 credits.
+        """Pump.fun trader PnL leaderboard: top 100 traders for a daily, weekly or monthly window, with rank, wallet address, username, PnL in SOL and USD, PnL percent and top positions. No pages past the top 100. Costs 2 credits.
 
         Args:
             limit: Maximum traders to return. pump.fun serves 100 at most.
@@ -4188,7 +4188,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 5,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetFollowSuggestionsResponse:
-        """A random sample of traders from the PnL leaderboard to follow. Costs 1 credit.
+        """Pump.fun follow suggestions: a random sample of PnL leaderboard traders to follow, with wallet address, username, PnL in SOL and USD and top positions. Costs 1 credit.
 
         Args:
             limit: Maximum traders to return.
@@ -4208,7 +4208,7 @@ class Pumpfun(AsyncAPIResource):
         sort: LeaderboardSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetGroupPnlLeaderboardResponse:
-        """Squad (group) PnL leaderboard: each squad's combined PnL over its counted members, with its top positions. Costs 2 credits.
+        """Pump.fun squad PnL leaderboard: squads ranked by combined PnL in SOL and USD over their counted members, with member count, PnL percent and top positions. Costs 2 credits.
 
         Args:
             limit: Maximum squads to return.
@@ -4234,7 +4234,7 @@ class Pumpfun(AsyncAPIResource):
         period: PositionsPeriodParam = "daily",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPnlLeaderboardPositionsResponse:
-        """The positions behind each PnL leaderboard entry, limited to the top 25. Costs 1 credit.
+        """Pump.fun PnL leaderboard positions: the coin positions behind the top 25 leaderboard traders, with coin mint, PnL in USD and percent, amount held, cost basis and callout. Costs 1 credit.
 
         Args:
             limit: Maximum positions to return.
@@ -4254,7 +4254,7 @@ class Pumpfun(AsyncAPIResource):
         mint: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetLivestreamResponse:
-        """The active livestream for a coin. Answers `null` when nothing is streaming. Costs 1 credit.
+        """Pump.fun livestream by mint address: a coin's active livestream with title, start time, live viewer count, max viewers and thumbnail. Answers `null` when nothing is streaming. Costs 1 credit.
 
         Args:
             mint: Token mint address.
@@ -4273,7 +4273,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetLivestreamHistoryResponse:
-        """Past livestreams for a coin. Costs 1 credit.
+        """Pump.fun livestream history by mint address: a coin's past livestreams with title, start and end time, and the total count. Costs 1 credit.
 
         Args:
             mint: Token mint address.
@@ -4294,7 +4294,7 @@ class Pumpfun(AsyncAPIResource):
         mints: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPlaylistMapResponse:
-        """HLS playlist URLs for the given mints, keyed by mint. Costs 1 credit per 20 results.
+        """Pump.fun livestream playlist map: HLS playlist URLs for the given coins' livestreams, keyed by mint address. Costs 1 credit per 20 results.
 
         Args:
             mints: Token mint addresses, 1 to 500.
@@ -4314,7 +4314,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[MayhemCoin]:
-        """Coins currently running a mayhem-mode agent. Costs 1 credit.
+        """Pump.fun mayhem coins: coins currently running a mayhem-mode trading agent, with mint, name, symbol, creator, market cap and mayhem state. Costs 1 credit.
 
         Args:
             include_nsfw: Include coins flagged not-safe-for-work.
@@ -4340,7 +4340,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMayhemCoinTopTradersResponse:
-        """The trader leaderboard for one mayhem-mode coin. A coin that never ran an agent answers 404. Costs 1 credit.
+        """Pump.fun top traders of one mayhem-mode coin by mint address: ranked wallets with realised PnL, average entry and exit market cap, USD bought and sold and token balance. A coin that never ran an agent answers 404. Costs 1 credit.
 
         Args:
             mint: Mint of a coin that ran a mayhem-mode agent, from
@@ -4357,7 +4357,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMayhemOverviewResponse:
-        """Aggregate mayhem-mode activity: active coins, agent volume and distribution. Costs 1 credit.
+        """Pump.fun mayhem mode overview: active coins, agent volume in USD, distinct traders and coins created over 24h and 7d, and coins created per mode. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -4373,7 +4373,7 @@ class Pumpfun(AsyncAPIResource):
         window: MayhemWindowParam = "24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMayhemTopCoinsResponse:
-        """Best performing mayhem-mode coins in a window. Costs 1 credit.
+        """Pump.fun mayhem top coins: the best performing mayhem-mode coins in a time window, ranked by net USD deployed, with mint address. Costs 1 credit.
 
         Args:
             window: Ranking window.
@@ -4390,7 +4390,7 @@ class Pumpfun(AsyncAPIResource):
         window: MayhemWindowParam = "24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMayhemTopTradersResponse:
-        """Best performing mayhem-mode traders in a window. Costs 1 credit.
+        """Pump.fun mayhem top traders: the best performing mayhem-mode traders in a time window, with wallet address, realised PnL in USD, win rate, volume and trade count. Costs 1 credit.
 
         Args:
             window: Ranking window.
@@ -4407,7 +4407,7 @@ class Pumpfun(AsyncAPIResource):
         category: CardCategoryParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPacksResponse:
-        """Trading-card packs on sale across every pack provider. Costs 2 credits.
+        """Pump.fun trading card packs: packs on sale from every provider, with name, USDC price, expected value, buyback percent, stock and odds. Costs 2 credits.
 
         Args:
             category: Only packs of this card category.
@@ -4423,7 +4423,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[Liker]:
-        """The ten top daily PnL profiles from the follow screen. Costs 1 credit.
+        """Pump.fun top profiles: the ten top daily PnL profiles from the follow screen, with username, bio, wallet address, follower and following counts and socials. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -4439,7 +4439,7 @@ class Pumpfun(AsyncAPIResource):
         ids: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetVerifiedProfilesResponse:
-        """Whether the KOL badge is shown for each wallet or user ID. This is the badge other routes report as `verifiedBadgeVisible`, not `isVerified`. Costs 1 credit per 20 results.
+        """Pump.fun KOL badge check: whether the verified KOL badge is shown for each wallet or user ID, the badge other routes report as `verifiedBadgeVisible`. Not the same as `isVerified`. Costs 1 credit per 20 results.
 
         Args:
             ids: Wallet addresses (Solana or EVM) or pump.fun user ids to check for
@@ -4456,7 +4456,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPumpTokenRevenueResponse:
-        """Daily protocol revenue and PUMP buybacks since 2025-07-14, oldest first, as published; the source page warns the figures miss custom-pair revenue. Costs 2 credits.
+        """Pump.fun revenue and PUMP buybacks: daily protocol revenue in USD, buybacks in USD and SOL, PUMP tokens bought and cumulative totals, plus PUMP market cap. Covers 2025-07-14 onward; the source warns the figures miss custom-pair revenue. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -4474,7 +4474,7 @@ class Pumpfun(AsyncAPIResource):
         period: FeePeriodParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetReferralFeesResponse:
-        """A referrer's referral-fee withdrawals and totals per quote token. Costs 2 credits.
+        """Pump.fun referral fees by wallet: a referrer's referral-fee withdrawals with amount and time, and USD totals per quote token. Costs 2 credits.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -4526,7 +4526,7 @@ class Pumpfun(AsyncAPIResource):
         tokenized_agent: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[SearchedCoin]:
-        """Search coins on every chain by name, symbol or address. Costs 1 credit.
+        """Pump.fun coin search: find coins on every chain by name, symbol or address, with mint, creator, market cap, USD price, 24h volume and graduation status. Costs 1 credit.
 
         Args:
             search_term: Free-text search term.
@@ -4627,7 +4627,7 @@ class Pumpfun(AsyncAPIResource):
         search_term: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSearchQuoteFacetsResponse:
-        """How many coins matching a search trade against each quote token (SOL, USDC, ...). Costs 1 credit.
+        """Pump.fun search quote facets: how many coins matching a search trade against each quote token such as SOL or USDC, with token symbol and name. Costs 1 credit.
 
         Args:
             complete: `true` keeps graduated coins only, `false` bonding-curve coins
@@ -4691,7 +4691,7 @@ class Pumpfun(AsyncAPIResource):
         tokenized_agent: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinRow]:
-        """Search coins of any age by name, symbol or address with the newer search index, optionally followed by matching HyperCore perps and prediction markets. Set `max_age_seconds` to keep only recent coins. Costs 2 credits.
+        """Pump.fun recent coin search: find new or older coins by name, symbol or address in the newer search index, with HyperCore perps and prediction markets, price and market cap. Costs 2 credits.
 
         Args:
             search_term: Free-text search term.
@@ -4787,7 +4787,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> SearchGroupsResponse:
-        """Search squads by name or linked social handle, best match first. Costs 2 credits.
+        """Pump.fun squad search: find squads (groups) by name or linked social handle, best match first, with member count, follower count, bio and socials. Costs 2 credits.
 
         Args:
             search_term: Search term, 2 to 50 characters.
@@ -4808,7 +4808,7 @@ class Pumpfun(AsyncAPIResource):
         identifiers: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ResolveIdentifiersResponse:
-        """Classify up to five identifiers in one call: whether each is a coin (by mint, bonding curve or pool), a Solana wallet, an EVM address, or a user ID, which chain it is on, and its coin or account record. Costs 1 credit.
+        """Pump.fun address resolver: classify up to five identifiers as a coin, Solana wallet, EVM address or user ID, with the chain and the coin or account record. Costs 1 credit.
 
         Args:
             identifiers: Identifiers to classify, each at most 128 characters and
@@ -4829,7 +4829,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[User]:
-        """Search profiles by username or address. Costs 1 credit.
+        """Pump.fun user search: free-text search of users by name, username or wallet address text, returning a list of matching profiles with username, bio and followers. Costs 1 credit.
 
         Args:
             search_term: Free-text search term.
@@ -4859,7 +4859,7 @@ class Pumpfun(AsyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetShareholderFeesResponse:
-        """A wallet's creator-fee sharing earnings per coin (earned, claimed, unclaimed per quote token) and its wallet totals. Pass `cursor` from `nextCursor` for more coins. EVM wallets answer with no earnings. Costs 1 credit.
+        """Pump.fun shareholder fees by wallet: a wallet's creator-fee sharing earnings per coin, with earned, claimed and unclaimed amounts per quote token and wallet totals. EVM wallets answer with no earnings. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -4879,7 +4879,7 @@ class Pumpfun(AsyncAPIResource):
         period: FeeSeriesPeriodParam = "30d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetShareholderFeeSeriesResponse:
-        """A wallet's creator-fee sharing earnings per time bucket and quote token, newest first. Costs 2 credits.
+        """Pump.fun shareholder fee series by wallet: a wallet's creator-fee sharing earnings per time bucket and quote token, newest first. Costs 2 credits.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -4900,7 +4900,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSolPriceResponse:
-        """Returns the current SOL price in USD. Costs 1 credit.
+        """Pump.fun SOL to USD price: the current Solana (SOL) price in US dollars, with the time it was read and a stale flag. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -4916,7 +4916,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUsernameExistsResponse:
-        """Whether a username is taken. Costs 1 credit.
+        """Pump.fun username availability check: whether a username is already taken by a Pump.fun profile, as a true or false flag. Costs 1 credit.
 
         Args:
             username: Username.
@@ -4934,7 +4934,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[ListedUser]:
-        """Returns the profile directory one page at a time. Costs 1 credit.
+        """Pump.fun user directory: every profile one page at a time, with wallet address, username, bio, follower and following counts and X username. For text search use Pump.fun User Search. Costs 1 credit.
 
         Args:
             limit: Maximum profiles to return.
@@ -4952,7 +4952,7 @@ class Pumpfun(AsyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[UsersBatch]:
-        """Resolve many wallet addresses to profiles in one call. Costs 1 credit per 20 results.
+        """Pump.fun users batch: look up many user profiles at once from a list of up to 100 wallet addresses. Returns username, bio, follower and following counts and X username for each wallet. Costs 1 credit per 20 results.
 
         Args:
             addresses: Wallet addresses, 1 to 100.
@@ -4969,7 +4969,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserResponse:
-        """Profile for a single wallet, user ID, or username. Costs 1 credit.
+        """Pump.fun user profile by wallet, user ID or username: username, bio, follower and following counts, X username and linked Solana and EVM wallets. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM), pump.fun user id or username.
@@ -4986,7 +4986,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserAchievementsResponse:
-        """A profile's unlocked achievements and live progress on the tracks still open. Definitions are in `/achievements`. Costs 1 credit.
+        """Pump.fun user achievements by wallet: a profile's unlocked achievements with unlock time and holder share, and progress toward the next threshold on open tracks. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -5004,7 +5004,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBanStatusResponse:
-        """Moderation ban record for a wallet. Answers `null` when the wallet has no ban. Costs 1 credit.
+        """Pump.fun ban status by wallet: the moderation ban record of a wallet when it is banned on Pump.fun. Answers `null` when the wallet has no ban. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -5021,7 +5021,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutStatsResponse:
-        """A wallet's callout performance per rolling window: callout count, hit rates at 1.2x to 10x peak multiples, average and median peak, time to peak and the multiple distribution. Costs 1 credit.
+        """Pump.fun callout stats by wallet: a caller's performance daily, weekly, monthly and all time, with callout count, 1.2x to 2x hit rates, average and median multiple and time to peak. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -5044,7 +5044,7 @@ class Pumpfun(AsyncAPIResource):
         window: CalloutWindowParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserCalloutsResponse:
-        """Callouts a wallet has posted. Pass `page_token` from `nextPageToken` for the next page, with the same `window`. Costs 2 credits.
+        """Pump.fun user callouts by wallet or user ID: coins a user called and how they performed, with market cap and price at the call, max multiple, thesis, likes and views. Costs 2 credits.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -5079,7 +5079,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserCoinCalloutResponse:
-        """A wallet's callout on one coin; `callout` is `null` when there is none. Costs 1 credit.
+        """Pump.fun user callout on one coin: a wallet's callout on a given mint, with market cap and price at the call, max multiple, thesis and likes. `callout` is `null` when there is none. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -5100,7 +5100,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserCalloutRepliesResponse:
-        """Replies and quote posts a wallet has written, with the thread they belong to. Page with `before_id`, the last reply's id. Costs 1 credit.
+        """Pump.fun replies by wallet: the replies and quote posts a user has written on callouts, each with its parent and the callout thread. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -5126,7 +5126,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserCreatedCoinsResponse:
-        """Coins a wallet has launched, up to 250. Costs 1 credit.
+        """Pump.fun coins created by a wallet: the coins a creator or dev wallet launched, with mint, name, symbol, bonding curve state and reply count. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -5152,7 +5152,7 @@ class Pumpfun(AsyncAPIResource):
         sort: FollowSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[Follower]:
-        """Profiles following a wallet. Without `limit`, `offset`, or `sort`, this is the legacy list, which stops at 50 profiles; set any of them to page through every profile (the same row shape). Costs 1 credit per 100 results.
+        """Pump.fun followers list by wallet: the profiles following a user, with username, address, follower count and PnL. For the number only, use Pump.fun Followers Count. The default list stops at 50 profiles; paging reaches every profile. Costs 1 credit per 100 results.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -5177,7 +5177,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetFollowersCountResponse:
-        """How many profiles follow a wallet. Costs 1 credit.
+        """Pump.fun followers count by wallet: how many profiles follow a user, plus the trader count. For the profiles themselves, use Pump.fun Followers. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -5198,7 +5198,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[UsersBatch]:
-        """Search a profile's followers by name, most relevant first. Costs 1 credit.
+        """Pump.fun follower search: search one profile's followers by name, most relevant first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -5225,7 +5225,7 @@ class Pumpfun(AsyncAPIResource):
         sort: FollowSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[Follower]:
-        """Profiles a wallet follows. Without `limit`, `offset`, or `sort`, this is the legacy list, which stops at 50 profiles; set any of them to page through every profile (the same row shape). Costs 1 credit per 100 results.
+        """Pump.fun following list by wallet: the profiles a user follows, with username, address, follower count and PnL. For the number only, use Pump.fun Following Count. The default list stops at 50 profiles; paging reaches every profile. Costs 1 credit per 100 results.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -5250,7 +5250,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetFollowingCountResponse:
-        """How many profiles a wallet follows. Costs 1 credit.
+        """Pump.fun following count by wallet: how many profiles a user follows. For the profiles themselves, use Pump.fun Following. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -5271,7 +5271,7 @@ class Pumpfun(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[UsersBatch]:
-        """Search the profiles a wallet follows by name, most relevant first. Costs 1 credit.
+        """Pump.fun following search: search the profiles a wallet follows by name, most relevant first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -5295,7 +5295,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserOverviewResponse:
-        """A profile header in one read: profile, follower and following counts, verified and achievement badges, ban state and created-coin count. Takes a Solana wallet or a user ID; a wallet with no account is served as an external wallet. Costs 1 credit.
+        """Pump.fun user overview by Solana wallet or user ID: the profile header with follower and following counts, verified and achievement badges, ban state and created coin count. A wallet with no account is served as an external wallet. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -5314,7 +5314,7 @@ class Pumpfun(AsyncAPIResource):
         dex: Sequence[str] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPerpOrdersResponse:
-        """A wallet's resting HyperCore orders: take-profit, stop-loss and limit. Costs 1 credit.
+        """Pump.fun perp open orders by wallet: a wallet's resting HyperCore take-profit, stop-loss and limit orders, with the time the order state was read. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -5336,7 +5336,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 100,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPerpTradesResponse:
-        """A wallet's HyperCore perpetuals history, newest first: fills, funding and transfers. A Solana wallet or user id resolves to its linked EVM wallet; none answers an empty list. Costs 1 credit.
+        """Pump.fun perp trades by wallet: HyperCore perpetuals fills, funding and transfers, newest first, with side, price, USD value and totals. A Solana wallet or user ID uses its linked EVM wallet; none gives an empty list. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -5366,7 +5366,7 @@ class Pumpfun(AsyncAPIResource):
         total_only: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserPortfolioResponse:
-        """A wallet's open or closed positions with net PnL, across Solana and its linked EVM wallets. Takes a wallet, user ID, or squad ID. Costs 1 credit.
+        """Pump.fun portfolio by wallet, user ID or squad ID: open or closed positions across Solana and linked EVM wallets, with amount held, USD value, PnL, cost basis and coin. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM), pump.fun user id or squad id
@@ -5407,7 +5407,7 @@ class Pumpfun(AsyncAPIResource):
         period: RollingWindowParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPortfolioValueChartResponse:
-        """A wallet's portfolio value over time (tokens at trusted prices plus cash, linked EVM wallets folded in). Takes a wallet, a username or a squad id. Costs 1 credit.
+        """Pump.fun portfolio value chart by wallet, username or squad ID: portfolio value over time as time and value points, with the current value and linked EVM wallets folded in. Costs 1 credit.
 
         Args:
             address: Wallet, username or squad id.
@@ -5426,7 +5426,7 @@ class Pumpfun(AsyncAPIResource):
         period: PortfolioPeriodParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPortfolioSummaryResponse:
-        """A wallet's PnL curve and totals over a window. Costs 1 credit.
+        """Pump.fun portfolio PnL summary by wallet: total, realized and unrealized PnL in SOL and USD over a window, buy spend, held value, total value and SOL balance. Costs 1 credit.
 
         Args:
             address: Wallet, username or squad id.
@@ -5446,7 +5446,7 @@ class Pumpfun(AsyncAPIResource):
         updates_limit: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserPositionsResponse:
-        """A wallet's positions in specific coins. Costs 1 credit per 20 results.
+        """Pump.fun positions by wallet in chosen coins: amount held, USD value, PnL in USD and percent, cost basis, realized PnL and trade count per coin. Costs 1 credit per 20 results.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -5468,7 +5468,7 @@ class Pumpfun(AsyncAPIResource):
         updates_limit: int = 5,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ProfilePin:
-        """The callout position a user pinned to their profile, with its latest updates; `position` is `null` when none. Costs 2 credits.
+        """Pump.fun pinned callout by wallet: the callout position a user pinned to their profile, with coin, amount held, PnL, cost basis and its latest updates. `position` is `null` when nothing is pinned. Costs 2 credits.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -5489,7 +5489,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserRepostsResponse:
-        """Callouts and replies a wallet has reposted, newest first. Pass `cursor` from `nextCursor` for more. Costs 1 credit.
+        """Pump.fun reposts by wallet: the callouts and replies a user has reposted, newest first, with the reposter and the original post. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -5517,7 +5517,7 @@ class Pumpfun(AsyncAPIResource):
         types: Sequence[UserTradeTypeParam] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserTradesResponse:
-        """An account's token trades, newest first. Takes a wallet or user ID. Squad IDs may return no trades. Pass `cursor` from `nextCursor` for older trades. Costs 1 credit per 150 results.
+        """Pump.fun user trades by wallet or user ID: an account's token trades, newest first, with buy or sell, USD amount, price, coin and transaction hash. Squad IDs may return no trades. Costs 1 credit per 150 results.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -5544,7 +5544,7 @@ class Pumpfun(AsyncAPIResource):
         funding: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletBalancesBatchResponse:
-        """Total USD value, SOL balance and perp cash for many Solana wallets in one call. A wallet whose read failed is `null` and not charged. Costs 2 credits per 20 results.
+        """Pump.fun wallet balances batch: total USD value, SOL balance and perp cash for many Solana wallets in one call, keyed by wallet address. A wallet whose read failed is `null`. Costs 2 credits per 20 results.
 
         Args:
             wallets: Solana wallet addresses, 1 to 50.
@@ -5564,7 +5564,7 @@ class Pumpfun(AsyncAPIResource):
         wallets: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletOverviewResponse:
-        """Total value and holdings summary for several Solana wallets. Costs 1 credit per 20 results.
+        """Pump.fun wallets overview: total value and holdings summary for several Solana wallets in one call, keyed by wallet address. Costs 1 credit per 20 results.
 
         Args:
             wallets: Solana wallet addresses, 1 to 50. pump.fun refuses the whole
@@ -5585,7 +5585,7 @@ class Pumpfun(AsyncAPIResource):
         size: int = 100,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletBalancesResponse:
-        """Token balances held by a Solana wallet. Costs 1 credit per 150 results.
+        """Pump.fun wallet token balances: the tokens a Solana wallet holds, page by page, with the last update time and hidden token count. Costs 1 credit per 150 results.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -5609,7 +5609,7 @@ class Pumpfun(AsyncAPIResource):
         multi_chain: bool = True,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletBalanceSummaryResponse:
-        """Total portfolio value and native balance for a Solana wallet. Costs 1 credit.
+        """Pump.fun wallet balance summary: total portfolio value, SOL balance, SOL price, token count, dust and hidden value and PnL for a Solana wallet. Costs 1 credit.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -5629,7 +5629,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletCardsResponse:
-        """Phygitals trading cards a wallet holds, each with its USD mark and listing. Costs 2 credits.
+        """Pump.fun cards by wallet: the graded trading cards a wallet holds, each with set, grade, USD mark, buyback value and its listing. Costs 2 credits.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -5647,7 +5647,7 @@ class Pumpfun(AsyncAPIResource):
         mints: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletPnlBatchResponse:
-        """A Solana wallet's PnL across many Solana coins at once. Costs 1 credit per 20 results.
+        """Pump.fun wallet PnL batch: a Solana wallet's realized and unrealized PnL, buy spend and buy amount across many coins at once. Costs 1 credit per 20 results.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -5666,7 +5666,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletTokenPnlResponse:
-        """A Solana wallet's PnL on a single Solana coin. Costs 1 credit.
+        """Pump.fun wallet PnL on one coin: a Solana wallet's cost basis, realized and unrealized PnL in USD and SOL, PnL percent and amount held for a single mint. Costs 1 credit.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -5688,7 +5688,7 @@ class Pumpfun(AsyncAPIResource):
         to_ms: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletReplayResponse:
-        """A wallet's trades in one coin with the coin's card, price candles over the same window and the position after it. Costs 2 credits.
+        """Pump.fun wallet trade replay: a wallet's trades in one coin with the coin's card, price candles over the same window and the position after it, with PnL. Costs 2 credits.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -5714,7 +5714,7 @@ class Pumpfun(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletScreeningResponse:
-        """Returns the blocklist result for a Solana or EVM wallet. The verdict is in the body: `statusCode` 200 (`OK`) means the wallet passes, 405 (`Wallet not allowed`) means the wallet is blocked. Costs 1 credit.
+        """Pump.fun wallet screening: the blocklist verdict for a Solana or EVM wallet, with status code and message. Status 200 means the wallet passes, 405 means it is blocked. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -5735,7 +5735,7 @@ class Pumpfun(AsyncAPIResource):
         limit: int = 200,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletTradesResponse:
-        """A wallet's trades in one coin, each with its PnL effect. Pass `cursor` from `pagination.nextCursor` while `pagination.hasMore` is true. `chain` and `nativeUnit` appear for EVM wallets only. Costs 1 credit.
+        """Pump.fun wallet trades in one coin: a wallet's buys and sells of a single mint, with amount in SOL and USD, token amount, time and transaction hash. `chain` and `nativeUnit` appear for EVM wallets only. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -5763,7 +5763,7 @@ class Pumpfun(AsyncAPIResource):
         include_evm: bool = True,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletTransactionsResponse:
-        """A Solana wallet's transaction history. Costs 1 credit.
+        """Pump.fun Solana wallet transactions: transaction history for a wallet address with token in and out, transfers, SOL value, fee and direction. Costs 1 credit.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -5802,7 +5802,7 @@ class SyncPumpfun(SyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetShareholderFeesResponse:
-        """Deprecated: this read was retired. This route now answers what `/shareholders/{address}/fees` answers: per-coin fee-sharing earnings with wallet totals. Costs 1 credit.
+        """Deprecated: Pump.fun fee sharing totals by wallet. Answers the same as Pump.fun Fee Sharing Earnings: per-coin earnings with wallet totals. The original read was retired. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -5819,7 +5819,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetAchievementCatalogResponse:
-        """Every achievement with its family, tier, name, threshold, and display data. Costs 1 credit.
+        """Pump.fun achievement catalog: every achievement with family, tier, name, description, metric, threshold and image. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -5836,7 +5836,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMoversBoardResponse:
-        """Returns the live movers board with ranked coin, market, and activity data. Costs 1 credit per 80 results.
+        """Pump.fun movers board: the live ranked board of coins moving now, with market cap, price and volume over 5m, 15m, 1h and 24h. Costs 1 credit per 80 results.
 
         Args:
             chains: Keep only coins on these chains. Repeat the parameter for
@@ -5856,7 +5856,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTrendingBoardResponse:
-        """Returns the trending board with ranked coin, market, and activity data. The body is labelled `board: movers`. Costs 1 credit per 80 results.
+        """Pump.fun trending board: the live ranked board of trending coins, with market cap, price and volume over 5m, 15m, 1h and 24h. The body is labelled `board: movers`. Costs 1 credit per 80 results.
 
         Args:
             chains: Keep only coins on these chains. Repeat the parameter for
@@ -5876,7 +5876,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 24,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyFeedRecentResponse:
-        """The most recent bounty submissions. Pass `cursor` from the previous page for more. Costs 1 credit per 40 results.
+        """Pump.fun recent bounty feed: the newest bounty submissions, newest first, each with its parent bounty and task. Costs 1 credit per 40 results.
 
         Args:
             cursor: `nextCursor` from the previous page; omit for the first page.
@@ -5894,7 +5894,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyFeedTrendingResponse:
-        """Returns the trending bounty feed. Costs 2 credits.
+        """Pump.fun trending bounty feed: trending bounties and submissions with score, the bounty, its parent task and the submission. Costs 2 credits.
 
         Args:
             limit: Maximum feed entries to return.
@@ -5911,7 +5911,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 12,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyRecentPayoutsResponse:
-        """Most recent bounty payouts. Costs 1 credit.
+        """Pump.fun recent bounty payouts: the latest bounty payouts with wallet address, USD amount, payout time, task ID and coin mint. Costs 1 credit.
 
         Args:
             limit: Maximum payouts to return.
@@ -5927,7 +5927,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyStatsResponse:
-        """Live bounty counts and unclaimed reward totals. Costs 1 credit.
+        """Pump.fun bounty stats: live bounty count, unclaimed reward total in USD, submission count and total USD paid out. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -5945,7 +5945,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 24,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountySubmissionsResponse:
-        """Submissions a wallet has made to bounties, with each bounty. Pass `cursor` from `nextCursor` for more; the last page has no `nextCursor`. Costs 1 credit.
+        """Pump.fun bounty submissions by wallet: the submissions a wallet made to bounties, each with the bounty it answers. Costs 1 credit.
 
         Args:
             requester_address: Solana wallet that made the submissions.
@@ -5966,7 +5966,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountySubmissionCountResponse:
-        """Returns the total number of bounty submissions. Costs 1 credit.
+        """Pump.fun bounty submission count: the total number of submissions made to Pump.fun bounties. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -6001,7 +6001,7 @@ class SyncPumpfun(SyncAPIResource):
         submission_count_gte: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyTasksResponse:
-        """Bounty tasks with filters for phase, reward, expiry, engagement and distance. Sorting by `distance` needs `lat` and `lng`, which go together. Pass `cursor` from the previous page for more. Costs 1 credit.
+        """Pump.fun bounty tasks: bounties with title, body, reward legs and total USD reward, coin address, status, expiry, like count and location. Costs 1 credit.
 
         Args:
             coin_address: Restrict to bounties on one Solana coin.
@@ -6067,7 +6067,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 3,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyTopCoinsResponse:
-        """Coins with the largest bounty rewards attached. Costs 1 credit.
+        """Pump.fun bounty top coins: coins with the largest bounty rewards attached, with total USD reward and bounty count. Costs 1 credit.
 
         Args:
             limit: Maximum coins to return.
@@ -6084,7 +6084,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 3,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyTopEarnersResponse:
-        """Wallets that have earned the most from bounties. Costs 1 credit.
+        """Pump.fun bounty top earners: wallets that earned the most from bounties, with total USD earned, payout count and last payout time. Costs 1 credit.
 
         Args:
             limit: Maximum wallets to return.
@@ -6101,7 +6101,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 3,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBountyTopSpendersResponse:
-        """Wallets that have funded the most bounties. Costs 1 credit.
+        """Pump.fun bounty top spenders: wallets that funded the most bounties, with total USD spent, payout count and last payout time. Costs 1 credit.
 
         Args:
             limit: Maximum wallets to return.
@@ -6120,7 +6120,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetReplyLikersResponse:
-        """Profiles that liked a callout reply, newest first. Costs 1 credit.
+        """Pump.fun reply likers: profiles that liked a callout reply, newest first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             reply_id: Callout reply UUID.
@@ -6141,7 +6141,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetReplyRepostersResponse:
-        """Profiles that reposted a callout reply, newest first. Costs 1 credit.
+        """Pump.fun reply reposters: profiles that reposted a callout reply, newest first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             reply_id: Callout reply UUID.
@@ -6160,7 +6160,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetReplyThreadResponse:
-        """A reply with its ancestor replies up to the callout it belongs to. Costs 1 credit.
+        """Pump.fun reply thread by reply ID: a callout reply with its ancestor replies up to the callout it belongs to, with authors and text. Costs 1 credit.
 
         Args:
             reply_id: Callout reply UUID.
@@ -6177,7 +6177,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutResponse:
-        """A single callout with its author, thesis, performance and author updates. Costs 1 credit.
+        """Pump.fun callout by ID: a single coin callout with its author, thesis, market cap and price at the call, max multiple, likes, replies and author updates. Costs 1 credit.
 
         Args:
             callout_id: Callout UUID.
@@ -6196,7 +6196,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutLikersResponse:
-        """Profiles that liked a callout, newest first. Costs 1 credit.
+        """Pump.fun callout likers: profiles that liked a callout, newest first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             callout_id: Callout UUID.
@@ -6217,7 +6217,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutQuotesResponse:
-        """Quote posts of a callout: callouts and replies that quote it, newest first. Costs 1 credit.
+        """Pump.fun callout quotes: callouts and replies that quote a callout, newest first, with text, author, likes and the author's position. Costs 1 credit.
 
         Args:
             callout_id: Callout UUID.
@@ -6243,7 +6243,7 @@ class SyncPumpfun(SyncAPIResource):
         sort: ReplySortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutRepliesResponse:
-        """Replies to a callout. Page newest-first with `before_id` (the last reply's id), or by `page` when sorting by `POSITION`. `parent_reply_id` lists one reply's children. Costs 1 credit.
+        """Pump.fun callout replies: replies to a callout with text, author, likes, reply counts and the author's position and PnL in the coin. Costs 1 credit.
 
         Args:
             callout_id: Callout UUID.
@@ -6283,7 +6283,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutRepostersResponse:
-        """Profiles that reposted a callout, newest first. Costs 1 credit.
+        """Pump.fun callout reposters: profiles that reposted a callout, newest first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             callout_id: Callout UUID.
@@ -6306,7 +6306,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutTailersResponse:
-        """Wallets that bought after a callout, oldest first, with their position and PnL. Costs 2 credits.
+        """Pump.fun callout tailers: wallets that bought after a callout, oldest first, with their position, PnL and PnL after 1h, 4h and 24h. Costs 2 credits.
 
         Args:
             callout_id: Callout UUID.
@@ -6330,7 +6330,7 @@ class SyncPumpfun(SyncAPIResource):
         sort: CardListingSortParam = "price_asc",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCardListingsResponse:
-        """Graded trading cards listed for sale on the marketplace, with price and grade. An empty `nextCursor` marks the last page. Costs 2 credits.
+        """Pump.fun graded card listings: trading cards listed for sale on the marketplace, with name, set, grade, grader, estimated USD price and seller. Costs 2 credits.
 
         Args:
             category: Only cards of this category.
@@ -6361,7 +6361,7 @@ class SyncPumpfun(SyncAPIResource):
         to: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetChainCandlesResponse:
-        """OHLCV bars for a coin on any supported chain, oldest first: Solana, the EVM chains, and HyperCore perps (`hypercore`, address = coin name such as `BTC`; perps serve `price_usd` and `price_quote` only). Prices are decimal strings. Costs 1 credit.
+        """Pump.fun price candles: OHLCV bars for a coin by chain and address on Solana, EVM chains or HyperCore perps, with open, high, low, close, volume and trade count. Perps serve `price_usd` and `price_quote` only; prices are decimal strings. Costs 1 credit.
 
         Args:
             chain: Chain the coin trades on; `hypercore` for HyperCore perps.
@@ -6393,7 +6393,7 @@ class SyncPumpfun(SyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinFeeEventsResponse:
-        """A coin's creator-fee sharing setup and its fee events, newest first: creation, shareholder changes, claims. `sharing` appears only when the coin has a fee-sharing configuration. EVM coins answer with no events. Costs 1 credit.
+        """Pump.fun coin fee events: a coin's creator-fee sharing setup and its fee events, newest first: creation, shareholder changes and claims with recipients. `sharing` appears only with a fee-sharing setup; EVM coins answer with no events. Costs 1 credit.
 
         Args:
             chain: Chain the coin lives on.
@@ -6419,7 +6419,7 @@ class SyncPumpfun(SyncAPIResource):
         to: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetChainPriceLineResponse:
-        """A coin's closing-price line on any chain, thinned to `max_points` with LTTB downsampling. Lighter than candles for sparklines. Costs 1 credit.
+        """Pump.fun price line: a coin's closing-price line on any chain as time and price points, downsampled for sparklines. Lighter than Pump.fun Price Candles. Costs 1 credit.
 
         Args:
             chain: Chain the coin trades on; `hypercore` for HyperCore perps.
@@ -6457,7 +6457,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetChainTopHoldersResponse:
-        """A coin's top holders on any token chain, each flagged as developer, sniper or bundler, with the coin's total holder count. Costs 1 credit.
+        """Pump.fun top holders by chain and address: a coin's largest holders with amount, each flagged as dev, sniper or bundler, plus the total holder count. Costs 1 credit.
 
         Args:
             chain: Chain the coin lives on.
@@ -6486,7 +6486,7 @@ class SyncPumpfun(SyncAPIResource):
         wallets: Sequence[str] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetChainTradesResponse:
-        """Returns a coin's trades, newest first, with running buy and sell totals. Pass `nextCursor` as `cursor` for the next page. A token queried on a chain it does not trade on answers 503 (not charged). Costs 1 credit.
+        """Pump.fun coin trades by chain and address: a coin's trades, newest first, with side, wallet, price, USD value and venue, plus running buy and sell totals. A token queried on a chain it does not trade on answers 503. Costs 1 credit.
 
         Args:
             chain: Chain the coin trades on; `hypercore` for HyperCore perps.
@@ -6533,7 +6533,7 @@ class SyncPumpfun(SyncAPIResource):
         clips: Sequence[ClipReferenceRequest],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[ClipsById]:
-        """Resolve clips by their room and clip id pairs. Costs 1 credit per 20 results.
+        """Pump.fun clips batch: look up many livestream clips at once by room and clip ID, with title, duration, MP4 URL, thumbnail and view count. Costs 1 credit per 20 results.
 
         Args:
             clips: Clips to resolve, 1 to 100, each addressed by room and clip id.
@@ -6549,7 +6549,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[VideoFeed]:
-        """The week's most watched livestream highlight clips, each with its coin. Costs 5 credits.
+        """Pump.fun video feed: the week's most watched livestream highlight clips, each with its MP4 URL, thumbnail, view count and the coin it belongs to. Costs 5 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -6569,7 +6569,7 @@ class SyncPumpfun(SyncAPIResource):
         timestamp: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[TopVod]:
-        """Most watched clips in a window. Costs 1 credit.
+        """Pump.fun top clips: the most watched livestream clips in a time window, with clip ID, room name and total views. Costs 1 credit.
 
         Args:
             clip_type: Clip category as pump.fun labels it.
@@ -6606,7 +6606,7 @@ class SyncPumpfun(SyncAPIResource):
         sort: CoinListSortParam = "created_timestamp",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[ListedCoin]:
-        """The paginated coin list behind the board views. Costs 1 credit.
+        """Pump.fun coin list: the paged list of coins behind the board views, with mint, name, symbol, creator, USD market cap and graduation status. For keyword search use Pump.fun Coin Search. Costs 1 credit.
 
         Args:
             boost_modes: Keep coins in these boost states. Repeat the parameter for
@@ -6646,7 +6646,7 @@ class SyncPumpfun(SyncAPIResource):
         include_nsfw: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinsBatch]:
-        """Resolve many mints to full coin records in one call, Solana mints and EVM tokens alike. Unresolved addresses are omitted. Costs 1 credit per 20 results.
+        """Pump.fun coins batch: look up many coins at once from a list of Solana mints or EVM token addresses. Returns each full coin record with name, symbol, creator, market cap and reserves. Unresolved addresses are left out. Costs 1 credit per 20 results.
 
         Args:
             mints: Coin addresses (Solana mints or EVM tokens), at most 500.
@@ -6672,7 +6672,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinBoardResponse:
-        """One ranked coin board (new, graduating, graduated, movers, or charity), across every chain unless `chains` narrows it. Costs 1 credit per 75 results.
+        """Pump.fun coin boards: one ranked board of new, graduating, graduated, movers or charity coins across chains, with mint, name, symbol, market cap and graduation time. Costs 1 credit per 75 results.
 
         Args:
             board: Which ranked board to read.
@@ -6699,7 +6699,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinRow]:
-        """Coins ranked by how many callouts they got in the last 5 minutes or hour. Costs 2 credits.
+        """Pump.fun most called coins: coins ranked by how many callouts they got in the last 5 minutes or hour, with call and caller counts, top multiple, price and market cap. Costs 2 credits.
 
         Args:
             window: Window the callouts are counted over.
@@ -6722,7 +6722,7 @@ class SyncPumpfun(SyncAPIResource):
         window: CallsWindowParam,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetExploreCallsStatsResponse:
-        """Callout counts per coin and in total for the last 5 minutes or hour. Costs 2 credits.
+        """Pump.fun callout counts: calls per coin and in total over the last 5 minutes or hour, with the number of coins called and when the counts were made. Costs 2 credits.
 
         Args:
             window: Window the callouts are counted over.
@@ -6741,7 +6741,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinRow]:
-        """Coins quoted in a token other than SOL, in the order the explore page lists them. Costs 3 credits.
+        """Pump.fun custom pair coins: coins quoted in a token other than SOL, in explore page order, with quote mint, USD price, market cap and 24h volume. Costs 3 credits.
 
         Args:
             include_nsfw: Include coins flagged not-safe-for-work.
@@ -6765,7 +6765,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[LiveCoin]:
-        """Coins whose creator is livestreaming right now. Costs 1 credit.
+        """Pump.fun live coins: coins whose creator is livestreaming right now, with mint address, name, symbol, market cap, live viewer count and stream title. Costs 1 credit.
 
         Args:
             include_nsfw: Include coins flagged not-safe-for-work.
@@ -6787,7 +6787,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinRow]:
-        """Major tokens such as SOL, ZEC and HYPE, in the order the explore page lists them. Costs 3 credits.
+        """Pump.fun major coins: large tokens such as SOL, ZEC and HYPE in explore page order, with USD price, market cap, 24h volume, 24h change and liquidity. Costs 3 credits.
 
         Args:
             limit: Maximum coins to return.
@@ -6807,7 +6807,7 @@ class SyncPumpfun(SyncAPIResource):
         metrics: Sequence[MarketActivityMetricParam] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketActivityBatchResponse:
-        """Rolling market activity for many coins at once. Costs 1 credit per 20 results.
+        """Pump.fun market activity batch: rolling volume, transaction counts and price change for many coins at once, keyed by mint address. Costs 1 credit per 20 results.
 
         Args:
             mints: Coin addresses (Solana mints or EVM tokens), 1 to 50.
@@ -6831,7 +6831,7 @@ class SyncPumpfun(SyncAPIResource):
         sort: PerpSortParam = "volume_24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[PerpMarket]:
-        """The HyperCore perpetuals screener: mark price, funding, open interest and 24h change per perp. Pass a perp's `mint` (such as `BTC`) with chain `hypercore` to the `/chains/{chain}/coins/{address}` routes for its candles and trades. Costs 1 credit per 75 results.
+        """Pump.fun perps screener: HyperCore perpetual futures with mark price, hourly funding rate, open interest, max leverage, 24h volume and 24h price change. Costs 1 credit per 75 results.
 
         Args:
             limit: Maximum perps to return.
@@ -6854,7 +6854,7 @@ class SyncPumpfun(SyncAPIResource):
         since: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPerpsNewsResponse:
-        """News stories and scheduled events that move the given HyperCore perps. Costs 2 credits per 100 results.
+        """Pump.fun perps news: news stories and scheduled events that move the given HyperCore perps, with headline, impact, confidence, outlets and event time. Costs 2 credits per 100 results.
 
         Args:
             coins: Perp names such as `BTC` or `xyz:TSLA`, at most 200. Repeat the
@@ -6888,7 +6888,7 @@ class SyncPumpfun(SyncAPIResource):
         kinds: Sequence[PriceLevelKindParam] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPerpPriceLevelsResponse:
-        """Price bands where traders hold entries, liquidations, take-profits, stop-losses and limits on a perp. Costs 2 credits.
+        """Pump.fun perp price levels: price bands where traders hold entries, liquidations, take-profits, stop-losses and limit orders on a HyperCore perp, with the mark price. Costs 2 credits.
 
         Args:
             coin: HyperCore perp name, case kept: `BTC`, `kPEPE`, or a builder perp
@@ -6919,7 +6919,7 @@ class SyncPumpfun(SyncAPIResource):
         sort: PredictionSortParam = "volume_24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[PredictionRow]:
-        """Polymarket prediction markets, ranked or filtered by category, event, search or condition id. Costs 2 credits per 75 results.
+        """Pump.fun prediction markets: markets ranked or filtered by category, event or search text, with question, outcomes, 24h volume, liquidity, open interest and end date. Costs 2 credits per 75 results.
 
         Args:
             category: Topic slug from `/coins/predictions/topics`, such as `crypto`.
@@ -6957,7 +6957,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPredictionTopicsResponse:
-        """Prediction topic slugs per category, with how many events each has open. Costs 2 credits.
+        """Pump.fun prediction topics: topic slugs per prediction market category, with the number of open events in each topic. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -6973,7 +6973,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPredictionEventResponse:
-        """The Polymarket event a prediction market belongs to. Costs 2 credits.
+        """Pump.fun prediction event by condition ID: the event a prediction market belongs to, with title, description, resolution source, volume, liquidity and end date. Costs 2 credits.
 
         Args:
             condition_id: Polymarket condition id: the `mint` of a prediction row.
@@ -6989,7 +6989,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinQuoteAsset]:
-        """Tokens a new coin can be quoted in. Costs 2 credits.
+        """Pump.fun quote assets: tokens a new coin can be paired with, with symbol, USD price, market cap, liquidity and the minimum SOL or USDC buy. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -7006,7 +7006,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 5,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinRow]:
-        """Ranked coin picks for the search page or a first buy, best first. Costs 2 credits.
+        """Pump.fun coin recommendations: ranked coin picks for the search page or a first buy, best first, with USD price, market cap, 24h volume, liquidity and callout stats. Costs 2 credits.
 
         Args:
             surface: Which list of picks to read.
@@ -7027,7 +7027,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[SimilarCoinResult]:
-        """Coins similar to the given mint. Costs 1 credit.
+        """Pump.fun similar coins by mint address: coins like the given one, with mint, name, symbol, creator, market cap and socials. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7049,7 +7049,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetStocksResponse:
-        """Tokenized stocks and ETFs listed for trading. Costs 2 credits.
+        """Pump.fun tokenized stocks and ETFs: each listed token with underlying ticker, USD price, 24h change, 24h volume, liquidity, token market cap and issuer. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -7065,7 +7065,7 @@ class SyncPumpfun(SyncAPIResource):
         sort_order: TopMintsSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTopTokenMintsResponse:
-        """Addresses of the top tokens, including Solana mints and EVM tokens alike. `/coins/top-mints/chains` adds the chains each one was vetted on. Costs 1 credit.
+        """Pump.fun top tokens: the mint and contract addresses of the top-ranked tokens on Solana and EVM chains. For the chains each one was vetted on, use Pump.fun Top Tokens By Chain. Costs 1 credit.
 
         Args:
             sort_order: Order of the list. Omit for pump.fun's curated order.
@@ -7082,7 +7082,7 @@ class SyncPumpfun(SyncAPIResource):
         sort_order: TopMintsSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTopTokenMintChainsResponse:
-        """The top-token list plus, for each address, the CAIP-2 chains it was vetted on (`eip155:8453`, `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`). Costs 2 credits.
+        """Pump.fun top tokens with chains: the top token addresses plus, for each address, the CAIP-2 chains it was vetted on, such as Solana and Base. Costs 2 credits.
 
         Args:
             sort_order: Order of the list. Omit for pump.fun's curated order.
@@ -7099,7 +7099,7 @@ class SyncPumpfun(SyncAPIResource):
         top_k: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[TrendingCoin]:
-        """Trending coins from the `great-coins` ranking. Costs 1 credit.
+        """Pump.fun trending coins: the current trending list with each coin's mint address, name, symbol, USD market cap, 24h volume and 24h price change. Costs 1 credit.
 
         Args:
             top_k: Number of trending coins to return. pump.fun returns fewer when
@@ -7119,7 +7119,7 @@ class SyncPumpfun(SyncAPIResource):
         include_livestream_info: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinResponse:
-        """Full record for a single coin on a supported chain: a Solana mint or an EVM token address. `chain_id` in the answer is the coin's CAIP-2 chain. An unresolved address answers 404. Costs 1 credit.
+        """Pump.fun coin by mint address: full coin record with name, symbol, creator, market cap, USD price, 24h volume, bonding curve reserves and completion, and socials. Takes a Solana mint or EVM token address. An unresolved address answers 404. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7144,7 +7144,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetApprovedCreatorResponse:
-        """Whether the coin's creator is approved to livestream. Costs 1 credit.
+        """Pump.fun approved creator check by mint address: whether the coin's creator is approved to livestream, as true or false. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7162,7 +7162,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinTopCalloutsResponse:
-        """Top callouts on a coin, Solana mint or EVM token, each with the caller's position. Costs 1 credit.
+        """Pump.fun top callouts on a coin by mint address: the best callouts on a Solana mint or EVM token, each with the caller's position, PnL and profile. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7180,7 +7180,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetClipCountsResponse:
-        """How many clips a coin's livestreams produced: total, visible, hidden and deleted. Costs 1 credit.
+        """Pump.fun clip counts by mint address: how many clips a coin's livestreams produced, with total, visible, hidden and deleted counts. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7200,7 +7200,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinClipsResponse:
-        """Clips cut from a coin's livestreams. Pass `lastEvaluatedKey` back as `cursor` while `hasMore` is true. Costs 1 credit.
+        """Pump.fun clips by mint address: video clips cut from a coin's livestreams, with title, duration, MP4 and playlist URLs, thumbnail and view count. Costs 1 credit.
 
         Args:
             mint: Token mint address.
@@ -7224,7 +7224,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenHolderCountResponse:
-        """Number of wallets currently holding the coin. This is counted separately from `/coins/{mint}/holder-stats` and the top-holder routes, so the figures can differ by a few percent at the same moment. Costs 1 credit.
+        """Pump.fun token holder count by mint address: the number of wallets holding the coin right now, with chain. For holder shares use Pump.fun Holder Stats. Counted apart from holder stats and top holders, so figures can differ by a few percent. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7241,7 +7241,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetHolderStatsResponse:
-        """Holder distribution of a Solana coin: holder count, the share of supply held by the top 10, the developer, snipers and bundlers, and lifetime fees in SOL. Costs 1 credit.
+        """Pump.fun holder stats by mint address: holder count and the share of supply held by the top 10 holders, the dev, snipers and bundlers, plus lifetime fees in SOL. Costs 1 credit.
 
         Args:
             mint: Solana mint address. pump.fun refuses EVM tokens here.
@@ -7259,7 +7259,7 @@ class SyncPumpfun(SyncAPIResource):
         holders: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinHolderPnlResponse:
-        """Realized and unrealized PnL on one coin for a set of holders. Costs 1 credit.
+        """Pump.fun holder PnL by mint address: realized and unrealized PnL on one coin for a set of holder wallets, with total buy spend, buy amount and fees. Costs 1 credit.
 
         Args:
             mint: Solana mint address. pump.fun refuses EVM tokens here.
@@ -7277,7 +7277,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetInMemoryCoinResponse:
-        """A coin's live holder snapshot: holder count, top-10, dev, sniper and bundler share of supply, and lifetime trader fees. A figure the source does not report is left out. Costs 1 credit.
+        """Pump.fun live coin snapshot by mint address: market cap, volume, bonding curve progress, buy and sell counts, holder count, top-10, dev, sniper and bundler shares, and total fees. A figure the source does not report is left out. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7295,7 +7295,7 @@ class SyncPumpfun(SyncAPIResource):
         chain: TokenChainParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketActivityResponse:
-        """Rolling volume, transaction and trader counts for a coin over 5m, 1h, 6h and 24h. Trader counts are `null` on Solana coins. Costs 1 credit.
+        """Pump.fun market activity by mint address: rolling volume, buy and sell counts, buyers, sellers and price change for a coin over 5m, 1h, 6h and 24h. Trader counts are `null` on Solana coins. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7314,7 +7314,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinMayhemStateResponse:
-        """Mayhem-mode agent state for a coin. Answers `null` when the coin never ran an agent. Costs 1 credit.
+        """Pump.fun coin mayhem state by mint address: a coin's mayhem-mode agent state, mode, pause and complete reasons, and buy and sell stats. Answers `null` when the coin never ran an agent. Costs 1 credit.
 
         Args:
             mint: Token mint address.
@@ -7331,7 +7331,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMayhemStatsResponse:
-        """Buy/sell totals a mayhem-mode agent has accumulated on a coin. All zero for a coin that never ran mayhem mode. Costs 1 credit.
+        """Pump.fun mayhem stats by mint address: buy and sell counts, buy and sell volume in SOL and net SOL deployed by a coin's mayhem-mode agent. All zero for a coin that never ran mayhem mode. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7348,7 +7348,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinPoolsResponse:
-        """A Solana coin's trading pools with reserves and liquidity, the canonical pool first. Costs 1 credit.
+        """Pump.fun coin pools by mint address: a Solana coin's trading pools with pool address, USD liquidity, reserves, protocol and quote mint, the canonical pool first. Costs 1 credit.
 
         Args:
             mint: Solana mint address. pump.fun refuses EVM tokens here.
@@ -7374,7 +7374,7 @@ class SyncPumpfun(SyncAPIResource):
         with_thesis: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMintPositionsResponse:
-        """Positions traders hold in a coin, with their callouts. `CLOSED_PNL` lists fully exited positions by realized PnL instead. Costs 1 credit.
+        """Pump.fun positions in a coin by mint address: traders holding it with their callouts, amount held, PnL, cost basis and profile, or fully exited positions by realized PnL. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7419,7 +7419,7 @@ class SyncPumpfun(SyncAPIResource):
         chain: TokenChainParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCoinSummaryResponse:
-        """An AI summary of what a coin is about, with its sources; `summary` is often `null`. Costs 2 credits.
+        """Pump.fun coin AI summary by mint address: a short AI-written text on what a coin is about, with its sources, similar coins and generation time. `summary` is often `null`. Costs 2 credits.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7441,7 +7441,7 @@ class SyncPumpfun(SyncAPIResource):
         to: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTopTraderTradesResponse:
-        """A coin's trades by accounts in the top 50 of any PnL leaderboard; with chain `hypercore`, a perp's trades. Costs 2 credits.
+        """Pump.fun top trader trades by mint address: a coin's trades by top-50 PnL leaderboard traders, with trader profile, buy or sell, USD amount, price and time. Also covers HyperCore perps. Costs 2 credits.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x); with chain
@@ -7469,7 +7469,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetVanityCheckResponse:
-        """Whether the mint's key came from the vanity key pool (`true` or `false`). Costs 1 credit.
+        """Pump.fun vanity mint check: whether a coin's mint address came from the vanity key pool, as true or false. Costs 1 credit.
 
         Args:
             mint: Coin address: a Solana mint or an EVM token (0x).
@@ -7485,7 +7485,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListCompetitionsResponse:
-        """Trading competitions in three buckets: upcoming, live (registration open or running, with the current top entries) and past (the 50 latest, with winners). Costs 1 credit.
+        """Pump.fun trading competitions: upcoming, live and past competitions with title, prizes, start and end time, entry count, top entries and winners. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -7502,7 +7502,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionEntryResponse:
-        """One competition entry: its roster as frozen at the start, and each member's counted trades, PnL first. Entry ids come from the competition leaderboard. Costs 1 credit.
+        """Pump.fun competition entry: one entry's rank and PnL, its roster frozen at the start and each member's counted trades, PnL first. Costs 1 credit.
 
         Args:
             competition_id: Competition UUID. Slugs work on
@@ -7523,7 +7523,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionEntryHighlightsResponse:
-        """One entry's best tokens by PnL during the competition, with coin details. Costs 1 credit.
+        """Pump.fun competition entry highlights: one entry's best tokens by PnL during the competition, with symbol, name, PnL in USD and buy spend. Costs 1 credit.
 
         Args:
             competition_id: Competition UUID. Slugs work on
@@ -7548,7 +7548,7 @@ class SyncPumpfun(SyncAPIResource):
         page_size: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionEntryPositionsResponse:
-        """One entry's scored positions per token, with the members holding each. Served only while the competition is live; otherwise 404, free. Costs 2 credits per 100 results.
+        """Pump.fun competition entry positions: one entry's scored positions per token while the competition is live, with PnL, value, cost basis and the members holding each. Otherwise it answers 404. Costs 2 credits per 100 results.
 
         Args:
             competition_id: Competition UUID. Slugs work on
@@ -7574,7 +7574,7 @@ class SyncPumpfun(SyncAPIResource):
         per_member_limit: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionHighlightsResponse:
-        """The biggest winning trades of the competition's top `limit` ranked entries, with coin and trader details. Each trader is capped at `per_member_limit` rows. Costs 10 credits.
+        """Pump.fun competition highlights: the biggest winning trades of a competition's top entries, with coin, PnL in USD, trader username and wallet. Costs 10 credits.
 
         Args:
             competition_id: Competition UUID. Slugs work on
@@ -7599,7 +7599,7 @@ class SyncPumpfun(SyncAPIResource):
         positions_limit: int = 3,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCompetitionResponse:
-        """One competition and its ranked leaderboard. An unknown id or slug answers 404. Costs 1 credit.
+        """Pump.fun competition by ID or slug: one trading competition with its prizes, phase and ranked leaderboard of entries. An unknown ID or slug answers 404. Costs 1 credit.
 
         Args:
             competition: Competition UUID or slug.
@@ -7623,7 +7623,7 @@ class SyncPumpfun(SyncAPIResource):
         period: FeePeriodParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCreatorFeesResponse:
-        """Returns a creator's fee earnings per quote token, claimable status, and an earnings series grouped by `interval` over `period`. Costs 1 credit.
+        """Pump.fun creator fees by wallet: a coin creator's fee earnings per quote token in USD, claimable amount and an earnings time series. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -7646,7 +7646,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCreatorFeesResponse:
-        """Deprecated: the lifetime-total read was retired. This route now answers what `/creators/{address}/fees` answers for 30 days; `earned` holds the totals per quote token. Costs 1 credit.
+        """Deprecated: Pump.fun creator fee totals by wallet. Answers the same as Pump.fun Creator Fees over 30 days; `earned` holds the totals per quote token. The lifetime-total read was retired. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -7663,7 +7663,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCreatorUnsweptFeesResponse:
-        """A creator's coins with creator fees still in on-chain vaults, largest USD value first. Costs 2 credits.
+        """Pump.fun unswept creator fees by wallet: a creator's coins with creator fees still in on-chain vaults, with USD value per coin, largest first. Costs 2 credits.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -7686,7 +7686,7 @@ class SyncPumpfun(SyncAPIResource):
         sort: HolderRewardSortParam = "accrued",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetHolderRewardsResponse:
-        """Returns holder-reward fees and payouts per coin, plus totals. Page with `page`, or pass a `cursor` from `next` to continue a previous result set. Costs 8 credits per 250 results.
+        """Pump.fun holder rewards: holder-reward fees accrued and paid out per coin, with market cap and graduation status, plus totals such as wallets rewarded and payout count. Costs 8 credits per 250 results.
 
         Args:
             cursor: `nextCursor` from the previous page; omit for the first page.
@@ -7719,7 +7719,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSwapFeeRatesResponse:
-        """Swap fee rates in basis points for the protocol and referrers, and the mints with reduced rates. Costs 2 credits.
+        """Pump.fun swap fee rates: protocol and referrer fee rates in basis points, and the mints with reduced rates. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -7735,7 +7735,7 @@ class SyncPumpfun(SyncAPIResource):
         params_id: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetGlobalParamsResponse:
-        """Returns bonding-curve constants at a point in time. Costs 1 credit.
+        """Pump.fun bonding curve constants at a point in time: initial virtual and real token and SOL reserves, total token supply and fee basis points. Costs 1 credit.
 
         Args:
             params_id: Unix time in milliseconds to read the constants at. The
@@ -7755,7 +7755,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetGroupMembersResponse:
-        """A squad's active members, owner first, with each member's profile and role. Squad ids come from `/leaderboards/pnl/groups`. Costs 1 credit.
+        """Pump.fun squad members by group ID: a squad's active members, owner first, with each member's profile, role, status and join time. Costs 1 credit.
 
         Args:
             group_id: Squad (group) UUID.
@@ -7775,7 +7775,7 @@ class SyncPumpfun(SyncAPIResource):
         period: RollingWindowParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetGroupMembersPnlResponse:
-        """A squad's active members ranked by PnL over the window. `rows` is empty until the window's ranking is published. Costs 1 credit.
+        """Pump.fun squad members PnL: a squad's active members ranked by PnL in USD over a window, with user ID and wallet address. `rows` is empty until the window's ranking is published. Costs 1 credit.
 
         Args:
             group_id: Squad (group) UUID.
@@ -7796,7 +7796,7 @@ class SyncPumpfun(SyncAPIResource):
         updates_limit: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetHomeFeedResponse:
-        """The ranked home feed: trending coins with the callout position that put each one there, across Solana and the EVM chains. Page with `page`, from 0. Costs 3 credits.
+        """Pump.fun home feed: the ranked feed of trending coins across Solana and EVM chains, each with the callout position that put it there, market cap and narrative. Costs 3 credits.
 
         Args:
             chain: Restrict the feed to one chain.
@@ -7828,7 +7828,7 @@ class SyncPumpfun(SyncAPIResource):
         updates_limit: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetNewCalloutsFeedResponse:
-        """Every new callout backed by a live position, newest first, unranked, over the last 24 hours. Page with `page_token` from `nextPageToken`; a short page does not mean the end. `headToken` is the value to pass to `/home-feed/new/count`. Costs 1 credit.
+        """Pump.fun new callouts feed: every new callout backed by a live position over the last 24 hours, newest first and unranked, with coin, market cap and position. A short page does not mean the end. Costs 1 credit.
 
         Args:
             chain: Restrict the feed to one chain.
@@ -7881,7 +7881,7 @@ class SyncPumpfun(SyncAPIResource):
         min_market_cap_usd: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetNewCalloutsCountResponse:
-        """How many new callouts arrived after `since` under the same filters. `capped` is true once the count reaches the response limit. Costs 1 credit.
+        """Pump.fun new callouts count: how many new callouts arrived since a head token under the same filters, with a capped flag and the new head token. `capped` is true once the count reaches the response limit. Costs 1 credit.
 
         Args:
             since: `headToken` from `/home-feed/new`, kept until you reload the
@@ -7926,7 +7926,7 @@ class SyncPumpfun(SyncAPIResource):
         period: RollingWindowParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPayoutsLeaderboardResponse:
-        """Top earners by creator payout. Costs 1 credit.
+        """Pump.fun payouts leaderboard: top earners by creator payout, with rank, username, wallet address, total USDC paid, payout count and last paid time. Costs 1 credit.
 
         Args:
             page: Zero-based page index.
@@ -7950,7 +7950,7 @@ class SyncPumpfun(SyncAPIResource):
         sort: LeaderboardSortParam = "combined",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPnlLeaderboardResponse:
-        """Trader PnL leaderboard with the top 100 traders and no further pages. Costs 2 credits.
+        """Pump.fun trader PnL leaderboard: top 100 traders for a daily, weekly or monthly window, with rank, wallet address, username, PnL in SOL and USD, PnL percent and top positions. No pages past the top 100. Costs 2 credits.
 
         Args:
             limit: Maximum traders to return. pump.fun serves 100 at most.
@@ -7975,7 +7975,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 5,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetFollowSuggestionsResponse:
-        """A random sample of traders from the PnL leaderboard to follow. Costs 1 credit.
+        """Pump.fun follow suggestions: a random sample of PnL leaderboard traders to follow, with wallet address, username, PnL in SOL and USD and top positions. Costs 1 credit.
 
         Args:
             limit: Maximum traders to return.
@@ -7995,7 +7995,7 @@ class SyncPumpfun(SyncAPIResource):
         sort: LeaderboardSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetGroupPnlLeaderboardResponse:
-        """Squad (group) PnL leaderboard: each squad's combined PnL over its counted members, with its top positions. Costs 2 credits.
+        """Pump.fun squad PnL leaderboard: squads ranked by combined PnL in SOL and USD over their counted members, with member count, PnL percent and top positions. Costs 2 credits.
 
         Args:
             limit: Maximum squads to return.
@@ -8021,7 +8021,7 @@ class SyncPumpfun(SyncAPIResource):
         period: PositionsPeriodParam = "daily",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPnlLeaderboardPositionsResponse:
-        """The positions behind each PnL leaderboard entry, limited to the top 25. Costs 1 credit.
+        """Pump.fun PnL leaderboard positions: the coin positions behind the top 25 leaderboard traders, with coin mint, PnL in USD and percent, amount held, cost basis and callout. Costs 1 credit.
 
         Args:
             limit: Maximum positions to return.
@@ -8039,7 +8039,7 @@ class SyncPumpfun(SyncAPIResource):
         mint: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetLivestreamResponse:
-        """The active livestream for a coin. Answers `null` when nothing is streaming. Costs 1 credit.
+        """Pump.fun livestream by mint address: a coin's active livestream with title, start time, live viewer count, max viewers and thumbnail. Answers `null` when nothing is streaming. Costs 1 credit.
 
         Args:
             mint: Token mint address.
@@ -8058,7 +8058,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetLivestreamHistoryResponse:
-        """Past livestreams for a coin. Costs 1 credit.
+        """Pump.fun livestream history by mint address: a coin's past livestreams with title, start and end time, and the total count. Costs 1 credit.
 
         Args:
             mint: Token mint address.
@@ -8079,7 +8079,7 @@ class SyncPumpfun(SyncAPIResource):
         mints: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPlaylistMapResponse:
-        """HLS playlist URLs for the given mints, keyed by mint. Costs 1 credit per 20 results.
+        """Pump.fun livestream playlist map: HLS playlist URLs for the given coins' livestreams, keyed by mint address. Costs 1 credit per 20 results.
 
         Args:
             mints: Token mint addresses, 1 to 500.
@@ -8099,7 +8099,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[MayhemCoin]:
-        """Coins currently running a mayhem-mode agent. Costs 1 credit.
+        """Pump.fun mayhem coins: coins currently running a mayhem-mode trading agent, with mint, name, symbol, creator, market cap and mayhem state. Costs 1 credit.
 
         Args:
             include_nsfw: Include coins flagged not-safe-for-work.
@@ -8125,7 +8125,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMayhemCoinTopTradersResponse:
-        """The trader leaderboard for one mayhem-mode coin. A coin that never ran an agent answers 404. Costs 1 credit.
+        """Pump.fun top traders of one mayhem-mode coin by mint address: ranked wallets with realised PnL, average entry and exit market cap, USD bought and sold and token balance. A coin that never ran an agent answers 404. Costs 1 credit.
 
         Args:
             mint: Mint of a coin that ran a mayhem-mode agent, from
@@ -8142,7 +8142,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMayhemOverviewResponse:
-        """Aggregate mayhem-mode activity: active coins, agent volume and distribution. Costs 1 credit.
+        """Pump.fun mayhem mode overview: active coins, agent volume in USD, distinct traders and coins created over 24h and 7d, and coins created per mode. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -8158,7 +8158,7 @@ class SyncPumpfun(SyncAPIResource):
         window: MayhemWindowParam = "24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMayhemTopCoinsResponse:
-        """Best performing mayhem-mode coins in a window. Costs 1 credit.
+        """Pump.fun mayhem top coins: the best performing mayhem-mode coins in a time window, ranked by net USD deployed, with mint address. Costs 1 credit.
 
         Args:
             window: Ranking window.
@@ -8175,7 +8175,7 @@ class SyncPumpfun(SyncAPIResource):
         window: MayhemWindowParam = "24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMayhemTopTradersResponse:
-        """Best performing mayhem-mode traders in a window. Costs 1 credit.
+        """Pump.fun mayhem top traders: the best performing mayhem-mode traders in a time window, with wallet address, realised PnL in USD, win rate, volume and trade count. Costs 1 credit.
 
         Args:
             window: Ranking window.
@@ -8192,7 +8192,7 @@ class SyncPumpfun(SyncAPIResource):
         category: CardCategoryParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPacksResponse:
-        """Trading-card packs on sale across every pack provider. Costs 2 credits.
+        """Pump.fun trading card packs: packs on sale from every provider, with name, USDC price, expected value, buyback percent, stock and odds. Costs 2 credits.
 
         Args:
             category: Only packs of this card category.
@@ -8208,7 +8208,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[Liker]:
-        """The ten top daily PnL profiles from the follow screen. Costs 1 credit.
+        """Pump.fun top profiles: the ten top daily PnL profiles from the follow screen, with username, bio, wallet address, follower and following counts and socials. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -8224,7 +8224,7 @@ class SyncPumpfun(SyncAPIResource):
         ids: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetVerifiedProfilesResponse:
-        """Whether the KOL badge is shown for each wallet or user ID. This is the badge other routes report as `verifiedBadgeVisible`, not `isVerified`. Costs 1 credit per 20 results.
+        """Pump.fun KOL badge check: whether the verified KOL badge is shown for each wallet or user ID, the badge other routes report as `verifiedBadgeVisible`. Not the same as `isVerified`. Costs 1 credit per 20 results.
 
         Args:
             ids: Wallet addresses (Solana or EVM) or pump.fun user ids to check for
@@ -8241,7 +8241,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPumpTokenRevenueResponse:
-        """Daily protocol revenue and PUMP buybacks since 2025-07-14, oldest first, as published; the source page warns the figures miss custom-pair revenue. Costs 2 credits.
+        """Pump.fun revenue and PUMP buybacks: daily protocol revenue in USD, buybacks in USD and SOL, PUMP tokens bought and cumulative totals, plus PUMP market cap. Covers 2025-07-14 onward; the source warns the figures miss custom-pair revenue. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -8259,7 +8259,7 @@ class SyncPumpfun(SyncAPIResource):
         period: FeePeriodParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetReferralFeesResponse:
-        """A referrer's referral-fee withdrawals and totals per quote token. Costs 2 credits.
+        """Pump.fun referral fees by wallet: a referrer's referral-fee withdrawals with amount and time, and USD totals per quote token. Costs 2 credits.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -8309,7 +8309,7 @@ class SyncPumpfun(SyncAPIResource):
         tokenized_agent: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[SearchedCoin]:
-        """Search coins on every chain by name, symbol or address. Costs 1 credit.
+        """Pump.fun coin search: find coins on every chain by name, symbol or address, with mint, creator, market cap, USD price, 24h volume and graduation status. Costs 1 credit.
 
         Args:
             search_term: Free-text search term.
@@ -8410,7 +8410,7 @@ class SyncPumpfun(SyncAPIResource):
         search_term: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSearchQuoteFacetsResponse:
-        """How many coins matching a search trade against each quote token (SOL, USDC, ...). Costs 1 credit.
+        """Pump.fun search quote facets: how many coins matching a search trade against each quote token such as SOL or USDC, with token symbol and name. Costs 1 credit.
 
         Args:
             complete: `true` keeps graduated coins only, `false` bonding-curve coins
@@ -8474,7 +8474,7 @@ class SyncPumpfun(SyncAPIResource):
         tokenized_agent: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[CoinRow]:
-        """Search coins of any age by name, symbol or address with the newer search index, optionally followed by matching HyperCore perps and prediction markets. Set `max_age_seconds` to keep only recent coins. Costs 2 credits.
+        """Pump.fun recent coin search: find new or older coins by name, symbol or address in the newer search index, with HyperCore perps and prediction markets, price and market cap. Costs 2 credits.
 
         Args:
             search_term: Free-text search term.
@@ -8570,7 +8570,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> SearchGroupsResponse:
-        """Search squads by name or linked social handle, best match first. Costs 2 credits.
+        """Pump.fun squad search: find squads (groups) by name or linked social handle, best match first, with member count, follower count, bio and socials. Costs 2 credits.
 
         Args:
             search_term: Search term, 2 to 50 characters.
@@ -8591,7 +8591,7 @@ class SyncPumpfun(SyncAPIResource):
         identifiers: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ResolveIdentifiersResponse:
-        """Classify up to five identifiers in one call: whether each is a coin (by mint, bonding curve or pool), a Solana wallet, an EVM address, or a user ID, which chain it is on, and its coin or account record. Costs 1 credit.
+        """Pump.fun address resolver: classify up to five identifiers as a coin, Solana wallet, EVM address or user ID, with the chain and the coin or account record. Costs 1 credit.
 
         Args:
             identifiers: Identifiers to classify, each at most 128 characters and
@@ -8612,7 +8612,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[User]:
-        """Search profiles by username or address. Costs 1 credit.
+        """Pump.fun user search: free-text search of users by name, username or wallet address text, returning a list of matching profiles with username, bio and followers. Costs 1 credit.
 
         Args:
             search_term: Free-text search term.
@@ -8642,7 +8642,7 @@ class SyncPumpfun(SyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetShareholderFeesResponse:
-        """A wallet's creator-fee sharing earnings per coin (earned, claimed, unclaimed per quote token) and its wallet totals. Pass `cursor` from `nextCursor` for more coins. EVM wallets answer with no earnings. Costs 1 credit.
+        """Pump.fun shareholder fees by wallet: a wallet's creator-fee sharing earnings per coin, with earned, claimed and unclaimed amounts per quote token and wallet totals. EVM wallets answer with no earnings. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -8662,7 +8662,7 @@ class SyncPumpfun(SyncAPIResource):
         period: FeeSeriesPeriodParam = "30d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetShareholderFeeSeriesResponse:
-        """A wallet's creator-fee sharing earnings per time bucket and quote token, newest first. Costs 2 credits.
+        """Pump.fun shareholder fee series by wallet: a wallet's creator-fee sharing earnings per time bucket and quote token, newest first. Costs 2 credits.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -8683,7 +8683,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSolPriceResponse:
-        """Returns the current SOL price in USD. Costs 1 credit.
+        """Pump.fun SOL to USD price: the current Solana (SOL) price in US dollars, with the time it was read and a stale flag. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -8699,7 +8699,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUsernameExistsResponse:
-        """Whether a username is taken. Costs 1 credit.
+        """Pump.fun username availability check: whether a username is already taken by a Pump.fun profile, as a true or false flag. Costs 1 credit.
 
         Args:
             username: Username.
@@ -8717,7 +8717,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[ListedUser]:
-        """Returns the profile directory one page at a time. Costs 1 credit.
+        """Pump.fun user directory: every profile one page at a time, with wallet address, username, bio, follower and following counts and X username. For text search use Pump.fun User Search. Costs 1 credit.
 
         Args:
             limit: Maximum profiles to return.
@@ -8735,7 +8735,7 @@ class SyncPumpfun(SyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[UsersBatch]:
-        """Resolve many wallet addresses to profiles in one call. Costs 1 credit per 20 results.
+        """Pump.fun users batch: look up many user profiles at once from a list of up to 100 wallet addresses. Returns username, bio, follower and following counts and X username for each wallet. Costs 1 credit per 20 results.
 
         Args:
             addresses: Wallet addresses, 1 to 100.
@@ -8752,7 +8752,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserResponse:
-        """Profile for a single wallet, user ID, or username. Costs 1 credit.
+        """Pump.fun user profile by wallet, user ID or username: username, bio, follower and following counts, X username and linked Solana and EVM wallets. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM), pump.fun user id or username.
@@ -8769,7 +8769,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserAchievementsResponse:
-        """A profile's unlocked achievements and live progress on the tracks still open. Definitions are in `/achievements`. Costs 1 credit.
+        """Pump.fun user achievements by wallet: a profile's unlocked achievements with unlock time and holder share, and progress toward the next threshold on open tracks. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -8787,7 +8787,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBanStatusResponse:
-        """Moderation ban record for a wallet. Answers `null` when the wallet has no ban. Costs 1 credit.
+        """Pump.fun ban status by wallet: the moderation ban record of a wallet when it is banned on Pump.fun. Answers `null` when the wallet has no ban. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -8804,7 +8804,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCalloutStatsResponse:
-        """A wallet's callout performance per rolling window: callout count, hit rates at 1.2x to 10x peak multiples, average and median peak, time to peak and the multiple distribution. Costs 1 credit.
+        """Pump.fun callout stats by wallet: a caller's performance daily, weekly, monthly and all time, with callout count, 1.2x to 2x hit rates, average and median multiple and time to peak. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -8827,7 +8827,7 @@ class SyncPumpfun(SyncAPIResource):
         window: CalloutWindowParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserCalloutsResponse:
-        """Callouts a wallet has posted. Pass `page_token` from `nextPageToken` for the next page, with the same `window`. Costs 2 credits.
+        """Pump.fun user callouts by wallet or user ID: coins a user called and how they performed, with market cap and price at the call, max multiple, thesis, likes and views. Costs 2 credits.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -8862,7 +8862,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserCoinCalloutResponse:
-        """A wallet's callout on one coin; `callout` is `null` when there is none. Costs 1 credit.
+        """Pump.fun user callout on one coin: a wallet's callout on a given mint, with market cap and price at the call, max multiple, thesis and likes. `callout` is `null` when there is none. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -8883,7 +8883,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 30,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserCalloutRepliesResponse:
-        """Replies and quote posts a wallet has written, with the thread they belong to. Page with `before_id`, the last reply's id. Costs 1 credit.
+        """Pump.fun replies by wallet: the replies and quote posts a user has written on callouts, each with its parent and the callout thread. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -8909,7 +8909,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserCreatedCoinsResponse:
-        """Coins a wallet has launched, up to 250. Costs 1 credit.
+        """Pump.fun coins created by a wallet: the coins a creator or dev wallet launched, with mint, name, symbol, bonding curve state and reply count. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -8935,7 +8935,7 @@ class SyncPumpfun(SyncAPIResource):
         sort: FollowSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[Follower]:
-        """Profiles following a wallet. Without `limit`, `offset`, or `sort`, this is the legacy list, which stops at 50 profiles; set any of them to page through every profile (the same row shape). Costs 1 credit per 100 results.
+        """Pump.fun followers list by wallet: the profiles following a user, with username, address, follower count and PnL. For the number only, use Pump.fun Followers Count. The default list stops at 50 profiles; paging reaches every profile. Costs 1 credit per 100 results.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -8960,7 +8960,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetFollowersCountResponse:
-        """How many profiles follow a wallet. Costs 1 credit.
+        """Pump.fun followers count by wallet: how many profiles follow a user, plus the trader count. For the profiles themselves, use Pump.fun Followers. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -8981,7 +8981,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[UsersBatch]:
-        """Search a profile's followers by name, most relevant first. Costs 1 credit.
+        """Pump.fun follower search: search one profile's followers by name, most relevant first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -9008,7 +9008,7 @@ class SyncPumpfun(SyncAPIResource):
         sort: FollowSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[Follower]:
-        """Profiles a wallet follows. Without `limit`, `offset`, or `sort`, this is the legacy list, which stops at 50 profiles; set any of them to page through every profile (the same row shape). Costs 1 credit per 100 results.
+        """Pump.fun following list by wallet: the profiles a user follows, with username, address, follower count and PnL. For the number only, use Pump.fun Following Count. The default list stops at 50 profiles; paging reaches every profile. Costs 1 credit per 100 results.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -9033,7 +9033,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetFollowingCountResponse:
-        """How many profiles a wallet follows. Costs 1 credit.
+        """Pump.fun following count by wallet: how many profiles a user follows. For the profiles themselves, use Pump.fun Following. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -9054,7 +9054,7 @@ class SyncPumpfun(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[UsersBatch]:
-        """Search the profiles a wallet follows by name, most relevant first. Costs 1 credit.
+        """Pump.fun following search: search the profiles a wallet follows by name, most relevant first, with username, bio, wallet address and follower counts. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -9078,7 +9078,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserOverviewResponse:
-        """A profile header in one read: profile, follower and following counts, verified and achievement badges, ban state and created-coin count. Takes a Solana wallet or a user ID; a wallet with no account is served as an external wallet. Costs 1 credit.
+        """Pump.fun user overview by Solana wallet or user ID: the profile header with follower and following counts, verified and achievement badges, ban state and created coin count. A wallet with no account is served as an external wallet. Costs 1 credit.
 
         Args:
             address: Solana wallet address or pump.fun user id (UUID). pump.fun
@@ -9097,7 +9097,7 @@ class SyncPumpfun(SyncAPIResource):
         dex: Sequence[str] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPerpOrdersResponse:
-        """A wallet's resting HyperCore orders: take-profit, stop-loss and limit. Costs 1 credit.
+        """Pump.fun perp open orders by wallet: a wallet's resting HyperCore take-profit, stop-loss and limit orders, with the time the order state was read. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -9119,7 +9119,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 100,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPerpTradesResponse:
-        """A wallet's HyperCore perpetuals history, newest first: fills, funding and transfers. A Solana wallet or user id resolves to its linked EVM wallet; none answers an empty list. Costs 1 credit.
+        """Pump.fun perp trades by wallet: HyperCore perpetuals fills, funding and transfers, newest first, with side, price, USD value and totals. A Solana wallet or user ID uses its linked EVM wallet; none gives an empty list. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -9149,7 +9149,7 @@ class SyncPumpfun(SyncAPIResource):
         total_only: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserPortfolioResponse:
-        """A wallet's open or closed positions with net PnL, across Solana and its linked EVM wallets. Takes a wallet, user ID, or squad ID. Costs 1 credit.
+        """Pump.fun portfolio by wallet, user ID or squad ID: open or closed positions across Solana and linked EVM wallets, with amount held, USD value, PnL, cost basis and coin. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM), pump.fun user id or squad id
@@ -9190,7 +9190,7 @@ class SyncPumpfun(SyncAPIResource):
         period: RollingWindowParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPortfolioValueChartResponse:
-        """A wallet's portfolio value over time (tokens at trusted prices plus cash, linked EVM wallets folded in). Takes a wallet, a username or a squad id. Costs 1 credit.
+        """Pump.fun portfolio value chart by wallet, username or squad ID: portfolio value over time as time and value points, with the current value and linked EVM wallets folded in. Costs 1 credit.
 
         Args:
             address: Wallet, username or squad id.
@@ -9209,7 +9209,7 @@ class SyncPumpfun(SyncAPIResource):
         period: PortfolioPeriodParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPortfolioSummaryResponse:
-        """A wallet's PnL curve and totals over a window. Costs 1 credit.
+        """Pump.fun portfolio PnL summary by wallet: total, realized and unrealized PnL in SOL and USD over a window, buy spend, held value, total value and SOL balance. Costs 1 credit.
 
         Args:
             address: Wallet, username or squad id.
@@ -9229,7 +9229,7 @@ class SyncPumpfun(SyncAPIResource):
         updates_limit: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserPositionsResponse:
-        """A wallet's positions in specific coins. Costs 1 credit per 20 results.
+        """Pump.fun positions by wallet in chosen coins: amount held, USD value, PnL in USD and percent, cost basis, realized PnL and trade count per coin. Costs 1 credit per 20 results.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -9251,7 +9251,7 @@ class SyncPumpfun(SyncAPIResource):
         updates_limit: int = 5,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ProfilePin:
-        """The callout position a user pinned to their profile, with its latest updates; `position` is `null` when none. Costs 2 credits.
+        """Pump.fun pinned callout by wallet: the callout position a user pinned to their profile, with coin, amount held, PnL, cost basis and its latest updates. `position` is `null` when nothing is pinned. Costs 2 credits.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -9272,7 +9272,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserRepostsResponse:
-        """Callouts and replies a wallet has reposted, newest first. Pass `cursor` from `nextCursor` for more. Costs 1 credit.
+        """Pump.fun reposts by wallet: the callouts and replies a user has reposted, newest first, with the reposter and the original post. Costs 1 credit.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -9300,7 +9300,7 @@ class SyncPumpfun(SyncAPIResource):
         types: Sequence[UserTradeTypeParam] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetUserTradesResponse:
-        """An account's token trades, newest first. Takes a wallet or user ID. Squad IDs may return no trades. Pass `cursor` from `nextCursor` for older trades. Costs 1 credit per 150 results.
+        """Pump.fun user trades by wallet or user ID: an account's token trades, newest first, with buy or sell, USD amount, price, coin and transaction hash. Squad IDs may return no trades. Costs 1 credit per 150 results.
 
         Args:
             address: Wallet address (Solana or EVM) or pump.fun user id (UUID).
@@ -9327,7 +9327,7 @@ class SyncPumpfun(SyncAPIResource):
         funding: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletBalancesBatchResponse:
-        """Total USD value, SOL balance and perp cash for many Solana wallets in one call. A wallet whose read failed is `null` and not charged. Costs 2 credits per 20 results.
+        """Pump.fun wallet balances batch: total USD value, SOL balance and perp cash for many Solana wallets in one call, keyed by wallet address. A wallet whose read failed is `null`. Costs 2 credits per 20 results.
 
         Args:
             wallets: Solana wallet addresses, 1 to 50.
@@ -9345,7 +9345,7 @@ class SyncPumpfun(SyncAPIResource):
         wallets: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletOverviewResponse:
-        """Total value and holdings summary for several Solana wallets. Costs 1 credit per 20 results.
+        """Pump.fun wallets overview: total value and holdings summary for several Solana wallets in one call, keyed by wallet address. Costs 1 credit per 20 results.
 
         Args:
             wallets: Solana wallet addresses, 1 to 50. pump.fun refuses the whole
@@ -9366,7 +9366,7 @@ class SyncPumpfun(SyncAPIResource):
         size: int = 100,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletBalancesResponse:
-        """Token balances held by a Solana wallet. Costs 1 credit per 150 results.
+        """Pump.fun wallet token balances: the tokens a Solana wallet holds, page by page, with the last update time and hidden token count. Costs 1 credit per 150 results.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -9390,7 +9390,7 @@ class SyncPumpfun(SyncAPIResource):
         multi_chain: bool = True,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletBalanceSummaryResponse:
-        """Total portfolio value and native balance for a Solana wallet. Costs 1 credit.
+        """Pump.fun wallet balance summary: total portfolio value, SOL balance, SOL price, token count, dust and hidden value and PnL for a Solana wallet. Costs 1 credit.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -9410,7 +9410,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletCardsResponse:
-        """Phygitals trading cards a wallet holds, each with its USD mark and listing. Costs 2 credits.
+        """Pump.fun cards by wallet: the graded trading cards a wallet holds, each with set, grade, USD mark, buyback value and its listing. Costs 2 credits.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -9428,7 +9428,7 @@ class SyncPumpfun(SyncAPIResource):
         mints: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletPnlBatchResponse:
-        """A Solana wallet's PnL across many Solana coins at once. Costs 1 credit per 20 results.
+        """Pump.fun wallet PnL batch: a Solana wallet's realized and unrealized PnL, buy spend and buy amount across many coins at once. Costs 1 credit per 20 results.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -9447,7 +9447,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletTokenPnlResponse:
-        """A Solana wallet's PnL on a single Solana coin. Costs 1 credit.
+        """Pump.fun wallet PnL on one coin: a Solana wallet's cost basis, realized and unrealized PnL in USD and SOL, PnL percent and amount held for a single mint. Costs 1 credit.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.
@@ -9469,7 +9469,7 @@ class SyncPumpfun(SyncAPIResource):
         to_ms: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletReplayResponse:
-        """A wallet's trades in one coin with the coin's card, price candles over the same window and the position after it. Costs 2 credits.
+        """Pump.fun wallet trade replay: a wallet's trades in one coin with the coin's card, price candles over the same window and the position after it, with PnL. Costs 2 credits.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -9495,7 +9495,7 @@ class SyncPumpfun(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletScreeningResponse:
-        """Returns the blocklist result for a Solana or EVM wallet. The verdict is in the body: `statusCode` 200 (`OK`) means the wallet passes, 405 (`Wallet not allowed`) means the wallet is blocked. Costs 1 credit.
+        """Pump.fun wallet screening: the blocklist verdict for a Solana or EVM wallet, with status code and message. Status 200 means the wallet passes, 405 means it is blocked. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -9516,7 +9516,7 @@ class SyncPumpfun(SyncAPIResource):
         limit: int = 200,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletTradesResponse:
-        """A wallet's trades in one coin, each with its PnL effect. Pass `cursor` from `pagination.nextCursor` while `pagination.hasMore` is true. `chain` and `nativeUnit` appear for EVM wallets only. Costs 1 credit.
+        """Pump.fun wallet trades in one coin: a wallet's buys and sells of a single mint, with amount in SOL and USD, token amount, time and transaction hash. `chain` and `nativeUnit` appear for EVM wallets only. Costs 1 credit.
 
         Args:
             address: Wallet address, Solana or EVM (0x).
@@ -9544,7 +9544,7 @@ class SyncPumpfun(SyncAPIResource):
         include_evm: bool = True,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletTransactionsResponse:
-        """A Solana wallet's transaction history. Costs 1 credit.
+        """Pump.fun Solana wallet transactions: transaction history for a wallet address with token in and out, transfers, SOL value, fee and direction. Costs 1 credit.
 
         Args:
             address: Solana wallet address. pump.fun refuses EVM wallets here.

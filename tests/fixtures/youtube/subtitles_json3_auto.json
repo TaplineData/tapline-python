@@ -1111,11 +1111,12 @@
   "language": "en",
   "track_id": "en",
   "is_auto_generated": true,
+  "is_fallback": false,
   "metadata": {
     "video_id": "bo4ebVkhp28",
     "title": "Voice Agent observability with LangSmith 🌟",
     "description": "Caroline di Vittorio, Engineer at LangChain, builds a voice agent with the Google ADK and the Gemini Live model, then sets up tracing in LangSmith to see exactly what the agent is doing under the hood. Gemini Live is Google's native audio model. It's speech-to-speech, taking audio directly as input and producing audio as output without transcribing to text, which keeps latency low and makes the agent's voice sound natural and emotive.\n\nWhat's covered: building a terminal-based weather assistant with two tools, defining the LangSmith Google ADK plugin, registering it on the runner, recording user and agent audio so the trace captures only what the user actually heard, and reading the full trace in LangSmith, including audio playback, transcripts, tool calls, interruption events, and token-level cost breakdowns.\n\nGet started with the Gemini Live API. Grab an API key in Google AI Studio and start building.\n\nResources:\n\nGemini Live API docs →  https://goo.gle/4hNqR0H \nGoogle ADK docs →  https://goo.gle/4wc2rSf \nLangSmith docs →  https://goo.gle/4xH0A9l  \n\nSubscribe to Google for Developers → https://goo.gle/developers  \n\nWhat are you building with Gemini Live? Drop it in the comments.\n\nSpeaker: Caroline di Vittorio, \nProducts Mentioned:  Google AI, Gemini",
-    "view_count": 6466,
+    "view_count": 6487,
     "tags": [
       "Google",
       "developers",
@@ -1158,5 +1159,139 @@
       "te",
       "uk"
     ]
-  }
+  },
+  "available_tracks": [
+    {
+      "track_id": "ar",
+      "language": "ar",
+      "language_name": "Arabic (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "bn",
+      "language": "bn",
+      "language_name": "Bangla (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "nl-NL",
+      "language": "nl-NL",
+      "language_name": "Dutch (Netherlands) (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "en",
+      "language": "en",
+      "language_name": "English (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "en.j3PyPqV-e1s",
+      "language": "en",
+      "language_name": "English - CC (English)",
+      "is_auto_generated": false
+    },
+    {
+      "track_id": "fr-FR",
+      "language": "fr-FR",
+      "language_name": "French (France) (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "de-DE",
+      "language": "de-DE",
+      "language_name": "German (Germany) (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "iw",
+      "language": "iw",
+      "language_name": "Hebrew (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "hi",
+      "language": "hi",
+      "language_name": "Hindi (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "id",
+      "language": "id",
+      "language_name": "Indonesian (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "it",
+      "language": "it",
+      "language_name": "Italian (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "ja",
+      "language": "ja",
+      "language_name": "Japanese (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "ko",
+      "language": "ko",
+      "language_name": "Korean (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "ml",
+      "language": "ml",
+      "language_name": "Malayalam (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "pl",
+      "language": "pl",
+      "language_name": "Polish (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "pt-BR",
+      "language": "pt-BR",
+      "language_name": "Portuguese (Brazil) (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "pa",
+      "language": "pa",
+      "language_name": "Punjabi (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "ru",
+      "language": "ru",
+      "language_name": "Russian (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "es-US",
+      "language": "es-US",
+      "language_name": "Spanish (United States) (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "ta",
+      "language": "ta",
+      "language_name": "Tamil (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "te",
+      "language": "te",
+      "language_name": "Telugu (auto-generated)",
+      "is_auto_generated": true
+    },
+    {
+      "track_id": "uk",
+      "language": "uk",
+      "language_name": "Ukrainian (auto-generated)",
+      "is_auto_generated": true
+    }
+  ]
 }

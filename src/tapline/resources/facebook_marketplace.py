@@ -22,6 +22,7 @@ from ..facebook_marketplace import (
     FacebookMarketplaceLocations,
     FacebookRentalsMap,
     ListedWithinParam,
+    ListingAvailabilityParam,
     ListingConditionParam,
     ListingDeliveryParam,
     ListingSortParam,
@@ -75,6 +76,7 @@ def _search_marketplace(
     latitude: float,
     longitude: float,
     query: str,
+    availability: ListingAvailabilityParam = "available",
     condition: Sequence[ListingConditionParam] = (),
     cursor: str = "",
     days_since_listed: ListedWithinParam | None = None,
@@ -91,6 +93,7 @@ def _search_marketplace(
             "latitude": latitude,
             "longitude": longitude,
             "query": query,
+            "availability": availability,
             "condition": condition,
             "cursor": cursor,
             "days_since_listed": days_since_listed,
@@ -165,7 +168,7 @@ class FacebookMarketplace(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookMarketplaceCategories:
-        """List Marketplace's categories and subcategories. Costs 3 credits.
+        """Facebook Marketplace categories: every Marketplace category and subcategory with its ID, slug and name, for browsing category listings. Costs 3 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -187,7 +190,7 @@ class FacebookMarketplace(AsyncAPIResource):
         radius_km: int = 65,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListingsPage:
-        """List the listings of one Marketplace category around a point. Costs 3 credits.
+        """Facebook Marketplace category listings: browse items for sale in one category near a latitude and longitude, with title, price, location, seller and photos. Costs 3 credits.
 
         Args:
             category: A category `slug` from `/marketplace/categories`, such as
@@ -226,7 +229,7 @@ class FacebookMarketplace(AsyncAPIResource):
         radius_km: int = 65,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListingsPage:
-        """List the Marketplace home feed around a point. Costs 3 credits.
+        """Facebook Marketplace home feed near a latitude and longitude: items for sale with title, price, location, seller and photos. Costs 3 credits.
 
         Args:
             latitude: Latitude of the search centre.
@@ -252,6 +255,7 @@ class FacebookMarketplace(AsyncAPIResource):
         latitude: float,
         longitude: float,
         query: str,
+        availability: ListingAvailabilityParam = "available",
         condition: Sequence[ListingConditionParam] = (),
         cursor: str = "",
         days_since_listed: ListedWithinParam | None = None,
@@ -262,12 +266,13 @@ class FacebookMarketplace(AsyncAPIResource):
         sort: ListingSortParam = "best_match",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListingsPage:
-        """Search Marketplace listings around a point. A page can come back empty with a `next_cursor`; keep paging. Costs 3 credits.
+        """Facebook Marketplace search by keyword near a latitude and longitude: items for sale with title, price, location, photo and listing ID. A page can come back empty with a next cursor; keep paging. Costs 3 credits.
 
         Args:
             latitude: Latitude of the search centre.
             longitude: Longitude of the search centre.
             query: Search text.
+            availability: Listings still for sale, or sold ones.
             condition: Only listings in these conditions; repeat the parameter for
                 several.
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -288,6 +293,7 @@ class FacebookMarketplace(AsyncAPIResource):
                 latitude=latitude,
                 longitude=longitude,
                 query=query,
+                availability=availability,
                 condition=condition,
                 cursor=cursor,
                 days_since_listed=days_since_listed,
@@ -306,7 +312,7 @@ class FacebookMarketplace(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListing:
-        """Get one Marketplace listing with its seller. `/marketplace/listings/{listing_id}/with-media` adds every photo and video in the same call. Costs 4 credits.
+        """Facebook Marketplace item details by listing ID: title, price, description, category, location, sold status, delivery options and the seller with ratings. For every photo and video use the with-media endpoint. Costs 4 credits.
 
         Args:
             listing_id: Numeric Marketplace listing id.
@@ -323,7 +329,7 @@ class FacebookMarketplace(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListingPhotos:
-        """List every photo and video of a Marketplace listing. Costs 3 credits.
+        """Facebook Marketplace listing photos and videos by listing ID: every image URL with width and height, plus video play URLs and duration. Media only, no price or seller. Costs 3 credits.
 
         Args:
             listing_id: Numeric Marketplace listing id.
@@ -340,7 +346,7 @@ class FacebookMarketplace(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListingWithMedia:
-        """Get one Marketplace listing with its seller and every photo and video, from the listing's page in one call. Costs 4 credits.
+        """Facebook Marketplace listing details with media by listing ID: title, price, description, location and seller, plus every photo and video, in one call. Costs 4 credits.
 
         Args:
             listing_id: Numeric Marketplace listing id.
@@ -357,7 +363,7 @@ class FacebookMarketplace(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookMarketplaceLocations:
-        """Find places by name, with the coordinates the Marketplace routes take. Costs 3 credits.
+        """Facebook Marketplace location search: find a city or place by name and get its latitude, longitude and city ID for the other Marketplace endpoints. Costs 3 credits.
 
         Args:
             query: Search text.
@@ -378,7 +384,7 @@ class FacebookMarketplace(AsyncAPIResource):
         radius_km: int = 65,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookRentalsMap:
-        """Get the rentals map around a point: pin clusters with a listing count each, no listings. Costs 3 credits.
+        """Facebook Marketplace rentals map near a latitude and longitude: map pin clusters with their coordinates and listing count, not a list of rentals. Costs 3 credits.
 
         Args:
             latitude: Latitude of the search centre.
@@ -420,7 +426,7 @@ class SyncFacebookMarketplace(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookMarketplaceCategories:
-        """List Marketplace's categories and subcategories. Costs 3 credits.
+        """Facebook Marketplace categories: every Marketplace category and subcategory with its ID, slug and name, for browsing category listings. Costs 3 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -442,7 +448,7 @@ class SyncFacebookMarketplace(SyncAPIResource):
         radius_km: int = 65,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListingsPage:
-        """List the listings of one Marketplace category around a point. Costs 3 credits.
+        """Facebook Marketplace category listings: browse items for sale in one category near a latitude and longitude, with title, price, location, seller and photos. Costs 3 credits.
 
         Args:
             category: A category `slug` from `/marketplace/categories`, such as
@@ -481,7 +487,7 @@ class SyncFacebookMarketplace(SyncAPIResource):
         radius_km: int = 65,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListingsPage:
-        """List the Marketplace home feed around a point. Costs 3 credits.
+        """Facebook Marketplace home feed near a latitude and longitude: items for sale with title, price, location, seller and photos. Costs 3 credits.
 
         Args:
             latitude: Latitude of the search centre.
@@ -507,6 +513,7 @@ class SyncFacebookMarketplace(SyncAPIResource):
         latitude: float,
         longitude: float,
         query: str,
+        availability: ListingAvailabilityParam = "available",
         condition: Sequence[ListingConditionParam] = (),
         cursor: str = "",
         days_since_listed: ListedWithinParam | None = None,
@@ -517,12 +524,13 @@ class SyncFacebookMarketplace(SyncAPIResource):
         sort: ListingSortParam = "best_match",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListingsPage:
-        """Search Marketplace listings around a point. A page can come back empty with a `next_cursor`; keep paging. Costs 3 credits.
+        """Facebook Marketplace search by keyword near a latitude and longitude: items for sale with title, price, location, photo and listing ID. A page can come back empty with a next cursor; keep paging. Costs 3 credits.
 
         Args:
             latitude: Latitude of the search centre.
             longitude: Longitude of the search centre.
             query: Search text.
+            availability: Listings still for sale, or sold ones.
             condition: Only listings in these conditions; repeat the parameter for
                 several.
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -543,6 +551,7 @@ class SyncFacebookMarketplace(SyncAPIResource):
                 latitude=latitude,
                 longitude=longitude,
                 query=query,
+                availability=availability,
                 condition=condition,
                 cursor=cursor,
                 days_since_listed=days_since_listed,
@@ -561,7 +570,7 @@ class SyncFacebookMarketplace(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListing:
-        """Get one Marketplace listing with its seller. `/marketplace/listings/{listing_id}/with-media` adds every photo and video in the same call. Costs 4 credits.
+        """Facebook Marketplace item details by listing ID: title, price, description, category, location, sold status, delivery options and the seller with ratings. For every photo and video use the with-media endpoint. Costs 4 credits.
 
         Args:
             listing_id: Numeric Marketplace listing id.
@@ -578,7 +587,7 @@ class SyncFacebookMarketplace(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListingPhotos:
-        """List every photo and video of a Marketplace listing. Costs 3 credits.
+        """Facebook Marketplace listing photos and videos by listing ID: every image URL with width and height, plus video play URLs and duration. Media only, no price or seller. Costs 3 credits.
 
         Args:
             listing_id: Numeric Marketplace listing id.
@@ -595,7 +604,7 @@ class SyncFacebookMarketplace(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookListingWithMedia:
-        """Get one Marketplace listing with its seller and every photo and video, from the listing's page in one call. Costs 4 credits.
+        """Facebook Marketplace listing details with media by listing ID: title, price, description, location and seller, plus every photo and video, in one call. Costs 4 credits.
 
         Args:
             listing_id: Numeric Marketplace listing id.
@@ -612,7 +621,7 @@ class SyncFacebookMarketplace(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookMarketplaceLocations:
-        """Find places by name, with the coordinates the Marketplace routes take. Costs 3 credits.
+        """Facebook Marketplace location search: find a city or place by name and get its latitude, longitude and city ID for the other Marketplace endpoints. Costs 3 credits.
 
         Args:
             query: Search text.
@@ -633,7 +642,7 @@ class SyncFacebookMarketplace(SyncAPIResource):
         radius_km: int = 65,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookRentalsMap:
-        """Get the rentals map around a point: pin clusters with a listing count each, no listings. Costs 3 credits.
+        """Facebook Marketplace rentals map near a latitude and longitude: map pin clusters with their coordinates and listing count, not a list of rentals. Costs 3 credits.
 
         Args:
             latitude: Latitude of the search centre.

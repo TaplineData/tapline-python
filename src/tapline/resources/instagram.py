@@ -21,6 +21,7 @@ from ..instagram import (
     InstagramHighlightsResponse,
     InstagramPopularSearchResponse,
     InstagramPostCountResponse,
+    InstagramPostFreshnessParam,
     InstagramPostResponse,
     InstagramPostSearchResponse,
     InstagramPostTypeFilterParam,
@@ -95,13 +96,20 @@ def _get_profile(
     *,
     handle: str,
     cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
+    include_recent_media: bool = True,
     media: Literal["full", "compact"] = "compact",
     trim: bool = False,
 ) -> Request[InstagramProfileResponse]:
     return Request(
         _PREFIX + "/profile",
         InstagramProfileResponse,
-        {"handle": handle, "cache_max_age": cache_max_age, "media": media, "trim": trim},
+        {
+            "handle": handle,
+            "cache_max_age": cache_max_age,
+            "include_recent_media": include_recent_media,
+            "media": media,
+            "trim": trim,
+        },
     )
 
 
@@ -130,12 +138,19 @@ def _search_instagram_posts(
     query: str,
     country: InstagramUserSearchCountryParam = "us",
     cursor: str = "",
+    freshness: InstagramPostFreshnessParam = "any",
     type: InstagramPostTypeFilterParam = "all",
 ) -> Request[InstagramPostSearchResponse]:
     return Request(
         _PREFIX + "/search/posts",
         InstagramPostSearchResponse,
-        {"query": query, "country": country, "cursor": cursor, "type": type},
+        {
+            "query": query,
+            "country": country,
+            "cursor": cursor,
+            "freshness": freshness,
+            "type": type,
+        },
     )
 
 
@@ -170,12 +185,12 @@ def _get_highlights(
 
 
 def _get_user_posts(
-    *, handle: str, next_max_id: str | None = None, trim: bool = False
+    *, handle: str, next_max_id: str | None = None, region: str | None = None, trim: bool = False
 ) -> Request[InstagramUserPostsResponse]:
     return Request(
         _PREFIX + "/user/posts",
         InstagramUserPostsResponse,
-        {"handle": handle, "next_max_id": next_max_id, "trim": trim},
+        {"handle": handle, "next_max_id": next_max_id, "region": region, "trim": trim},
     )
 
 
@@ -214,12 +229,13 @@ class Instagram(AsyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramAudioReelsResponse:
-        """Returns normalized audio attribution and posts using the track. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true. Costs 1 credit.
+        """Instagram reels by audio ID: the reels that use one audio track or song, with the track's title, artist and use count, and each reel's caption, author and play count. Costs 1 credit.
 
         Args:
             audio_id: The audio id from an audio page URL,
                 instagram.com/reels/audio/<audio_id>/.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `pagination.next_cursor` from the previous page, while
+                `pagination.has_more` is true. Omit it for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -234,7 +250,7 @@ class Instagram(AsyncAPIResource):
         cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramBasicProfileResponse:
-        """Returns normalized profile data by numeric user ID. Costs 1 credit.
+        """Instagram profile by numeric user ID: an account's handle, name, bio, follower, following and post counts and verification. For a lookup by username use Instagram Profile by Username. Costs 1 credit.
 
         Args:
             user_id: Numeric Instagram user id.
@@ -260,7 +276,7 @@ class Instagram(AsyncAPIResource):
         trim: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPostResponse:
-        """Returns a normalized post and its partial comment preview. Set `include_play_count=false` to skip the extra play-count lookup. `trim` is accepted for compatibility and does not remove fields. Costs 1 credit.
+        """Instagram post or reel details by URL: one post's caption, likes, comment count, play count, media, author and first comments. Costs 1 credit.
 
         Args:
             url: Instagram post or reel URL:
@@ -278,7 +294,7 @@ class Instagram(AsyncAPIResource):
                 true. Only reels carry a play count.
             region: Two-letter country code for the exit the request leaves from.
                 Defaults to US, where Instagram shows licensed music.
-            trim: Set to true to return fewer fields per item.
+            trim: Accepted for compatibility. It does not remove fields.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -305,14 +321,15 @@ class Instagram(AsyncAPIResource):
         include_replies: Literal[False] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramCommentsResponse:
-        """Returns normalized comments. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true. Costs 2 credits.
+        """Instagram post comments by URL: the comments on a post or reel, with each comment's text, author, likes, reply count and date, plus the total comment count. Costs 2 credits.
 
         Args:
             url: Instagram post or reel URL:
                 https://www.instagram.com/p/<shortcode>/, /reel/<shortcode>/,
                 /reels/<shortcode>/, /tv/<shortcode>/ or a /share/<code> link, on
                 instagram.com or instagr.am. Query strings are allowed.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `pagination.next_cursor` from the previous page, while
+                `pagination.has_more` is true. Omit it for the first page.
             include_replies: Must be false. Comment replies are not returned.
             timeout: Overrides the client's timeout for this request.
 
@@ -329,25 +346,35 @@ class Instagram(AsyncAPIResource):
         *,
         handle: str,
         cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
+        include_recent_media: bool = True,
         media: Literal["full", "compact"] = "compact",
         trim: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramProfileResponse:
-        """Returns an account's profile with its 12 newest posts, 12 newest reels and story highlights. Media holds one image and one video URL per item; set `media=full` for every size. Costs 3 credits.
+        """Instagram profile by username: an account's bio, follower, following and post counts, verification, category, public email and links, plus its 12 newest posts, 12 newest reels and story highlights. Costs 3 credits.
 
         Args:
             handle: Instagram handle, with or without a leading @.
             cache_max_age: Ignored. Every request fetches a fresh response.
+            include_recent_media: Set to false to skip the recent posts and reels
+                for a lighter, faster call: `recent_posts` and `recent_reels` come
+                back null and `recent_posts_status` is `skipped`. Defaults to true.
             media: Defaults to `compact`: the largest image and best video per media
                 item. Set to `full` for every size.
-            trim: Set to true to return fewer fields per item.
+            trim: Accepted for compatibility. It does not remove fields.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
             A :class:`~tapline.instagram.InstagramProfileResponse`.
         """
         return await self._send(
-            _get_profile(handle=handle, cache_max_age=cache_max_age, media=media, trim=trim),
+            _get_profile(
+                handle=handle,
+                cache_max_age=cache_max_age,
+                include_recent_media=include_recent_media,
+                media=media,
+                trim=trim,
+            ),
             timeout=timeout,
         )
 
@@ -358,7 +385,7 @@ class Instagram(AsyncAPIResource):
         allow_estimated: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPostCountResponse:
-        """Returns the post count for a profile. `is_estimated` is true when the profile shows only a rounded count, such as 32K. Costs 1 credit.
+        """Instagram post count by handle: the number of posts on a profile, with a flag when the profile shows only a rounded count. Costs 1 credit.
 
         Args:
             handle: Instagram handle, with or without a leading @.
@@ -380,11 +407,12 @@ class Instagram(AsyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPopularSearchResponse:
-        """Returns popular posts and page context; context fields are null after page 1. Only common topics have a popular page: other phrases answer 404 and cost nothing. User search finds accounts for any words. Costs 3 credits.
+        """Instagram top posts for a topic: popular posts for a common keyword, such as basketball, with caption, likes, comments, author, media and related terms. Other phrases return 404; page context fields are null after page 1. Costs 3 credits.
 
         Args:
             query: The topic to look up, such as basketball.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `pagination.next_cursor` from the previous page, while
+                `pagination.has_more` is true. Omit it for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -398,17 +426,21 @@ class Instagram(AsyncAPIResource):
         query: str,
         country: InstagramUserSearchCountryParam = "us",
         cursor: str = "",
+        freshness: InstagramPostFreshnessParam = "any",
         type: InstagramPostTypeFilterParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPostSearchResponse:
-        """Finds public reels and posts by keyword from the Brave and DuckDuckGo web indexes. About 30 per page. Costs 7 credits.
+        """Instagram post and reel search by keyword in captions. Returns caption, URL, author and date. For the top posts on a topic use Instagram Top Posts. Results come from web search. Costs 7 credits.
 
         Args:
             query: Words to find in public Instagram reel and post captions, such as
                 a topic and a city. Quotes and `-term` work.
             country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
-                first. Send it with the same query, type and country.
+                first. Send it with the same query, type, freshness and country.
+            freshness: Only posts the web indexes first saw in the past `day`,
+                `week`, `month` or `year`; `any` for all. Indexes date a post when
+                they crawl it, so an older post can show up.
             type: `reel` for /reel/ links, `post` for /p/ links, `all` for both.
             timeout: Overrides the client's timeout for this request.
 
@@ -416,7 +448,9 @@ class Instagram(AsyncAPIResource):
             A :class:`~tapline.instagram.InstagramPostSearchResponse`.
         """
         return await self._send(
-            _search_instagram_posts(query=query, country=country, cursor=cursor, type=type),
+            _search_instagram_posts(
+                query=query, country=country, cursor=cursor, freshness=freshness, type=type
+            ),
             timeout=timeout,
         )
 
@@ -428,7 +462,7 @@ class Instagram(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramUserSearchResponse:
-        """Finds public accounts by keyword, such as a niche and a city, from the Brave and DuckDuckGo web indexes. About 20 per page. Costs 7 credits.
+        """Instagram user search: find accounts and creators by keyword, such as a name, niche or city. Returns handle, name, bio, follower, following and post counts. Results come from web search. Costs 7 credits.
 
         Args:
             query: Words to find in public Instagram accounts' names, handles and
@@ -451,7 +485,7 @@ class Instagram(AsyncAPIResource):
         handle: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramEmbedResponse:
-        """Returns an embeddable profile widget as HTML. Costs 1 credit.
+        """Instagram profile embed by handle: the embeddable widget HTML for an account's profile, ready to place on a web page. Costs 1 credit.
 
         Args:
             handle: Instagram handle, with or without a leading @.
@@ -468,7 +502,7 @@ class Instagram(AsyncAPIResource):
         id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramHighlightDetailResponse:
-        """Returns a normalized highlight and its ordered stories, media, attribution, links, mentions, locations, and meaningful sticker content when supplied. Costs 1 credit.
+        """Instagram highlight stories by highlight ID: every story inside one story highlight, in order, with its media, caption, post time, mentions and links. Costs 1 credit.
 
         Args:
             id: The highlight id from `/v1/instagram/user/highlights`, with or
@@ -487,7 +521,7 @@ class Instagram(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramHighlightsResponse:
-        """Returns normalized story highlight summaries for a profile. Costs 1 credit.
+        """Instagram story highlights by handle or user ID: each highlight's ID, title, cover image and story count. For the stories inside one use Instagram Highlight Stories. Costs 1 credit.
 
         Args:
             handle: Instagram handle, with or without a leading @. One of `handle`
@@ -506,24 +540,28 @@ class Instagram(AsyncAPIResource):
         *,
         handle: str,
         next_max_id: str | None = None,
+        region: str | None = None,
         trim: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramUserPostsResponse:
-        """Returns 12 posts per page with their authors; pass `pagination.next_cursor` as `next_max_id` for the next page. Costs 3 credits.
+        """Instagram user posts by handle: the latest posts from an account's feed, with caption, likes, comments, media and date, 12 posts per page. For reels only use Instagram User Reels. Costs 3 credits.
 
         Args:
             handle: Instagram handle, with or without a leading @.
             next_max_id: The `pagination.next_cursor` from the previous page, or
                 `recent_posts.pagination.next_cursor` from `/v1/instagram/profile`.
                 Omit it for the first page.
-            trim: Set to true to return fewer fields per item.
+            region: Two-letter country code for the exit the request leaves from.
+                Defaults to US, where Instagram shows licensed music.
+            trim: Accepted for compatibility. It does not remove fields.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
             A :class:`~tapline.instagram.InstagramUserPostsResponse`.
         """
         return await self._send(
-            _get_user_posts(handle=handle, next_max_id=next_max_id, trim=trim), timeout=timeout
+            _get_user_posts(handle=handle, next_max_id=next_max_id, region=region, trim=trim),
+            timeout=timeout,
         )
 
     async def get_user_reels(
@@ -535,7 +573,7 @@ class Instagram(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramUserReelsResponse:
-        """Returns an account's reels, one page at a time. Costs 5 credits.
+        """Instagram user reels by handle or user ID: the reels a creator or account has published, with caption, play count, likes, comments and video. Costs 5 credits.
 
         Args:
             handle: Instagram handle, with or without a leading @. One of `handle`
@@ -543,7 +581,7 @@ class Instagram(AsyncAPIResource):
             max_id: The `pagination.next_cursor` from the previous page. Omit it for
                 the first page. It is base64, so percent-encode `+` and `/` in a
                 hand-built URL.
-            trim: Set to true to return fewer fields per item.
+            trim: Accepted for compatibility. It does not remove fields.
             user_id: Numeric Instagram user id; wins over `handle`. One of `handle`
                 or `user_id` is required.
             timeout: Overrides the client's timeout for this request.
@@ -576,12 +614,13 @@ class SyncInstagram(SyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramAudioReelsResponse:
-        """Returns normalized audio attribution and posts using the track. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true. Costs 1 credit.
+        """Instagram reels by audio ID: the reels that use one audio track or song, with the track's title, artist and use count, and each reel's caption, author and play count. Costs 1 credit.
 
         Args:
             audio_id: The audio id from an audio page URL,
                 instagram.com/reels/audio/<audio_id>/.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `pagination.next_cursor` from the previous page, while
+                `pagination.has_more` is true. Omit it for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -596,7 +635,7 @@ class SyncInstagram(SyncAPIResource):
         cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramBasicProfileResponse:
-        """Returns normalized profile data by numeric user ID. Costs 1 credit.
+        """Instagram profile by numeric user ID: an account's handle, name, bio, follower, following and post counts and verification. For a lookup by username use Instagram Profile by Username. Costs 1 credit.
 
         Args:
             user_id: Numeric Instagram user id.
@@ -622,7 +661,7 @@ class SyncInstagram(SyncAPIResource):
         trim: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPostResponse:
-        """Returns a normalized post and its partial comment preview. Set `include_play_count=false` to skip the extra play-count lookup. `trim` is accepted for compatibility and does not remove fields. Costs 1 credit.
+        """Instagram post or reel details by URL: one post's caption, likes, comment count, play count, media, author and first comments. Costs 1 credit.
 
         Args:
             url: Instagram post or reel URL:
@@ -640,7 +679,7 @@ class SyncInstagram(SyncAPIResource):
                 true. Only reels carry a play count.
             region: Two-letter country code for the exit the request leaves from.
                 Defaults to US, where Instagram shows licensed music.
-            trim: Set to true to return fewer fields per item.
+            trim: Accepted for compatibility. It does not remove fields.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -667,14 +706,15 @@ class SyncInstagram(SyncAPIResource):
         include_replies: Literal[False] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramCommentsResponse:
-        """Returns normalized comments. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true. Costs 2 credits.
+        """Instagram post comments by URL: the comments on a post or reel, with each comment's text, author, likes, reply count and date, plus the total comment count. Costs 2 credits.
 
         Args:
             url: Instagram post or reel URL:
                 https://www.instagram.com/p/<shortcode>/, /reel/<shortcode>/,
                 /reels/<shortcode>/, /tv/<shortcode>/ or a /share/<code> link, on
                 instagram.com or instagr.am. Query strings are allowed.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `pagination.next_cursor` from the previous page, while
+                `pagination.has_more` is true. Omit it for the first page.
             include_replies: Must be false. Comment replies are not returned.
             timeout: Overrides the client's timeout for this request.
 
@@ -691,25 +731,35 @@ class SyncInstagram(SyncAPIResource):
         *,
         handle: str,
         cache_max_age: Literal["1d", "3d", "7d", "14d", "30d"] | None = None,
+        include_recent_media: bool = True,
         media: Literal["full", "compact"] = "compact",
         trim: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramProfileResponse:
-        """Returns an account's profile with its 12 newest posts, 12 newest reels and story highlights. Media holds one image and one video URL per item; set `media=full` for every size. Costs 3 credits.
+        """Instagram profile by username: an account's bio, follower, following and post counts, verification, category, public email and links, plus its 12 newest posts, 12 newest reels and story highlights. Costs 3 credits.
 
         Args:
             handle: Instagram handle, with or without a leading @.
             cache_max_age: Ignored. Every request fetches a fresh response.
+            include_recent_media: Set to false to skip the recent posts and reels
+                for a lighter, faster call: `recent_posts` and `recent_reels` come
+                back null and `recent_posts_status` is `skipped`. Defaults to true.
             media: Defaults to `compact`: the largest image and best video per media
                 item. Set to `full` for every size.
-            trim: Set to true to return fewer fields per item.
+            trim: Accepted for compatibility. It does not remove fields.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
             A :class:`~tapline.instagram.InstagramProfileResponse`.
         """
         return self._send(
-            _get_profile(handle=handle, cache_max_age=cache_max_age, media=media, trim=trim),
+            _get_profile(
+                handle=handle,
+                cache_max_age=cache_max_age,
+                include_recent_media=include_recent_media,
+                media=media,
+                trim=trim,
+            ),
             timeout=timeout,
         )
 
@@ -720,7 +770,7 @@ class SyncInstagram(SyncAPIResource):
         allow_estimated: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPostCountResponse:
-        """Returns the post count for a profile. `is_estimated` is true when the profile shows only a rounded count, such as 32K. Costs 1 credit.
+        """Instagram post count by handle: the number of posts on a profile, with a flag when the profile shows only a rounded count. Costs 1 credit.
 
         Args:
             handle: Instagram handle, with or without a leading @.
@@ -742,11 +792,12 @@ class SyncInstagram(SyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPopularSearchResponse:
-        """Returns popular posts and page context; context fields are null after page 1. Only common topics have a popular page: other phrases answer 404 and cost nothing. User search finds accounts for any words. Costs 3 credits.
+        """Instagram top posts for a topic: popular posts for a common keyword, such as basketball, with caption, likes, comments, author, media and related terms. Other phrases return 404; page context fields are null after page 1. Costs 3 credits.
 
         Args:
             query: The topic to look up, such as basketball.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `pagination.next_cursor` from the previous page, while
+                `pagination.has_more` is true. Omit it for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -760,17 +811,21 @@ class SyncInstagram(SyncAPIResource):
         query: str,
         country: InstagramUserSearchCountryParam = "us",
         cursor: str = "",
+        freshness: InstagramPostFreshnessParam = "any",
         type: InstagramPostTypeFilterParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramPostSearchResponse:
-        """Finds public reels and posts by keyword from the Brave and DuckDuckGo web indexes. About 30 per page. Costs 7 credits.
+        """Instagram post and reel search by keyword in captions. Returns caption, URL, author and date. For the top posts on a topic use Instagram Top Posts. Results come from web search. Costs 7 credits.
 
         Args:
             query: Words to find in public Instagram reel and post captions, such as
                 a topic and a city. Quotes and `-term` work.
             country: Country to search from, any letter case.
             cursor: `pagination.next_cursor` from the previous page; empty for the
-                first. Send it with the same query, type and country.
+                first. Send it with the same query, type, freshness and country.
+            freshness: Only posts the web indexes first saw in the past `day`,
+                `week`, `month` or `year`; `any` for all. Indexes date a post when
+                they crawl it, so an older post can show up.
             type: `reel` for /reel/ links, `post` for /p/ links, `all` for both.
             timeout: Overrides the client's timeout for this request.
 
@@ -778,7 +833,9 @@ class SyncInstagram(SyncAPIResource):
             A :class:`~tapline.instagram.InstagramPostSearchResponse`.
         """
         return self._send(
-            _search_instagram_posts(query=query, country=country, cursor=cursor, type=type),
+            _search_instagram_posts(
+                query=query, country=country, cursor=cursor, freshness=freshness, type=type
+            ),
             timeout=timeout,
         )
 
@@ -790,7 +847,7 @@ class SyncInstagram(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramUserSearchResponse:
-        """Finds public accounts by keyword, such as a niche and a city, from the Brave and DuckDuckGo web indexes. About 20 per page. Costs 7 credits.
+        """Instagram user search: find accounts and creators by keyword, such as a name, niche or city. Returns handle, name, bio, follower, following and post counts. Results come from web search. Costs 7 credits.
 
         Args:
             query: Words to find in public Instagram accounts' names, handles and
@@ -813,7 +870,7 @@ class SyncInstagram(SyncAPIResource):
         handle: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramEmbedResponse:
-        """Returns an embeddable profile widget as HTML. Costs 1 credit.
+        """Instagram profile embed by handle: the embeddable widget HTML for an account's profile, ready to place on a web page. Costs 1 credit.
 
         Args:
             handle: Instagram handle, with or without a leading @.
@@ -830,7 +887,7 @@ class SyncInstagram(SyncAPIResource):
         id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramHighlightDetailResponse:
-        """Returns a normalized highlight and its ordered stories, media, attribution, links, mentions, locations, and meaningful sticker content when supplied. Costs 1 credit.
+        """Instagram highlight stories by highlight ID: every story inside one story highlight, in order, with its media, caption, post time, mentions and links. Costs 1 credit.
 
         Args:
             id: The highlight id from `/v1/instagram/user/highlights`, with or
@@ -849,7 +906,7 @@ class SyncInstagram(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramHighlightsResponse:
-        """Returns normalized story highlight summaries for a profile. Costs 1 credit.
+        """Instagram story highlights by handle or user ID: each highlight's ID, title, cover image and story count. For the stories inside one use Instagram Highlight Stories. Costs 1 credit.
 
         Args:
             handle: Instagram handle, with or without a leading @. One of `handle`
@@ -868,24 +925,28 @@ class SyncInstagram(SyncAPIResource):
         *,
         handle: str,
         next_max_id: str | None = None,
+        region: str | None = None,
         trim: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramUserPostsResponse:
-        """Returns 12 posts per page with their authors; pass `pagination.next_cursor` as `next_max_id` for the next page. Costs 3 credits.
+        """Instagram user posts by handle: the latest posts from an account's feed, with caption, likes, comments, media and date, 12 posts per page. For reels only use Instagram User Reels. Costs 3 credits.
 
         Args:
             handle: Instagram handle, with or without a leading @.
             next_max_id: The `pagination.next_cursor` from the previous page, or
                 `recent_posts.pagination.next_cursor` from `/v1/instagram/profile`.
                 Omit it for the first page.
-            trim: Set to true to return fewer fields per item.
+            region: Two-letter country code for the exit the request leaves from.
+                Defaults to US, where Instagram shows licensed music.
+            trim: Accepted for compatibility. It does not remove fields.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
             A :class:`~tapline.instagram.InstagramUserPostsResponse`.
         """
         return self._send(
-            _get_user_posts(handle=handle, next_max_id=next_max_id, trim=trim), timeout=timeout
+            _get_user_posts(handle=handle, next_max_id=next_max_id, region=region, trim=trim),
+            timeout=timeout,
         )
 
     def get_user_reels(
@@ -897,7 +958,7 @@ class SyncInstagram(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> InstagramUserReelsResponse:
-        """Returns an account's reels, one page at a time. Costs 5 credits.
+        """Instagram user reels by handle or user ID: the reels a creator or account has published, with caption, play count, likes, comments and video. Costs 5 credits.
 
         Args:
             handle: Instagram handle, with or without a leading @. One of `handle`
@@ -905,7 +966,7 @@ class SyncInstagram(SyncAPIResource):
             max_id: The `pagination.next_cursor` from the previous page. Omit it for
                 the first page. It is base64, so percent-encode `+` and `/` in a
                 hand-built URL.
-            trim: Set to true to return fewer fields per item.
+            trim: Accepted for compatibility. It does not remove fields.
             user_id: Numeric Instagram user id; wins over `handle`. One of `handle`
                 or `user_id` is required.
             timeout: Overrides the client's timeout for this request.

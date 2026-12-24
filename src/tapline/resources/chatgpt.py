@@ -50,7 +50,7 @@ class Chatgpt(AsyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> ChatGPTAnswer:
-        """Ask ChatGPT a question and get its answer with every source it cites. Can take up to 120 s. Costs 6 credits.
+        """ChatGPT answer with cited sources: ask ChatGPT a question (prompt) from one country and get its answer text, every cited source with URL, and the brands, products and places it names. Can take up to 120 s. Costs 6 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
@@ -90,7 +90,7 @@ class SyncChatgpt(SyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> ChatGPTAnswer:
-        """Ask ChatGPT a question and get its answer with every source it cites. Can take up to 120 s. Costs 6 credits.
+        """ChatGPT answer with cited sources: ask ChatGPT a question (prompt) from one country and get its answer text, every cited source with URL, and the brands, products and places it names. Can take up to 120 s. Costs 6 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.

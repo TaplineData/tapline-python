@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+from typing import TypeAlias
+
 from .._models import BaseModel
 from .._pagination import CursorPagination
 from .response_enums import LiveStatusValue, SearchResultTypeValue
 from .thumbnail import ThumbnailItem
 
-__all__ = ["SearchResponse", "SearchResultItem"]
+__all__ = ["SearchResponse", "SearchResultItem", "YoutubeSearchResponse"]
 
 
 class SearchResultItem(BaseModel):
@@ -60,7 +62,7 @@ class SearchResultItem(BaseModel):
     channel_is_verified: bool | None
 
 
-class SearchResponse(BaseModel):
+class YoutubeSearchResponse(BaseModel):
     """Response of ``youtube.search``."""
 
     query: str
@@ -71,3 +73,7 @@ class SearchResponse(BaseModel):
     results: list[SearchResultItem]
 
     pagination: CursorPagination
+
+
+SearchResponse: TypeAlias = YoutubeSearchResponse
+"""Deprecated: use ``YoutubeSearchResponse``."""

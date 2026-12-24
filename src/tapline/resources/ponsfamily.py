@@ -321,7 +321,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetAnalyticsResponse:
-        """Protocol-wide daily launches, volume, trades, fees and revenue, with today's running numbers, monthly fee flows, creator and protocol earnings, indexer counts, the top tokens by volume, and the stocks those coins trade against. Costs 2 credits.
+        """Pons launchpad analytics: daily and hourly launches, volume, trades, fees and revenue, creator and protocol earnings, top tokens by volume and stock-quoted coins. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -336,7 +336,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListCtoMigrationsResponse:
-        """Community-takeover migrations: the old and new token, the deposit/claim schedule and how much has been migrated. Costs 2 credits.
+        """Pons community takeover (CTO) migrations: old and new token, deposit and claim schedule, total deposits and credits, and migration status. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -351,7 +351,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetEthPriceResponse:
-        """Returns the ETH/USD rate used to price each launch. Costs 2 credits.
+        """Pons ETH price in USD: the ETH/USD rate the launchpad uses to value each launch, with its update time. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -368,7 +368,7 @@ class Ponsfamily(AsyncAPIResource):
         rank: CommunityRankParam = "marketCap",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListForumCommunitiesResponse:
-        """Token communities ranked by market cap, burn share or real market cap. Costs 2 credits.
+        """Pons memestock token communities ranked by market cap, burn share or real market cap: symbol, title, post count, supply, burned supply and 24h volume. Costs 2 credits.
 
         Args:
             limit: Number of communities to return.
@@ -386,7 +386,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetForumCommunityResponse:
-        """One token community with its supply, burn and market-cap figures. Costs 2 credits.
+        """Pons memestock token community by slug: token address, title, description, post count, supply, burned supply, market cap and 24h volume. Costs 2 credits.
 
         Args:
             slug: Forum community slug.
@@ -404,7 +404,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetForumHoldingResponse:
-        """A wallet's balance in a community token and the posting tier that balance earns it. Costs 2 credits.
+        """Pons wallet balance in a community token, by token and wallet address: balance, share of supply and the forum posting tier it earns. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -421,7 +421,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetForumMarketResponse:
-        """The memestock board: US market session state, the community ticker rows and the equities they track. Costs 2 credits.
+        """Pons memestock board: US stock market session state, community ticker rows with market cap and move, and the tokenized stocks they track. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -438,7 +438,7 @@ class Ponsfamily(AsyncAPIResource):
         sort: PostSortParam = "hot",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListForumPostsResponse:
-        """The memestock forum feed, optionally narrowed to one token community. Costs 2 credits.
+        """Pons memestock forum feed, across all token communities or one: post title, body, community, author wallet, votes, score and comment count. Costs 2 credits.
 
         Args:
             community: Restrict the feed to one community slug.
@@ -456,7 +456,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetForumPostResponse:
-        """One forum post with its vote counts and community metadata. Costs 2 credits.
+        """Pons memestock forum post by post id: title, body, author wallet, upvotes, downvotes, score, comment count and community. Costs 2 credits.
 
         Args:
             post_id: Forum post UUID.
@@ -474,7 +474,7 @@ class Ponsfamily(AsyncAPIResource):
         sort: PostSortParam = "hot",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetForumPostCommentsResponse:
-        """The comment thread under a forum post. Costs 2 credits.
+        """Pons comment thread under a memestock forum post by post id: body, author wallet, votes, depth and nested replies. Costs 2 credits.
 
         Args:
             post_id: Forum post UUID.
@@ -494,7 +494,7 @@ class Ponsfamily(AsyncAPIResource):
         version: LaunchVersionParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListLaunchesResponse:
-        """Returns the launchpad board of tokens still on their bonding curve, 40 per page, paged by cursor. Totals, page sizes, an age filter and a volume ranking are no longer available; `volume` ranks by latest trade. Costs 2 credits.
+        """Pons (ponsfamily) Robinhood Chain memecoin launches: tokens on their bonding curve with price, market cap, 24h volume and graduation progress. 40 per page; totals, page sizes and the age filter are gone; `volume` ranks by latest trade. Costs 2 credits.
 
         Args:
             cursor: `active.nextCursor` from the previous page, with the same
@@ -516,7 +516,7 @@ class Ponsfamily(AsyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListGraduatedCatalogResponse:
-        """Graduated tokens as full launch records, 40 per page, largest market cap first, paged by cursor. Market caps move between calls, so a token can repeat or be skipped across pages. Costs 2 credits.
+        """Pons tokens that graduated from the bonding curve, largest market cap first, as full launch records with price, market cap, 24h volume, supply and deployer. Market caps move between calls, so a token can repeat or be skipped across pages. Costs 2 credits.
 
         Args:
             cursor: `nextCursor` from the previous page.
@@ -533,7 +533,7 @@ class Ponsfamily(AsyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListGraduationsResponse:
-        """Graduation times of graduated tokens, 40 per page, newest launch first, paged by cursor. Costs 2 credits.
+        """Pons graduation times of tokens that completed their bonding curve: token, name, symbol and graduation time, newest launch first. Costs 2 credits.
 
         Args:
             cursor: `nextCursor` from the previous page.
@@ -550,7 +550,7 @@ class Ponsfamily(AsyncAPIResource):
         markets: Sequence[str] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[LiveMarket]:
-        """Live price and graduation-progress snapshot for up to 8 given launches, or for the 40 that traded last. Costs 2 credits.
+        """Pons live price snapshot for up to 8 given tokens, or the 40 that traded last: USD price, market cap, trade count and graduation progress. Costs 2 credits.
 
         Args:
             markets: Restrict the live-market snapshot to these token addresses, at
@@ -568,7 +568,7 @@ class Ponsfamily(AsyncAPIResource):
         q: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> SearchLaunchesResponse:
-        """Search launches by name, symbol, or contract address; returns the 40 best matches, with no sorting, age filter or paging. Costs 2 credits.
+        """Pons (ponsfamily) launchpad token search by name, symbol or contract address: the 40 best matches with price, market cap, 24h volume and graduation status. No sorting, age filter or paging. Costs 2 credits.
 
         Args:
             q: Free-text query matched against token name, symbol and address.
@@ -585,7 +585,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketResponse:
-        """Price, market cap and 24h pool volume for one token; trades, holders and liquidity are no longer part of the snapshot. Costs 2 credits.
+        """Pons token market snapshot by token address: price in ETH and USD, market cap, real market cap, 24h volume, trade count and last trade time. Trades, holders and liquidity are no longer part of this snapshot. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -602,7 +602,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketAthResponse:
-        """All-time-high price of a v1 token in ETH, taken as its highest daily close. Costs 2 credits.
+        """Pons all-time-high (ATH) price of a v1 token in ETH by token address, taken as its highest daily close. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -619,7 +619,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketBurnedResponse:
-        """Supply burned for a token, in wei. Costs 2 credits.
+        """Pons burned supply of a token by token address: burned, total and circulating supply in wei. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -637,7 +637,7 @@ class Ponsfamily(AsyncAPIResource):
         range: ChartRangeParam = "1h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketChartResponse:
-        """Price and volume candles for a token in ETH, at the resolution the range implies; buckets without trades have no point. Costs 2 credits.
+        """Pons OHLCV price candles for a token by token address, in ETH: open, high, low, price, volume and trade count per bucket. Buckets without trades have no point. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -656,7 +656,7 @@ class Ponsfamily(AsyncAPIResource):
         deployer: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetDeveloperTradesResponse:
-        """Tokens the deployer sent away, as moves and burns with totals; its buys and sells are no longer available. Costs 2 credits.
+        """Pons deployer (dev) activity on a token by token address: tokens the dev wallet moved or burned, with each event, totals and transaction hashes. The dev's buys and sells are no longer available. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -674,7 +674,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketHoldersResponse:
-        """The 50 largest holders of a token and the total holder count. Costs 2 credits.
+        """Pons top 50 holders of a token by token address: address, balance, share of supply and label, plus the total holder count. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -691,7 +691,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketOrderDepthResponse:
-        """Resting limit-order depth around the current price, bucketed into price bands. Costs 2 credits.
+        """Pons limit-order book depth around the current price of a token by token address: price bands with side, ETH price, USD depth and order count. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -708,7 +708,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketTipResponse:
-        """The latest observed pool price, the cheap poll the launchpad UI uses. Costs 2 credits.
+        """Pons latest observed pool price of a token in ETH by token address, with pool and update time: the cheap price poll the launchpad uses. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -725,7 +725,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[MarketTrade]:
-        """The 50 latest buys and sells of a token, in ETH for v1 launches. Costs 2 credits.
+        """Pons latest 50 buys and sells of a token by token address: side, token and ETH amounts, price, recipient and transaction hash. Amounts are in ETH for v1 launches. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -742,7 +742,7 @@ class Ponsfamily(AsyncAPIResource):
         pairs: Sequence[CreatorHoldingPair],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCreatorHoldingsResponse:
-        """The share of supply each deployer still holds of the token it launched. Costs 2 credits.
+        """Pons dev holdings check for token and deployer pairs: the share of supply each deployer still holds of the token it launched. Costs 2 credits.
 
         Args:
             pairs: Token/deployer pairs to resolve, at most 100 per call.
@@ -759,7 +759,7 @@ class Ponsfamily(AsyncAPIResource):
         tokens: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetFeeSharingResponse:
-        """Whether each token routes its creator fees to holders. Costs 2 credits.
+        """Pons fee-sharing check for a list of token addresses: whether each token routes its creator fees to holders. Costs 2 credits.
 
         Args:
             tokens: Token contract addresses to resolve, at most 100 per call.
@@ -776,7 +776,7 @@ class Ponsfamily(AsyncAPIResource):
         tokens: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenImagesResponse:
-        """Resolved logo URLs keyed by lower-cased token address. Costs 2 credits.
+        """Pons token logo images: resolved logo URLs for up to 100 token addresses, keyed by lower-cased token address. Costs 2 credits.
 
         Args:
             tokens: Token contract addresses to resolve, at most 100 per call.
@@ -793,7 +793,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenResponse:
-        """Static token metadata: supply, socials, pool wiring and the deployer that launched it. Costs 2 credits.
+        """Pons token metadata by token address: name, symbol, total supply, logo, description, socials, pool, router and the deployer that launched it. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -811,7 +811,7 @@ class Ponsfamily(AsyncAPIResource):
         range: ChartRangeParam = "1h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetV2MarketChartResponse:
-        """Price and volume candles for a v2 launch in its quote asset, at the resolution the range implies. Costs 2 credits.
+        """Pons OHLCV price candles for a v2 launch by token address, in its quote asset: open, high, low, price, volume and trade count. Costs 2 credits.
 
         Args:
             token: Token contract address of a v2 (curve) launch.
@@ -829,7 +829,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetV2CreatorFeesResponse:
-        """Creator-fee escrow for a v2 launch: recipient, quote asset and what has been earned so far. Costs 2 credits.
+        """Pons creator-fee escrow for a v2 launch by token address: fee recipient, quote asset, fees earned for the token and sweep count. Costs 2 credits.
 
         Args:
             token: Token contract address of a v2 (curve) launch.
@@ -846,7 +846,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetV2DistributorResponse:
-        """Holder fee-sharing distributor state for a v2 launch, including the latest payout epoch. Costs 2 credits.
+        """Pons holder fee-sharing distributor for a v2 launch by token address: state, distributed and unallocated amounts, epoch count and latest payout epoch. Costs 2 credits.
 
         Args:
             token: Token contract address of a v2 (curve) launch.
@@ -863,7 +863,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetV2MarketHoldersResponse:
-        """The 50 largest holders of a v2 launch and the total holder count. Costs 2 credits.
+        """Pons top 50 holders of a v2 launch by token address: address, balance, share of supply and label, plus the total holder count. Costs 2 credits.
 
         Args:
             token: Token contract address of a v2 (curve) launch.
@@ -880,7 +880,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetV2MarketTradesResponse:
-        """The 50 latest trades against a v2 launch, in the launch's own quote asset. Costs 2 credits.
+        """Pons latest 50 trades of a v2 (curve) launch by token address: side, token and quote amounts, price, trader and transaction hash. Costs 2 credits.
 
         Args:
             token: Token contract address of a v2 (curve) launch.
@@ -897,7 +897,7 @@ class Ponsfamily(AsyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletIdentitiesResponse:
-        """Returns profiles with username, avatar, and bio for the given wallets. Costs 2 credits.
+        """Pons user profiles for up to 100 wallet addresses: username, display name, bio, avatar, banner and join date. Costs 2 credits.
 
         Args:
             addresses: Wallet addresses to resolve, at most 100 per call.
@@ -915,7 +915,7 @@ class Ponsfamily(AsyncAPIResource):
         range: PortfolioRangeParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPortfolioChartResponse:
-        """Portfolio value over time for a wallet, with the change over the requested window. Costs 2 credits.
+        """Pons wallet portfolio value over time by wallet address, with current value and USD and percent change over the window. Costs 2 credits.
 
         Args:
             address: Wallet address.
@@ -933,7 +933,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletPositionsResponse:
-        """A wallet's open and closed positions, its trade activity, and realized/unrealized PnL totals. Costs 2 credits.
+        """Pons wallet positions and PnL by wallet address: open and closed positions, trade activity, realized and unrealized PnL, win rate and portfolio value. Costs 2 credits.
 
         Args:
             address: Wallet address.
@@ -950,7 +950,7 @@ class Ponsfamily(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetProfileResponse:
-        """The launches a wallet deployed or earns fees from, with its claimed and claimable fees on each, alongside the ETH/USD rate used to price them. Costs 2 credits.
+        """Pons launches a wallet deployed or earns fees from, by wallet address: claimed and claimable creator fees per token, with the ETH/USD rate used to price them. Costs 2 credits.
 
         Args:
             address: Wallet address.
@@ -979,7 +979,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetAnalyticsResponse:
-        """Protocol-wide daily launches, volume, trades, fees and revenue, with today's running numbers, monthly fee flows, creator and protocol earnings, indexer counts, the top tokens by volume, and the stocks those coins trade against. Costs 2 credits.
+        """Pons launchpad analytics: daily and hourly launches, volume, trades, fees and revenue, creator and protocol earnings, top tokens by volume and stock-quoted coins. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -994,7 +994,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListCtoMigrationsResponse:
-        """Community-takeover migrations: the old and new token, the deposit/claim schedule and how much has been migrated. Costs 2 credits.
+        """Pons community takeover (CTO) migrations: old and new token, deposit and claim schedule, total deposits and credits, and migration status. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1009,7 +1009,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetEthPriceResponse:
-        """Returns the ETH/USD rate used to price each launch. Costs 2 credits.
+        """Pons ETH price in USD: the ETH/USD rate the launchpad uses to value each launch, with its update time. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1026,7 +1026,7 @@ class SyncPonsfamily(SyncAPIResource):
         rank: CommunityRankParam = "marketCap",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListForumCommunitiesResponse:
-        """Token communities ranked by market cap, burn share or real market cap. Costs 2 credits.
+        """Pons memestock token communities ranked by market cap, burn share or real market cap: symbol, title, post count, supply, burned supply and 24h volume. Costs 2 credits.
 
         Args:
             limit: Number of communities to return.
@@ -1044,7 +1044,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetForumCommunityResponse:
-        """One token community with its supply, burn and market-cap figures. Costs 2 credits.
+        """Pons memestock token community by slug: token address, title, description, post count, supply, burned supply, market cap and 24h volume. Costs 2 credits.
 
         Args:
             slug: Forum community slug.
@@ -1062,7 +1062,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetForumHoldingResponse:
-        """A wallet's balance in a community token and the posting tier that balance earns it. Costs 2 credits.
+        """Pons wallet balance in a community token, by token and wallet address: balance, share of supply and the forum posting tier it earns. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1079,7 +1079,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetForumMarketResponse:
-        """The memestock board: US market session state, the community ticker rows and the equities they track. Costs 2 credits.
+        """Pons memestock board: US stock market session state, community ticker rows with market cap and move, and the tokenized stocks they track. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1096,7 +1096,7 @@ class SyncPonsfamily(SyncAPIResource):
         sort: PostSortParam = "hot",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListForumPostsResponse:
-        """The memestock forum feed, optionally narrowed to one token community. Costs 2 credits.
+        """Pons memestock forum feed, across all token communities or one: post title, body, community, author wallet, votes, score and comment count. Costs 2 credits.
 
         Args:
             community: Restrict the feed to one community slug.
@@ -1114,7 +1114,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetForumPostResponse:
-        """One forum post with its vote counts and community metadata. Costs 2 credits.
+        """Pons memestock forum post by post id: title, body, author wallet, upvotes, downvotes, score, comment count and community. Costs 2 credits.
 
         Args:
             post_id: Forum post UUID.
@@ -1132,7 +1132,7 @@ class SyncPonsfamily(SyncAPIResource):
         sort: PostSortParam = "hot",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetForumPostCommentsResponse:
-        """The comment thread under a forum post. Costs 2 credits.
+        """Pons comment thread under a memestock forum post by post id: body, author wallet, votes, depth and nested replies. Costs 2 credits.
 
         Args:
             post_id: Forum post UUID.
@@ -1152,7 +1152,7 @@ class SyncPonsfamily(SyncAPIResource):
         version: LaunchVersionParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListLaunchesResponse:
-        """Returns the launchpad board of tokens still on their bonding curve, 40 per page, paged by cursor. Totals, page sizes, an age filter and a volume ranking are no longer available; `volume` ranks by latest trade. Costs 2 credits.
+        """Pons (ponsfamily) Robinhood Chain memecoin launches: tokens on their bonding curve with price, market cap, 24h volume and graduation progress. 40 per page; totals, page sizes and the age filter are gone; `volume` ranks by latest trade. Costs 2 credits.
 
         Args:
             cursor: `active.nextCursor` from the previous page, with the same
@@ -1174,7 +1174,7 @@ class SyncPonsfamily(SyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListGraduatedCatalogResponse:
-        """Graduated tokens as full launch records, 40 per page, largest market cap first, paged by cursor. Market caps move between calls, so a token can repeat or be skipped across pages. Costs 2 credits.
+        """Pons tokens that graduated from the bonding curve, largest market cap first, as full launch records with price, market cap, 24h volume, supply and deployer. Market caps move between calls, so a token can repeat or be skipped across pages. Costs 2 credits.
 
         Args:
             cursor: `nextCursor` from the previous page.
@@ -1191,7 +1191,7 @@ class SyncPonsfamily(SyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ListGraduationsResponse:
-        """Graduation times of graduated tokens, 40 per page, newest launch first, paged by cursor. Costs 2 credits.
+        """Pons graduation times of tokens that completed their bonding curve: token, name, symbol and graduation time, newest launch first. Costs 2 credits.
 
         Args:
             cursor: `nextCursor` from the previous page.
@@ -1208,7 +1208,7 @@ class SyncPonsfamily(SyncAPIResource):
         markets: Sequence[str] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[LiveMarket]:
-        """Live price and graduation-progress snapshot for up to 8 given launches, or for the 40 that traded last. Costs 2 credits.
+        """Pons live price snapshot for up to 8 given tokens, or the 40 that traded last: USD price, market cap, trade count and graduation progress. Costs 2 credits.
 
         Args:
             markets: Restrict the live-market snapshot to these token addresses, at
@@ -1226,7 +1226,7 @@ class SyncPonsfamily(SyncAPIResource):
         q: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> SearchLaunchesResponse:
-        """Search launches by name, symbol, or contract address; returns the 40 best matches, with no sorting, age filter or paging. Costs 2 credits.
+        """Pons (ponsfamily) launchpad token search by name, symbol or contract address: the 40 best matches with price, market cap, 24h volume and graduation status. No sorting, age filter or paging. Costs 2 credits.
 
         Args:
             q: Free-text query matched against token name, symbol and address.
@@ -1243,7 +1243,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketResponse:
-        """Price, market cap and 24h pool volume for one token; trades, holders and liquidity are no longer part of the snapshot. Costs 2 credits.
+        """Pons token market snapshot by token address: price in ETH and USD, market cap, real market cap, 24h volume, trade count and last trade time. Trades, holders and liquidity are no longer part of this snapshot. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1260,7 +1260,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketAthResponse:
-        """All-time-high price of a v1 token in ETH, taken as its highest daily close. Costs 2 credits.
+        """Pons all-time-high (ATH) price of a v1 token in ETH by token address, taken as its highest daily close. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1277,7 +1277,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketBurnedResponse:
-        """Supply burned for a token, in wei. Costs 2 credits.
+        """Pons burned supply of a token by token address: burned, total and circulating supply in wei. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1295,7 +1295,7 @@ class SyncPonsfamily(SyncAPIResource):
         range: ChartRangeParam = "1h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketChartResponse:
-        """Price and volume candles for a token in ETH, at the resolution the range implies; buckets without trades have no point. Costs 2 credits.
+        """Pons OHLCV price candles for a token by token address, in ETH: open, high, low, price, volume and trade count per bucket. Buckets without trades have no point. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1314,7 +1314,7 @@ class SyncPonsfamily(SyncAPIResource):
         deployer: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetDeveloperTradesResponse:
-        """Tokens the deployer sent away, as moves and burns with totals; its buys and sells are no longer available. Costs 2 credits.
+        """Pons deployer (dev) activity on a token by token address: tokens the dev wallet moved or burned, with each event, totals and transaction hashes. The dev's buys and sells are no longer available. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1332,7 +1332,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketHoldersResponse:
-        """The 50 largest holders of a token and the total holder count. Costs 2 credits.
+        """Pons top 50 holders of a token by token address: address, balance, share of supply and label, plus the total holder count. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1349,7 +1349,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketOrderDepthResponse:
-        """Resting limit-order depth around the current price, bucketed into price bands. Costs 2 credits.
+        """Pons limit-order book depth around the current price of a token by token address: price bands with side, ETH price, USD depth and order count. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1366,7 +1366,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMarketTipResponse:
-        """The latest observed pool price, the cheap poll the launchpad UI uses. Costs 2 credits.
+        """Pons latest observed pool price of a token in ETH by token address, with pool and update time: the cheap price poll the launchpad uses. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1383,7 +1383,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> list[MarketTrade]:
-        """The 50 latest buys and sells of a token, in ETH for v1 launches. Costs 2 credits.
+        """Pons latest 50 buys and sells of a token by token address: side, token and ETH amounts, price, recipient and transaction hash. Amounts are in ETH for v1 launches. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1400,7 +1400,7 @@ class SyncPonsfamily(SyncAPIResource):
         pairs: Sequence[CreatorHoldingPair],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetCreatorHoldingsResponse:
-        """The share of supply each deployer still holds of the token it launched. Costs 2 credits.
+        """Pons dev holdings check for token and deployer pairs: the share of supply each deployer still holds of the token it launched. Costs 2 credits.
 
         Args:
             pairs: Token/deployer pairs to resolve, at most 100 per call.
@@ -1417,7 +1417,7 @@ class SyncPonsfamily(SyncAPIResource):
         tokens: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetFeeSharingResponse:
-        """Whether each token routes its creator fees to holders. Costs 2 credits.
+        """Pons fee-sharing check for a list of token addresses: whether each token routes its creator fees to holders. Costs 2 credits.
 
         Args:
             tokens: Token contract addresses to resolve, at most 100 per call.
@@ -1434,7 +1434,7 @@ class SyncPonsfamily(SyncAPIResource):
         tokens: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenImagesResponse:
-        """Resolved logo URLs keyed by lower-cased token address. Costs 2 credits.
+        """Pons token logo images: resolved logo URLs for up to 100 token addresses, keyed by lower-cased token address. Costs 2 credits.
 
         Args:
             tokens: Token contract addresses to resolve, at most 100 per call.
@@ -1451,7 +1451,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenResponse:
-        """Static token metadata: supply, socials, pool wiring and the deployer that launched it. Costs 2 credits.
+        """Pons token metadata by token address: name, symbol, total supply, logo, description, socials, pool, router and the deployer that launched it. Costs 2 credits.
 
         Args:
             token: Token contract address on Robinhood Chain.
@@ -1469,7 +1469,7 @@ class SyncPonsfamily(SyncAPIResource):
         range: ChartRangeParam = "1h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetV2MarketChartResponse:
-        """Price and volume candles for a v2 launch in its quote asset, at the resolution the range implies. Costs 2 credits.
+        """Pons OHLCV price candles for a v2 launch by token address, in its quote asset: open, high, low, price, volume and trade count. Costs 2 credits.
 
         Args:
             token: Token contract address of a v2 (curve) launch.
@@ -1487,7 +1487,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetV2CreatorFeesResponse:
-        """Creator-fee escrow for a v2 launch: recipient, quote asset and what has been earned so far. Costs 2 credits.
+        """Pons creator-fee escrow for a v2 launch by token address: fee recipient, quote asset, fees earned for the token and sweep count. Costs 2 credits.
 
         Args:
             token: Token contract address of a v2 (curve) launch.
@@ -1504,7 +1504,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetV2DistributorResponse:
-        """Holder fee-sharing distributor state for a v2 launch, including the latest payout epoch. Costs 2 credits.
+        """Pons holder fee-sharing distributor for a v2 launch by token address: state, distributed and unallocated amounts, epoch count and latest payout epoch. Costs 2 credits.
 
         Args:
             token: Token contract address of a v2 (curve) launch.
@@ -1521,7 +1521,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetV2MarketHoldersResponse:
-        """The 50 largest holders of a v2 launch and the total holder count. Costs 2 credits.
+        """Pons top 50 holders of a v2 launch by token address: address, balance, share of supply and label, plus the total holder count. Costs 2 credits.
 
         Args:
             token: Token contract address of a v2 (curve) launch.
@@ -1538,7 +1538,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetV2MarketTradesResponse:
-        """The 50 latest trades against a v2 launch, in the launch's own quote asset. Costs 2 credits.
+        """Pons latest 50 trades of a v2 (curve) launch by token address: side, token and quote amounts, price, trader and transaction hash. Costs 2 credits.
 
         Args:
             token: Token contract address of a v2 (curve) launch.
@@ -1555,7 +1555,7 @@ class SyncPonsfamily(SyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletIdentitiesResponse:
-        """Returns profiles with username, avatar, and bio for the given wallets. Costs 2 credits.
+        """Pons user profiles for up to 100 wallet addresses: username, display name, bio, avatar, banner and join date. Costs 2 credits.
 
         Args:
             addresses: Wallet addresses to resolve, at most 100 per call.
@@ -1573,7 +1573,7 @@ class SyncPonsfamily(SyncAPIResource):
         range: PortfolioRangeParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetPortfolioChartResponse:
-        """Portfolio value over time for a wallet, with the change over the requested window. Costs 2 credits.
+        """Pons wallet portfolio value over time by wallet address, with current value and USD and percent change over the window. Costs 2 credits.
 
         Args:
             address: Wallet address.
@@ -1591,7 +1591,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletPositionsResponse:
-        """A wallet's open and closed positions, its trade activity, and realized/unrealized PnL totals. Costs 2 credits.
+        """Pons wallet positions and PnL by wallet address: open and closed positions, trade activity, realized and unrealized PnL, win rate and portfolio value. Costs 2 credits.
 
         Args:
             address: Wallet address.
@@ -1608,7 +1608,7 @@ class SyncPonsfamily(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetProfileResponse:
-        """The launches a wallet deployed or earns fees from, with its claimed and claimable fees on each, alongside the ETH/USD rate used to price them. Costs 2 credits.
+        """Pons launches a wallet deployed or earns fees from, by wallet address: claimed and claimable creator fees per token, with the ETH/USD rate used to price them. Costs 2 credits.
 
         Args:
             address: Wallet address.

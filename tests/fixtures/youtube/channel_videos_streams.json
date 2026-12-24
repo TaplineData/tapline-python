@@ -4,12 +4,13 @@
   "returned_count": 5,
   "videos": [
     {
+      "like_count": null,
       "video_id": "49-rK7SAfQk",
       "title": "5 New Phone Updates + Giveaway Update!",
       "url": "https://www.youtube.com/watch?v=49-rK7SAfQk",
       "duration": 2501,
-      "view_count": 946000,
-      "published_time_text": "Streamed 8 years ago",
+      "view_count": 948000,
+      "published_time_text": "Streamed 9 years ago",
       "channel": "Marques Brownlee",
       "channel_id": "UCBJycsmduvYEL83R_U4JriQ",
       "channel_handle": "@mkbhd",
@@ -33,6 +34,7 @@
       "live_status": "was_live"
     },
     {
+      "like_count": null,
       "video_id": "c4guh00dOaQ",
       "title": "Spooky LIVE Q&A",
       "url": "https://www.youtube.com/watch?v=c4guh00dOaQ",
@@ -62,6 +64,7 @@
       "live_status": "was_live"
     },
     {
+      "like_count": null,
       "video_id": "TxNSSlk__x4",
       "title": "LG 77\" Wallpaper TV Unboxing [LIVE]",
       "url": "https://www.youtube.com/watch?v=TxNSSlk__x4",
@@ -91,6 +94,7 @@
       "live_status": "was_live"
     },
     {
+      "like_count": null,
       "video_id": "Q07Cp6tswnQ",
       "title": "The Road to 5,000,000! [LIVE]",
       "url": "https://www.youtube.com/watch?v=Q07Cp6tswnQ",
@@ -120,12 +124,13 @@
       "live_status": "was_live"
     },
     {
+      "like_count": null,
       "video_id": "kpqBNn_BfKE",
       "title": "MKBHD Hangout with Motorola CEO Dennis Woodside!",
       "url": "https://www.youtube.com/watch?v=kpqBNn_BfKE",
       "duration": 2384,
       "view_count": null,
-      "published_time_text": "Streamed 12 years ago",
+      "published_time_text": "Streamed 13 years ago",
       "channel": "Marques Brownlee",
       "channel_id": "UCBJycsmduvYEL83R_U4JriQ",
       "channel_handle": "@mkbhd",

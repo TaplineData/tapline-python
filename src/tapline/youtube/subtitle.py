@@ -6,6 +6,7 @@ from .response_enums import SubtitleFormatValue
 from .video import ChapterItem
 
 __all__ = [
+    "AvailableSubtitleTrack",
     "SubtitleLanguages",
     "SubtitleMetadata",
     "SubtitleResponse",
@@ -86,6 +87,22 @@ class SubtitleLanguages(BaseModel):
     """Language codes of YouTube's auto-generated tracks."""
 
 
+class AvailableSubtitleTrack(BaseModel):
+    """One subtitle track a video has, as ``youtube.subtitles`` reports it."""
+
+    track_id: str
+    """ID of the track, as ``youtube.subtitle_tracks`` lists it."""
+
+    language: str
+    """Language code of the track."""
+
+    language_name: str | None
+    """YouTube's display name, such as ``"English (auto-generated)"``."""
+
+    is_auto_generated: bool
+    """Whether YouTube generated the track."""
+
+
 class SubtitleResponse(BaseModel):
     """Response of ``youtube.subtitles``."""
 
@@ -108,6 +125,13 @@ class SubtitleResponse(BaseModel):
     is_auto_generated: bool
     """Whether the served track was machine-generated."""
 
+    is_fallback: bool
+    """Whether the served track is not the requested language: a regional
+    variant of it (``en-IN`` for ``en``) or a ``fallback_languages`` entry."""
+
     metadata: SubtitleMetadata
 
     available_languages: SubtitleLanguages
+
+    available_tracks: list[AvailableSubtitleTrack]
+    """Every subtitle track the video has, with its display name."""

@@ -449,7 +449,7 @@ class Geckoterminal(AsyncAPIResource):
         resolution: CandlestickResolutionParam = "15",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> CandlesticksResponse:
-        """OHLCV bars for a pair, at the requested resolution and denomination. Costs 2 credits.
+        """GeckoTerminal OHLCV candles for a pool pair: open, high, low, close and volume bars, in USD or the quote token. Price chart history for a DEX pair. Costs 2 credits.
 
         Args:
             pool_id: GeckoTerminal numeric pool id, as returned in a pool resource's
@@ -486,7 +486,7 @@ class Geckoterminal(AsyncAPIResource):
         page: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DexesResponse:
-        """Indexed DEXes with their per-DEX volume and transaction metrics. Costs 2 credits.
+        """GeckoTerminal decentralized exchanges (DEXes) with 24h swap volume, swap count, liquidity, pool and token counts, network and launchpad flag. Costs 2 credits.
 
         Args:
             network: Restrict results to one network identifier.
@@ -503,7 +503,7 @@ class Geckoterminal(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GlobalStatsResponse:
-        """Aggregate DEX market stats: total 24h volume, pool and network counts, and the fear-and-greed index. Costs 2 credits.
+        """GeckoTerminal global DEX market stats: counts of networks, DEXes, pools and tokens, the crypto fear and greed index and Ethereum gas prices. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -519,7 +519,7 @@ class Geckoterminal(AsyncAPIResource):
         sort: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> NetworksResponse:
-        """Every indexed chain, with its identifier, image, and native currency. Costs 2 credits.
+        """GeckoTerminal supported blockchain networks: identifier, chain ID, native currency, image and block explorer links. For volume rankings use GeckoTerminal chain rankings. Costs 2 credits.
 
         Args:
             sort: Ordering applied to the chain list, e.g. `-24h_volume`.
@@ -536,7 +536,7 @@ class Geckoterminal(AsyncAPIResource):
         page: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> NetworkRankingsResponse:
-        """Chain leaderboard: each network with its 24h volume, transaction count and pool count. Costs 2 credits.
+        """GeckoTerminal blockchain rankings by DEX activity: each network with 24h swap volume, swap count, liquidity, and DEX, pool and token counts. Costs 2 credits.
 
         Args:
             page: 1-based result page.
@@ -555,7 +555,7 @@ class Geckoterminal(AsyncAPIResource):
         pool_creation_hours_ago_lte: int = 72,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> NetworkLatestPoolsResponse:
-        """Newly created pools on one chain, newest first. Costs 2 credits.
+        """GeckoTerminal newly created pools on one chain, newest first: price, liquidity, volume, creation time, holders and security flags. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -601,7 +601,7 @@ class Geckoterminal(AsyncAPIResource):
         volume_24h: RangeFilter | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> NetworkPoolsResponse:
-        """Screen pools on one chain, optionally narrowed to a single DEX. Costs 2 credits.
+        """GeckoTerminal pool screener on one chain or one DEX: pools that match liquidity, volume, age and trade filters, with price, liquidity, volume and security flags per pool. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -669,7 +669,7 @@ class Geckoterminal(AsyncAPIResource):
         base_token: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolResponse:
-        """Full pool detail: price, reserves, GT score, security metrics, tokens, DEX and developer. Costs 2 credits.
+        """GeckoTerminal pool details by network and pool address: price, liquidity, volume, price change, GT score, security indicators, holders, tokens and DEX. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -689,7 +689,7 @@ class Geckoterminal(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolRelatedPoolsResponse:
-        """Other pools trading the same base token, with their liquidity and 24h volume. Costs 2 credits.
+        """GeckoTerminal related pools by network and pool address: other pools trading the same base token, with liquidity, 24h volume, price and price change. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -714,7 +714,7 @@ class Geckoterminal(AsyncAPIResource):
         sender: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolSenderSwapsResponse:
-        """Swaps in a pool over a time window, grouped by sender wallet. Costs 2 credits.
+        """GeckoTerminal pool swaps grouped by sender wallet over a time window: time, buy or sell action, USD value and wallet per entry. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -756,7 +756,7 @@ class Geckoterminal(AsyncAPIResource):
         sender: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolSwapsResponse:
-        """Individual swaps in a pool. Defaults to the latest swaps when neither cursor is supplied. Pass a unix timestamp or a returned cursor to paginate. Costs 2 credits.
+        """GeckoTerminal pool trades by network and pool address: each swap with time, transaction hash, wallet, token amounts, prices and USD value. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -792,7 +792,7 @@ class Geckoterminal(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolTokenInfoSnapshotsResponse:
-        """Descriptions, socials and metadata for both tokens in a pool, as last snapshotted. Costs 2 credits.
+        """GeckoTerminal token info for both tokens in a pool: name, symbol, description, social links, market cap, supply and verification status. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -812,7 +812,7 @@ class Geckoterminal(AsyncAPIResource):
         period: HolderHistoryPeriodParam = "1W",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TokenHistoricalHoldersResponse:
-        """Holder count over time, as a series of snapshots. Costs 2 credits.
+        """GeckoTerminal token holder count over time by network and address: a series of holder count snapshots with timestamps. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -834,7 +834,7 @@ class Geckoterminal(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TokenTopHoldersResponse:
-        """Largest holders of a token, with each holder's balance and share of supply. Costs 2 credits.
+        """GeckoTerminal top holders of a token by network and address: wallet, amount, share of supply, USD value, label and PnL per holder. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -853,7 +853,7 @@ class Geckoterminal(AsyncAPIResource):
         pool_creation_hours_ago_lte: int = 72,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LatestPoolsResponse:
-        """Newly created pools across every chain, newest first. Costs 2 credits.
+        """GeckoTerminal newly created pools on all chains, newest first: price, liquidity, volume, creation time, holders and security flags. For one chain use GeckoTerminal new pools by network. Costs 2 credits.
 
         Args:
             page: 1-based result page.
@@ -874,7 +874,7 @@ class Geckoterminal(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> RevivalRadarPoolsResponse:
-        """Revival Radar: older pools whose trading activity has re-accelerated. Costs 2 credits.
+        """GeckoTerminal Revival Radar: older pools whose trading activity is picking up again, with price, liquidity, volume, price change and creation time. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -909,7 +909,7 @@ class Geckoterminal(AsyncAPIResource):
         volume_24h: RangeFilter | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolsResponse:
-        """Screen pools across every chain by liquidity, volume, age, holders, taxes and trade counts. Costs 2 credits.
+        """GeckoTerminal pool screener on all chains: pools that match liquidity, volume, age, holder, tax and trade count filters, with price, liquidity, volume and security flags per pool. Costs 2 credits.
 
         Args:
             buy_tax: Buy tax percentage.
@@ -971,7 +971,7 @@ class Geckoterminal(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> SearchResponse:
-        """Search tokens, pools, pairs, categories, chains and DEXes by name, symbol or address. Costs 2 credits.
+        """GeckoTerminal search for tokens, pools, categories, chains and DEXes by name, symbol or address: matching pools with price, liquidity, volume, market cap and GT score. Costs 2 credits.
 
         Args:
             query: Free-text query matched against tokens, pools, categories, chains
@@ -988,7 +988,7 @@ class Geckoterminal(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> SearchTrendsResponse:
-        """What other users are searching for right now, as shown in the empty search box. Costs 2 credits.
+        """GeckoTerminal trending searches: the pools other users search for right now, with base token, network, DEX, price change, 24h volume and liquidity. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1004,7 +1004,7 @@ class Geckoterminal(AsyncAPIResource):
         page: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TagsResponse:
-        """Token categories (meme, defi, ai-agents, launchpads) with each category's top tokens. Costs 2 credits.
+        """GeckoTerminal token categories such as meme, DeFi, AI agents and launchpads: each category with 24h volume, buys and sells, liquidity, FDV and its top tokens. Costs 2 credits.
 
         Args:
             page: 1-based result page.
@@ -1023,7 +1023,7 @@ class Geckoterminal(AsyncAPIResource):
         page: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TagNetworkPoolsResponse:
-        """Pools belonging to one category, restricted to a single chain. Costs 2 credits.
+        """GeckoTerminal pools in one token category on a single chain: price, liquidity, volume, price change, holders and security flags per pool. Costs 2 credits.
 
         Args:
             tag: Category slug, as returned by the tags endpoint.
@@ -1043,7 +1043,7 @@ class Geckoterminal(AsyncAPIResource):
         page: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TagPoolsResponse:
-        """Pools belonging to one category, across every chain. Costs 2 credits.
+        """GeckoTerminal pools in one token category across all chains: price, liquidity, volume, price change, holders and security flags per pool. For one chain use GeckoTerminal category pools by network. Costs 2 credits.
 
         Args:
             tag: Category slug, as returned by the tags endpoint.
@@ -1061,7 +1061,7 @@ class Geckoterminal(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TokenDeveloperPastTokensResponse:
-        """Other tokens launched by the same developer, with each one's market cap and top pool. Costs 2 credits.
+        """GeckoTerminal tokens launched earlier by the same developer: each past token with name, symbol, address, market cap, FDV and top pool. Costs 2 credits.
 
         Args:
             developer_detail_id: Id of a `token_developer_detail` resource embedded
@@ -1079,7 +1079,7 @@ class Geckoterminal(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TokenTopTradersResponse:
-        """Most profitable wallets in a token, with realised and unrealised PnL, buys, sells and balance. Costs 2 credits.
+        """GeckoTerminal top traders of a token: the most profitable wallets with realized and unrealized PnL, buys, sells, USD volume and balance. Costs 2 credits.
 
         Args:
             token_id: GeckoTerminal numeric token id, as returned in a token
@@ -1098,7 +1098,7 @@ class Geckoterminal(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> WalletTokenResponse:
-        """One wallet's position in one token: buys, sells, balance and PnL. Costs 2 credits.
+        """GeckoTerminal position of one wallet in one token: buys, sells, USD volume, balance and realized and unrealized PnL. Costs 2 credits.
 
         Args:
             token_id: GeckoTerminal numeric token id, as returned in a token
@@ -1116,7 +1116,7 @@ class Geckoterminal(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TrendingLinksResponse:
-        """Returns the curated shortcuts pinned above the trending table. Costs 2 credits.
+        """GeckoTerminal trending shortcuts: the curated links pinned above the trending pools table, each with a name and path. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1134,7 +1134,7 @@ class Geckoterminal(AsyncAPIResource):
         network: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TrendingThemesResponse:
-        """Narratives currently trending, each with the pools driving it. Costs 2 credits.
+        """GeckoTerminal trending crypto narratives: each theme with its category, 24h swap volume and swap count, and the pools driving it. Costs 2 credits.
 
         Args:
             dex: Restrict results to one DEX identifier.
@@ -1157,7 +1157,7 @@ class Geckoterminal(AsyncAPIResource):
         network: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TrendsResponse:
-        """Trending tokens: the top gainers, newest pools and hottest pairs powering the home page. Costs 2 credits.
+        """GeckoTerminal trending tokens from the home page: top gainer pairs and new pools with price, price change, network, DEX and tokens. Costs 2 credits.
 
         Args:
             dex: Restrict results to one DEX identifier.
@@ -1194,7 +1194,7 @@ class SyncGeckoterminal(SyncAPIResource):
         resolution: CandlestickResolutionParam = "15",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> CandlesticksResponse:
-        """OHLCV bars for a pair, at the requested resolution and denomination. Costs 2 credits.
+        """GeckoTerminal OHLCV candles for a pool pair: open, high, low, close and volume bars, in USD or the quote token. Price chart history for a DEX pair. Costs 2 credits.
 
         Args:
             pool_id: GeckoTerminal numeric pool id, as returned in a pool resource's
@@ -1231,7 +1231,7 @@ class SyncGeckoterminal(SyncAPIResource):
         page: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DexesResponse:
-        """Indexed DEXes with their per-DEX volume and transaction metrics. Costs 2 credits.
+        """GeckoTerminal decentralized exchanges (DEXes) with 24h swap volume, swap count, liquidity, pool and token counts, network and launchpad flag. Costs 2 credits.
 
         Args:
             network: Restrict results to one network identifier.
@@ -1248,7 +1248,7 @@ class SyncGeckoterminal(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GlobalStatsResponse:
-        """Aggregate DEX market stats: total 24h volume, pool and network counts, and the fear-and-greed index. Costs 2 credits.
+        """GeckoTerminal global DEX market stats: counts of networks, DEXes, pools and tokens, the crypto fear and greed index and Ethereum gas prices. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1264,7 +1264,7 @@ class SyncGeckoterminal(SyncAPIResource):
         sort: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> NetworksResponse:
-        """Every indexed chain, with its identifier, image, and native currency. Costs 2 credits.
+        """GeckoTerminal supported blockchain networks: identifier, chain ID, native currency, image and block explorer links. For volume rankings use GeckoTerminal chain rankings. Costs 2 credits.
 
         Args:
             sort: Ordering applied to the chain list, e.g. `-24h_volume`.
@@ -1281,7 +1281,7 @@ class SyncGeckoterminal(SyncAPIResource):
         page: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> NetworkRankingsResponse:
-        """Chain leaderboard: each network with its 24h volume, transaction count and pool count. Costs 2 credits.
+        """GeckoTerminal blockchain rankings by DEX activity: each network with 24h swap volume, swap count, liquidity, and DEX, pool and token counts. Costs 2 credits.
 
         Args:
             page: 1-based result page.
@@ -1300,7 +1300,7 @@ class SyncGeckoterminal(SyncAPIResource):
         pool_creation_hours_ago_lte: int = 72,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> NetworkLatestPoolsResponse:
-        """Newly created pools on one chain, newest first. Costs 2 credits.
+        """GeckoTerminal newly created pools on one chain, newest first: price, liquidity, volume, creation time, holders and security flags. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -1346,7 +1346,7 @@ class SyncGeckoterminal(SyncAPIResource):
         volume_24h: RangeFilter | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> NetworkPoolsResponse:
-        """Screen pools on one chain, optionally narrowed to a single DEX. Costs 2 credits.
+        """GeckoTerminal pool screener on one chain or one DEX: pools that match liquidity, volume, age and trade filters, with price, liquidity, volume and security flags per pool. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -1414,7 +1414,7 @@ class SyncGeckoterminal(SyncAPIResource):
         base_token: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolResponse:
-        """Full pool detail: price, reserves, GT score, security metrics, tokens, DEX and developer. Costs 2 credits.
+        """GeckoTerminal pool details by network and pool address: price, liquidity, volume, price change, GT score, security indicators, holders, tokens and DEX. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -1434,7 +1434,7 @@ class SyncGeckoterminal(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolRelatedPoolsResponse:
-        """Other pools trading the same base token, with their liquidity and 24h volume. Costs 2 credits.
+        """GeckoTerminal related pools by network and pool address: other pools trading the same base token, with liquidity, 24h volume, price and price change. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -1459,7 +1459,7 @@ class SyncGeckoterminal(SyncAPIResource):
         sender: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolSenderSwapsResponse:
-        """Swaps in a pool over a time window, grouped by sender wallet. Costs 2 credits.
+        """GeckoTerminal pool swaps grouped by sender wallet over a time window: time, buy or sell action, USD value and wallet per entry. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -1501,7 +1501,7 @@ class SyncGeckoterminal(SyncAPIResource):
         sender: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolSwapsResponse:
-        """Individual swaps in a pool. Defaults to the latest swaps when neither cursor is supplied. Pass a unix timestamp or a returned cursor to paginate. Costs 2 credits.
+        """GeckoTerminal pool trades by network and pool address: each swap with time, transaction hash, wallet, token amounts, prices and USD value. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -1537,7 +1537,7 @@ class SyncGeckoterminal(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolTokenInfoSnapshotsResponse:
-        """Descriptions, socials and metadata for both tokens in a pool, as last snapshotted. Costs 2 credits.
+        """GeckoTerminal token info for both tokens in a pool: name, symbol, description, social links, market cap, supply and verification status. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -1557,7 +1557,7 @@ class SyncGeckoterminal(SyncAPIResource):
         period: HolderHistoryPeriodParam = "1W",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TokenHistoricalHoldersResponse:
-        """Holder count over time, as a series of snapshots. Costs 2 credits.
+        """GeckoTerminal token holder count over time by network and address: a series of holder count snapshots with timestamps. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -1579,7 +1579,7 @@ class SyncGeckoterminal(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TokenTopHoldersResponse:
-        """Largest holders of a token, with each holder's balance and share of supply. Costs 2 credits.
+        """GeckoTerminal top holders of a token by network and address: wallet, amount, share of supply, USD value, label and PnL per holder. Costs 2 credits.
 
         Args:
             network: GeckoTerminal network identifier.
@@ -1598,7 +1598,7 @@ class SyncGeckoterminal(SyncAPIResource):
         pool_creation_hours_ago_lte: int = 72,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> LatestPoolsResponse:
-        """Newly created pools across every chain, newest first. Costs 2 credits.
+        """GeckoTerminal newly created pools on all chains, newest first: price, liquidity, volume, creation time, holders and security flags. For one chain use GeckoTerminal new pools by network. Costs 2 credits.
 
         Args:
             page: 1-based result page.
@@ -1619,7 +1619,7 @@ class SyncGeckoterminal(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> RevivalRadarPoolsResponse:
-        """Revival Radar: older pools whose trading activity has re-accelerated. Costs 2 credits.
+        """GeckoTerminal Revival Radar: older pools whose trading activity is picking up again, with price, liquidity, volume, price change and creation time. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1654,7 +1654,7 @@ class SyncGeckoterminal(SyncAPIResource):
         volume_24h: RangeFilter | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PoolsResponse:
-        """Screen pools across every chain by liquidity, volume, age, holders, taxes and trade counts. Costs 2 credits.
+        """GeckoTerminal pool screener on all chains: pools that match liquidity, volume, age, holder, tax and trade count filters, with price, liquidity, volume and security flags per pool. Costs 2 credits.
 
         Args:
             buy_tax: Buy tax percentage.
@@ -1716,7 +1716,7 @@ class SyncGeckoterminal(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> SearchResponse:
-        """Search tokens, pools, pairs, categories, chains and DEXes by name, symbol or address. Costs 2 credits.
+        """GeckoTerminal search for tokens, pools, categories, chains and DEXes by name, symbol or address: matching pools with price, liquidity, volume, market cap and GT score. Costs 2 credits.
 
         Args:
             query: Free-text query matched against tokens, pools, categories, chains
@@ -1733,7 +1733,7 @@ class SyncGeckoterminal(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> SearchTrendsResponse:
-        """What other users are searching for right now, as shown in the empty search box. Costs 2 credits.
+        """GeckoTerminal trending searches: the pools other users search for right now, with base token, network, DEX, price change, 24h volume and liquidity. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1749,7 +1749,7 @@ class SyncGeckoterminal(SyncAPIResource):
         page: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TagsResponse:
-        """Token categories (meme, defi, ai-agents, launchpads) with each category's top tokens. Costs 2 credits.
+        """GeckoTerminal token categories such as meme, DeFi, AI agents and launchpads: each category with 24h volume, buys and sells, liquidity, FDV and its top tokens. Costs 2 credits.
 
         Args:
             page: 1-based result page.
@@ -1768,7 +1768,7 @@ class SyncGeckoterminal(SyncAPIResource):
         page: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TagNetworkPoolsResponse:
-        """Pools belonging to one category, restricted to a single chain. Costs 2 credits.
+        """GeckoTerminal pools in one token category on a single chain: price, liquidity, volume, price change, holders and security flags per pool. Costs 2 credits.
 
         Args:
             tag: Category slug, as returned by the tags endpoint.
@@ -1788,7 +1788,7 @@ class SyncGeckoterminal(SyncAPIResource):
         page: int = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TagPoolsResponse:
-        """Pools belonging to one category, across every chain. Costs 2 credits.
+        """GeckoTerminal pools in one token category across all chains: price, liquidity, volume, price change, holders and security flags per pool. For one chain use GeckoTerminal category pools by network. Costs 2 credits.
 
         Args:
             tag: Category slug, as returned by the tags endpoint.
@@ -1806,7 +1806,7 @@ class SyncGeckoterminal(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TokenDeveloperPastTokensResponse:
-        """Other tokens launched by the same developer, with each one's market cap and top pool. Costs 2 credits.
+        """GeckoTerminal tokens launched earlier by the same developer: each past token with name, symbol, address, market cap, FDV and top pool. Costs 2 credits.
 
         Args:
             developer_detail_id: Id of a `token_developer_detail` resource embedded
@@ -1824,7 +1824,7 @@ class SyncGeckoterminal(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TokenTopTradersResponse:
-        """Most profitable wallets in a token, with realised and unrealised PnL, buys, sells and balance. Costs 2 credits.
+        """GeckoTerminal top traders of a token: the most profitable wallets with realized and unrealized PnL, buys, sells, USD volume and balance. Costs 2 credits.
 
         Args:
             token_id: GeckoTerminal numeric token id, as returned in a token
@@ -1843,7 +1843,7 @@ class SyncGeckoterminal(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> WalletTokenResponse:
-        """One wallet's position in one token: buys, sells, balance and PnL. Costs 2 credits.
+        """GeckoTerminal position of one wallet in one token: buys, sells, USD volume, balance and realized and unrealized PnL. Costs 2 credits.
 
         Args:
             token_id: GeckoTerminal numeric token id, as returned in a token
@@ -1861,7 +1861,7 @@ class SyncGeckoterminal(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TrendingLinksResponse:
-        """Returns the curated shortcuts pinned above the trending table. Costs 2 credits.
+        """GeckoTerminal trending shortcuts: the curated links pinned above the trending pools table, each with a name and path. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1879,7 +1879,7 @@ class SyncGeckoterminal(SyncAPIResource):
         network: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TrendingThemesResponse:
-        """Narratives currently trending, each with the pools driving it. Costs 2 credits.
+        """GeckoTerminal trending crypto narratives: each theme with its category, 24h swap volume and swap count, and the pools driving it. Costs 2 credits.
 
         Args:
             dex: Restrict results to one DEX identifier.
@@ -1902,7 +1902,7 @@ class SyncGeckoterminal(SyncAPIResource):
         network: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TrendsResponse:
-        """Trending tokens: the top gainers, newest pools and hottest pairs powering the home page. Costs 2 credits.
+        """GeckoTerminal trending tokens from the home page: top gainer pairs and new pools with price, price change, network, DEX and tokens. Costs 2 credits.
 
         Args:
             dex: Restrict results to one DEX identifier.

@@ -1287,7 +1287,30 @@ class ZillowV2GetBuildingParams(BaseModel):
     """
 
 
-class ZillowV2GetHomeValueHistoryParams(BaseModel):
+class ZillowV2GetHomeValueHistoryParams1(BaseModel):
+    home_type: ZillowV2ZhviHomeType | None = ZillowV2ZhviHomeType.ALL_HOMES
+    """
+    Which homes the index covers.
+    """
+    location: Annotated[
+        str,
+        Field(
+            examples=["Austin, TX", "Austin, TX"],
+            max_length=200,
+            min_length=1,
+            pattern="\\S",
+        ),
+    ]
+    """
+    A state, county, city, ZIP code, neighborhood or borough, as you would type it into Zillow. Zillow's first matching region is used. Send this or `region_id`.
+    """
+    region_id: Annotated[int | None, Field(ge=1, le=1000000000)] = None
+    """
+    Zillow region id: `region_id` of a `/v2/zillow/locations` region suggestion or `region.id` of a market answer; `102001` is the United States. Send this or `location`.
+    """
+
+
+class ZillowV2GetHomeValueHistoryParams2(BaseModel):
     home_type: ZillowV2ZhviHomeType | None = ZillowV2ZhviHomeType.ALL_HOMES
     """
     Which homes the index covers.
@@ -1299,17 +1322,28 @@ class ZillowV2GetHomeValueHistoryParams(BaseModel):
     """
     A state, county, city, ZIP code, neighborhood or borough, as you would type it into Zillow. Zillow's first matching region is used. Send this or `region_id`.
     """
-    region_id: Annotated[int | None, Field(ge=1, le=1000000000)] = None
+    region_id: Annotated[int, Field(ge=1, le=1000000000)]
     """
     Zillow region id: `region_id` of a `/v2/zillow/locations` region suggestion or `region.id` of a market answer; `102001` is the United States. Send this or `location`.
     """
 
 
-class ZillowV2GetHomeValuesParams(BaseModel):
+class ZillowV2GetHomeValueHistoryParams(
+    RootModel[ZillowV2GetHomeValueHistoryParams1 | ZillowV2GetHomeValueHistoryParams2]
+):
+    root: ZillowV2GetHomeValueHistoryParams1 | ZillowV2GetHomeValueHistoryParams2
+
+
+class ZillowV2GetHomeValuesParams1(BaseModel):
     location: Annotated[
-        str | None,
-        Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
-    ] = None
+        str,
+        Field(
+            examples=["Austin, TX", "Austin, TX"],
+            max_length=200,
+            min_length=1,
+            pattern="\\S",
+        ),
+    ]
     """
     A state, county, city, ZIP code, neighborhood or borough, as you would type it into Zillow. Zillow's first matching region is used. Send this or `region_id`.
     """
@@ -1317,6 +1351,26 @@ class ZillowV2GetHomeValuesParams(BaseModel):
     """
     Zillow region id: `region_id` of a `/v2/zillow/locations` region suggestion or `region.id` of a market answer; `102001` is the United States. Send this or `location`.
     """
+
+
+class ZillowV2GetHomeValuesParams2(BaseModel):
+    location: Annotated[
+        str | None,
+        Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
+    ] = None
+    """
+    A state, county, city, ZIP code, neighborhood or borough, as you would type it into Zillow. Zillow's first matching region is used. Send this or `region_id`.
+    """
+    region_id: Annotated[int, Field(ge=1, le=1000000000)]
+    """
+    Zillow region id: `region_id` of a `/v2/zillow/locations` region suggestion or `region.id` of a market answer; `102001` is the United States. Send this or `location`.
+    """
+
+
+class ZillowV2GetHomeValuesParams(
+    RootModel[ZillowV2GetHomeValuesParams1 | ZillowV2GetHomeValuesParams2]
+):
+    root: ZillowV2GetHomeValuesParams1 | ZillowV2GetHomeValuesParams2
 
 
 class ZillowV2GetLenderParams(BaseModel):
@@ -1792,7 +1846,7 @@ class ZillowV2LenderProfile(BaseModel):
     screen_name: str
     nmls_id: str
     title: str | None = None
-    website_url: str
+    website_url: str | None = None
     rating_average: float | None = None
     review_count: int
     recent_review_count: int
@@ -1935,7 +1989,7 @@ class ZillowV2ListLenderReviewsParams(BaseModel):
     """
 
 
-class ZillowV2ListMapHomesParams(BaseModel):
+class ZillowV2ListMapHomesParams1(BaseModel):
     status: ZillowV2MapHomesStatus | None = ZillowV2MapHomesStatus.OFF_MARKET
     """
     `off_market` draws every home Zillow pins at street zoom: mostly unlisted homes (`homeStatus` `OTHER`), with the listed and recently sold ones among them. `on_market` draws only the homes for sale. Filter on `homeStatus` to keep one kind.
@@ -1960,18 +2014,63 @@ class ZillowV2ListMapHomesParams(BaseModel):
     """
     Western edge longitude.
     """
-    latitude: Annotated[float | None, Field(examples=[34.0972], ge=-90.0, le=90.0)] = None
+    latitude: Annotated[float, Field(examples=[34.0972, 34.0972], ge=-90.0, le=90.0)]
     """
-    Center latitude.
+    Center latitude; send with `longitude`. Send a center or a map box (`north`, `south`, `east`, `west`).
     """
     longitude: Annotated[float | None, Field(examples=[-118.4083], ge=-180.0, le=180.0)] = None
     """
-    Center longitude.
+    Center longitude; send with `latitude`.
     """
     radius_miles: Annotated[float | None, Field(ge=0.05, le=0.5)] = None
     """
     Circle radius in miles; Zillow returns about 250 homes per map, so keep it small.
     """
+
+
+class ZillowV2ListMapHomesParams2(BaseModel):
+    status: ZillowV2MapHomesStatus | None = ZillowV2MapHomesStatus.OFF_MARKET
+    """
+    `off_market` draws every home Zillow pins at street zoom: mostly unlisted homes (`homeStatus` `OTHER`), with the listed and recently sold ones among them. `on_market` draws only the homes for sale. Filter on `homeStatus` to keep one kind.
+    """
+    zip: Annotated[str | None, Field(pattern="^\\d{5}$")] = None
+    """
+    Keep only homes in this ZIP code.
+    """
+    north: Annotated[float, Field(ge=-90.0, le=90.0)]
+    """
+    Northern edge latitude.
+    """
+    south: Annotated[float | None, Field(ge=-90.0, le=90.0)] = None
+    """
+    Southern edge latitude.
+    """
+    east: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
+    """
+    Eastern edge longitude.
+    """
+    west: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
+    """
+    Western edge longitude.
+    """
+    latitude: Annotated[float | None, Field(examples=[34.0972], ge=-90.0, le=90.0)] = None
+    """
+    Center latitude; send with `longitude`. Send a center or a map box (`north`, `south`, `east`, `west`).
+    """
+    longitude: Annotated[float | None, Field(examples=[-118.4083], ge=-180.0, le=180.0)] = None
+    """
+    Center longitude; send with `latitude`.
+    """
+    radius_miles: Annotated[float | None, Field(ge=0.05, le=0.5)] = None
+    """
+    Circle radius in miles; Zillow returns about 250 homes per map, so keep it small.
+    """
+
+
+class ZillowV2ListMapHomesParams(
+    RootModel[ZillowV2ListMapHomesParams1 | ZillowV2ListMapHomesParams2]
+):
+    root: ZillowV2ListMapHomesParams1 | ZillowV2ListMapHomesParams2
 
 
 class ZillowV2ListNearbyHomesParams(BaseModel):
@@ -3634,15 +3733,20 @@ class ZillowV2Score(BaseModel):
     score: int | None
 
 
-class ZillowV2SearchAgentsParams(BaseModel):
+class ZillowV2SearchAgentsParams1(BaseModel):
     cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
     """
     `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same filters. `pagination.completion` is `exhausted` at the last page and `depth_limit` at page 25, the deepest Zillow's agent directory serves; narrow the filters to reach more agents.
     """
     location: Annotated[
-        str | None,
-        Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="[A-Za-z0-9]"),
-    ] = None
+        str,
+        Field(
+            examples=["Austin, TX", "Austin, TX"],
+            max_length=200,
+            min_length=1,
+            pattern="[A-Za-z0-9]",
+        ),
+    ]
     """
     City and state or ZIP code, as Zillow's agent directory takes it (`Austin, TX`, `10001`). Send this, `name`, or both.
     """
@@ -3651,7 +3755,7 @@ class ZillowV2SearchAgentsParams(BaseModel):
         Field(examples=["Alex"], max_length=200, min_length=1, pattern="\\S"),
     ] = None
     """
-    Agent or team name to match; without `location` it searches the whole US.
+    Agent or team name to match; without `location` it searches the whole US. Send this, `location`, or both.
     """
     is_buying: bool | None = False
     """
@@ -3681,6 +3785,61 @@ class ZillowV2SearchAgentsParams(BaseModel):
     """
     Keep only agents who speak these languages; repeat the parameter or separate with commas (`languages=spanish`).
     """
+
+
+class ZillowV2SearchAgentsParams2(BaseModel):
+    cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same filters. `pagination.completion` is `exhausted` at the last page and `depth_limit` at page 25, the deepest Zillow's agent directory serves; narrow the filters to reach more agents.
+    """
+    location: Annotated[
+        str | None,
+        Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="[A-Za-z0-9]"),
+    ] = None
+    """
+    City and state or ZIP code, as Zillow's agent directory takes it (`Austin, TX`, `10001`). Send this, `name`, or both.
+    """
+    name: Annotated[
+        str,
+        Field(examples=["Alex", "Alex"], max_length=200, min_length=1, pattern="\\S"),
+    ]
+    """
+    Agent or team name to match; without `location` it searches the whole US. Send this, `location`, or both.
+    """
+    is_buying: bool | None = False
+    """
+    Keep only agents who help buyers.
+    """
+    is_selling: bool | None = False
+    """
+    Keep only agents who help sellers.
+    """
+    is_top_agent: bool | None = False
+    """
+    Keep only Zillow's top agents.
+    """
+    min_price: Annotated[int | None, Field(ge=0, le=500000000)] = None
+    """
+    Lowest home price in USD the agent has worked with.
+    """
+    max_price: Annotated[int | None, Field(ge=0, le=500000000)] = None
+    """
+    Highest home price in USD the agent has worked with.
+    """
+    specialties: list[ZillowV2AgentSpecialty] | None = None
+    """
+    Keep only agents with these specialties; repeat the parameter or separate with commas (`specialties=luxury_homes,relocation`).
+    """
+    languages: list[ZillowV2AgentLanguage] | None = None
+    """
+    Keep only agents who speak these languages; repeat the parameter or separate with commas (`languages=spanish`).
+    """
+
+
+class ZillowV2SearchAgentsParams(
+    RootModel[ZillowV2SearchAgentsParams1 | ZillowV2SearchAgentsParams2]
+):
+    root: ZillowV2SearchAgentsParams1 | ZillowV2SearchAgentsParams2
 
 
 class ZillowV2SearchHomesByBoundsParams(BaseModel):
@@ -4323,17 +4482,22 @@ class ZillowV2SearchHomesByUrlParams(BaseModel):
     """
 
 
-class ZillowV2SearchHomesInBulkParams(BaseModel):
+class ZillowV2SearchHomesInBulkParams1(BaseModel):
     location: Annotated[
-        str | None,
-        Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
-    ] = None
+        str,
+        Field(
+            examples=["Austin, TX", "Austin, TX"],
+            max_length=200,
+            min_length=1,
+            pattern="\\S",
+        ),
+    ]
     """
     Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required.
     """
     region_id: Annotated[int | None, Field(ge=1, le=1000000000)] = None
     """
-    Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region.
+    Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region. Send `location`, `region_id`, or a map box from `north`.
     """
     region_type: ZillowV2RegionType | None = None
     """
@@ -4533,15 +4697,454 @@ class ZillowV2SearchHomesInBulkParams(BaseModel):
     """
 
 
-class ZillowV2SearchHomesParams(BaseModel):
+class ZillowV2SearchHomesInBulkParams2(BaseModel):
+    location: Annotated[
+        str | None,
+        Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
+    ] = None
+    """
+    Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required.
+    """
+    region_id: Annotated[int, Field(ge=1, le=1000000000)]
+    """
+    Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region. Send `location`, `region_id`, or a map box from `north`.
+    """
+    region_type: ZillowV2RegionType | None = None
+    """
+    The region suggestion's `region_type`; required with `region_id`.
+    """
+    north: Annotated[float | None, Field(ge=-90.0, le=90.0)] = None
+    """
+    Northern edge latitude.
+    """
+    south: Annotated[float | None, Field(ge=-90.0, le=90.0)] = None
+    """
+    Southern edge latitude.
+    """
+    east: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
+    """
+    Eastern edge longitude.
+    """
+    west: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
+    """
+    Western edge longitude.
+    """
+    status: ZillowV2ListingStatus | None = ZillowV2ListingStatus.FOR_SALE
+    """
+    `for_sale`, `for_rent`, or `sold` (Zillow's recently sold homes).
+    """
+    sort: ZillowV2SearchSort | None = ZillowV2SearchSort.RELEVANCE
+    """
+    Order of results. `relevance` is Zillow's default; on `sold` it already lists the newest sales first, like `newest`. `beds`, `baths`, `sqft` and `lot_size` sort from largest; with `for_rent`, the price sorts order by monthly rent.
+    """
+    min_price: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Lowest price in USD; monthly rent with `status=for_rent`.
+    """
+    max_price: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Highest price in USD; monthly rent with `status=for_rent`.
+    """
+    min_beds: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Fewest bedrooms.
+    """
+    max_beds: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Most bedrooms.
+    """
+    min_baths: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Fewest bathrooms. Zillow counts every bathroom, half baths included, as one.
+    """
+    min_sqft: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Smallest living area in square feet.
+    """
+    max_sqft: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Largest living area in square feet.
+    """
+    min_lot_sqft: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Smallest lot in square feet.
+    """
+    max_lot_sqft: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Largest lot in square feet.
+    """
+    min_year_built: Annotated[int | None, Field(ge=1700, le=2100)] = None
+    """
+    Built in or after this year.
+    """
+    max_year_built: Annotated[int | None, Field(ge=1700, le=2100)] = None
+    """
+    Built in or before this year.
+    """
+    max_hoa: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Highest monthly HOA fee in USD. Homes for sale or sold only.
+    """
+    days_on_zillow: ZillowV2DaysOnZillow | None = None
+    """
+    Listed within this many days (`1` to `90`) or months (`6m` to `36m`); with `status=sold`, sold within it.
+    """
+    home_types: list[ZillowV2HomeType] | None = None
+    """
+    Keep only these home types; all when omitted. `apartment` is for rentals only.
+    """
+    keywords: Annotated[str | None, Field(max_length=200, min_length=1, pattern="\\S")] = None
+    """
+    Words the listing must mention, such as `pool` or `waterfront`.
+    """
+    max_baths: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Most bathrooms; a half bath counts as one.
+    """
+    include_missing_hoa: bool | None = True
+    """
+    Keep homes without HOA data when `max_hoa` is set. Homes for sale or sold only.
+    """
+    single_story: bool | None = False
+    """
+    Single-story homes only.
+    """
+    senior_communities: ZillowV2SeniorCommunities | None = None
+    """
+    Include, exclude, or keep only 55+ communities. Homes for sale or sold only.
+    """
+    basement: ZillowV2Basement | None = None
+    """
+    Homes with a finished, unfinished, or any basement. Homes for sale or sold only.
+    """
+    garage: bool | None = False
+    """
+    Homes with a garage only.
+    """
+    min_parking_spots: Annotated[int | None, Field(ge=1, le=4)] = None
+    """
+    Fewest parking spots.
+    """
+    air_conditioning: bool | None = False
+    """
+    Homes with air conditioning only.
+    """
+    pool: bool | None = False
+    """
+    Homes with a pool only.
+    """
+    waterfront: bool | None = False
+    """
+    Waterfront homes only.
+    """
+    views: list[ZillowV2HomeView] | None = None
+    """
+    Homes with any of these views (`views=city,water`).
+    """
+    open_house: bool | None = False
+    """
+    Homes with an upcoming open house only.
+    """
+    tour_3d: bool | None = False
+    """
+    Homes with a 3D tour only.
+    """
+    price_reduced: bool | None = False
+    """
+    Homes with a price cut only. Homes for sale only.
+    """
+    listing_types: list[ZillowV2ListingType] | None = None
+    """
+    Keep only these listing types (`listing_types=owner,auction`); all when omitted. Homes for sale only.
+    """
+    sale_statuses: list[ZillowV2SaleStatus] | None = None
+    """
+    Keep only these sale statuses; active listings when omitted. Homes for sale only.
+    """
+    min_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Lowest estimated monthly payment in USD. Homes for sale only.
+    """
+    max_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Highest estimated monthly payment in USD. Homes for sale only.
+    """
+    down_payment: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Down payment in USD for the monthly payment estimate; needs a monthly payment bound.
+    """
+    pets: list[ZillowV2RentalPet] | None = None
+    """
+    Rentals that allow all these pets (`pets=cats,small_dogs`).
+    """
+    no_pets: bool | None = False
+    """
+    Rentals that allow no pets only.
+    """
+    rental_amenities: list[ZillowV2RentalAmenity] | None = None
+    """
+    Rentals with all these amenities (`rental_amenities=furnished,elevator`).
+    """
+    move_in_date: date_aliased | None = None
+    """
+    Rentals available by this date, as `YYYY-MM-DD`.
+    """
+    hide_no_move_in_date: bool | None = False
+    """
+    Drop rentals without an availability date; needs `move_in_date`.
+    """
+    rental_space: ZillowV2RentalSpace | None = None
+    """
+    Entire places, rooms, or both. Zillow lists entire places when omitted.
+    """
+    for_rent_by_owner: bool | None = False
+    """
+    Rentals listed by their owner only.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=512)] = 512
+    """
+    Most homes to return; the charge follows the homes returned.
+    """
+
+
+class ZillowV2SearchHomesInBulkParams3(BaseModel):
+    location: Annotated[
+        str | None,
+        Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
+    ] = None
+    """
+    Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required.
+    """
+    region_id: Annotated[int | None, Field(ge=1, le=1000000000)] = None
+    """
+    Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region. Send `location`, `region_id`, or a map box from `north`.
+    """
+    region_type: ZillowV2RegionType | None = None
+    """
+    The region suggestion's `region_type`; required with `region_id`.
+    """
+    north: Annotated[float, Field(ge=-90.0, le=90.0)]
+    """
+    Northern edge latitude.
+    """
+    south: Annotated[float | None, Field(ge=-90.0, le=90.0)] = None
+    """
+    Southern edge latitude.
+    """
+    east: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
+    """
+    Eastern edge longitude.
+    """
+    west: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
+    """
+    Western edge longitude.
+    """
+    status: ZillowV2ListingStatus | None = ZillowV2ListingStatus.FOR_SALE
+    """
+    `for_sale`, `for_rent`, or `sold` (Zillow's recently sold homes).
+    """
+    sort: ZillowV2SearchSort | None = ZillowV2SearchSort.RELEVANCE
+    """
+    Order of results. `relevance` is Zillow's default; on `sold` it already lists the newest sales first, like `newest`. `beds`, `baths`, `sqft` and `lot_size` sort from largest; with `for_rent`, the price sorts order by monthly rent.
+    """
+    min_price: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Lowest price in USD; monthly rent with `status=for_rent`.
+    """
+    max_price: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Highest price in USD; monthly rent with `status=for_rent`.
+    """
+    min_beds: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Fewest bedrooms.
+    """
+    max_beds: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Most bedrooms.
+    """
+    min_baths: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Fewest bathrooms. Zillow counts every bathroom, half baths included, as one.
+    """
+    min_sqft: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Smallest living area in square feet.
+    """
+    max_sqft: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Largest living area in square feet.
+    """
+    min_lot_sqft: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Smallest lot in square feet.
+    """
+    max_lot_sqft: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Largest lot in square feet.
+    """
+    min_year_built: Annotated[int | None, Field(ge=1700, le=2100)] = None
+    """
+    Built in or after this year.
+    """
+    max_year_built: Annotated[int | None, Field(ge=1700, le=2100)] = None
+    """
+    Built in or before this year.
+    """
+    max_hoa: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Highest monthly HOA fee in USD. Homes for sale or sold only.
+    """
+    days_on_zillow: ZillowV2DaysOnZillow | None = None
+    """
+    Listed within this many days (`1` to `90`) or months (`6m` to `36m`); with `status=sold`, sold within it.
+    """
+    home_types: list[ZillowV2HomeType] | None = None
+    """
+    Keep only these home types; all when omitted. `apartment` is for rentals only.
+    """
+    keywords: Annotated[str | None, Field(max_length=200, min_length=1, pattern="\\S")] = None
+    """
+    Words the listing must mention, such as `pool` or `waterfront`.
+    """
+    max_baths: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Most bathrooms; a half bath counts as one.
+    """
+    include_missing_hoa: bool | None = True
+    """
+    Keep homes without HOA data when `max_hoa` is set. Homes for sale or sold only.
+    """
+    single_story: bool | None = False
+    """
+    Single-story homes only.
+    """
+    senior_communities: ZillowV2SeniorCommunities | None = None
+    """
+    Include, exclude, or keep only 55+ communities. Homes for sale or sold only.
+    """
+    basement: ZillowV2Basement | None = None
+    """
+    Homes with a finished, unfinished, or any basement. Homes for sale or sold only.
+    """
+    garage: bool | None = False
+    """
+    Homes with a garage only.
+    """
+    min_parking_spots: Annotated[int | None, Field(ge=1, le=4)] = None
+    """
+    Fewest parking spots.
+    """
+    air_conditioning: bool | None = False
+    """
+    Homes with air conditioning only.
+    """
+    pool: bool | None = False
+    """
+    Homes with a pool only.
+    """
+    waterfront: bool | None = False
+    """
+    Waterfront homes only.
+    """
+    views: list[ZillowV2HomeView] | None = None
+    """
+    Homes with any of these views (`views=city,water`).
+    """
+    open_house: bool | None = False
+    """
+    Homes with an upcoming open house only.
+    """
+    tour_3d: bool | None = False
+    """
+    Homes with a 3D tour only.
+    """
+    price_reduced: bool | None = False
+    """
+    Homes with a price cut only. Homes for sale only.
+    """
+    listing_types: list[ZillowV2ListingType] | None = None
+    """
+    Keep only these listing types (`listing_types=owner,auction`); all when omitted. Homes for sale only.
+    """
+    sale_statuses: list[ZillowV2SaleStatus] | None = None
+    """
+    Keep only these sale statuses; active listings when omitted. Homes for sale only.
+    """
+    min_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Lowest estimated monthly payment in USD. Homes for sale only.
+    """
+    max_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Highest estimated monthly payment in USD. Homes for sale only.
+    """
+    down_payment: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Down payment in USD for the monthly payment estimate; needs a monthly payment bound.
+    """
+    pets: list[ZillowV2RentalPet] | None = None
+    """
+    Rentals that allow all these pets (`pets=cats,small_dogs`).
+    """
+    no_pets: bool | None = False
+    """
+    Rentals that allow no pets only.
+    """
+    rental_amenities: list[ZillowV2RentalAmenity] | None = None
+    """
+    Rentals with all these amenities (`rental_amenities=furnished,elevator`).
+    """
+    move_in_date: date_aliased | None = None
+    """
+    Rentals available by this date, as `YYYY-MM-DD`.
+    """
+    hide_no_move_in_date: bool | None = False
+    """
+    Drop rentals without an availability date; needs `move_in_date`.
+    """
+    rental_space: ZillowV2RentalSpace | None = None
+    """
+    Entire places, rooms, or both. Zillow lists entire places when omitted.
+    """
+    for_rent_by_owner: bool | None = False
+    """
+    Rentals listed by their owner only.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=512)] = 512
+    """
+    Most homes to return; the charge follows the homes returned.
+    """
+
+
+class ZillowV2SearchHomesInBulkParams(
+    RootModel[
+        ZillowV2SearchHomesInBulkParams1
+        | ZillowV2SearchHomesInBulkParams2
+        | ZillowV2SearchHomesInBulkParams3
+    ]
+):
+    root: (
+        ZillowV2SearchHomesInBulkParams1
+        | ZillowV2SearchHomesInBulkParams2
+        | ZillowV2SearchHomesInBulkParams3
+    )
+
+
+class ZillowV2SearchHomesParams1(BaseModel):
     cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
     """
     `pagination.next_cursor` from the previous page; empty for the first page.
     """
     location: Annotated[
-        str | None,
-        Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
-    ] = None
+        str,
+        Field(
+            examples=["Austin, TX", "Austin, TX"],
+            max_length=200,
+            min_length=1,
+            pattern="\\S",
+        ),
+    ]
     """
     Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required.
     """
@@ -4725,6 +5328,204 @@ class ZillowV2SearchHomesParams(BaseModel):
     """
     Rentals listed by their owner only.
     """
+
+
+class ZillowV2SearchHomesParams2(BaseModel):
+    cursor: Annotated[str | None, Field(max_length=64, pattern="^[A-Za-z0-9_-]*$")] = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first page.
+    """
+    location: Annotated[
+        str | None,
+        Field(examples=["Austin, TX"], max_length=200, min_length=1, pattern="\\S"),
+    ] = None
+    """
+    Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required.
+    """
+    region_id: Annotated[int, Field(ge=1, le=1000000000)]
+    """
+    `region_id` from `/v2/zillow/locations`, such as `20330`; send with `region_type`, not `location`.
+    """
+    region_type: ZillowV2RegionType | None = None
+    """
+    The region suggestion's `region_type`; required with `region_id`.
+    """
+    status: ZillowV2ListingStatus | None = ZillowV2ListingStatus.FOR_SALE
+    """
+    `for_sale`, `for_rent`, or `sold` (Zillow's recently sold homes).
+    """
+    sort: ZillowV2SearchSort | None = ZillowV2SearchSort.RELEVANCE
+    """
+    Order of results. `relevance` is Zillow's default; on `sold` it already lists the newest sales first, like `newest`. `beds`, `baths`, `sqft` and `lot_size` sort from largest; with `for_rent`, the price sorts order by monthly rent.
+    """
+    min_price: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Lowest price in USD; monthly rent with `status=for_rent`.
+    """
+    max_price: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Highest price in USD; monthly rent with `status=for_rent`.
+    """
+    min_beds: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Fewest bedrooms.
+    """
+    max_beds: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Most bedrooms.
+    """
+    min_baths: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Fewest bathrooms. Zillow counts every bathroom, half baths included, as one.
+    """
+    min_sqft: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Smallest living area in square feet.
+    """
+    max_sqft: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Largest living area in square feet.
+    """
+    min_lot_sqft: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Smallest lot in square feet.
+    """
+    max_lot_sqft: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Largest lot in square feet.
+    """
+    min_year_built: Annotated[int | None, Field(ge=1700, le=2100)] = None
+    """
+    Built in or after this year.
+    """
+    max_year_built: Annotated[int | None, Field(ge=1700, le=2100)] = None
+    """
+    Built in or before this year.
+    """
+    max_hoa: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Highest monthly HOA fee in USD. Homes for sale or sold only.
+    """
+    days_on_zillow: ZillowV2DaysOnZillow | None = None
+    """
+    Listed within this many days (`1` to `90`) or months (`6m` to `36m`); with `status=sold`, sold within it.
+    """
+    home_types: list[ZillowV2HomeType] | None = None
+    """
+    Keep only these home types; all when omitted. `apartment` is for rentals only.
+    """
+    keywords: Annotated[str | None, Field(max_length=200, min_length=1, pattern="\\S")] = None
+    """
+    Words the listing must mention, such as `pool` or `waterfront`.
+    """
+    max_baths: Annotated[int | None, Field(ge=0, le=20)] = None
+    """
+    Most bathrooms; a half bath counts as one.
+    """
+    include_missing_hoa: bool | None = True
+    """
+    Keep homes without HOA data when `max_hoa` is set. Homes for sale or sold only.
+    """
+    single_story: bool | None = False
+    """
+    Single-story homes only.
+    """
+    senior_communities: ZillowV2SeniorCommunities | None = None
+    """
+    Include, exclude, or keep only 55+ communities. Homes for sale or sold only.
+    """
+    basement: ZillowV2Basement | None = None
+    """
+    Homes with a finished, unfinished, or any basement. Homes for sale or sold only.
+    """
+    garage: bool | None = False
+    """
+    Homes with a garage only.
+    """
+    min_parking_spots: Annotated[int | None, Field(ge=1, le=4)] = None
+    """
+    Fewest parking spots.
+    """
+    air_conditioning: bool | None = False
+    """
+    Homes with air conditioning only.
+    """
+    pool: bool | None = False
+    """
+    Homes with a pool only.
+    """
+    waterfront: bool | None = False
+    """
+    Waterfront homes only.
+    """
+    views: list[ZillowV2HomeView] | None = None
+    """
+    Homes with any of these views (`views=city,water`).
+    """
+    open_house: bool | None = False
+    """
+    Homes with an upcoming open house only.
+    """
+    tour_3d: bool | None = False
+    """
+    Homes with a 3D tour only.
+    """
+    price_reduced: bool | None = False
+    """
+    Homes with a price cut only. Homes for sale only.
+    """
+    listing_types: list[ZillowV2ListingType] | None = None
+    """
+    Keep only these listing types (`listing_types=owner,auction`); all when omitted. Homes for sale only.
+    """
+    sale_statuses: list[ZillowV2SaleStatus] | None = None
+    """
+    Keep only these sale statuses; active listings when omitted. Homes for sale only.
+    """
+    min_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Lowest estimated monthly payment in USD. Homes for sale only.
+    """
+    max_monthly_payment: Annotated[int | None, Field(ge=0, le=1000000)] = None
+    """
+    Highest estimated monthly payment in USD. Homes for sale only.
+    """
+    down_payment: Annotated[int | None, Field(ge=0, le=1000000000)] = None
+    """
+    Down payment in USD for the monthly payment estimate; needs a monthly payment bound.
+    """
+    pets: list[ZillowV2RentalPet] | None = None
+    """
+    Rentals that allow all these pets (`pets=cats,small_dogs`).
+    """
+    no_pets: bool | None = False
+    """
+    Rentals that allow no pets only.
+    """
+    rental_amenities: list[ZillowV2RentalAmenity] | None = None
+    """
+    Rentals with all these amenities (`rental_amenities=furnished,elevator`).
+    """
+    move_in_date: date_aliased | None = None
+    """
+    Rentals available by this date, as `YYYY-MM-DD`.
+    """
+    hide_no_move_in_date: bool | None = False
+    """
+    Drop rentals without an availability date; needs `move_in_date`.
+    """
+    rental_space: ZillowV2RentalSpace | None = None
+    """
+    Entire places, rooms, or both. Zillow lists entire places when omitted.
+    """
+    for_rent_by_owner: bool | None = False
+    """
+    Rentals listed by their owner only.
+    """
+
+
+class ZillowV2SearchHomesParams(RootModel[ZillowV2SearchHomesParams1 | ZillowV2SearchHomesParams2]):
+    root: ZillowV2SearchHomesParams1 | ZillowV2SearchHomesParams2
 
 
 class ZillowV2SearchLendersParams(BaseModel):

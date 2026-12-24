@@ -173,6 +173,8 @@ def _search_places(
     longitude: float | None = None,
     strict_bbox: bool = False,
 ) -> Request[DuckDuckGoPlacesPage]:
+    if latitude is None and bbox_top_left is None:
+        raise ValueError("one of latitude, bbox_top_left is required")
     return Request(
         _PREFIX + "/places",
         DuckDuckGoPlacesPage,
@@ -310,6 +312,8 @@ def _search_videos(
 def _get_weather(
     *, latitude: float | None = None, longitude: float | None = None, place: str | None = None
 ) -> Request[DuckDuckGoWeather]:
+    if place is None and latitude is None:
+        raise ValueError("one of place, latitude is required")
     return Request(
         _PREFIX + "/weather",
         DuckDuckGoWeather,
@@ -335,7 +339,7 @@ class Duckduckgo(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoAiAnswer:
-        """Get the AI-written answer to a question. Costs 1 credit.
+        """DuckDuckGo AI answer: ask a question in plain text and get an AI-written answer as markdown and text, with tables and cited sources with title and URL. Costs 1 credit.
 
         Args:
             query: Question to answer.
@@ -354,7 +358,7 @@ class Duckduckgo(AsyncAPIResource):
         to: str = "usd",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoCryptoConversion:
-        """Convert an amount of a cryptocurrency into another coin or currency. `quotes[].price` is the price of the whole `amount`. Costs 1 credit.
+        """DuckDuckGo crypto converter: convert an amount of a cryptocurrency into another coin or currency. `quotes[].price` is the price of the whole `amount`. Costs 1 credit.
 
         Args:
             from_: Coin symbol to convert from.
@@ -375,7 +379,7 @@ class Duckduckgo(AsyncAPIResource):
         amount: float = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoCurrencyConversion:
-        """Convert an amount between two currencies at the mid-market rate. `to[].mid` is the converted amount, not the rate. Costs 1 credit.
+        """DuckDuckGo currency converter: convert an amount between currencies at the mid-market exchange rate. `to[].mid` is the converted amount, not the rate. Costs 1 credit.
 
         Args:
             from_: Currency to convert from, an ISO 4217 code.
@@ -396,7 +400,7 @@ class Duckduckgo(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoHackerNewsSearch:
-        """Search Hacker News stories. Costs 1 credit.
+        """Hacker News story search by keyword: title, URL, points, comment count, author and creation date, with the total result count and pages. Costs 1 credit.
 
         Args:
             query: Words to find in Hacker News stories.
@@ -422,7 +426,7 @@ class Duckduckgo(AsyncAPIResource):
         type: DuckDuckGoImageTypeParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoImagesPage:
-        """Search images, up to 100 per page. Costs 2 credits.
+        """DuckDuckGo image search by keyword, up to 100 per page: image URL, thumbnail, title, source page, width and height, plus related searches. Costs 2 credits.
 
         Args:
             query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
@@ -467,7 +471,7 @@ class Duckduckgo(AsyncAPIResource):
         skip_disambiguation: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoInstantAnswer:
-        """Look up the instant answer for a query. Costs 1 credit.
+        """DuckDuckGo Instant Answer for a query: the short answer, definition or abstract with its source, plus facts, related topics, official website and image. Costs 1 credit.
 
         Args:
             query: Topic, name or question.
@@ -494,7 +498,7 @@ class Duckduckgo(AsyncAPIResource):
         source: DuckDuckGoNewsSourceParam = "bing",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoNewsPage:
-        """Search news articles, up to 30 per page. Costs 1 credit.
+        """DuckDuckGo news search: headlines for a query, up to 30 per page, with source, publish time, snippet and URL. For full text use DuckDuckGo news articles. Costs 1 credit.
 
         Args:
             query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
@@ -536,7 +540,7 @@ class Duckduckgo(AsyncAPIResource):
         source: DuckDuckGoNewsSourceParam = "bing",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoNewsArticlesPage:
-        """Search news articles and read each one's full text from its publisher. Costs 3 credits per 1 results.
+        """DuckDuckGo news search with full article text: news articles for a query, each with its full body text, author, source, publish time and URL. Costs 3 credits per 1 results.
 
         Args:
             query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
@@ -578,16 +582,21 @@ class Duckduckgo(AsyncAPIResource):
         strict_bbox: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoPlacesPage:
-        """Search places and businesses around a point or in a map box; send one of the two. Costs 1 credit.
+        """DuckDuckGo local search: businesses and places around a point or in a map box, with address, phone, website, rating, review count and opening hours. Costs 1 credit.
 
         Args:
             query: What to find, such as `coffee shops`; search around a point or
                 inside a box.
             bbox_bottom_right: South-east corner of a map box as
-                `latitude,longitude`.
-            bbox_top_left: North-west corner of a map box as `latitude,longitude`.
-            latitude: Latitude; send with `longitude`.
-            longitude: Longitude; send with `latitude`.
+                `latitude,longitude`; send with `bbox_top_left`. Send a box or a
+                point (`latitude` and `longitude`).
+            bbox_top_left: North-west corner of a map box as `latitude,longitude`;
+                send with `bbox_bottom_right`. Send a box or a point (`latitude` and
+                `longitude`).
+            latitude: Latitude; send with `longitude`. Send a point or a box
+                (`bbox_top_left` and `bbox_bottom_right`).
+            longitude: Longitude; send with `latitude`. Send a point or a box
+                (`bbox_top_left` and `bbox_bottom_right`).
             strict_bbox: Only places inside the box; needs a box.
             timeout: Overrides the client's timeout for this request.
 
@@ -618,7 +627,7 @@ class Duckduckgo(AsyncAPIResource):
         safe_search: DuckDuckGoSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoWebPage:
-        """Search the web. Costs 2 credits.
+        """DuckDuckGo web search: the web results page for a query, with position, title, URL and snippet, plus ads, AI answer, knowledge panel and related searches. Costs 2 credits.
 
         Args:
             query: Search text; quotes, `-word`, `site:`, `filetype:` and `!safeon`
@@ -662,7 +671,7 @@ class Duckduckgo(AsyncAPIResource):
         safe_search: DuckDuckGoSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoWebPageWithPlaces:
-        """Search the web and list the local places around a point, in one call. Costs 3 credits.
+        """DuckDuckGo web search with local places: the web results page for a query plus the businesses and places around a point, in one call. Costs 3 credits.
 
         Args:
             latitude: Latitude.
@@ -701,7 +710,7 @@ class Duckduckgo(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoShoppingPage:
-        """Search products on sale. Each filter and sort option carries a cursor that applies it. Costs 2 credits.
+        """DuckDuckGo shopping search: products on sale for a keyword, with price, original price, rating, review count, merchant and image, plus filters and sort options. Costs 2 credits.
 
         Args:
             query: Product to search for; `!bangs` are refused.
@@ -721,7 +730,7 @@ class Duckduckgo(AsyncAPIResource):
         offers_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoProductOffers:
-        """List the merchants offering a product found by a shopping search. Costs 1 credit.
+        """DuckDuckGo product offers: the merchants selling one product from a DuckDuckGo shopping search, with price, original price, rating and URL. Costs 1 credit.
 
         Args:
             offers_id: A product's `offers_id` from `/shopping` results.
@@ -738,7 +747,7 @@ class Duckduckgo(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoStockFundamentals:
-        """Get a stock's market cap and average daily volume. Costs 1 credit.
+        """DuckDuckGo stock fundamentals by ticker symbol: market cap and average daily trading volume. Costs 1 credit.
 
         Args:
             symbol: Ticker symbol, such as `AAPL`.
@@ -755,7 +764,7 @@ class Duckduckgo(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoStockIntraday:
-        """Get a stock's minute-by-minute prices for the latest session. Costs 1 credit.
+        """DuckDuckGo intraday stock prices by ticker symbol: minute-by-minute prices for the latest trading session. Costs 1 credit.
 
         Args:
             symbol: Ticker symbol, such as `AAPL`.
@@ -772,7 +781,7 @@ class Duckduckgo(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoStockQuote:
-        """Get a stock's latest price and day range. `marketCap` and `avgTotalVolume` are null here; `/fundamentals` returns them. Costs 1 credit.
+        """DuckDuckGo stock quote by ticker: latest price, change, day range, previous close, 52-week range and P/E. `marketCap` and `avgTotalVolume` are null here. Costs 1 credit.
 
         Args:
             symbol: Ticker symbol, such as `AAPL`.
@@ -790,7 +799,7 @@ class Duckduckgo(AsyncAPIResource):
         region: DuckDuckGoRegionParam = "us-en",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoSuggestions:
-        """Suggest search completions for partial text. Costs 1 credit.
+        """DuckDuckGo autocomplete: search suggestions for partly typed text in one region. Costs 1 credit.
 
         Args:
             query: Start of a search to complete.
@@ -811,7 +820,7 @@ class Duckduckgo(AsyncAPIResource):
         from_: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoTranslation:
-        """Translate text into another language, detecting the source language when `from` is omitted. Costs 1 credit.
+        """DuckDuckGo Translate: translate text into another language and get the translation and the detected source language. Costs 1 credit.
 
         Args:
             text: Text to translate.
@@ -835,7 +844,7 @@ class Duckduckgo(AsyncAPIResource):
         safe_search: DuckDuckGoMediaSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoVideosPage:
-        """Search videos, up to 60 per page. Costs 1 credit.
+        """DuckDuckGo video search by keyword, up to 60 per page: title, URL, view count, duration, publish date, channel, platform and thumbnail. Costs 1 credit.
 
         Args:
             query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
@@ -873,7 +882,7 @@ class Duckduckgo(AsyncAPIResource):
         place: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoWeather:
-        """Get the weather and forecast for a place or a point, in metric units. Costs 3 credits.
+        """DuckDuckGo weather for a place or a point: current conditions, hourly and daily forecast and weather alerts, in metric units. Costs 3 credits.
 
         Args:
             latitude: Latitude, such as `40.7128`; send with `longitude`, not
@@ -910,7 +919,7 @@ class SyncDuckduckgo(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoAiAnswer:
-        """Get the AI-written answer to a question. Costs 1 credit.
+        """DuckDuckGo AI answer: ask a question in plain text and get an AI-written answer as markdown and text, with tables and cited sources with title and URL. Costs 1 credit.
 
         Args:
             query: Question to answer.
@@ -929,7 +938,7 @@ class SyncDuckduckgo(SyncAPIResource):
         to: str = "usd",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoCryptoConversion:
-        """Convert an amount of a cryptocurrency into another coin or currency. `quotes[].price` is the price of the whole `amount`. Costs 1 credit.
+        """DuckDuckGo crypto converter: convert an amount of a cryptocurrency into another coin or currency. `quotes[].price` is the price of the whole `amount`. Costs 1 credit.
 
         Args:
             from_: Coin symbol to convert from.
@@ -950,7 +959,7 @@ class SyncDuckduckgo(SyncAPIResource):
         amount: float = 1,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoCurrencyConversion:
-        """Convert an amount between two currencies at the mid-market rate. `to[].mid` is the converted amount, not the rate. Costs 1 credit.
+        """DuckDuckGo currency converter: convert an amount between currencies at the mid-market exchange rate. `to[].mid` is the converted amount, not the rate. Costs 1 credit.
 
         Args:
             from_: Currency to convert from, an ISO 4217 code.
@@ -969,7 +978,7 @@ class SyncDuckduckgo(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoHackerNewsSearch:
-        """Search Hacker News stories. Costs 1 credit.
+        """Hacker News story search by keyword: title, URL, points, comment count, author and creation date, with the total result count and pages. Costs 1 credit.
 
         Args:
             query: Words to find in Hacker News stories.
@@ -995,7 +1004,7 @@ class SyncDuckduckgo(SyncAPIResource):
         type: DuckDuckGoImageTypeParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoImagesPage:
-        """Search images, up to 100 per page. Costs 2 credits.
+        """DuckDuckGo image search by keyword, up to 100 per page: image URL, thumbnail, title, source page, width and height, plus related searches. Costs 2 credits.
 
         Args:
             query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
@@ -1040,7 +1049,7 @@ class SyncDuckduckgo(SyncAPIResource):
         skip_disambiguation: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoInstantAnswer:
-        """Look up the instant answer for a query. Costs 1 credit.
+        """DuckDuckGo Instant Answer for a query: the short answer, definition or abstract with its source, plus facts, related topics, official website and image. Costs 1 credit.
 
         Args:
             query: Topic, name or question.
@@ -1067,7 +1076,7 @@ class SyncDuckduckgo(SyncAPIResource):
         source: DuckDuckGoNewsSourceParam = "bing",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoNewsPage:
-        """Search news articles, up to 30 per page. Costs 1 credit.
+        """DuckDuckGo news search: headlines for a query, up to 30 per page, with source, publish time, snippet and URL. For full text use DuckDuckGo news articles. Costs 1 credit.
 
         Args:
             query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
@@ -1109,7 +1118,7 @@ class SyncDuckduckgo(SyncAPIResource):
         source: DuckDuckGoNewsSourceParam = "bing",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoNewsArticlesPage:
-        """Search news articles and read each one's full text from its publisher. Costs 3 credits per 1 results.
+        """DuckDuckGo news search with full article text: news articles for a query, each with its full body text, author, source, publish time and URL. Costs 3 credits per 1 results.
 
         Args:
             query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
@@ -1151,16 +1160,21 @@ class SyncDuckduckgo(SyncAPIResource):
         strict_bbox: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoPlacesPage:
-        """Search places and businesses around a point or in a map box; send one of the two. Costs 1 credit.
+        """DuckDuckGo local search: businesses and places around a point or in a map box, with address, phone, website, rating, review count and opening hours. Costs 1 credit.
 
         Args:
             query: What to find, such as `coffee shops`; search around a point or
                 inside a box.
             bbox_bottom_right: South-east corner of a map box as
-                `latitude,longitude`.
-            bbox_top_left: North-west corner of a map box as `latitude,longitude`.
-            latitude: Latitude; send with `longitude`.
-            longitude: Longitude; send with `latitude`.
+                `latitude,longitude`; send with `bbox_top_left`. Send a box or a
+                point (`latitude` and `longitude`).
+            bbox_top_left: North-west corner of a map box as `latitude,longitude`;
+                send with `bbox_bottom_right`. Send a box or a point (`latitude` and
+                `longitude`).
+            latitude: Latitude; send with `longitude`. Send a point or a box
+                (`bbox_top_left` and `bbox_bottom_right`).
+            longitude: Longitude; send with `latitude`. Send a point or a box
+                (`bbox_top_left` and `bbox_bottom_right`).
             strict_bbox: Only places inside the box; needs a box.
             timeout: Overrides the client's timeout for this request.
 
@@ -1191,7 +1205,7 @@ class SyncDuckduckgo(SyncAPIResource):
         safe_search: DuckDuckGoSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoWebPage:
-        """Search the web. Costs 2 credits.
+        """DuckDuckGo web search: the web results page for a query, with position, title, URL and snippet, plus ads, AI answer, knowledge panel and related searches. Costs 2 credits.
 
         Args:
             query: Search text; quotes, `-word`, `site:`, `filetype:` and `!safeon`
@@ -1235,7 +1249,7 @@ class SyncDuckduckgo(SyncAPIResource):
         safe_search: DuckDuckGoSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoWebPageWithPlaces:
-        """Search the web and list the local places around a point, in one call. Costs 3 credits.
+        """DuckDuckGo web search with local places: the web results page for a query plus the businesses and places around a point, in one call. Costs 3 credits.
 
         Args:
             latitude: Latitude.
@@ -1274,7 +1288,7 @@ class SyncDuckduckgo(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoShoppingPage:
-        """Search products on sale. Each filter and sort option carries a cursor that applies it. Costs 2 credits.
+        """DuckDuckGo shopping search: products on sale for a keyword, with price, original price, rating, review count, merchant and image, plus filters and sort options. Costs 2 credits.
 
         Args:
             query: Product to search for; `!bangs` are refused.
@@ -1294,7 +1308,7 @@ class SyncDuckduckgo(SyncAPIResource):
         offers_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoProductOffers:
-        """List the merchants offering a product found by a shopping search. Costs 1 credit.
+        """DuckDuckGo product offers: the merchants selling one product from a DuckDuckGo shopping search, with price, original price, rating and URL. Costs 1 credit.
 
         Args:
             offers_id: A product's `offers_id` from `/shopping` results.
@@ -1311,7 +1325,7 @@ class SyncDuckduckgo(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoStockFundamentals:
-        """Get a stock's market cap and average daily volume. Costs 1 credit.
+        """DuckDuckGo stock fundamentals by ticker symbol: market cap and average daily trading volume. Costs 1 credit.
 
         Args:
             symbol: Ticker symbol, such as `AAPL`.
@@ -1328,7 +1342,7 @@ class SyncDuckduckgo(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoStockIntraday:
-        """Get a stock's minute-by-minute prices for the latest session. Costs 1 credit.
+        """DuckDuckGo intraday stock prices by ticker symbol: minute-by-minute prices for the latest trading session. Costs 1 credit.
 
         Args:
             symbol: Ticker symbol, such as `AAPL`.
@@ -1345,7 +1359,7 @@ class SyncDuckduckgo(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoStockQuote:
-        """Get a stock's latest price and day range. `marketCap` and `avgTotalVolume` are null here; `/fundamentals` returns them. Costs 1 credit.
+        """DuckDuckGo stock quote by ticker: latest price, change, day range, previous close, 52-week range and P/E. `marketCap` and `avgTotalVolume` are null here. Costs 1 credit.
 
         Args:
             symbol: Ticker symbol, such as `AAPL`.
@@ -1363,7 +1377,7 @@ class SyncDuckduckgo(SyncAPIResource):
         region: DuckDuckGoRegionParam = "us-en",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoSuggestions:
-        """Suggest search completions for partial text. Costs 1 credit.
+        """DuckDuckGo autocomplete: search suggestions for partly typed text in one region. Costs 1 credit.
 
         Args:
             query: Start of a search to complete.
@@ -1384,7 +1398,7 @@ class SyncDuckduckgo(SyncAPIResource):
         from_: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoTranslation:
-        """Translate text into another language, detecting the source language when `from` is omitted. Costs 1 credit.
+        """DuckDuckGo Translate: translate text into another language and get the translation and the detected source language. Costs 1 credit.
 
         Args:
             text: Text to translate.
@@ -1408,7 +1422,7 @@ class SyncDuckduckgo(SyncAPIResource):
         safe_search: DuckDuckGoMediaSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoVideosPage:
-        """Search videos, up to 60 per page. Costs 1 credit.
+        """DuckDuckGo video search by keyword, up to 60 per page: title, URL, view count, duration, publish date, channel, platform and thumbnail. Costs 1 credit.
 
         Args:
             query: Search text; quotes, `-word`, `site:` and `!safeoff` work; other
@@ -1446,7 +1460,7 @@ class SyncDuckduckgo(SyncAPIResource):
         place: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> DuckDuckGoWeather:
-        """Get the weather and forecast for a place or a point, in metric units. Costs 3 credits.
+        """DuckDuckGo weather for a place or a point: current conditions, hourly and daily forecast and weather alerts, in metric units. Costs 3 credits.
 
         Args:
             latitude: Latitude, such as `40.7128`; send with `longitude`, not

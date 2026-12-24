@@ -12,6 +12,7 @@ from .._base_client import encode_path
 from .._resource import AsyncAPIResource, Request, SyncAPIResource
 from .._types import NotGiven, Timeout, not_given
 from ..facebook import (
+    CityEventTimeParam,
     CommentSortParam,
     EventDateRangeParam,
     FacebookCityEventsPage,
@@ -69,11 +70,13 @@ def _list_comment_replies(comment_id: str, *, cursor: str) -> Request[FacebookRe
     )
 
 
-def _list_city_events(city_id: str, *, cursor: str = "") -> Request[FacebookCityEventsPage]:
+def _list_city_events(
+    city_id: str, *, cursor: str = "", time: CityEventTimeParam | None = None
+) -> Request[FacebookCityEventsPage]:
     return Request(
         encode_path(_PREFIX + "/events/cities/{city_id}", city_id=city_id),
         FacebookCityEventsPage,
-        {"cursor": cursor},
+        {"cursor": cursor, "time": time},
     )
 
 
@@ -299,7 +302,7 @@ class Facebook(AsyncAPIResource):
         sort: CommentSortParam = "relevant",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookCommentsPage:
-        """List the comments on a post, photo, video or reel. Costs 3 credits.
+        """Facebook comments on a post, photo, video or reel by feedback ID: comment text, author, date, reactions and reply count. Costs 3 credits.
 
         Args:
             feedback_id: `feedback_id` of a post, photo, video or reel, as the posts
@@ -323,7 +326,7 @@ class Facebook(AsyncAPIResource):
         cursor: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookRepliesPage:
-        """List the replies to a comment, 10 per page. Costs 3 credits.
+        """Facebook comment replies by comment ID: the replies to one comment on a post, photo, video or reel, with reply text, author, created time and engagement. Costs 3 credits.
 
         Args:
             comment_id: The comment's `id`.
@@ -341,21 +344,26 @@ class Facebook(AsyncAPIResource):
         city_id: str,
         *,
         cursor: str = "",
+        time: CityEventTimeParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookCityEventsPage:
-        """List the events Facebook suggests in a city, 12 per page. Costs 3 credits.
+        """Facebook events in a city by city ID: the events Facebook suggests in one city, with name, date and time, place, price, and going and interested counts. Costs 3 credits.
 
         Args:
             city_id: A city page id: `locations[].city_id` from
                 `/marketplace/locations`.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page.
+            time: Only events in this time window, in the city's own time zone.
+                Leave out for every upcoming event.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
             A :class:`~tapline.facebook.FacebookCityEventsPage`.
         """
-        return await self._send(_list_city_events(city_id, cursor=cursor), timeout=timeout)
+        return await self._send(
+            _list_city_events(city_id, cursor=cursor, time=time), timeout=timeout
+        )
 
     async def search_events(
         self,
@@ -369,7 +377,7 @@ class Facebook(AsyncAPIResource):
         start_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookEventSearchPage:
-        """Search public events by keyword. Costs 3 credits.
+        """Facebook event search by keyword: find public events with name, date and time, place, price, going and interested counts and event URL. Costs 3 credits.
 
         Args:
             query: Search text.
@@ -407,7 +415,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookEvent:
-        """Get an event's header card. Costs 3 credits.
+        """Facebook event details by event ID: an event's header card with name, date and time, place, price, cover photo and online or canceled status. Costs 3 credits.
 
         Args:
             event_id: Numeric event id.
@@ -424,7 +432,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookEventAbout:
-        """Get an event's About section. Costs 3 credits.
+        """Facebook event About by event ID: an event's description, hosts, ticket link, duration, attendance and place, plus suggested events. Costs 3 credits.
 
         Args:
             event_id: Numeric event id.
@@ -441,7 +449,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookGroup:
-        """Get a public group's header. Costs 3 credits.
+        """Facebook group details by group ID: a public group's header with name, privacy, member count, cover photo, picture and tabs. Costs 3 credits.
 
         Args:
             group_id: Numeric group id; `/resolve` turns a group URL into one.
@@ -458,7 +466,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookGroupAbout:
-        """Get a public group's About tab. Costs 3 credits.
+        """Facebook group About tab by group ID: a public group's description, rules, admins and moderators, creation date, member count and post activity. Costs 3 credits.
 
         Args:
             group_id: Numeric group id; `/resolve` turns a group URL into one.
@@ -475,7 +483,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookGroupEvents:
-        """List a public group's upcoming and recent past events. Costs 3 credits.
+        """Facebook group events by group ID: a public group's upcoming and recent past events with name, date and time, place and price. Costs 3 credits.
 
         Args:
             group_id: Numeric group id; `/resolve` turns a group URL into one.
@@ -493,7 +501,7 @@ class Facebook(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookGroupPhotosPage:
-        """List a public group's photos, 8 per page. Costs 3 credits.
+        """Facebook group photos by group ID: a public group's photos with image URL, thumbnail and alt text. Costs 3 credits.
 
         Args:
             group_id: Numeric group id; `/resolve` turns a group URL into one.
@@ -514,7 +522,7 @@ class Facebook(AsyncAPIResource):
         sort: GroupSortParam = "top",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPostsPage:
-        """List a public group's posts, 3 per page. Costs 5 credits.
+        """Facebook group posts by group ID: the feed of a public Facebook group with post text, date, author, reactions, comments and attachments. Costs 5 credits.
 
         Args:
             group_id: Numeric group id; `/resolve` turns a group URL into one.
@@ -537,7 +545,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookHashtagPosts:
-        """List the top public posts for a hashtag. Logged-out visitors get only this first page. Costs 3 credits.
+        """Facebook hashtag posts: the top public posts for a hashtag, with post text, date, URL, author, reactions, comments, shares, attachments and top comments. Only this first page. Costs 3 credits.
 
         Args:
             hashtag: The hashtag without `#`.
@@ -555,7 +563,7 @@ class Facebook(AsyncAPIResource):
         include_like_count: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageProfile:
-        """Get a page or public profile from its link: header, Intro card, followers and talking about in one call. Costs 3 credits.
+        """Facebook page by URL: a page or public profile from any facebook.com link, with its header, Intro card (bio, website, email, phone) and follower count in one call. Costs 3 credits.
 
         Args:
             url: A facebook.com URL or path, such as
@@ -578,7 +586,7 @@ class Facebook(AsyncAPIResource):
         username: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageSummary:
-        """Look up a page by its username. Costs 3 credits.
+        """Facebook page lookup by username: find a page from its handle, as in facebook.com/NASA, and get its page ID, profile ID, name, category, likes and followers. Costs 3 credits.
 
         Args:
             username: The page's username, as in `facebook.com/NASA`.
@@ -596,7 +604,7 @@ class Facebook(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageVideosPage:
-        """List a page's videos tab, 9 videos per page. Costs 3 credits.
+        """Facebook page videos by page ID: videos uploaded by a page with title, description, views, reactions, duration and video URL, plus the page's popular videos and shows. Costs 3 credits.
 
         Args:
             page_id: The page's `page_id`, such as `54971236771`, from `page_id` on
@@ -616,7 +624,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPage:
-        """Get a page or public profile's header and its tabs. Costs 3 credits.
+        """Facebook page details by profile ID: a page or public profile header with name, username, category, likes, followers, verified status, linked Instagram, profile and cover photo, and its tabs. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -636,7 +644,7 @@ class Facebook(AsyncAPIResource):
         collection_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageAboutSection:
-        """Get one section of a page's About tab, such as contact info or page transparency. Costs 5 credits.
+        """Facebook page About tab by profile ID: one About section, such as contact info or page transparency with creation date, ads status and confirmed owner. Costs 5 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -661,7 +669,7 @@ class Facebook(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageEventsPage:
-        """List a page's upcoming events, or its past events with the past collection. Costs 3 credits.
+        """Facebook page events by profile ID: a page's upcoming or past events with name, date and time, place, price, and going and interested counts. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -687,7 +695,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPagePeople:
-        """List the first followers Facebook shows for a page. Logged-out visitors see only this first page, so there is no cursor. Costs 3 credits.
+        """Facebook page followers by profile ID: the first followers Facebook shows for a page, with each person's name, username, profile URL and picture. Only this first page, no cursor. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -707,7 +715,7 @@ class Facebook(AsyncAPIResource):
         collection_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPagePeople:
-        """List the first pages and profiles a page follows. Logged-out visitors see only this first page, so there is no cursor. Costs 3 credits.
+        """Facebook page following by profile ID: the first pages and profiles a page follows, with each one's name, username, profile URL and picture. Only this first page, no cursor. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -730,7 +738,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageIntro:
-        """Get the Intro card of a page or public profile. Costs 3 credits.
+        """Facebook page Intro card by profile ID: a page or public profile's bio, category, websites, social links, emails, phones, addresses, hours and rating. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -751,7 +759,7 @@ class Facebook(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPagePhotosPage:
-        """List a page's photos, or its albums with the albums collection. Costs 3 credits.
+        """Facebook page photos by profile ID: a page's photos with image URL and caption, or its photo albums with title and photo count. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -778,7 +786,7 @@ class Facebook(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPostsPage:
-        """List a page's posts, newest first, 3 per page. Costs 6 credits.
+        """Facebook page posts by profile ID, newest first: post text, date, URL, reactions, comments and shares, photos and videos, top comments and author of a page or public profile. Costs 6 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -800,7 +808,7 @@ class Facebook(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageReelsPage:
-        """List a page's Reels tab, 10 reels per page, newest first. Costs 3 credits.
+        """Facebook page reels by profile ID, newest first: caption, views, reactions, comments, shares, video URL, duration and audio track of each reel. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -821,7 +829,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPhotoDetail:
-        """Get one public photo with its first comments. Costs 4 credits.
+        """Facebook photo by photo ID: one public photo with its caption, owner, date, reactions, comment and share counts, and its first comments. Costs 4 credits.
 
         Args:
             photo_id: Numeric photo id (`fbid`).
@@ -838,7 +846,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPostDetail:
-        """Get one public post with its first comments. Costs 4 credits.
+        """Facebook post details by story ID: one public post with its text, date, author, reactions, comment and share counts, photos and videos, and its first comments. Costs 4 credits.
 
         Args:
             story_id: A post's `story_id`, from a posts list or `/resolve` on the
@@ -856,7 +864,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookReelDetail:
-        """Get one public reel. Costs 3 credits.
+        """Facebook reel by reel ID: one public reel with its caption, video URL, duration, views, reactions, comments, shares, owner and audio track. Costs 3 credits.
 
         Args:
             reel_id: Numeric reel id.
@@ -873,7 +881,7 @@ class Facebook(AsyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookResolvedUrl:
-        """Turn a facebook.com URL, or a share link it follows, into the ids the other routes take. Costs 3 credits.
+        """Facebook URL to IDs: resolve any facebook.com URL or share link, such as fb.watch, into the page, post, group, event, video, reel or photo ID the other Facebook endpoints take. Costs 3 credits.
 
         Args:
             url: A facebook.com URL or path, such as
@@ -891,7 +899,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookLiveVideos:
-        """List the live videos Facebook Watch features to logged-out visitors. Costs 3 credits.
+        """Facebook live videos: the live videos Facebook Watch features now, in sections, with each video's title, text, author, reactions, views and URL. Costs 3 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -908,7 +916,7 @@ class Facebook(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookVideoSearchPage:
-        """Search public videos by keyword. Costs 6 credits.
+        """Facebook video search by keyword: find Facebook videos and reels, with each result's video ID, title, text, author, views, reactions and URL. Costs 6 credits.
 
         Args:
             query: Search text.
@@ -927,7 +935,7 @@ class Facebook(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookVideoDetail:
-        """Get one public video with its first comments. Costs 4 credits.
+        """Facebook video details by video ID: one public video with its title, description, views, duration, video URL, owner, reactions and its first comments. Costs 4 credits.
 
         Args:
             video_id: Numeric video id.
@@ -959,7 +967,7 @@ class SyncFacebook(SyncAPIResource):
         sort: CommentSortParam = "relevant",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookCommentsPage:
-        """List the comments on a post, photo, video or reel. Costs 3 credits.
+        """Facebook comments on a post, photo, video or reel by feedback ID: comment text, author, date, reactions and reply count. Costs 3 credits.
 
         Args:
             feedback_id: `feedback_id` of a post, photo, video or reel, as the posts
@@ -983,7 +991,7 @@ class SyncFacebook(SyncAPIResource):
         cursor: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookRepliesPage:
-        """List the replies to a comment, 10 per page. Costs 3 credits.
+        """Facebook comment replies by comment ID: the replies to one comment on a post, photo, video or reel, with reply text, author, created time and engagement. Costs 3 credits.
 
         Args:
             comment_id: The comment's `id`.
@@ -1001,21 +1009,24 @@ class SyncFacebook(SyncAPIResource):
         city_id: str,
         *,
         cursor: str = "",
+        time: CityEventTimeParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookCityEventsPage:
-        """List the events Facebook suggests in a city, 12 per page. Costs 3 credits.
+        """Facebook events in a city by city ID: the events Facebook suggests in one city, with name, date and time, place, price, and going and interested counts. Costs 3 credits.
 
         Args:
             city_id: A city page id: `locations[].city_id` from
                 `/marketplace/locations`.
             cursor: `pagination.next_cursor` from the previous page; empty for the
                 first page.
+            time: Only events in this time window, in the city's own time zone.
+                Leave out for every upcoming event.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
             A :class:`~tapline.facebook.FacebookCityEventsPage`.
         """
-        return self._send(_list_city_events(city_id, cursor=cursor), timeout=timeout)
+        return self._send(_list_city_events(city_id, cursor=cursor, time=time), timeout=timeout)
 
     def search_events(
         self,
@@ -1029,7 +1040,7 @@ class SyncFacebook(SyncAPIResource):
         start_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookEventSearchPage:
-        """Search public events by keyword. Costs 3 credits.
+        """Facebook event search by keyword: find public events with name, date and time, place, price, going and interested counts and event URL. Costs 3 credits.
 
         Args:
             query: Search text.
@@ -1067,7 +1078,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookEvent:
-        """Get an event's header card. Costs 3 credits.
+        """Facebook event details by event ID: an event's header card with name, date and time, place, price, cover photo and online or canceled status. Costs 3 credits.
 
         Args:
             event_id: Numeric event id.
@@ -1084,7 +1095,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookEventAbout:
-        """Get an event's About section. Costs 3 credits.
+        """Facebook event About by event ID: an event's description, hosts, ticket link, duration, attendance and place, plus suggested events. Costs 3 credits.
 
         Args:
             event_id: Numeric event id.
@@ -1101,7 +1112,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookGroup:
-        """Get a public group's header. Costs 3 credits.
+        """Facebook group details by group ID: a public group's header with name, privacy, member count, cover photo, picture and tabs. Costs 3 credits.
 
         Args:
             group_id: Numeric group id; `/resolve` turns a group URL into one.
@@ -1118,7 +1129,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookGroupAbout:
-        """Get a public group's About tab. Costs 3 credits.
+        """Facebook group About tab by group ID: a public group's description, rules, admins and moderators, creation date, member count and post activity. Costs 3 credits.
 
         Args:
             group_id: Numeric group id; `/resolve` turns a group URL into one.
@@ -1135,7 +1146,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookGroupEvents:
-        """List a public group's upcoming and recent past events. Costs 3 credits.
+        """Facebook group events by group ID: a public group's upcoming and recent past events with name, date and time, place and price. Costs 3 credits.
 
         Args:
             group_id: Numeric group id; `/resolve` turns a group URL into one.
@@ -1153,7 +1164,7 @@ class SyncFacebook(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookGroupPhotosPage:
-        """List a public group's photos, 8 per page. Costs 3 credits.
+        """Facebook group photos by group ID: a public group's photos with image URL, thumbnail and alt text. Costs 3 credits.
 
         Args:
             group_id: Numeric group id; `/resolve` turns a group URL into one.
@@ -1174,7 +1185,7 @@ class SyncFacebook(SyncAPIResource):
         sort: GroupSortParam = "top",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPostsPage:
-        """List a public group's posts, 3 per page. Costs 5 credits.
+        """Facebook group posts by group ID: the feed of a public Facebook group with post text, date, author, reactions, comments and attachments. Costs 5 credits.
 
         Args:
             group_id: Numeric group id; `/resolve` turns a group URL into one.
@@ -1195,7 +1206,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookHashtagPosts:
-        """List the top public posts for a hashtag. Logged-out visitors get only this first page. Costs 3 credits.
+        """Facebook hashtag posts: the top public posts for a hashtag, with post text, date, URL, author, reactions, comments, shares, attachments and top comments. Only this first page. Costs 3 credits.
 
         Args:
             hashtag: The hashtag without `#`.
@@ -1213,7 +1224,7 @@ class SyncFacebook(SyncAPIResource):
         include_like_count: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageProfile:
-        """Get a page or public profile from its link: header, Intro card, followers and talking about in one call. Costs 3 credits.
+        """Facebook page by URL: a page or public profile from any facebook.com link, with its header, Intro card (bio, website, email, phone) and follower count in one call. Costs 3 credits.
 
         Args:
             url: A facebook.com URL or path, such as
@@ -1236,7 +1247,7 @@ class SyncFacebook(SyncAPIResource):
         username: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageSummary:
-        """Look up a page by its username. Costs 3 credits.
+        """Facebook page lookup by username: find a page from its handle, as in facebook.com/NASA, and get its page ID, profile ID, name, category, likes and followers. Costs 3 credits.
 
         Args:
             username: The page's username, as in `facebook.com/NASA`.
@@ -1254,7 +1265,7 @@ class SyncFacebook(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageVideosPage:
-        """List a page's videos tab, 9 videos per page. Costs 3 credits.
+        """Facebook page videos by page ID: videos uploaded by a page with title, description, views, reactions, duration and video URL, plus the page's popular videos and shows. Costs 3 credits.
 
         Args:
             page_id: The page's `page_id`, such as `54971236771`, from `page_id` on
@@ -1274,7 +1285,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPage:
-        """Get a page or public profile's header and its tabs. Costs 3 credits.
+        """Facebook page details by profile ID: a page or public profile header with name, username, category, likes, followers, verified status, linked Instagram, profile and cover photo, and its tabs. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -1294,7 +1305,7 @@ class SyncFacebook(SyncAPIResource):
         collection_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageAboutSection:
-        """Get one section of a page's About tab, such as contact info or page transparency. Costs 5 credits.
+        """Facebook page About tab by profile ID: one About section, such as contact info or page transparency with creation date, ads status and confirmed owner. Costs 5 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -1317,7 +1328,7 @@ class SyncFacebook(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageEventsPage:
-        """List a page's upcoming events, or its past events with the past collection. Costs 3 credits.
+        """Facebook page events by profile ID: a page's upcoming or past events with name, date and time, place, price, and going and interested counts. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -1343,7 +1354,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPagePeople:
-        """List the first followers Facebook shows for a page. Logged-out visitors see only this first page, so there is no cursor. Costs 3 credits.
+        """Facebook page followers by profile ID: the first followers Facebook shows for a page, with each person's name, username, profile URL and picture. Only this first page, no cursor. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -1363,7 +1374,7 @@ class SyncFacebook(SyncAPIResource):
         collection_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPagePeople:
-        """List the first pages and profiles a page follows. Logged-out visitors see only this first page, so there is no cursor. Costs 3 credits.
+        """Facebook page following by profile ID: the first pages and profiles a page follows, with each one's name, username, profile URL and picture. Only this first page, no cursor. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -1386,7 +1397,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageIntro:
-        """Get the Intro card of a page or public profile. Costs 3 credits.
+        """Facebook page Intro card by profile ID: a page or public profile's bio, category, websites, social links, emails, phones, addresses, hours and rating. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -1407,7 +1418,7 @@ class SyncFacebook(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPagePhotosPage:
-        """List a page's photos, or its albums with the albums collection. Costs 3 credits.
+        """Facebook page photos by profile ID: a page's photos with image URL and caption, or its photo albums with title and photo count. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -1434,7 +1445,7 @@ class SyncFacebook(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPostsPage:
-        """List a page's posts, newest first, 3 per page. Costs 6 credits.
+        """Facebook page posts by profile ID, newest first: post text, date, URL, reactions, comments and shares, photos and videos, top comments and author of a page or public profile. Costs 6 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -1456,7 +1467,7 @@ class SyncFacebook(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPageReelsPage:
-        """List a page's Reels tab, 10 reels per page, newest first. Costs 3 credits.
+        """Facebook page reels by profile ID, newest first: caption, views, reactions, comments, shares, video URL, duration and audio track of each reel. Costs 3 credits.
 
         Args:
             profile_id: The page or profile's `profile_id`, such as
@@ -1477,7 +1488,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPhotoDetail:
-        """Get one public photo with its first comments. Costs 4 credits.
+        """Facebook photo by photo ID: one public photo with its caption, owner, date, reactions, comment and share counts, and its first comments. Costs 4 credits.
 
         Args:
             photo_id: Numeric photo id (`fbid`).
@@ -1494,7 +1505,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookPostDetail:
-        """Get one public post with its first comments. Costs 4 credits.
+        """Facebook post details by story ID: one public post with its text, date, author, reactions, comment and share counts, photos and videos, and its first comments. Costs 4 credits.
 
         Args:
             story_id: A post's `story_id`, from a posts list or `/resolve` on the
@@ -1512,7 +1523,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookReelDetail:
-        """Get one public reel. Costs 3 credits.
+        """Facebook reel by reel ID: one public reel with its caption, video URL, duration, views, reactions, comments, shares, owner and audio track. Costs 3 credits.
 
         Args:
             reel_id: Numeric reel id.
@@ -1529,7 +1540,7 @@ class SyncFacebook(SyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookResolvedUrl:
-        """Turn a facebook.com URL, or a share link it follows, into the ids the other routes take. Costs 3 credits.
+        """Facebook URL to IDs: resolve any facebook.com URL or share link, such as fb.watch, into the page, post, group, event, video, reel or photo ID the other Facebook endpoints take. Costs 3 credits.
 
         Args:
             url: A facebook.com URL or path, such as
@@ -1547,7 +1558,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookLiveVideos:
-        """List the live videos Facebook Watch features to logged-out visitors. Costs 3 credits.
+        """Facebook live videos: the live videos Facebook Watch features now, in sections, with each video's title, text, author, reactions, views and URL. Costs 3 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -1564,7 +1575,7 @@ class SyncFacebook(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookVideoSearchPage:
-        """Search public videos by keyword. Costs 6 credits.
+        """Facebook video search by keyword: find Facebook videos and reels, with each result's video ID, title, text, author, views, reactions and URL. Costs 6 credits.
 
         Args:
             query: Search text.
@@ -1583,7 +1594,7 @@ class SyncFacebook(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookVideoDetail:
-        """Get one public video with its first comments. Costs 4 credits.
+        """Facebook video details by video ID: one public video with its title, description, views, duration, video URL, owner, reactions and its first comments. Costs 4 credits.
 
         Args:
             video_id: Numeric video id.

@@ -10,7 +10,7 @@ from typing import Annotated, Any, Literal, TypeAlias
 
 from pydantic import Field
 
-from tapline._models import PREFER_ENUM, BaseModel
+from tapline._models import PREFER_ENUM, BaseModel, RootModel
 
 
 class LinkedinAdDateRange(str, Enum):
@@ -176,7 +176,7 @@ class GetAdParams(BaseModel):
 class GetCompanyParams(BaseModel):
     url: Annotated[str, Field(examples=["https://www.linkedin.com/company/shopify/"])]
     """
-    A LinkedIn company, school or showcase page URL: `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as `/about/` are ignored. Use the page's name URL: LinkedIn does not show numeric-id URLs such as `/company/1035/` to logged-out visitors, so those are rejected with 422. The scheme is optional (`linkedin.com/company/shopify`).
+    A LinkedIn company, school or showcase page URL: `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as `/about/` are ignored. A numeric-id URL such as `/company/1035/` is read as the page that id names. The scheme is optional (`linkedin.com/company/shopify`).
     """
 
 
@@ -187,11 +187,15 @@ class GetCompanyPostsParams(BaseModel):
     """
     url: Annotated[str, Field(examples=["https://www.linkedin.com/company/shopify/"])]
     """
-    A LinkedIn company, school or showcase page URL: `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as `/about/` are ignored. Use the page's name URL: LinkedIn does not show numeric-id URLs such as `/company/1035/` to logged-out visitors, so those are rejected with 422. The scheme is optional (`linkedin.com/company/shopify`).
+    A LinkedIn company, school or showcase page URL: `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as `/about/` are ignored. A numeric-id URL such as `/company/1035/` is read as the page that id names. The scheme is optional (`linkedin.com/company/shopify`).
     """
 
 
 class GetJobParams(BaseModel):
+    include_posted_time: bool | None = False
+    """
+    Fill `postedAt` with the time LinkedIn posted the job, to the second, read from one more LinkedIn page per job. Off, `postedAt` is null and the call is faster.
+    """
     url: Annotated[str, Field(examples=["https://www.linkedin.com/jobs/view/4431992044/"])]
     """
     A LinkedIn job URL: `https://www.linkedin.com/jobs/view/<id>/` (with or without the title slug), or any LinkedIn jobs URL carrying `currentJobId=<id>`. The `url` of a `/jobs/search` result works.
@@ -775,11 +779,11 @@ class LinkedinCompanyResponse(BaseModel):
     """
     employeeCount: int | None
     """
-    Employees: the members LinkedIn counts as working there. LinkedIn leaves it off some guest pages, then null.
+    Employees: the members LinkedIn counts as working there. When the guest page hides it, it is read from LinkedIn's company API; null when neither has it.
     """
     followers: int | None
     """
-    The page's followers.
+    The page's followers; read from LinkedIn's company API when the guest page hides them.
     """
     website: str | None
     jobsUrl: str | None
@@ -975,6 +979,10 @@ class LinkedinJobResponse(BaseModel):
     postedText: str | None
     """
     Posted at, as the posting age LinkedIn prints, such as `2 weeks ago`; guests see no posting date.
+    """
+    postedAt: str | None
+    """
+    Posted at: the ISO time LinkedIn posted the job, to the second, such as `2026-12-08T16:03:30.000Z`; null unless `include_posted_time` is on, or when LinkedIn's job page could not be read.
     """
     applicants: str | None
     """
@@ -1660,43 +1668,41 @@ class LinkedinSimilarProfile(BaseModel):
     image: str | None
 
 
-class SearchAdsParams(BaseModel):
+class SearchAdsParams1(BaseModel):
     cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
     """
     The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
     """
     advertiser: Annotated[
-        str | None, Field(examples=["microsoft"], max_length=200, min_length=1)
-    ] = None
+        str, Field(examples=["microsoft", "microsoft"], max_length=200, min_length=1)
+    ]
     """
-    Advertiser name; LinkedIn matches names that contain it.
+    Advertiser name; LinkedIn matches names that contain it. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
     """
-    company_ids: Annotated[
-        str | None, Field(examples=["1586"], pattern="^\\d{1,12}(,\\d{1,12}){0,19}$")
-    ] = None
+    company_ids: Annotated[str | None, Field(pattern="^\\d{1,12}(,\\d{1,12}){0,19}$")] = None
     """
-    Comma-separated LinkedIn numeric company ids, up to 20 (the company `id` from `/v1/linkedin/company`).
+    Comma-separated LinkedIn numeric company ids, up to 20, such as `1035`: the company `id` from `/v1/linkedin/company`. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
     """
     keyword: Annotated[
         str | None, Field(examples=["cloud security"], max_length=200, min_length=1)
     ] = None
     """
-    A word or phrase in the ad.
+    A word or phrase in the ad. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
     """
     payer: Annotated[str | None, Field(max_length=200, min_length=1)] = None
     """
-    The name on the ad's `Paid for by` line.
+    The name on the ad's `Paid for by` line. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
     """
     countries: Annotated[
         str | None,
         Field(examples=["US,GB"], pattern="^[A-Za-z]{2}(,[A-Za-z]{2}){0,49}$"),
     ] = None
     """
-    Comma-separated ISO country codes, up to 50: only ads shown in these countries.
+    Comma-separated ISO country codes, up to 50: only ads shown in these countries. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
     """
     date_range: LinkedinAdDateRange | None = None
     """
-    Only ads that ran in this window.
+    Only ads that ran in this window. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
     """
     start_date: date_aliased | None = None
     """
@@ -1706,6 +1712,305 @@ class SearchAdsParams(BaseModel):
     """
     End of a custom range, `YYYY-MM-DD`, before today; send with `start_date`.
     """
+
+
+class SearchAdsParams2(BaseModel):
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
+    """
+    The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
+    """
+    advertiser: Annotated[
+        str | None, Field(examples=["microsoft"], max_length=200, min_length=1)
+    ] = None
+    """
+    Advertiser name; LinkedIn matches names that contain it. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    company_ids: Annotated[str, Field(pattern="^\\d{1,12}(,\\d{1,12}){0,19}$")]
+    """
+    Comma-separated LinkedIn numeric company ids, up to 20, such as `1035`: the company `id` from `/v1/linkedin/company`. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    keyword: Annotated[
+        str | None, Field(examples=["cloud security"], max_length=200, min_length=1)
+    ] = None
+    """
+    A word or phrase in the ad. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    payer: Annotated[str | None, Field(max_length=200, min_length=1)] = None
+    """
+    The name on the ad's `Paid for by` line. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    countries: Annotated[
+        str | None,
+        Field(examples=["US,GB"], pattern="^[A-Za-z]{2}(,[A-Za-z]{2}){0,49}$"),
+    ] = None
+    """
+    Comma-separated ISO country codes, up to 50: only ads shown in these countries. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    date_range: LinkedinAdDateRange | None = None
+    """
+    Only ads that ran in this window. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    start_date: date_aliased | None = None
+    """
+    Start of a custom range, `YYYY-MM-DD`, within the past year; send with `end_date`.
+    """
+    end_date: date_aliased | None = None
+    """
+    End of a custom range, `YYYY-MM-DD`, before today; send with `start_date`.
+    """
+
+
+class SearchAdsParams3(BaseModel):
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
+    """
+    The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
+    """
+    advertiser: Annotated[
+        str | None, Field(examples=["microsoft"], max_length=200, min_length=1)
+    ] = None
+    """
+    Advertiser name; LinkedIn matches names that contain it. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    company_ids: Annotated[str | None, Field(pattern="^\\d{1,12}(,\\d{1,12}){0,19}$")] = None
+    """
+    Comma-separated LinkedIn numeric company ids, up to 20, such as `1035`: the company `id` from `/v1/linkedin/company`. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    keyword: Annotated[
+        str,
+        Field(examples=["cloud security", "cloud security"], max_length=200, min_length=1),
+    ]
+    """
+    A word or phrase in the ad. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    payer: Annotated[str | None, Field(max_length=200, min_length=1)] = None
+    """
+    The name on the ad's `Paid for by` line. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    countries: Annotated[
+        str | None,
+        Field(examples=["US,GB"], pattern="^[A-Za-z]{2}(,[A-Za-z]{2}){0,49}$"),
+    ] = None
+    """
+    Comma-separated ISO country codes, up to 50: only ads shown in these countries. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    date_range: LinkedinAdDateRange | None = None
+    """
+    Only ads that ran in this window. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    start_date: date_aliased | None = None
+    """
+    Start of a custom range, `YYYY-MM-DD`, within the past year; send with `end_date`.
+    """
+    end_date: date_aliased | None = None
+    """
+    End of a custom range, `YYYY-MM-DD`, before today; send with `start_date`.
+    """
+
+
+class SearchAdsParams4(BaseModel):
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
+    """
+    The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
+    """
+    advertiser: Annotated[
+        str | None, Field(examples=["microsoft"], max_length=200, min_length=1)
+    ] = None
+    """
+    Advertiser name; LinkedIn matches names that contain it. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    company_ids: Annotated[str | None, Field(pattern="^\\d{1,12}(,\\d{1,12}){0,19}$")] = None
+    """
+    Comma-separated LinkedIn numeric company ids, up to 20, such as `1035`: the company `id` from `/v1/linkedin/company`. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    keyword: Annotated[
+        str | None, Field(examples=["cloud security"], max_length=200, min_length=1)
+    ] = None
+    """
+    A word or phrase in the ad. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    payer: Annotated[str, Field(max_length=200, min_length=1)]
+    """
+    The name on the ad's `Paid for by` line. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    countries: Annotated[
+        str | None,
+        Field(examples=["US,GB"], pattern="^[A-Za-z]{2}(,[A-Za-z]{2}){0,49}$"),
+    ] = None
+    """
+    Comma-separated ISO country codes, up to 50: only ads shown in these countries. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    date_range: LinkedinAdDateRange | None = None
+    """
+    Only ads that ran in this window. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    start_date: date_aliased | None = None
+    """
+    Start of a custom range, `YYYY-MM-DD`, within the past year; send with `end_date`.
+    """
+    end_date: date_aliased | None = None
+    """
+    End of a custom range, `YYYY-MM-DD`, before today; send with `start_date`.
+    """
+
+
+class SearchAdsParams5(BaseModel):
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
+    """
+    The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
+    """
+    advertiser: Annotated[
+        str | None, Field(examples=["microsoft"], max_length=200, min_length=1)
+    ] = None
+    """
+    Advertiser name; LinkedIn matches names that contain it. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    company_ids: Annotated[str | None, Field(pattern="^\\d{1,12}(,\\d{1,12}){0,19}$")] = None
+    """
+    Comma-separated LinkedIn numeric company ids, up to 20, such as `1035`: the company `id` from `/v1/linkedin/company`. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    keyword: Annotated[
+        str | None, Field(examples=["cloud security"], max_length=200, min_length=1)
+    ] = None
+    """
+    A word or phrase in the ad. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    payer: Annotated[str | None, Field(max_length=200, min_length=1)] = None
+    """
+    The name on the ad's `Paid for by` line. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    countries: Annotated[
+        str,
+        Field(examples=["US,GB", "US,GB"], pattern="^[A-Za-z]{2}(,[A-Za-z]{2}){0,49}$"),
+    ]
+    """
+    Comma-separated ISO country codes, up to 50: only ads shown in these countries. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    date_range: LinkedinAdDateRange | None = None
+    """
+    Only ads that ran in this window. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    start_date: date_aliased | None = None
+    """
+    Start of a custom range, `YYYY-MM-DD`, within the past year; send with `end_date`.
+    """
+    end_date: date_aliased | None = None
+    """
+    End of a custom range, `YYYY-MM-DD`, before today; send with `start_date`.
+    """
+
+
+class SearchAdsParams6(BaseModel):
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
+    """
+    The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
+    """
+    advertiser: Annotated[
+        str | None, Field(examples=["microsoft"], max_length=200, min_length=1)
+    ] = None
+    """
+    Advertiser name; LinkedIn matches names that contain it. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    company_ids: Annotated[str | None, Field(pattern="^\\d{1,12}(,\\d{1,12}){0,19}$")] = None
+    """
+    Comma-separated LinkedIn numeric company ids, up to 20, such as `1035`: the company `id` from `/v1/linkedin/company`. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    keyword: Annotated[
+        str | None, Field(examples=["cloud security"], max_length=200, min_length=1)
+    ] = None
+    """
+    A word or phrase in the ad. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    payer: Annotated[str | None, Field(max_length=200, min_length=1)] = None
+    """
+    The name on the ad's `Paid for by` line. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    countries: Annotated[
+        str | None,
+        Field(examples=["US,GB"], pattern="^[A-Za-z]{2}(,[A-Za-z]{2}){0,49}$"),
+    ] = None
+    """
+    Comma-separated ISO country codes, up to 50: only ads shown in these countries. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    date_range: LinkedinAdDateRange | None
+    """
+    Only ads that ran in this window. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    start_date: date_aliased | None = None
+    """
+    Start of a custom range, `YYYY-MM-DD`, within the past year; send with `end_date`.
+    """
+    end_date: date_aliased | None = None
+    """
+    End of a custom range, `YYYY-MM-DD`, before today; send with `start_date`.
+    """
+
+
+class SearchAdsParams7(BaseModel):
+    cursor: Annotated[str | None, Field(pattern="^[A-Za-z0-9_-]{0,200}$")] = None
+    """
+    The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page.
+    """
+    advertiser: Annotated[
+        str | None, Field(examples=["microsoft"], max_length=200, min_length=1)
+    ] = None
+    """
+    Advertiser name; LinkedIn matches names that contain it. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    company_ids: Annotated[str | None, Field(pattern="^\\d{1,12}(,\\d{1,12}){0,19}$")] = None
+    """
+    Comma-separated LinkedIn numeric company ids, up to 20, such as `1035`: the company `id` from `/v1/linkedin/company`. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    keyword: Annotated[
+        str | None, Field(examples=["cloud security"], max_length=200, min_length=1)
+    ] = None
+    """
+    A word or phrase in the ad. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    payer: Annotated[str | None, Field(max_length=200, min_length=1)] = None
+    """
+    The name on the ad's `Paid for by` line. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    countries: Annotated[
+        str | None,
+        Field(examples=["US,GB"], pattern="^[A-Za-z]{2}(,[A-Za-z]{2}){0,49}$"),
+    ] = None
+    """
+    Comma-separated ISO country codes, up to 50: only ads shown in these countries. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    date_range: LinkedinAdDateRange | None = None
+    """
+    Only ads that ran in this window. Send at least one of `advertiser`, `company_ids`, `keyword`, `payer`, `countries`, `date_range`, or `start_date` with `end_date`.
+    """
+    start_date: date_aliased
+    """
+    Start of a custom range, `YYYY-MM-DD`, within the past year; send with `end_date`.
+    """
+    end_date: date_aliased | None = None
+    """
+    End of a custom range, `YYYY-MM-DD`, before today; send with `start_date`.
+    """
+
+
+class SearchAdsParams(
+    RootModel[
+        SearchAdsParams1
+        | SearchAdsParams2
+        | SearchAdsParams3
+        | SearchAdsParams4
+        | SearchAdsParams5
+        | SearchAdsParams6
+        | SearchAdsParams7
+    ]
+):
+    root: (
+        SearchAdsParams1
+        | SearchAdsParams2
+        | SearchAdsParams3
+        | SearchAdsParams4
+        | SearchAdsParams5
+        | SearchAdsParams6
+        | SearchAdsParams7
+    )
 
 
 class SearchJobsParams(BaseModel):
@@ -1746,6 +2051,14 @@ class SearchJobsParams(BaseModel):
     easy_apply: bool | None = False
     """
     Only jobs that accept LinkedIn Easy Apply.
+    """
+    under_10_applicants: bool | None = False
+    """
+    Only jobs with fewer than 10 applicants.
+    """
+    company: Annotated[str | None, Field(examples=["Google"], max_length=200, min_length=1)] = None
+    """
+    A company name, such as `Google`: only jobs at the company LinkedIn suggests first for it. No jobs when LinkedIn knows no such company.
     """
 
 
@@ -1788,6 +2101,18 @@ class SearchJobsWithDetailsParams(BaseModel):
     """
     Only jobs that accept LinkedIn Easy Apply.
     """
+    under_10_applicants: bool | None = False
+    """
+    Only jobs with fewer than 10 applicants.
+    """
+    company: Annotated[str | None, Field(examples=["Google"], max_length=200, min_length=1)] = None
+    """
+    A company name, such as `Google`: only jobs at the company LinkedIn suggests first for it. No jobs when LinkedIn knows no such company.
+    """
+    include_posted_time: bool | None = False
+    """
+    Fill `postedAt` with the time LinkedIn posted the job, to the second, read from one more LinkedIn page per job. Off, `postedAt` is null and the call is faster.
+    """
 
 
 class SearchLinkedinCompanyEmployeesParams(BaseModel):
@@ -1797,11 +2122,15 @@ class SearchLinkedinCompanyEmployeesParams(BaseModel):
     """
     cursor: str | None = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same url and seniority.
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same company, seniority and title.
     """
-    url: Annotated[str, Field(examples=["https://www.linkedin.com/company/shopify/"])]
+    url: Annotated[str | None, Field(examples=["https://www.linkedin.com/company/posthog/"])] = None
     """
-    A LinkedIn company, school or showcase page URL: `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as `/about/` are ignored. Use the page's name URL: LinkedIn does not show numeric-id URLs such as `/company/1035/` to logged-out visitors, so those are rejected with 422. The scheme is optional (`linkedin.com/company/shopify`).
+    A LinkedIn company, school or showcase page URL: `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as `/about/` are ignored. A numeric-id URL such as `/company/1035/` is read as the page that id names. The scheme is optional (`linkedin.com/company/shopify`). Send it or `company`.
+    """
+    company: Annotated[str | None, Field(max_length=200, min_length=1)] = None
+    """
+    A company name, such as `Goldman Sachs`, in place of `url`: the company LinkedIn's company search suggests first for it.
     """
     seniority: Annotated[
         str | None,
@@ -1812,6 +2141,12 @@ class SearchLinkedinCompanyEmployeesParams(BaseModel):
     ] = None
     """
     Comma-separated seniority levels, any letter case: only people whose headline, or role at the company in the description, names one; a founder who is also CEO or VP counts for that level too. `owner` (founder, owner, partner), `cxo`, `vp`, `director` (director, head of), `manager` (manager, lead), `senior` (senior, staff, principal), `entry` (junior, associate, assistant), `training` (intern, trainee, apprentice).
+    """
+    title: Annotated[str | None, Field(examples=["CEO OR CTO"], max_length=500, min_length=1)] = (
+        None
+    )
+    """
+    Only people whose headline, or role at the company in the description, names this job title, any letter case. `OR`, `|` or a comma separates alternatives; the words of one alternative must all appear; quote a phrase (`"product manager"`); `NOT` or a leading `-` leaves a word out.
     """
 
 

@@ -70,11 +70,12 @@
   "language": "en",
   "track_id": "en",
   "is_auto_generated": false,
+  "is_fallback": false,
   "metadata": {
     "video_id": "jNQXAC9IVRw",
     "title": "Me at the zoo",
     "description": "Microplastics are accumulating in human brains at an alarming rate\nhttps://www.youtube.com/watch?v=0PT5c1z3LL8\n\n“Nanoplastics and Human Health” with Matthew J Campen, PhD, MSPH\nhttps://www.youtube.com/watch?v=RRBN_4L09Mg\n\n00:00 Intro\n00:05 The cool thing\n00:17 End",
-    "view_count": 449307714,
+    "view_count": 452377045,
     "tags": [
       "me at the zoo",
       "jawed karim",
@@ -107,5 +108,19 @@
       "en"
     ],
     "auto": []
-  }
+  },
+  "available_tracks": [
+    {
+      "track_id": "en",
+      "language": "en",
+      "language_name": "English",
+      "is_auto_generated": false
+    },
+    {
+      "track_id": "de",
+      "language": "de",
+      "language_name": "German",
+      "is_auto_generated": false
+    }
+  ]
 }

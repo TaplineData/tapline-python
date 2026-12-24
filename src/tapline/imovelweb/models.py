@@ -1385,9 +1385,9 @@ class ImovelwebViewport(BaseModel):
 
 
 class ListListingPublishersParams(BaseModel):
-    posting_id: Annotated[str, Field(examples=["3040225048"], pattern="^\\d{6,12}$")]
+    posting_id: Annotated[str, Field(examples=["3021320724"], pattern="^\\d{6,12}$")]
     """
-    imovelweb listing id: the number at the end of a listing URL. Listings with a `duplicate` have other publishers.
+    imovelweb listing id: the number at the end of a listing URL. Listings with a `duplicate` in `/v1/imovelweb/listings` have other publishers.
     """
 
 
@@ -1409,7 +1409,7 @@ class ListListingsParams(BaseModel):
         Field(examples=[["V1-C-109668"]], max_length=10, validate_default=True),
     ] = []
     """
-    Location `id` from `/v1/imovelweb/locations`; repeat for several.
+    Location `id` from `/v1/imovelweb/locations`; repeat for several. `/listings/map` needs one for a `sale` search with no narrowing filter.
     """
     property_type: Annotated[list[ImovelwebPropertyType] | None, Field(max_length=5)] = []
     """
@@ -1545,7 +1545,7 @@ class MapListingsParams(BaseModel):
         Field(examples=[["V1-C-109668"]], max_length=10, validate_default=True),
     ] = []
     """
-    Location `id` from `/v1/imovelweb/locations`; repeat for several.
+    Location `id` from `/v1/imovelweb/locations`; repeat for several. `/listings/map` needs one for a `sale` search with no narrowing filter.
     """
     property_type: Annotated[list[ImovelwebPropertyType] | None, Field(max_length=5)] = []
     """

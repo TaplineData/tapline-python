@@ -118,6 +118,9 @@ class VideoMetadataResponse(BaseModel):
 
     channel_is_verified: bool | None = None
 
+    channel_thumbnail: str | None = None
+    """URL of the channel's profile picture."""
+
     thumbnail: str | None = None
     """URL of the preferred thumbnail, the first entry of ``thumbnails``."""
 

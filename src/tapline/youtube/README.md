@@ -31,10 +31,10 @@ The async `TaplineClient` accepts the same `api_key=` argument. If you omit it, 
 
 | Method | Key inputs | Returns |
 | --- | --- | --- |
-| `search` | `query`; optional `country`, `sort`, `upload_date`, `search_type`, `duration`, `features`, `cursor` | `SearchResponse` page of videos, channels, playlists, and movies, and next cursor |
+| `search` | `query`; optional `country`, `sort`, `upload_date`, `search_type`, `duration`, `features`, `cursor` | `YoutubeSearchResponse` page of videos, channels, playlists, and movies, and next cursor |
 | `channel` | `channel_id` or supported channel URL | `ChannelResponse` profile, handle, statistics, and content tabs |
-| `channel_videos` | `channel_id`; optional `content_type`, `cursor` | `ChannelVideosResponse` page and next cursor |
-| `playlist` | `playlist_id`; optional `limit` | `PlaylistResponse` details and videos |
+| `channel_videos` | `channel_id`; optional `content_type`, `sort`, `shorts_length_and_likes`, `cursor` | `ChannelVideosResponse` page and next cursor |
+| `playlist` | `playlist_id`; optional `cursor` | `PlaylistResponse` details, one page of videos and next cursor |
 
 ### Video data
 
@@ -53,7 +53,7 @@ The async `TaplineClient` accepts the same `api_key=` argument. If you omit it, 
 | `comments` | `video_id`; optional `sort`, `cursor` | `CommentsResponse` page of top-level threads |
 | `comment_replies` | `video_id`, `comment_id`, required `cursor` | `RepliesResponse` page and next cursor |
 
-`search`, `channel_videos`, `comments`, and `comment_replies` return YouTube's whole page on every call: about 20 search results, 30 channel videos, 20 comment threads, or 10 replies. Use `pages(...)` to walk further. A search cursor only works with the query, `country`, and filters it came from.
+`search`, `channel_videos`, `playlist`, `comments`, and `comment_replies` return one page on every call: about 20 search results, 30 channel videos, 20 comment threads, or 10 replies. Use `pages(...)` to walk further. A search cursor only works with the query, `country`, and filters it came from.
 
 Pass `country`, an ISO 3166-1 alpha-2 code such as `"US"`, to `metadata`, `subtitles`, or `subtitle_tracks` when a video is blocked in the region the request would otherwise go through. The API answers that block with `PermissionDeniedError`.
 

@@ -859,7 +859,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetGasPriceListResponse:
-        """Current gas prices for every supported chain, with priority and MEV tip tiers, estimated confirmation times and the native token's USD price. Costs 2 credits.
+        """GMGN gas prices for every supported chain: base fee, low, average and high priority and MEV tip tiers, estimated confirmation times and the native token's USD price. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -875,7 +875,7 @@ class Gmgn(AsyncAPIResource):
         requests: Sequence[TrendingChainRequest],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetHotSearchesResponse:
-        """Most-searched tokens per chain, same ranking payload as trending but scored by search volume. Costs 2 credits.
+        """GMGN most-searched tokens per chain: tokens ranked by search volume, with price, price change, volume, liquidity, market cap and holder count. For volume rankings use GMGN trending tokens. Costs 2 credits.
 
         Args:
             requests: One entry per chain. GMGN ranks every entry in a single
@@ -892,7 +892,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetLiveTwitchKolResponse:
-        """Twitch channels of known influencers streaming right now, grouped by chain. Costs 2 credits.
+        """GMGN live KOL streams: Twitch channels of crypto influencers streaming right now, grouped by chain (Solana, BSC and Base). Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -908,7 +908,7 @@ class Gmgn(AsyncAPIResource):
         symbols: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMajorCoinPricesResponse:
-        """Spot prices for the major coins you name, one entry per symbol. Costs 2 credits.
+        """GMGN spot prices for major coins by symbol, such as BTC, ETH and SOL: one symbol and price per coin. For token prices by contract address use GMGN batch token prices. Costs 2 credits.
 
         Args:
             symbols: See the API reference.
@@ -925,7 +925,7 @@ class Gmgn(AsyncAPIResource):
         requests: Sequence[TrendingChainRequest],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTrendingTokensResponse:
-        """Trending token leaderboards. Returns one bucket per requested chain, in the same order. Costs 2 credits.
+        """GMGN trending tokens on one or more chains: ranked memecoins and tokens with price, price change, volume, liquidity, market cap and holder count per time interval. Costs 2 credits.
 
         Args:
             requests: One entry per chain. GMGN ranks every entry in a single
@@ -943,7 +943,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetActivityRankInfoResponse:
-        """The chain's running trading competition: its leaderboard entries and the start and end of the scoring window. Costs 2 credits.
+        """GMGN trading competition on a chain: the current leaderboard entries and the start and end time of the scoring window. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -963,7 +963,7 @@ class Gmgn(AsyncAPIResource):
         period: AggedTradePeriodParam = "1h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetAggedTokenTransfersResponse:
-        """A single wallet's token transfers in and out, bucketed by time. Costs 2 credits.
+        """GMGN token transfers in and out of one wallet, by chain, grouped in time buckets: transfer counts, amounts, USD amounts and average prices per bucket. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -991,7 +991,7 @@ class Gmgn(AsyncAPIResource):
         limit: int = 100,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBluechipRankResponse:
-        """Tokens ranked by the share of holders who also hold blue-chip assets. Costs 2 credits.
+        """GMGN tokens ranked by blue-chip holder rate on a chain: price, price change, liquidity, holder count, launchpad and creator status per token. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1014,7 +1014,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetDevCreatedTokensResponse:
-        """Every token a developer wallet has launched, with how many reached the open market and their all-time-high market caps. Costs 2 credits.
+        """GMGN tokens created by a dev wallet, by chain and creator address: every launched token with market cap, liquidity, holders and open status, plus the creator's all-time-high token. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1033,7 +1033,7 @@ class Gmgn(AsyncAPIResource):
         window: TimeWindowParam = "24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetDexTradesPollingResponse:
-        """DEX trading activity on the chain over the window: the totals plus the leading launchpads and protocols, each with volume, trade count and trader count. Costs 2 credits.
+        """GMGN DEX trading stats on a chain over a time window: total volume, trade count, trader count, buys, sells and new tokens, plus the top launchpads and DEX protocols with the same metrics. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1051,7 +1051,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetLaunchpadTaxPolicyResponse:
-        """Per-launchpad tax and trading-limit rules for the chain, with the localized warning text for each. Costs 2 credits.
+        """GMGN launchpad tax policies for a chain: tax and trading-limit rules per launchpad platform, with the warning text shown for each. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1069,7 +1069,7 @@ class Gmgn(AsyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMultiTokenFullInfoResponse:
-        """Returns full records for each token in one call: pool, security, rug check, creator stats, trade stats and all-time high. Costs 2 credits.
+        """GMGN full token records for many addresses in one call, by chain: pool, security, rug ratio, creator stats, trade stats and all-time high per token. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1088,7 +1088,7 @@ class Gmgn(AsyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMultiTokenInfoResponse:
-        """Token profiles for a batch of addresses in one call. Costs 2 credits.
+        """GMGN token info for many addresses in one call, by chain: name, symbol, supply, liquidity, holder count, launchpad, creator and main pool per token. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1107,7 +1107,7 @@ class Gmgn(AsyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMultiWindowTokenInfoResponse:
-        """Token profiles for a batch of addresses, each with its biggest pool, creator, supply and price movement across every window. Costs 2 credits.
+        """GMGN token stats across time windows for many addresses in one call, by chain: price, volume, buys, sells and swaps over 1m, 5m, 1h, 6h and 24h, plus main pool and creator. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1128,7 +1128,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetNativeTransferResponse:
-        """The transfer that funded a wallet with the chain's native token, including who sent it. Costs 2 credits.
+        """GMGN wallet funding source by chain and wallet address: the first native-token transfer that funded the wallet, with sender address, amount, time and transaction hash. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1151,7 +1151,7 @@ class Gmgn(AsyncAPIResource):
         order_by: NewPairsOrderByParam = "open_timestamp",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetNewPairsResponse:
-        """Newly created trading pairs with their launchpad, liquidity and base-token snapshot. Costs 2 credits.
+        """GMGN new pairs on a chain: newly launched trading pairs with launchpad, exchange, initial liquidity, open time and base token price and supply. Discover new tokens from Pump.fun and other launchpads. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1185,7 +1185,7 @@ class Gmgn(AsyncAPIResource):
         q: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> SearchTokensResponse:
-        """Search tokens and wallets by name, symbol, contract address or wallet address. Returns matching coins with full market data and matching wallets with 7-day P&L. Costs 2 credits.
+        """GMGN search for tokens and wallets by name, symbol, contract address or wallet address: matching coins with price, volume, market cap and liquidity, and matching wallets with 7-day PnL. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1206,7 +1206,7 @@ class Gmgn(AsyncAPIResource):
         token_address: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSimilarCoinExtremesResponse:
-        """Of all tokens sharing this name or symbol, the one with the highest market cap and the one created earliest. Use it to tell an original from a copycat. Costs 2 credits.
+        """GMGN original token finder by name or symbol: of all tokens sharing it, the one with the highest market cap and the one created first. Tell the original from copycats. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1233,7 +1233,7 @@ class Gmgn(AsyncAPIResource):
         order_by: SimilarCoinsOrderByParam = "mcp",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSimilarCoinsResponse:
-        """Tokens whose name or symbol is close to the one you pass, with each one's market cap and liquidity. Costs 2 credits.
+        """GMGN similar tokens by name or symbol: lookalike and copycat coins with market cap, liquidity, creation time and an original (OG) flag. For only the top and earliest match use GMGN original token finder. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1260,7 +1260,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSmartMoneyWalletInfoResponse:
-        """Smart-money profile for a wallet: labels, socials and aggregate performance. This data does not cover arbitrum, arc, avalanche, elysium, robinhood, stable or xlayer; use /wallet-common-stat for those. Costs 2 credits.
+        """GMGN smart money wallet profile by chain and wallet address: labels, X (Twitter) account, balances, realized and unrealized profit, PnL over 1d, 7d and 30d and win rate. Not on arbitrum, arc, avalanche, elysium, robinhood, stable or xlayer; use GMGN wallet identity there. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1280,7 +1280,7 @@ class Gmgn(AsyncAPIResource):
         timeframe: TimeWindowParam = "24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSwapRankingsResponse:
-        """Tokens ranked by swap activity over the window, excluding wash trading. Costs 2 credits.
+        """GMGN tokens ranked by swap activity on a chain, without wash trading: swaps, buys, sells, volume, price change, liquidity, market cap and holder count. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1303,7 +1303,7 @@ class Gmgn(AsyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenInfoBriefResponse:
-        """Compact token records for a batch of addresses: symbol, logo, decimals, supply, liquidity, launchpad and honeypot flag. Costs 2 credits.
+        """GMGN compact token records for many addresses in one call, by chain: symbol, logo, decimals, supply, liquidity, launchpad and honeypot flag. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1322,7 +1322,7 @@ class Gmgn(AsyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenPricesResponse:
-        """Current price for up to many token addresses in one call. Costs 2 credits.
+        """GMGN batch token prices: the current price of many token contract addresses in one call, on one chain such as sol, eth, bsc, base or tron. Check a watchlist or portfolio. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1341,7 +1341,7 @@ class Gmgn(AsyncAPIResource):
         groups: Sequence[TokenSignalGroupRequest],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenSignalsResponse:
-        """Tokens currently firing surge signals, with the market-cap snapshot at each trigger. Costs 2 credits.
+        """GMGN token signals on a chain: tokens firing surge alerts, with signal type, trigger time, market cap at trigger, all-time high and token details. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1363,7 +1363,7 @@ class Gmgn(AsyncAPIResource):
         tag: AggedTradeTagParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetAggedTokenTradesResponse:
-        """Trades bucketed by time and aggregated per wallet, optionally narrowed to one wallet cohort. Costs 2 credits.
+        """GMGN token trades grouped by wallet in time buckets, by chain and address: buy and sell counts, token amounts and USD value per wallet in each bucket. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1386,7 +1386,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenBundlerStatResponse:
-        """Bundler activity on the token: wallet count, swap count, hold and swap ratios, and quote volume. Costs 2 credits.
+        """GMGN bundler stats for a token by chain and address: bundler wallet count, bundler swaps, hold ratio, max hold ratio, swap ratio and quote volume. Spot bundled launches. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1409,7 +1409,7 @@ class Gmgn(AsyncAPIResource):
         to_timestamp: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenCandlesResponse:
-        """Price OHLCV candles for a token. Costs 2 credits.
+        """GMGN token price candles by chain and contract address: OHLCV kline and candlestick chart data from 1s to 1mo resolution over a time range. Price history for any memecoin or token. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1443,7 +1443,7 @@ class Gmgn(AsyncAPIResource):
         limit: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenCommunityMessagesResponse:
-        """Messages posted to a token's community feed, with each author's wallet and social handle. Costs 2 credits.
+        """GMGN token community messages by chain and address: posts from the token's community feed with author wallet, X (Twitter) handle, followers, likes and replies. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1465,7 +1465,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenDevInfoResponse:
-        """Creator wallet status and holdings, top-10 holder rate, DexScreener paid-promotion flags, and the creator's token-launch history. Costs 2 credits.
+        """GMGN token developer info by chain and address: creator wallet, creator balance and status, top 10 holder rate, paid promotion flags and the creator's X (Twitter) and launch history. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1484,7 +1484,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenFeeDistributionResponse:
-        """How the launchpad splits this token's trading fees, and which recipients have claimed. Costs 2 credits.
+        """GMGN token fee distribution by chain and address: how the launchpad splits trading fees between the creator and other recipients, with royalty share and claimed status. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1503,7 +1503,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenFeeInfoResponse:
-        """Per-pool fee configuration plus its security and launchpad summary. Costs 2 credits.
+        """GMGN token fee and safety summary by chain and address: fee ratio and liquidity per pool, plus security checks and launchpad. For pool fees alone use GMGN token pool fees. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1523,7 +1523,7 @@ class Gmgn(AsyncAPIResource):
         wallet_addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenHolderExtraInfoResponse:
-        """Funding trail for specific holders: native balance, first transfer in and out, wallet age and tags. Costs 2 credits.
+        """GMGN funding trail for chosen holders of a token: native balance, the native transfer that funded each wallet, first token transfer in and out, wallet age and tags. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1546,7 +1546,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenHolderStatResponse:
-        """How many of a token's holders fall into each wallet cohort: smart money, snipers, insiders, bundlers and the rest. Costs 2 credits.
+        """GMGN token holder counts by wallet type, by chain and token address: smart money, snipers, insiders, bundlers, fresh wallets, dev, bots and renowned wallets. For traders use GMGN token trader types. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1571,7 +1571,7 @@ class Gmgn(AsyncAPIResource):
         tag: HolderTagParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenHoldersResponse:
-        """A token's holders, sortable by balance or profit and filterable by wallet cohort. Paginate with the `next` cursor. Costs 2 credits.
+        """GMGN top token holders by chain and token address: balance, USD value, share of supply, realized and unrealized profit and wallet tags such as sniper, dev or bundler. Paged list. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1610,7 +1610,7 @@ class Gmgn(AsyncAPIResource):
         limit: int = 100,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenLiquidityResponse:
-        """Add and remove liquidity events for the token, newest first. This endpoint is available on Solana only; every other chain answers HTTP 400. Use /liquidity-stats for the rest. Costs 2 credits.
+        """GMGN liquidity events for a token, Solana only (other chains answer HTTP 400): each add and remove of liquidity with maker wallet, amounts, USD value and time, newest first. For other chains use GMGN token liquidity providers. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1633,7 +1633,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenLiquidityStatsResponse:
-        """Wallet-category breakdown of the token's liquidity providers: smart, fresh, renowned, creator, sniper, rat-trader, whale, top, following and bundler counts. Costs 2 credits.
+        """GMGN liquidity provider types for a token by chain and address: counts of smart, fresh, renowned, creator, sniper, rat trader, whale and bundler wallets providing liquidity. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1652,7 +1652,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenLiquidityTrendResponse:
-        """Aggregate pool size and pool count across the token's liquidity pools. This endpoint is available on Solana only; every other chain answers HTTP 400. Costs 2 credits.
+        """GMGN total liquidity of a token: aggregate pool size and pool count across all its liquidity pools. Solana only; other chains answer HTTP 400. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1671,7 +1671,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetLiveTokenPreviewResponse:
-        """The token's live-stream card: creator, socials, market cap and whether a stream is running right now. Costs 2 credits.
+        """GMGN token livestream card by chain and token address: whether a stream is live now, stream start and end time, creator, market cap, 24h price change and social links. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1690,7 +1690,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenLogoHistoryResponse:
-        """Every logo the token has used, with the timestamp each was set. A changed logo is a common rebrand or impersonation signal. Costs 2 credits.
+        """GMGN token logo history by chain and address: every logo the token has used, with the time it was set. Spot rebrands and impersonation. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1711,7 +1711,7 @@ class Gmgn(AsyncAPIResource):
         resolution: ResolutionParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenMcapCandlesResponse:
-        """Market-cap OHLCV bars for a token, at the requested resolution. Costs 2 credits.
+        """GMGN market cap candles by chain and token address: OHLCV bars of market cap (open, high, low, close, volume) over time. For price candles use GMGN token candles. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1734,7 +1734,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenPoolFeeInfoResponse:
-        """Fee setup of every pool trading the token: exchange, liquidity, fee ratio and whether the fee is dynamic. Costs 2 credits.
+        """GMGN pool fees for a token by chain and address: every pool trading it, with exchange, liquidity, fee ratio, dynamic fee flag and creator fee. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1753,7 +1753,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetRecommendSlippageResponse:
-        """Recommended slippage for buying and selling a token, with its tax flag and volatility score. Costs 2 credits.
+        """GMGN recommended slippage for a token by chain and address: buy and sell slippage, a tax flag and a volatility score. Set slippage before a swap. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1772,7 +1772,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenSecurityResponse:
-        """Contract safety checks for a token, plus the launchpad it was created on. Costs 2 credits.
+        """GMGN token security check by chain and contract address: honeypot, can sell, buy and sell tax, mint and freeze renounced, blacklist, open source, burn and lock status. Screen for rug pull risk. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1791,7 +1791,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenSocialsResponse:
-        """A token's social links, community vote tally and rug check. Costs 2 credits.
+        """GMGN token social links by chain and address: X (Twitter), website, Telegram, Discord and more, plus community votes and the creator's rug ratio and rugged tokens. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1810,7 +1810,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenStatsResponse:
-        """Holder-quality breakdown for a token: blue-chip overlap, insider and sniper concentration, bot activity and how much the creator still holds. Costs 2 credits.
+        """GMGN token holder quality stats by chain and address: holder count, top 10 share, sniper, bundler, bot, insider and fresh wallet rates, dev and creator holdings. Not the holder list. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1829,7 +1829,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTopBuyersResponse:
-        """The token's earliest large buyers and what they did since: still holding, sold part, sold out or bought more. Costs 2 credits.
+        """GMGN early buyers of a token by chain and address: the first large buyers and what each did since (still holding, bought more, sold part, sold all), plus sniper and top 10 hold rates. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1848,7 +1848,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenTraderStatResponse:
-        """How many of a token's traders fall into each wallet cohort: smart money, snipers, insiders, bundlers and the rest. Costs 2 credits.
+        """GMGN token trader counts by wallet type, by chain and token address: smart money, snipers, insiders, bundlers, fresh wallets, dev, bots and renowned wallets. For holders use GMGN token holder types. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1872,7 +1872,7 @@ class Gmgn(AsyncAPIResource):
         tag: HolderTagParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenTradersResponse:
-        """Wallets trading a token, ranked by profit or another field and filterable by cohort. Paginate with the `next` cursor. Costs 2 credits.
+        """GMGN top traders of a token by chain and token address: wallets with buy and sell volume, realized and unrealized profit and wallet tags such as smart money or sniper. Paged list. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1909,7 +1909,7 @@ class Gmgn(AsyncAPIResource):
         maker: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenTradesResponse:
-        """Individual trades in a token, newest first. Paginate with the `next` cursor; the page size is fixed. Costs 2 credits.
+        """GMGN token trades by chain and address: each buy and sell with maker wallet, token amount, USD value, price, time and wallet tags, newest first. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1936,7 +1936,7 @@ class Gmgn(AsyncAPIResource):
         maker: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenTradesV2Response:
-        """Trade history from a multi-region feed, with maker tags on every fill. Serves a fixed 50-trade page; paginate with `cursor` from the previous page's `data.next`. Costs 2 credits.
+        """GMGN token trade history from the multi-region feed, by chain and address: each buy and sell with maker wallet, maker tags, amount, USD value and price, newest first. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1960,7 +1960,7 @@ class Gmgn(AsyncAPIResource):
         trends_types: Sequence[TokenTrendsTypeParam] = ("holder_count",),
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenTrendsResponse:
-        """Holder-structure time series. One series is returned per requested `trends_type`. Costs 2 credits.
+        """GMGN token holder trends by chain and address: time series of holder count, top 10 and top 100 holder share, insider, bundler and bot share and average holding. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -1982,7 +1982,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenWalletTagsStatResponse:
-        """Count of each wallet cohort holding a token: smart, fresh, renowned, sniper, whale, bundler and more. Costs 2 credits.
+        """GMGN wallet tag counts for a token by chain and address: smart, fresh, renowned, creator, sniper, rat trader, whale, bundler and bot wallets holding it. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2001,7 +2001,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWebsiteInfoResponse:
-        """The token's declared website, its resolved IP, and when the site was first seen. Costs 2 credits.
+        """GMGN token website check by chain and address: the declared website, its resolved IP address and when the site was first seen. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2019,7 +2019,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTopCallersResponse:
-        """Wallets ranked by the multiple their public token calls returned over the last 24 hours, with the tokens they called. Costs 2 credits.
+        """GMGN top callers on a chain: X (Twitter) accounts ranked by the average multiple of their token calls over 24 hours, with 2x hit count, followers and the tokens they called. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2040,7 +2040,7 @@ class Gmgn(AsyncAPIResource):
         type: Sequence[str] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletActivityResponse:
-        """A wallet's swap and liquidity events with token, quote token, USD cost, gas and launchpad per event. Cursor-paginated via the `next` field. Costs 2 credits.
+        """GMGN wallet activity by chain and address: swaps and liquidity events with token, quote token, amounts, USD cost, price, gas and launchpad per event. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2065,7 +2065,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletChainBalancesResponse:
-        """Native balance and held-token count per chain. The chain segment is ignored, so one call covers all indexed chains. Costs 2 credits.
+        """GMGN wallet balances on all chains in one call: native balance, held token count and total volume per chain for one wallet address. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2084,7 +2084,7 @@ class Gmgn(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletCommonStatResponse:
-        """Wallet identity and provenance: labels, tag ranks, socials, follower and rename counts, and the funding wallet that first sent it native currency. Costs 2 credits.
+        """GMGN wallet identity by chain and address: labels, tag ranks, X (Twitter) account, follower and rename counts, and the funding wallet that first sent it native currency. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2104,7 +2104,7 @@ class Gmgn(AsyncAPIResource):
         period: WalletRankPeriodParam = "7d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSmartMoneyWalletResponse:
-        """Full wallet P&L analytics: realized and unrealized profit, win rate, holding periods and risk flags. This data does not cover arbitrum, arc, avalanche, elysium, robinhood, stable or xlayer; use /wallet-stat for those. Costs 2 credits.
+        """GMGN wallet PnL by chain and wallet address: realized and unrealized profit, win rate, buys and sells, holding period and risk flags over 1d, 7d and 30d. Not on arbitrum, arc, avalanche, elysium, robinhood, stable or xlayer; use GMGN wallet stats there. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2125,7 +2125,7 @@ class Gmgn(AsyncAPIResource):
         period: WalletRankPeriodParam = "7d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletRankingsResponse:
-        """Smart-money wallet leaderboard with per-window PnL, win rate, volume and daily profit history. Costs 2 credits.
+        """GMGN smart money leaderboard on a chain: top wallets with PnL, win rate, volume, buys and sells over 1d, 7d and 30d, plus daily profit history. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2148,7 +2148,7 @@ class Gmgn(AsyncAPIResource):
         period: WalletStatPeriodParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletStatResponse:
-        """Wallet P&L for the window: realized profit, cost basis, buy/sell counts, win rate and the P&L multiple distribution. Served on every supported chain, including the ones /wallet-pnl cannot reach. Costs 2 credits.
+        """GMGN wallet PnL stats by chain and wallet address for a time window: realized profit, cost, buy and sell counts, win rate and PnL multiple buckets. Works on every chain GMGN covers. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2179,7 +2179,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetGasPriceListResponse:
-        """Current gas prices for every supported chain, with priority and MEV tip tiers, estimated confirmation times and the native token's USD price. Costs 2 credits.
+        """GMGN gas prices for every supported chain: base fee, low, average and high priority and MEV tip tiers, estimated confirmation times and the native token's USD price. Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -2195,7 +2195,7 @@ class SyncGmgn(SyncAPIResource):
         requests: Sequence[TrendingChainRequest],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetHotSearchesResponse:
-        """Most-searched tokens per chain, same ranking payload as trending but scored by search volume. Costs 2 credits.
+        """GMGN most-searched tokens per chain: tokens ranked by search volume, with price, price change, volume, liquidity, market cap and holder count. For volume rankings use GMGN trending tokens. Costs 2 credits.
 
         Args:
             requests: One entry per chain. GMGN ranks every entry in a single
@@ -2212,7 +2212,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetLiveTwitchKolResponse:
-        """Twitch channels of known influencers streaming right now, grouped by chain. Costs 2 credits.
+        """GMGN live KOL streams: Twitch channels of crypto influencers streaming right now, grouped by chain (Solana, BSC and Base). Costs 2 credits.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -2228,7 +2228,7 @@ class SyncGmgn(SyncAPIResource):
         symbols: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMajorCoinPricesResponse:
-        """Spot prices for the major coins you name, one entry per symbol. Costs 2 credits.
+        """GMGN spot prices for major coins by symbol, such as BTC, ETH and SOL: one symbol and price per coin. For token prices by contract address use GMGN batch token prices. Costs 2 credits.
 
         Args:
             symbols: See the API reference.
@@ -2245,7 +2245,7 @@ class SyncGmgn(SyncAPIResource):
         requests: Sequence[TrendingChainRequest],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTrendingTokensResponse:
-        """Trending token leaderboards. Returns one bucket per requested chain, in the same order. Costs 2 credits.
+        """GMGN trending tokens on one or more chains: ranked memecoins and tokens with price, price change, volume, liquidity, market cap and holder count per time interval. Costs 2 credits.
 
         Args:
             requests: One entry per chain. GMGN ranks every entry in a single
@@ -2263,7 +2263,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetActivityRankInfoResponse:
-        """The chain's running trading competition: its leaderboard entries and the start and end of the scoring window. Costs 2 credits.
+        """GMGN trading competition on a chain: the current leaderboard entries and the start and end time of the scoring window. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2283,7 +2283,7 @@ class SyncGmgn(SyncAPIResource):
         period: AggedTradePeriodParam = "1h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetAggedTokenTransfersResponse:
-        """A single wallet's token transfers in and out, bucketed by time. Costs 2 credits.
+        """GMGN token transfers in and out of one wallet, by chain, grouped in time buckets: transfer counts, amounts, USD amounts and average prices per bucket. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2311,7 +2311,7 @@ class SyncGmgn(SyncAPIResource):
         limit: int = 100,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetBluechipRankResponse:
-        """Tokens ranked by the share of holders who also hold blue-chip assets. Costs 2 credits.
+        """GMGN tokens ranked by blue-chip holder rate on a chain: price, price change, liquidity, holder count, launchpad and creator status per token. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2334,7 +2334,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetDevCreatedTokensResponse:
-        """Every token a developer wallet has launched, with how many reached the open market and their all-time-high market caps. Costs 2 credits.
+        """GMGN tokens created by a dev wallet, by chain and creator address: every launched token with market cap, liquidity, holders and open status, plus the creator's all-time-high token. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2353,7 +2353,7 @@ class SyncGmgn(SyncAPIResource):
         window: TimeWindowParam = "24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetDexTradesPollingResponse:
-        """DEX trading activity on the chain over the window: the totals plus the leading launchpads and protocols, each with volume, trade count and trader count. Costs 2 credits.
+        """GMGN DEX trading stats on a chain over a time window: total volume, trade count, trader count, buys, sells and new tokens, plus the top launchpads and DEX protocols with the same metrics. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2371,7 +2371,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetLaunchpadTaxPolicyResponse:
-        """Per-launchpad tax and trading-limit rules for the chain, with the localized warning text for each. Costs 2 credits.
+        """GMGN launchpad tax policies for a chain: tax and trading-limit rules per launchpad platform, with the warning text shown for each. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2389,7 +2389,7 @@ class SyncGmgn(SyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMultiTokenFullInfoResponse:
-        """Returns full records for each token in one call: pool, security, rug check, creator stats, trade stats and all-time high. Costs 2 credits.
+        """GMGN full token records for many addresses in one call, by chain: pool, security, rug ratio, creator stats, trade stats and all-time high per token. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2408,7 +2408,7 @@ class SyncGmgn(SyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMultiTokenInfoResponse:
-        """Token profiles for a batch of addresses in one call. Costs 2 credits.
+        """GMGN token info for many addresses in one call, by chain: name, symbol, supply, liquidity, holder count, launchpad, creator and main pool per token. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2427,7 +2427,7 @@ class SyncGmgn(SyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetMultiWindowTokenInfoResponse:
-        """Token profiles for a batch of addresses, each with its biggest pool, creator, supply and price movement across every window. Costs 2 credits.
+        """GMGN token stats across time windows for many addresses in one call, by chain: price, volume, buys, sells and swaps over 1m, 5m, 1h, 6h and 24h, plus main pool and creator. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2446,7 +2446,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetNativeTransferResponse:
-        """The transfer that funded a wallet with the chain's native token, including who sent it. Costs 2 credits.
+        """GMGN wallet funding source by chain and wallet address: the first native-token transfer that funded the wallet, with sender address, amount, time and transaction hash. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2469,7 +2469,7 @@ class SyncGmgn(SyncAPIResource):
         order_by: NewPairsOrderByParam = "open_timestamp",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetNewPairsResponse:
-        """Newly created trading pairs with their launchpad, liquidity and base-token snapshot. Costs 2 credits.
+        """GMGN new pairs on a chain: newly launched trading pairs with launchpad, exchange, initial liquidity, open time and base token price and supply. Discover new tokens from Pump.fun and other launchpads. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2503,7 +2503,7 @@ class SyncGmgn(SyncAPIResource):
         q: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> SearchTokensResponse:
-        """Search tokens and wallets by name, symbol, contract address or wallet address. Returns matching coins with full market data and matching wallets with 7-day P&L. Costs 2 credits.
+        """GMGN search for tokens and wallets by name, symbol, contract address or wallet address: matching coins with price, volume, market cap and liquidity, and matching wallets with 7-day PnL. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2524,7 +2524,7 @@ class SyncGmgn(SyncAPIResource):
         token_address: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSimilarCoinExtremesResponse:
-        """Of all tokens sharing this name or symbol, the one with the highest market cap and the one created earliest. Use it to tell an original from a copycat. Costs 2 credits.
+        """GMGN original token finder by name or symbol: of all tokens sharing it, the one with the highest market cap and the one created first. Tell the original from copycats. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2551,7 +2551,7 @@ class SyncGmgn(SyncAPIResource):
         order_by: SimilarCoinsOrderByParam = "mcp",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSimilarCoinsResponse:
-        """Tokens whose name or symbol is close to the one you pass, with each one's market cap and liquidity. Costs 2 credits.
+        """GMGN similar tokens by name or symbol: lookalike and copycat coins with market cap, liquidity, creation time and an original (OG) flag. For only the top and earliest match use GMGN original token finder. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2578,7 +2578,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSmartMoneyWalletInfoResponse:
-        """Smart-money profile for a wallet: labels, socials and aggregate performance. This data does not cover arbitrum, arc, avalanche, elysium, robinhood, stable or xlayer; use /wallet-common-stat for those. Costs 2 credits.
+        """GMGN smart money wallet profile by chain and wallet address: labels, X (Twitter) account, balances, realized and unrealized profit, PnL over 1d, 7d and 30d and win rate. Not on arbitrum, arc, avalanche, elysium, robinhood, stable or xlayer; use GMGN wallet identity there. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2598,7 +2598,7 @@ class SyncGmgn(SyncAPIResource):
         timeframe: TimeWindowParam = "24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSwapRankingsResponse:
-        """Tokens ranked by swap activity over the window, excluding wash trading. Costs 2 credits.
+        """GMGN tokens ranked by swap activity on a chain, without wash trading: swaps, buys, sells, volume, price change, liquidity, market cap and holder count. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2621,7 +2621,7 @@ class SyncGmgn(SyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenInfoBriefResponse:
-        """Compact token records for a batch of addresses: symbol, logo, decimals, supply, liquidity, launchpad and honeypot flag. Costs 2 credits.
+        """GMGN compact token records for many addresses in one call, by chain: symbol, logo, decimals, supply, liquidity, launchpad and honeypot flag. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2640,7 +2640,7 @@ class SyncGmgn(SyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenPricesResponse:
-        """Current price for up to many token addresses in one call. Costs 2 credits.
+        """GMGN batch token prices: the current price of many token contract addresses in one call, on one chain such as sol, eth, bsc, base or tron. Check a watchlist or portfolio. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2659,7 +2659,7 @@ class SyncGmgn(SyncAPIResource):
         groups: Sequence[TokenSignalGroupRequest],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenSignalsResponse:
-        """Tokens currently firing surge signals, with the market-cap snapshot at each trigger. Costs 2 credits.
+        """GMGN token signals on a chain: tokens firing surge alerts, with signal type, trigger time, market cap at trigger, all-time high and token details. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2681,7 +2681,7 @@ class SyncGmgn(SyncAPIResource):
         tag: AggedTradeTagParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetAggedTokenTradesResponse:
-        """Trades bucketed by time and aggregated per wallet, optionally narrowed to one wallet cohort. Costs 2 credits.
+        """GMGN token trades grouped by wallet in time buckets, by chain and address: buy and sell counts, token amounts and USD value per wallet in each bucket. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2704,7 +2704,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenBundlerStatResponse:
-        """Bundler activity on the token: wallet count, swap count, hold and swap ratios, and quote volume. Costs 2 credits.
+        """GMGN bundler stats for a token by chain and address: bundler wallet count, bundler swaps, hold ratio, max hold ratio, swap ratio and quote volume. Spot bundled launches. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2727,7 +2727,7 @@ class SyncGmgn(SyncAPIResource):
         to_timestamp: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenCandlesResponse:
-        """Price OHLCV candles for a token. Costs 2 credits.
+        """GMGN token price candles by chain and contract address: OHLCV kline and candlestick chart data from 1s to 1mo resolution over a time range. Price history for any memecoin or token. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2761,7 +2761,7 @@ class SyncGmgn(SyncAPIResource):
         limit: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenCommunityMessagesResponse:
-        """Messages posted to a token's community feed, with each author's wallet and social handle. Costs 2 credits.
+        """GMGN token community messages by chain and address: posts from the token's community feed with author wallet, X (Twitter) handle, followers, likes and replies. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2783,7 +2783,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenDevInfoResponse:
-        """Creator wallet status and holdings, top-10 holder rate, DexScreener paid-promotion flags, and the creator's token-launch history. Costs 2 credits.
+        """GMGN token developer info by chain and address: creator wallet, creator balance and status, top 10 holder rate, paid promotion flags and the creator's X (Twitter) and launch history. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2802,7 +2802,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenFeeDistributionResponse:
-        """How the launchpad splits this token's trading fees, and which recipients have claimed. Costs 2 credits.
+        """GMGN token fee distribution by chain and address: how the launchpad splits trading fees between the creator and other recipients, with royalty share and claimed status. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2821,7 +2821,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenFeeInfoResponse:
-        """Per-pool fee configuration plus its security and launchpad summary. Costs 2 credits.
+        """GMGN token fee and safety summary by chain and address: fee ratio and liquidity per pool, plus security checks and launchpad. For pool fees alone use GMGN token pool fees. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2841,7 +2841,7 @@ class SyncGmgn(SyncAPIResource):
         wallet_addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenHolderExtraInfoResponse:
-        """Funding trail for specific holders: native balance, first transfer in and out, wallet age and tags. Costs 2 credits.
+        """GMGN funding trail for chosen holders of a token: native balance, the native transfer that funded each wallet, first token transfer in and out, wallet age and tags. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2864,7 +2864,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenHolderStatResponse:
-        """How many of a token's holders fall into each wallet cohort: smart money, snipers, insiders, bundlers and the rest. Costs 2 credits.
+        """GMGN token holder counts by wallet type, by chain and token address: smart money, snipers, insiders, bundlers, fresh wallets, dev, bots and renowned wallets. For traders use GMGN token trader types. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2889,7 +2889,7 @@ class SyncGmgn(SyncAPIResource):
         tag: HolderTagParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenHoldersResponse:
-        """A token's holders, sortable by balance or profit and filterable by wallet cohort. Paginate with the `next` cursor. Costs 2 credits.
+        """GMGN top token holders by chain and token address: balance, USD value, share of supply, realized and unrealized profit and wallet tags such as sniper, dev or bundler. Paged list. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2928,7 +2928,7 @@ class SyncGmgn(SyncAPIResource):
         limit: int = 100,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenLiquidityResponse:
-        """Add and remove liquidity events for the token, newest first. This endpoint is available on Solana only; every other chain answers HTTP 400. Use /liquidity-stats for the rest. Costs 2 credits.
+        """GMGN liquidity events for a token, Solana only (other chains answer HTTP 400): each add and remove of liquidity with maker wallet, amounts, USD value and time, newest first. For other chains use GMGN token liquidity providers. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2951,7 +2951,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenLiquidityStatsResponse:
-        """Wallet-category breakdown of the token's liquidity providers: smart, fresh, renowned, creator, sniper, rat-trader, whale, top, following and bundler counts. Costs 2 credits.
+        """GMGN liquidity provider types for a token by chain and address: counts of smart, fresh, renowned, creator, sniper, rat trader, whale and bundler wallets providing liquidity. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2970,7 +2970,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenLiquidityTrendResponse:
-        """Aggregate pool size and pool count across the token's liquidity pools. This endpoint is available on Solana only; every other chain answers HTTP 400. Costs 2 credits.
+        """GMGN total liquidity of a token: aggregate pool size and pool count across all its liquidity pools. Solana only; other chains answer HTTP 400. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -2989,7 +2989,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetLiveTokenPreviewResponse:
-        """The token's live-stream card: creator, socials, market cap and whether a stream is running right now. Costs 2 credits.
+        """GMGN token livestream card by chain and token address: whether a stream is live now, stream start and end time, creator, market cap, 24h price change and social links. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3008,7 +3008,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenLogoHistoryResponse:
-        """Every logo the token has used, with the timestamp each was set. A changed logo is a common rebrand or impersonation signal. Costs 2 credits.
+        """GMGN token logo history by chain and address: every logo the token has used, with the time it was set. Spot rebrands and impersonation. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3029,7 +3029,7 @@ class SyncGmgn(SyncAPIResource):
         resolution: ResolutionParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenMcapCandlesResponse:
-        """Market-cap OHLCV bars for a token, at the requested resolution. Costs 2 credits.
+        """GMGN market cap candles by chain and token address: OHLCV bars of market cap (open, high, low, close, volume) over time. For price candles use GMGN token candles. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3052,7 +3052,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenPoolFeeInfoResponse:
-        """Fee setup of every pool trading the token: exchange, liquidity, fee ratio and whether the fee is dynamic. Costs 2 credits.
+        """GMGN pool fees for a token by chain and address: every pool trading it, with exchange, liquidity, fee ratio, dynamic fee flag and creator fee. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3071,7 +3071,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetRecommendSlippageResponse:
-        """Recommended slippage for buying and selling a token, with its tax flag and volatility score. Costs 2 credits.
+        """GMGN recommended slippage for a token by chain and address: buy and sell slippage, a tax flag and a volatility score. Set slippage before a swap. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3090,7 +3090,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenSecurityResponse:
-        """Contract safety checks for a token, plus the launchpad it was created on. Costs 2 credits.
+        """GMGN token security check by chain and contract address: honeypot, can sell, buy and sell tax, mint and freeze renounced, blacklist, open source, burn and lock status. Screen for rug pull risk. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3109,7 +3109,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenSocialsResponse:
-        """A token's social links, community vote tally and rug check. Costs 2 credits.
+        """GMGN token social links by chain and address: X (Twitter), website, Telegram, Discord and more, plus community votes and the creator's rug ratio and rugged tokens. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3128,7 +3128,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenStatsResponse:
-        """Holder-quality breakdown for a token: blue-chip overlap, insider and sniper concentration, bot activity and how much the creator still holds. Costs 2 credits.
+        """GMGN token holder quality stats by chain and address: holder count, top 10 share, sniper, bundler, bot, insider and fresh wallet rates, dev and creator holdings. Not the holder list. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3147,7 +3147,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTopBuyersResponse:
-        """The token's earliest large buyers and what they did since: still holding, sold part, sold out or bought more. Costs 2 credits.
+        """GMGN early buyers of a token by chain and address: the first large buyers and what each did since (still holding, bought more, sold part, sold all), plus sniper and top 10 hold rates. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3166,7 +3166,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenTraderStatResponse:
-        """How many of a token's traders fall into each wallet cohort: smart money, snipers, insiders, bundlers and the rest. Costs 2 credits.
+        """GMGN token trader counts by wallet type, by chain and token address: smart money, snipers, insiders, bundlers, fresh wallets, dev, bots and renowned wallets. For holders use GMGN token holder types. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3190,7 +3190,7 @@ class SyncGmgn(SyncAPIResource):
         tag: HolderTagParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenTradersResponse:
-        """Wallets trading a token, ranked by profit or another field and filterable by cohort. Paginate with the `next` cursor. Costs 2 credits.
+        """GMGN top traders of a token by chain and token address: wallets with buy and sell volume, realized and unrealized profit and wallet tags such as smart money or sniper. Paged list. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3227,7 +3227,7 @@ class SyncGmgn(SyncAPIResource):
         maker: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenTradesResponse:
-        """Individual trades in a token, newest first. Paginate with the `next` cursor; the page size is fixed. Costs 2 credits.
+        """GMGN token trades by chain and address: each buy and sell with maker wallet, token amount, USD value, price, time and wallet tags, newest first. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3254,7 +3254,7 @@ class SyncGmgn(SyncAPIResource):
         maker: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenTradesV2Response:
-        """Trade history from a multi-region feed, with maker tags on every fill. Serves a fixed 50-trade page; paginate with `cursor` from the previous page's `data.next`. Costs 2 credits.
+        """GMGN token trade history from the multi-region feed, by chain and address: each buy and sell with maker wallet, maker tags, amount, USD value and price, newest first. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3278,7 +3278,7 @@ class SyncGmgn(SyncAPIResource):
         trends_types: Sequence[TokenTrendsTypeParam] = ("holder_count",),
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenTrendsResponse:
-        """Holder-structure time series. One series is returned per requested `trends_type`. Costs 2 credits.
+        """GMGN token holder trends by chain and address: time series of holder count, top 10 and top 100 holder share, insider, bundler and bot share and average holding. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3300,7 +3300,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTokenWalletTagsStatResponse:
-        """Count of each wallet cohort holding a token: smart, fresh, renowned, sniper, whale, bundler and more. Costs 2 credits.
+        """GMGN wallet tag counts for a token by chain and address: smart, fresh, renowned, creator, sniper, rat trader, whale, bundler and bot wallets holding it. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3319,7 +3319,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWebsiteInfoResponse:
-        """The token's declared website, its resolved IP, and when the site was first seen. Costs 2 credits.
+        """GMGN token website check by chain and address: the declared website, its resolved IP address and when the site was first seen. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3337,7 +3337,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTopCallersResponse:
-        """Wallets ranked by the multiple their public token calls returned over the last 24 hours, with the tokens they called. Costs 2 credits.
+        """GMGN top callers on a chain: X (Twitter) accounts ranked by the average multiple of their token calls over 24 hours, with 2x hit count, followers and the tokens they called. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3358,7 +3358,7 @@ class SyncGmgn(SyncAPIResource):
         type: Sequence[str] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletActivityResponse:
-        """A wallet's swap and liquidity events with token, quote token, USD cost, gas and launchpad per event. Cursor-paginated via the `next` field. Costs 2 credits.
+        """GMGN wallet activity by chain and address: swaps and liquidity events with token, quote token, amounts, USD cost, price, gas and launchpad per event. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3383,7 +3383,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletChainBalancesResponse:
-        """Native balance and held-token count per chain. The chain segment is ignored, so one call covers all indexed chains. Costs 2 credits.
+        """GMGN wallet balances on all chains in one call: native balance, held token count and total volume per chain for one wallet address. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3402,7 +3402,7 @@ class SyncGmgn(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletCommonStatResponse:
-        """Wallet identity and provenance: labels, tag ranks, socials, follower and rename counts, and the funding wallet that first sent it native currency. Costs 2 credits.
+        """GMGN wallet identity by chain and address: labels, tag ranks, X (Twitter) account, follower and rename counts, and the funding wallet that first sent it native currency. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3422,7 +3422,7 @@ class SyncGmgn(SyncAPIResource):
         period: WalletRankPeriodParam = "7d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSmartMoneyWalletResponse:
-        """Full wallet P&L analytics: realized and unrealized profit, win rate, holding periods and risk flags. This data does not cover arbitrum, arc, avalanche, elysium, robinhood, stable or xlayer; use /wallet-stat for those. Costs 2 credits.
+        """GMGN wallet PnL by chain and wallet address: realized and unrealized profit, win rate, buys and sells, holding period and risk flags over 1d, 7d and 30d. Not on arbitrum, arc, avalanche, elysium, robinhood, stable or xlayer; use GMGN wallet stats there. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3443,7 +3443,7 @@ class SyncGmgn(SyncAPIResource):
         period: WalletRankPeriodParam = "7d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletRankingsResponse:
-        """Smart-money wallet leaderboard with per-window PnL, win rate, volume and daily profit history. Costs 2 credits.
+        """GMGN smart money leaderboard on a chain: top wallets with PnL, win rate, volume, buys and sells over 1d, 7d and 30d, plus daily profit history. Costs 2 credits.
 
         Args:
             chain: See the API reference.
@@ -3466,7 +3466,7 @@ class SyncGmgn(SyncAPIResource):
         period: WalletStatPeriodParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetWalletStatResponse:
-        """Wallet P&L for the window: realized profit, cost basis, buy/sell counts, win rate and the P&L multiple distribution. Served on every supported chain, including the ones /wallet-pnl cannot reach. Costs 2 credits.
+        """GMGN wallet PnL stats by chain and wallet address for a time window: realized profit, cost, buy and sell counts, win rate and PnL multiple buckets. Works on every chain GMGN covers. Costs 2 credits.
 
         Args:
             chain: See the API reference.

@@ -3,10 +3,10 @@
 ::
 
     from tapline import SyncTaplineClient
-    from tapline.youtube import SearchResponse, SearchSort
+    from tapline.youtube import SearchSort, YoutubeSearchResponse
 
     with SyncTaplineClient() as tapline:
-        results: SearchResponse = tapline.youtube.search(
+        results: YoutubeSearchResponse = tapline.youtube.search(
             query="game of thrones", sort=SearchSort.VIEW_COUNT
         )
 
@@ -21,7 +21,7 @@ attribute on a client is where the eleven methods live.
 
 from __future__ import annotations
 
-from .channel import ChannelResponse, ChannelVideoItem, ChannelVideosResponse
+from .channel import ChannelLink, ChannelResponse, ChannelVideoItem, ChannelVideosResponse
 from .comment import CommentItem, CommentsResponse, CommentThread, RepliesResponse
 from .format import FormatItem, FormatsResponse
 from .heatmap import HeatmapItem, HeatmapResponse
@@ -30,6 +30,8 @@ from .playlist import PlaylistResponse
 from .request_enums import (
     ChannelContentType,
     ChannelContentTypeParam,
+    ChannelVideoSort,
+    ChannelVideoSortParam,
     CommentSortOrder,
     CommentSortOrderParam,
     Feature,
@@ -71,8 +73,9 @@ from .response_enums import (
     VideoExt,
     VideoExtValue,
 )
-from .search import SearchResponse, SearchResultItem
+from .search import SearchResponse, SearchResultItem, YoutubeSearchResponse
 from .subtitle import (
+    AvailableSubtitleTrack,
     SubtitleLanguages,
     SubtitleMetadata,
     SubtitleResponse,
@@ -87,11 +90,15 @@ __all__ = [
     "AudioExtValue",
     "Availability",
     "AvailabilityValue",
+    "AvailableSubtitleTrack",
     "ChannelContentType",
     "ChannelContentTypeParam",
     "ChannelContentTypeValue",
+    "ChannelLink",
     "ChannelResponse",
     "ChannelVideoItem",
+    "ChannelVideoSort",
+    "ChannelVideoSortParam",
     "ChannelVideosResponse",
     "ChapterItem",
     "CommentItem",
@@ -149,4 +156,5 @@ __all__ = [
     "VideoExtValue",
     "VideoListItem",
     "VideoMetadataResponse",
+    "YoutubeSearchResponse",
 ]

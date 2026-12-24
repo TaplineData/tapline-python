@@ -59,6 +59,8 @@ def _get_profile(
     handle: str | None = None,
     user_id: str | None = None,
 ) -> Request[TikTokProfileResponse]:
+    if handle is None and user_id is None:
+        raise ValueError("one of handle, user_id is required")
     return Request(
         _PREFIX + "/profile",
         TikTokProfileResponse,
@@ -77,6 +79,8 @@ def _get_profile_videos(
     trim: bool | None = None,
     user_id: str | None = None,
 ) -> Request[TikTokProfileVideosResponse]:
+    if handle is None and user_id is None and sec_uid is None:
+        raise ValueError("one of handle, user_id, sec_uid is required")
     return Request(
         _PREFIX + "/profile/videos",
         TikTokProfileVideosResponse,
@@ -164,6 +168,8 @@ def _get_followers(
     trim: bool | None = None,
     user_id: str | None = None,
 ) -> Request[TikTokFollowersResponse]:
+    if handle is None and user_id is None:
+        raise ValueError("one of handle, user_id is required")
     return Request(
         _PREFIX + "/user/followers",
         TikTokFollowersResponse,
@@ -260,13 +266,13 @@ class Tiktok(AsyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokCollectionVideosResponse:
-        """The videos saved in a collection, 30 per page. Pass `max_cursor` back as `cursor` while `has_more` is true. Costs 1 credit.
+        """TikTok collection videos by collection URL: the videos saved in a TikTok collection, with caption, views, likes, author, music and post date. Costs 1 credit.
 
         Args:
             url: A public TikTok collection URL:
                 `https://www.tiktok.com/@<handle>/collection/<name>-<id>`.
-            cursor: The `max_cursor` from the previous page, sent as `cursor`. Omit
-                it for the first page.
+            cursor: The `max_cursor` from the previous page, sent as `cursor` while
+                `has_more` is true. Omit it for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -281,7 +287,7 @@ class Tiktok(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokTrendingFeedResponse:
-        """Returns about six videos from the For You feed for `region`. Each call starts a fresh feed, so there is no cursor. Costs 1 credit.
+        """TikTok trending videos by country: about six trending videos from TikTok's For You feed as a viewer in that region sees it, with caption, views, likes, author, music and hashtags. Each call starts a fresh feed, so there is no cursor. Costs 1 credit.
 
         Args:
             region: Two-letter country code, such as `US` or `GB`. The feed is what
@@ -303,7 +309,7 @@ class Tiktok(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileResponse:
-        """Returns a profile by handle or numeric user ID. Costs 1 credit.
+        """TikTok profile by handle or user ID: a TikTok creator's bio, follower and following counts, total likes, video count, verified and private flags, and linked Instagram and YouTube. Costs 1 credit.
 
         Args:
             cache_max_age: Ignored. Every request fetches a fresh response.
@@ -334,19 +340,20 @@ class Tiktok(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileVideosResponse:
-        """Returns up to 35 videos per page from a profile, named by handle, user ID or secUid, newest or most popular first; send `max_cursor` for the next page. `include_exact_stats=true` reads exact counts, downloads and region. Costs 1 credit, plus 1 per 1 app feed page read with `include_exact_stats=true`.
+        """TikTok user videos by handle, user ID or sec_uid: all videos a creator posted, newest or most popular first, up to 35 videos per page, with caption, URL, views, likes, comments and date. Costs 1 credit, plus 1 per app feed page read with `include_exact_stats=true`.
 
         Args:
-            handle: TikTok handle, with or without a leading @. One of `handle` or
-                `user_id` is required.
+            handle: TikTok handle, with or without a leading @. Send one of
+                `handle`, `user_id` or `sec_uid`.
             include_exact_stats: Set to `true` to read each video's exact counts
                 from TikTok's app: `statistics` then holds unrounded play, like,
                 comment, share and save counts (the web rounds counts above 10,000)
                 plus `download_count`, and the video gains `region` and its tagged
-                place's `location.latitude`/`longitude`. One more upstream read per
-                20 videos.
-            max_cursor: The `max_cursor` from the previous page. Omit it for the
-                first page.
+                place's `location.latitude`/`longitude`. `music.title` and
+                `music.play` become the app's English title and the sound's own
+                audio file. One more upstream read per 20 videos.
+            max_cursor: The `max_cursor` from the previous page, while `has_more` is
+                true. Omit it for the first page.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
                 `PH`. TikTok answers as it does to a viewer in that country; it does
                 not filter results to that country.
@@ -359,7 +366,7 @@ class Tiktok(AsyncAPIResource):
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
             user_id: Numeric TikTok user id (`user.id`), such as
-                `6659752019493208069`. One of `handle` or `user_id` is required.
+                `6659752019493208069`. Send one of `handle`, `user_id` or `sec_uid`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -389,11 +396,12 @@ class Tiktok(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokHashtagSearchResponse:
-        """Videos under a hashtag, up to 30 per page (`page_size`). `create_time` is in Unix seconds and `media.duration_ms` in milliseconds. Pass `cursor` back while `has_more` is true; a video may repeat across pages. Costs 1 credit.
+        """TikTok hashtag videos by hashtag name: TikTok videos that use a hashtag, plus the hashtag's view and video counts. Returns caption, views, likes, author and post date. A video may repeat across pages. Costs 1 credit.
 
         Args:
             hashtag: The hashtag, with or without a leading #.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `cursor` from the previous page, while `has_more` is true.
+                Omit it for the first page.
             page_size: Videos per page, up to 30 (the default). Pages of 20 or fewer
                 are faster.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
@@ -420,7 +428,7 @@ class Tiktok(AsyncAPIResource):
         region: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokSearchSuggestionsResponse:
-        """Autocomplete suggestions for a search. Costs 1 credit.
+        """TikTok search autocomplete: the keyword suggestions TikTok shows for partial search text, for TikTok keyword research. Costs 1 credit.
 
         Args:
             query: What to search TikTok for.
@@ -446,12 +454,13 @@ class Tiktok(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokUserSearchResponse:
-        """Accounts matching a query, 10 per page. Pass `cursor` back while `has_more` is true. `include_full_profiles=true` adds following and video counts, country and linked accounts. Costs 1 credit, plus 2 per 1 page read with `include_full_profiles=true`.
+        """TikTok user search: find TikTok creators and accounts by name or keyword. Returns handle, nickname, bio, follower count, total likes and verified flag. Costs 1 credit, plus 2 per page read with `include_full_profiles=true`.
 
         Args:
             query: What to search TikTok for.
-            cursor: The `cursor` from the previous page of the same search. It
-                expires 30 minutes after it is issued. Omit it for the first page.
+            cursor: The `cursor` from the previous page of the same search, while
+                `has_more` is true. It expires 30 minutes after it is issued. Omit
+                it for the first page.
             include_full_profiles: Set to `true` to add each account's
                 `following_count`, `aweme_count`, `region` and linked
                 `instagram_id`/`youtube_channel`. About one more upstream read per
@@ -484,7 +493,7 @@ class Tiktok(AsyncAPIResource):
         clip_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokSongResponse:
-        """Returns a sound as `music`. Costs 1 credit.
+        """TikTok sound details by clip ID: one TikTok song or sound with title, author, duration, album, original-sound flag and video usage count. Costs 1 credit.
 
         Args:
             clip_id: The sound's clip id, the number at the end of a sound URL such
@@ -504,13 +513,14 @@ class Tiktok(AsyncAPIResource):
         cursor: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokSongVideosResponse:
-        """Videos that use a sound, 30 per page. `create_time` is in Unix seconds and `media.duration_ms` in milliseconds. Pass `cursor` back while `has_more` is true. Costs 1 credit.
+        """TikTok sound videos by clip ID: the TikTok videos that use a specific sound or song. Returns caption, views, likes, author and post date. Costs 1 credit.
 
         Args:
             clip_id: The sound's clip id, the number at the end of a sound URL such
                 as `https://www.tiktok.com/music/Different-
                 Acoustic-6717159721276540930`.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `cursor` from the previous page, while `has_more` is true.
+                Omit it for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -527,13 +537,13 @@ class Tiktok(AsyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokFollowersResponse:
-        """Returns accounts following a user, newest first, 30 per page. Costs 1 credit.
+        """TikTok followers by handle or user ID: the accounts that follow a TikTok user, newest first. Returns each follower's handle, nickname, bio, follower count and verified flag. Costs 1 credit.
 
         Args:
             handle: TikTok handle, with or without a leading @. One of `handle` or
                 `user_id` is required.
-            min_time: The `min_time` from the previous page. Omit it for the first
-                page.
+            min_time: The `min_time` from the previous page, while `has_more` is
+                true. Omit it for the first page.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
             user_id: Numeric TikTok user id (`user.id`), such as
@@ -556,12 +566,12 @@ class Tiktok(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokFollowingResponse:
-        """Accounts a user follows, newest first, 30 per page, in the same user layout as `/user/followers`. Pass `min_time` back while `has_more` is true. Costs 1 credit.
+        """TikTok following by handle: the accounts a TikTok user follows, newest first. Returns each account's handle, nickname, bio, follower count and verified flag. Costs 1 credit.
 
         Args:
             handle: The TikTok handle, with or without a leading @.
-            min_time: The `min_time` from the previous page. Omit it for the first
-                page.
+            min_time: The `min_time` from the previous page, while `has_more` is
+                true. Omit it for the first page.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
             timeout: Overrides the client's timeout for this request.
@@ -583,11 +593,12 @@ class Tiktok(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokVideoResponse:
-        """Returns one video or photo post as `video`. Set `get_transcript=true` to include WEBVTT captions when available. Costs 1 credit.
+        """TikTok video details by video URL: one TikTok video or photo post with views, likes, comments, shares, saves, caption, hashtags, music, author and post date. Costs 1 credit.
 
         Args:
             url: A TikTok video or photo post URL:
-                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
+                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an
+                embed, player or `/share/video/<id>` link, or a
                 `https://vm.tiktok.com/<code>/` share link.
             cache_max_age: Ignored. Every request fetches a fresh response.
             get_transcript: Set to `true` to add `transcript`, the video's WEBVTT
@@ -621,14 +632,16 @@ class Tiktok(AsyncAPIResource):
         cursor: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokCommentRepliesResponse:
-        """Replies to one comment on a video, 20 per page. Pass `cursor` back while `has_more` is true. Costs 1 credit.
+        """TikTok comment replies by comment ID and video URL: the replies to one TikTok comment, with reply text, likes, date and replier profile. Costs 1 credit.
 
         Args:
             comment_id: The comment id: `cid` from `/v1/tiktok/video/comments`.
             url: A TikTok video or photo post URL:
-                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
+                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an
+                embed, player or `/share/video/<id>` link, or a
                 `https://vm.tiktok.com/<code>/` share link.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `cursor` from the previous page, while `has_more` is true.
+                Omit it for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -647,13 +660,15 @@ class Tiktok(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokCommentsResponse:
-        """Comments on a video, up to 50 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. `include_author_region=true` adds commenters' countries. Costs 1 credit, plus 4 per 1 page read with `include_author_region=true`.
+        """TikTok video comments by video URL: comment text, likes, reply count, date and commenter profile, plus the total comment count, up to 50 per page. For replies use TikTok Comment Replies. Costs 1 credit, plus 4 per page read with `include_author_region=true`.
 
         Args:
             url: A TikTok video or photo post URL:
-                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
+                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an
+                embed, player or `/share/video/<id>` link, or a
                 `https://vm.tiktok.com/<code>/` share link.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `cursor` from the previous page, while `has_more` is true.
+                Omit it for the first page.
             include_author_region: Set to `true` to add each commenter's country as
                 `user.region`, when the commenter has a public video. About one more
                 upstream read per commenter.
@@ -679,11 +694,12 @@ class Tiktok(AsyncAPIResource):
         use_ai_as_fallback: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokTranscriptResponse:
-        """Returns a video's captions as one WEBVTT string, with its `id` and `url`. Without `language` the captions are in the video's original language. Costs 1 credit.
+        """TikTok video transcript by video URL: the spoken words of a TikTok video from its captions, as one WEBVTT string plus timed text segments. Costs 1 credit.
 
         Args:
             url: A TikTok video or photo post URL:
-                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
+                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an
+                embed, player or `/share/video/<id>` link, or a
                 `https://vm.tiktok.com/<code>/` share link.
             language: Two-letter language code of the captions, such as `en` or
                 `es`. Omit it for the captions in the video's original language.
@@ -719,13 +735,13 @@ class SyncTiktok(SyncAPIResource):
         cursor: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokCollectionVideosResponse:
-        """The videos saved in a collection, 30 per page. Pass `max_cursor` back as `cursor` while `has_more` is true. Costs 1 credit.
+        """TikTok collection videos by collection URL: the videos saved in a TikTok collection, with caption, views, likes, author, music and post date. Costs 1 credit.
 
         Args:
             url: A public TikTok collection URL:
                 `https://www.tiktok.com/@<handle>/collection/<name>-<id>`.
-            cursor: The `max_cursor` from the previous page, sent as `cursor`. Omit
-                it for the first page.
+            cursor: The `max_cursor` from the previous page, sent as `cursor` while
+                `has_more` is true. Omit it for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -740,7 +756,7 @@ class SyncTiktok(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokTrendingFeedResponse:
-        """Returns about six videos from the For You feed for `region`. Each call starts a fresh feed, so there is no cursor. Costs 1 credit.
+        """TikTok trending videos by country: about six trending videos from TikTok's For You feed as a viewer in that region sees it, with caption, views, likes, author, music and hashtags. Each call starts a fresh feed, so there is no cursor. Costs 1 credit.
 
         Args:
             region: Two-letter country code, such as `US` or `GB`. The feed is what
@@ -762,7 +778,7 @@ class SyncTiktok(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileResponse:
-        """Returns a profile by handle or numeric user ID. Costs 1 credit.
+        """TikTok profile by handle or user ID: a TikTok creator's bio, follower and following counts, total likes, video count, verified and private flags, and linked Instagram and YouTube. Costs 1 credit.
 
         Args:
             cache_max_age: Ignored. Every request fetches a fresh response.
@@ -793,19 +809,20 @@ class SyncTiktok(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokProfileVideosResponse:
-        """Returns up to 35 videos per page from a profile, named by handle, user ID or secUid, newest or most popular first; send `max_cursor` for the next page. `include_exact_stats=true` reads exact counts, downloads and region. Costs 1 credit, plus 1 per 1 app feed page read with `include_exact_stats=true`.
+        """TikTok user videos by handle, user ID or sec_uid: all videos a creator posted, newest or most popular first, up to 35 videos per page, with caption, URL, views, likes, comments and date. Costs 1 credit, plus 1 per app feed page read with `include_exact_stats=true`.
 
         Args:
-            handle: TikTok handle, with or without a leading @. One of `handle` or
-                `user_id` is required.
+            handle: TikTok handle, with or without a leading @. Send one of
+                `handle`, `user_id` or `sec_uid`.
             include_exact_stats: Set to `true` to read each video's exact counts
                 from TikTok's app: `statistics` then holds unrounded play, like,
                 comment, share and save counts (the web rounds counts above 10,000)
                 plus `download_count`, and the video gains `region` and its tagged
-                place's `location.latitude`/`longitude`. One more upstream read per
-                20 videos.
-            max_cursor: The `max_cursor` from the previous page. Omit it for the
-                first page.
+                place's `location.latitude`/`longitude`. `music.title` and
+                `music.play` become the app's English title and the sound's own
+                audio file. One more upstream read per 20 videos.
+            max_cursor: The `max_cursor` from the previous page, while `has_more` is
+                true. Omit it for the first page.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
                 `PH`. TikTok answers as it does to a viewer in that country; it does
                 not filter results to that country.
@@ -818,7 +835,7 @@ class SyncTiktok(SyncAPIResource):
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
             user_id: Numeric TikTok user id (`user.id`), such as
-                `6659752019493208069`. One of `handle` or `user_id` is required.
+                `6659752019493208069`. Send one of `handle`, `user_id` or `sec_uid`.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -848,11 +865,12 @@ class SyncTiktok(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokHashtagSearchResponse:
-        """Videos under a hashtag, up to 30 per page (`page_size`). `create_time` is in Unix seconds and `media.duration_ms` in milliseconds. Pass `cursor` back while `has_more` is true; a video may repeat across pages. Costs 1 credit.
+        """TikTok hashtag videos by hashtag name: TikTok videos that use a hashtag, plus the hashtag's view and video counts. Returns caption, views, likes, author and post date. A video may repeat across pages. Costs 1 credit.
 
         Args:
             hashtag: The hashtag, with or without a leading #.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `cursor` from the previous page, while `has_more` is true.
+                Omit it for the first page.
             page_size: Videos per page, up to 30 (the default). Pages of 20 or fewer
                 are faster.
             region: Two-letter country code for the proxy, such as `US`, `GB` or
@@ -879,7 +897,7 @@ class SyncTiktok(SyncAPIResource):
         region: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokSearchSuggestionsResponse:
-        """Autocomplete suggestions for a search. Costs 1 credit.
+        """TikTok search autocomplete: the keyword suggestions TikTok shows for partial search text, for TikTok keyword research. Costs 1 credit.
 
         Args:
             query: What to search TikTok for.
@@ -903,12 +921,13 @@ class SyncTiktok(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokUserSearchResponse:
-        """Accounts matching a query, 10 per page. Pass `cursor` back while `has_more` is true. `include_full_profiles=true` adds following and video counts, country and linked accounts. Costs 1 credit, plus 2 per 1 page read with `include_full_profiles=true`.
+        """TikTok user search: find TikTok creators and accounts by name or keyword. Returns handle, nickname, bio, follower count, total likes and verified flag. Costs 1 credit, plus 2 per page read with `include_full_profiles=true`.
 
         Args:
             query: What to search TikTok for.
-            cursor: The `cursor` from the previous page of the same search. It
-                expires 30 minutes after it is issued. Omit it for the first page.
+            cursor: The `cursor` from the previous page of the same search, while
+                `has_more` is true. It expires 30 minutes after it is issued. Omit
+                it for the first page.
             include_full_profiles: Set to `true` to add each account's
                 `following_count`, `aweme_count`, `region` and linked
                 `instagram_id`/`youtube_channel`. About one more upstream read per
@@ -941,7 +960,7 @@ class SyncTiktok(SyncAPIResource):
         clip_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokSongResponse:
-        """Returns a sound as `music`. Costs 1 credit.
+        """TikTok sound details by clip ID: one TikTok song or sound with title, author, duration, album, original-sound flag and video usage count. Costs 1 credit.
 
         Args:
             clip_id: The sound's clip id, the number at the end of a sound URL such
@@ -961,13 +980,14 @@ class SyncTiktok(SyncAPIResource):
         cursor: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokSongVideosResponse:
-        """Videos that use a sound, 30 per page. `create_time` is in Unix seconds and `media.duration_ms` in milliseconds. Pass `cursor` back while `has_more` is true. Costs 1 credit.
+        """TikTok sound videos by clip ID: the TikTok videos that use a specific sound or song. Returns caption, views, likes, author and post date. Costs 1 credit.
 
         Args:
             clip_id: The sound's clip id, the number at the end of a sound URL such
                 as `https://www.tiktok.com/music/Different-
                 Acoustic-6717159721276540930`.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `cursor` from the previous page, while `has_more` is true.
+                Omit it for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -984,13 +1004,13 @@ class SyncTiktok(SyncAPIResource):
         user_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokFollowersResponse:
-        """Returns accounts following a user, newest first, 30 per page. Costs 1 credit.
+        """TikTok followers by handle or user ID: the accounts that follow a TikTok user, newest first. Returns each follower's handle, nickname, bio, follower count and verified flag. Costs 1 credit.
 
         Args:
             handle: TikTok handle, with or without a leading @. One of `handle` or
                 `user_id` is required.
-            min_time: The `min_time` from the previous page. Omit it for the first
-                page.
+            min_time: The `min_time` from the previous page, while `has_more` is
+                true. Omit it for the first page.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
             user_id: Numeric TikTok user id (`user.id`), such as
@@ -1013,12 +1033,12 @@ class SyncTiktok(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokFollowingResponse:
-        """Accounts a user follows, newest first, 30 per page, in the same user layout as `/user/followers`. Pass `min_time` back while `has_more` is true. Costs 1 credit.
+        """TikTok following by handle: the accounts a TikTok user follows, newest first. Returns each account's handle, nickname, bio, follower count and verified flag. Costs 1 credit.
 
         Args:
             handle: The TikTok handle, with or without a leading @.
-            min_time: The `min_time` from the previous page. Omit it for the first
-                page.
+            min_time: The `min_time` from the previous page, while `has_more` is
+                true. Omit it for the first page.
             trim: Retained for compatibility. Both values return the same complete
                 cleaned response.
             timeout: Overrides the client's timeout for this request.
@@ -1040,11 +1060,12 @@ class SyncTiktok(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokVideoResponse:
-        """Returns one video or photo post as `video`. Set `get_transcript=true` to include WEBVTT captions when available. Costs 1 credit.
+        """TikTok video details by video URL: one TikTok video or photo post with views, likes, comments, shares, saves, caption, hashtags, music, author and post date. Costs 1 credit.
 
         Args:
             url: A TikTok video or photo post URL:
-                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
+                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an
+                embed, player or `/share/video/<id>` link, or a
                 `https://vm.tiktok.com/<code>/` share link.
             cache_max_age: Ignored. Every request fetches a fresh response.
             get_transcript: Set to `true` to add `transcript`, the video's WEBVTT
@@ -1078,14 +1099,16 @@ class SyncTiktok(SyncAPIResource):
         cursor: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokCommentRepliesResponse:
-        """Replies to one comment on a video, 20 per page. Pass `cursor` back while `has_more` is true. Costs 1 credit.
+        """TikTok comment replies by comment ID and video URL: the replies to one TikTok comment, with reply text, likes, date and replier profile. Costs 1 credit.
 
         Args:
             comment_id: The comment id: `cid` from `/v1/tiktok/video/comments`.
             url: A TikTok video or photo post URL:
-                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
+                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an
+                embed, player or `/share/video/<id>` link, or a
                 `https://vm.tiktok.com/<code>/` share link.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `cursor` from the previous page, while `has_more` is true.
+                Omit it for the first page.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -1104,13 +1127,15 @@ class SyncTiktok(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokCommentsResponse:
-        """Comments on a video, up to 50 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. `include_author_region=true` adds commenters' countries. Costs 1 credit, plus 4 per 1 page read with `include_author_region=true`.
+        """TikTok video comments by video URL: comment text, likes, reply count, date and commenter profile, plus the total comment count, up to 50 per page. For replies use TikTok Comment Replies. Costs 1 credit, plus 4 per page read with `include_author_region=true`.
 
         Args:
             url: A TikTok video or photo post URL:
-                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
+                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an
+                embed, player or `/share/video/<id>` link, or a
                 `https://vm.tiktok.com/<code>/` share link.
-            cursor: The `cursor` from the previous page. Omit it for the first page.
+            cursor: The `cursor` from the previous page, while `has_more` is true.
+                Omit it for the first page.
             include_author_region: Set to `true` to add each commenter's country as
                 `user.region`, when the commenter has a public video. About one more
                 upstream read per commenter.
@@ -1136,11 +1161,12 @@ class SyncTiktok(SyncAPIResource):
         use_ai_as_fallback: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> TikTokTranscriptResponse:
-        """Returns a video's captions as one WEBVTT string, with its `id` and `url`. Without `language` the captions are in the video's original language. Costs 1 credit.
+        """TikTok video transcript by video URL: the spoken words of a TikTok video from its captions, as one WEBVTT string plus timed text segments. Costs 1 credit.
 
         Args:
             url: A TikTok video or photo post URL:
-                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, or a
+                `https://www.tiktok.com/@<handle>/video/<id>`, `/photo/<id>`, an
+                embed, player or `/share/video/<id>` link, or a
                 `https://vm.tiktok.com/<code>/` share link.
             language: Two-letter language code of the captions, such as `en` or
                 `es`. Omit it for the captions in the video's original language.

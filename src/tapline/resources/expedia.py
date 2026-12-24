@@ -321,7 +321,7 @@ class Expedia(AsyncAPIResource):
         sort: ExpediaActivitySortParam = "recommended",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaActivitiesPage:
-        """Search things to do in a region for a date range. Costs 2 credits.
+        """Expedia things to do search by region_id and dates: tours and activities with name, price, duration, guest rating and free cancellation. Costs 2 credits.
 
         Args:
             end_date: Last day, on or after `start_date`.
@@ -354,7 +354,7 @@ class Expedia(AsyncAPIResource):
         start_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaActivity:
-        """Get details, tickets and the latest reviews for an activity. Costs 2 credits.
+        """Expedia activity details by activity_id: description, duration, address, available dates, ticket offers with prices, photos and the latest guest reviews. Costs 2 credits.
 
         Args:
             activity_id: Activity ID from an activities result or the number after
@@ -388,7 +388,7 @@ class Expedia(AsyncAPIResource):
         sort: ExpediaFlightSortParam = "recommended",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaFlights:
-        """Search one-way or round-trip flights with their fares, up to 25 per call. A round trip returns outbound flights; get the returns from `/flights/next-leg`. Costs 10 credits.
+        """Expedia flight search: one-way or round-trip fares between two airports for a date, up to 25 per call, with price, times, duration, stops, airlines and seats left. A round trip returns outbound flights; returns come from next leg. Costs 10 credits.
 
         Args:
             departure_date: Departure date. Must be today or within 330 days.
@@ -439,7 +439,7 @@ class Expedia(AsyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaAirports:
-        """Find airport and city codes by place name. Costs 1 credit.
+        """Expedia airport and city code lookup by place name: airport code, metro code, airport name, city, country and coordinates for Expedia flight search. Costs 1 credit.
 
         Args:
             query: Place name, such as `new york`.
@@ -461,7 +461,7 @@ class Expedia(AsyncAPIResource):
         return_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaFareCalendar:
-        """Get the cheapest fares on nearby dates and Expedia's price prediction for a route. Costs 2 credits.
+        """Expedia fare calendar for a flight route: the cheapest fares on nearby dates and a price prediction with trend, lowest predicted price and forecast. Costs 2 credits.
 
         Args:
             departure_date: Departure date. Must be today or within 330 days.
@@ -502,7 +502,7 @@ class Expedia(AsyncAPIResource):
         sort: ExpediaFlightSortParam = "recommended",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaFlights:
-        """Search a multi-city trip's first flight with its fares, up to 25 per call. Costs 10 credits.
+        """Expedia multi-city flight search: fares for the first flight of a trip with several legs, up to 25 per call, with price, departure, arrival, duration, stops and airlines. Later legs come from Expedia next flight leg. Costs 10 credits.
 
         Args:
             legs: A flight as `ORIGIN-DESTINATION-YYYY-MM-DD`. Repeat once per
@@ -550,7 +550,7 @@ class Expedia(AsyncAPIResource):
         sort: ExpediaFlightSortParam = "recommended",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaFlights:
-        """Get the next flight of a trip after a chosen fare, priced as the whole trip. Costs 10 credits.
+        """Expedia next flight leg: the return or next flight of a round-trip or multi-city trip after a chosen fare, priced as the whole trip, with departure, arrival, stops and airlines. Costs 10 credits.
 
         Args:
             token: A fare's `next_leg_token` from a round-trip `/flights` or a
@@ -597,7 +597,7 @@ class Expedia(AsyncAPIResource):
         star_ratings: Sequence[int] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotelsPage:
-        """Search hotels and vacation homes by region, dates and guests. Costs 4 credits.
+        """Expedia hotel search by region_id and stay dates: hotels and vacation homes with name, nightly and total price, guest rating and photos. Get the region_id from Expedia location lookup. Costs 4 credits.
 
         Args:
             check_in: Check-in date. Must be today or within 500 days.
@@ -647,7 +647,7 @@ class Expedia(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotel:
-        """Get details for a hotel. Costs 2 credits.
+        """Expedia hotel details by hotel_id: name, star rating, address, guest rating, review summary, amenities, policies and photos. Costs 2 credits.
 
         Args:
             hotel_id: Hotel ID from a `/hotels` result or the number after `.h` in
@@ -669,7 +669,7 @@ class Expedia(AsyncAPIResource):
         sort: ExpediaActivitySortParam = "recommended",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotelActivities:
-        """List things to do near a hotel, with the distance to each. Costs 2 credits.
+        """Expedia things to do near a hotel by hotel_id: tours and activities with distance from the hotel, price, duration, guest rating and free cancellation. Costs 2 credits.
 
         Args:
             hotel_id: Hotel ID from a `/hotels` result or the number after `.h` in
@@ -699,7 +699,7 @@ class Expedia(AsyncAPIResource):
         check_out: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotelCalendar:
-        """Get a hotel's nightly prices and bookable dates for the coming months. Costs 2 credits.
+        """Expedia hotel price calendar by hotel_id: nightly prices and availability for the coming months, with check-in and check-out status and minimum and maximum nights. Costs 2 credits.
 
         Args:
             hotel_id: Hotel ID from a `/hotels` result or the number after `.h` in
@@ -725,7 +725,7 @@ class Expedia(AsyncAPIResource):
         traveler_type: ExpediaTravelerTypeParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotelReviews:
-        """Get guest reviews for a hotel. Costs 2 credits.
+        """Expedia hotel reviews by hotel_id: total count and each guest review's rating, title, text, date, stay, traveler type, liked and disliked points and hotel replies. Costs 2 credits.
 
         Args:
             hotel_id: Hotel ID from a `/hotels` result or the number after `.h` in
@@ -755,7 +755,7 @@ class Expedia(AsyncAPIResource):
         region_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotelRooms:
-        """Get rooms and rates for a hotel stay. No rooms means the dates aren't bookable; `/calendar` shows which are. Costs 3 credits.
+        """Expedia hotel rooms and rates by hotel_id for stay dates and guests: each room's name, features, photos and rate plans, with a price insight. No rooms means the dates are not bookable; Expedia hotel price calendar shows which are. Costs 3 credits.
 
         Args:
             hotel_id: Hotel ID from a `/hotels` result or the number after `.h` in
@@ -790,7 +790,7 @@ class Expedia(AsyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaLocations:
-        """Find Expedia regions by place name. Costs 1 credit.
+        """Expedia location lookup and autocomplete: find the region_id for a city or place name. Returns region_id, type, full name, country, airport code and coordinates. Costs 1 credit.
 
         Args:
             query: Place name, such as `new york`.
@@ -825,7 +825,7 @@ class SyncExpedia(SyncAPIResource):
         sort: ExpediaActivitySortParam = "recommended",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaActivitiesPage:
-        """Search things to do in a region for a date range. Costs 2 credits.
+        """Expedia things to do search by region_id and dates: tours and activities with name, price, duration, guest rating and free cancellation. Costs 2 credits.
 
         Args:
             end_date: Last day, on or after `start_date`.
@@ -858,7 +858,7 @@ class SyncExpedia(SyncAPIResource):
         start_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaActivity:
-        """Get details, tickets and the latest reviews for an activity. Costs 2 credits.
+        """Expedia activity details by activity_id: description, duration, address, available dates, ticket offers with prices, photos and the latest guest reviews. Costs 2 credits.
 
         Args:
             activity_id: Activity ID from an activities result or the number after
@@ -892,7 +892,7 @@ class SyncExpedia(SyncAPIResource):
         sort: ExpediaFlightSortParam = "recommended",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaFlights:
-        """Search one-way or round-trip flights with their fares, up to 25 per call. A round trip returns outbound flights; get the returns from `/flights/next-leg`. Costs 10 credits.
+        """Expedia flight search: one-way or round-trip fares between two airports for a date, up to 25 per call, with price, times, duration, stops, airlines and seats left. A round trip returns outbound flights; returns come from next leg. Costs 10 credits.
 
         Args:
             departure_date: Departure date. Must be today or within 330 days.
@@ -943,7 +943,7 @@ class SyncExpedia(SyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaAirports:
-        """Find airport and city codes by place name. Costs 1 credit.
+        """Expedia airport and city code lookup by place name: airport code, metro code, airport name, city, country and coordinates for Expedia flight search. Costs 1 credit.
 
         Args:
             query: Place name, such as `new york`.
@@ -965,7 +965,7 @@ class SyncExpedia(SyncAPIResource):
         return_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaFareCalendar:
-        """Get the cheapest fares on nearby dates and Expedia's price prediction for a route. Costs 2 credits.
+        """Expedia fare calendar for a flight route: the cheapest fares on nearby dates and a price prediction with trend, lowest predicted price and forecast. Costs 2 credits.
 
         Args:
             departure_date: Departure date. Must be today or within 330 days.
@@ -1006,7 +1006,7 @@ class SyncExpedia(SyncAPIResource):
         sort: ExpediaFlightSortParam = "recommended",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaFlights:
-        """Search a multi-city trip's first flight with its fares, up to 25 per call. Costs 10 credits.
+        """Expedia multi-city flight search: fares for the first flight of a trip with several legs, up to 25 per call, with price, departure, arrival, duration, stops and airlines. Later legs come from Expedia next flight leg. Costs 10 credits.
 
         Args:
             legs: A flight as `ORIGIN-DESTINATION-YYYY-MM-DD`. Repeat once per
@@ -1054,7 +1054,7 @@ class SyncExpedia(SyncAPIResource):
         sort: ExpediaFlightSortParam = "recommended",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaFlights:
-        """Get the next flight of a trip after a chosen fare, priced as the whole trip. Costs 10 credits.
+        """Expedia next flight leg: the return or next flight of a round-trip or multi-city trip after a chosen fare, priced as the whole trip, with departure, arrival, stops and airlines. Costs 10 credits.
 
         Args:
             token: A fare's `next_leg_token` from a round-trip `/flights` or a
@@ -1101,7 +1101,7 @@ class SyncExpedia(SyncAPIResource):
         star_ratings: Sequence[int] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotelsPage:
-        """Search hotels and vacation homes by region, dates and guests. Costs 4 credits.
+        """Expedia hotel search by region_id and stay dates: hotels and vacation homes with name, nightly and total price, guest rating and photos. Get the region_id from Expedia location lookup. Costs 4 credits.
 
         Args:
             check_in: Check-in date. Must be today or within 500 days.
@@ -1151,7 +1151,7 @@ class SyncExpedia(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotel:
-        """Get details for a hotel. Costs 2 credits.
+        """Expedia hotel details by hotel_id: name, star rating, address, guest rating, review summary, amenities, policies and photos. Costs 2 credits.
 
         Args:
             hotel_id: Hotel ID from a `/hotels` result or the number after `.h` in
@@ -1173,7 +1173,7 @@ class SyncExpedia(SyncAPIResource):
         sort: ExpediaActivitySortParam = "recommended",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotelActivities:
-        """List things to do near a hotel, with the distance to each. Costs 2 credits.
+        """Expedia things to do near a hotel by hotel_id: tours and activities with distance from the hotel, price, duration, guest rating and free cancellation. Costs 2 credits.
 
         Args:
             hotel_id: Hotel ID from a `/hotels` result or the number after `.h` in
@@ -1203,7 +1203,7 @@ class SyncExpedia(SyncAPIResource):
         check_out: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotelCalendar:
-        """Get a hotel's nightly prices and bookable dates for the coming months. Costs 2 credits.
+        """Expedia hotel price calendar by hotel_id: nightly prices and availability for the coming months, with check-in and check-out status and minimum and maximum nights. Costs 2 credits.
 
         Args:
             hotel_id: Hotel ID from a `/hotels` result or the number after `.h` in
@@ -1229,7 +1229,7 @@ class SyncExpedia(SyncAPIResource):
         traveler_type: ExpediaTravelerTypeParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotelReviews:
-        """Get guest reviews for a hotel. Costs 2 credits.
+        """Expedia hotel reviews by hotel_id: total count and each guest review's rating, title, text, date, stay, traveler type, liked and disliked points and hotel replies. Costs 2 credits.
 
         Args:
             hotel_id: Hotel ID from a `/hotels` result or the number after `.h` in
@@ -1259,7 +1259,7 @@ class SyncExpedia(SyncAPIResource):
         region_id: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaHotelRooms:
-        """Get rooms and rates for a hotel stay. No rooms means the dates aren't bookable; `/calendar` shows which are. Costs 3 credits.
+        """Expedia hotel rooms and rates by hotel_id for stay dates and guests: each room's name, features, photos and rate plans, with a price insight. No rooms means the dates are not bookable; Expedia hotel price calendar shows which are. Costs 3 credits.
 
         Args:
             hotel_id: Hotel ID from a `/hotels` result or the number after `.h` in
@@ -1294,7 +1294,7 @@ class SyncExpedia(SyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ExpediaLocations:
-        """Find Expedia regions by place name. Costs 1 credit.
+        """Expedia location lookup and autocomplete: find the region_id for a city or place name. Returns region_id, type, full name, country, airport code and coordinates. Costs 1 credit.
 
         Args:
             query: Place name, such as `new york`.

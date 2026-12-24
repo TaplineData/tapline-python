@@ -10,7 +10,7 @@ from typing import Annotated, Any, Literal, TypeAlias
 
 from pydantic import Field
 
-from tapline._models import PREFER_ENUM, BaseModel
+from tapline._models import PREFER_ENUM, BaseModel, RootModel
 
 
 class DuckDuckGoCursorCompletion(str, Enum):
@@ -1529,11 +1529,16 @@ class GetStockQuoteParams(BaseModel):
     """
 
 
-class GetWeatherParams(BaseModel):
+class GetWeatherParams1(BaseModel):
     place: Annotated[
-        str | None,
-        Field(examples=["new york"], max_length=100, min_length=1, pattern="\\S"),
-    ] = None
+        str,
+        Field(
+            examples=["new york", "new york"],
+            max_length=100,
+            min_length=1,
+            pattern="\\S",
+        ),
+    ]
     """
     English place name. One of `place` or `latitude` and `longitude` is required.
     """
@@ -1545,6 +1550,28 @@ class GetWeatherParams(BaseModel):
     """
     Longitude, such as `-74.006`; send with `latitude`, not `place`.
     """
+
+
+class GetWeatherParams2(BaseModel):
+    place: Annotated[
+        str | None,
+        Field(examples=["new york"], max_length=100, min_length=1, pattern="\\S"),
+    ] = None
+    """
+    English place name. One of `place` or `latitude` and `longitude` is required.
+    """
+    latitude: Annotated[float, Field(ge=-90.0, le=90.0)]
+    """
+    Latitude, such as `40.7128`; send with `longitude`, not `place`.
+    """
+    longitude: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
+    """
+    Longitude, such as `-74.006`; send with `latitude`, not `place`.
+    """
+
+
+class GetWeatherParams(RootModel[GetWeatherParams1 | GetWeatherParams2]):
+    root: GetWeatherParams1 | GetWeatherParams2
 
 
 class ListProductOffersParams(BaseModel):
@@ -1714,7 +1741,7 @@ class SearchParams(BaseModel):
     """
 
 
-class SearchPlacesParams(BaseModel):
+class SearchPlacesParams1(BaseModel):
     query: Annotated[
         str,
         Field(examples=["coffee shops"], max_length=500, min_length=1, pattern="\\S"),
@@ -1722,13 +1749,13 @@ class SearchPlacesParams(BaseModel):
     """
     What to find, such as `coffee shops`; search around a point or inside a box.
     """
-    latitude: Annotated[float | None, Field(examples=[40.7128], ge=-90.0, le=90.0)] = None
+    latitude: Annotated[float, Field(examples=[40.7128, 40.7128], ge=-90.0, le=90.0)]
     """
-    Latitude; send with `longitude`.
+    Latitude; send with `longitude`. Send a point or a box (`bbox_top_left` and `bbox_bottom_right`).
     """
     longitude: Annotated[float | None, Field(examples=[-74.006], ge=-180.0, le=180.0)] = None
     """
-    Longitude; send with `latitude`.
+    Longitude; send with `latitude`. Send a point or a box (`bbox_top_left` and `bbox_bottom_right`).
     """
     bbox_top_left: Annotated[
         str | None,
@@ -1738,7 +1765,7 @@ class SearchPlacesParams(BaseModel):
         ),
     ] = None
     """
-    North-west corner of a map box as `latitude,longitude`.
+    North-west corner of a map box as `latitude,longitude`; send with `bbox_bottom_right`. Send a box or a point (`latitude` and `longitude`).
     """
     bbox_bottom_right: Annotated[
         str | None,
@@ -1748,12 +1775,58 @@ class SearchPlacesParams(BaseModel):
         ),
     ] = None
     """
-    South-east corner of a map box as `latitude,longitude`.
+    South-east corner of a map box as `latitude,longitude`; send with `bbox_top_left`. Send a box or a point (`latitude` and `longitude`).
     """
     strict_bbox: bool | None = False
     """
     Only places inside the box; needs a box.
     """
+
+
+class SearchPlacesParams2(BaseModel):
+    query: Annotated[
+        str,
+        Field(examples=["coffee shops"], max_length=500, min_length=1, pattern="\\S"),
+    ]
+    """
+    What to find, such as `coffee shops`; search around a point or inside a box.
+    """
+    latitude: Annotated[float | None, Field(examples=[40.7128], ge=-90.0, le=90.0)] = None
+    """
+    Latitude; send with `longitude`. Send a point or a box (`bbox_top_left` and `bbox_bottom_right`).
+    """
+    longitude: Annotated[float | None, Field(examples=[-74.006], ge=-180.0, le=180.0)] = None
+    """
+    Longitude; send with `latitude`. Send a point or a box (`bbox_top_left` and `bbox_bottom_right`).
+    """
+    bbox_top_left: Annotated[
+        str,
+        Field(
+            examples=["40.80,-74.02", "40.80,-74.02"],
+            pattern="^-?\\d{1,2}(\\.\\d+)?,-?\\d{1,3}(\\.\\d+)?$",
+        ),
+    ]
+    """
+    North-west corner of a map box as `latitude,longitude`; send with `bbox_bottom_right`. Send a box or a point (`latitude` and `longitude`).
+    """
+    bbox_bottom_right: Annotated[
+        str | None,
+        Field(
+            examples=["40.70,-73.93"],
+            pattern="^-?\\d{1,2}(\\.\\d+)?,-?\\d{1,3}(\\.\\d+)?$",
+        ),
+    ] = None
+    """
+    South-east corner of a map box as `latitude,longitude`; send with `bbox_top_left`. Send a box or a point (`latitude` and `longitude`).
+    """
+    strict_bbox: bool | None = False
+    """
+    Only places inside the box; needs a box.
+    """
+
+
+class SearchPlacesParams(RootModel[SearchPlacesParams1 | SearchPlacesParams2]):
+    root: SearchPlacesParams1 | SearchPlacesParams2
 
 
 class SearchShoppingParams(BaseModel):

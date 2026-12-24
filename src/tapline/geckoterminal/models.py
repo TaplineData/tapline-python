@@ -1666,7 +1666,7 @@ class TokenHoldersDetailAttributesTopHolders(BaseModel):
     wallet_address: str
     amount: float
     owner_percent: float
-    value_in_usd: float
+    value_in_usd: float | None
     is_liquidity_pool: bool | None
     entity_name: str | None
     entity_type: str | None

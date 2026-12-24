@@ -85,7 +85,7 @@ class PinterestV2(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PinterestV2BoardResponse:
-        """Returns board details and pins in board order, up to 25 per page. Pass `cursor` back until it is `null`. Board information may be up to 24 hours old. Costs 1 credit.
+        """Pinterest board pins by board URL: board name, owner, pin and follower counts, then its pins in board order with images, titles and links, up to 25 per page. Board details may be up to 24 hours old. Costs 1 credit.
 
         Args:
             url: A Pinterest board URL:
@@ -109,7 +109,7 @@ class PinterestV2(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PinterestV2PinResponse:
-        """Returns one normalized pin with its creator, pinner, media and engagement. Accepts full pin URLs and pin.it URLs. `trim` is accepted but does not change the response. Costs 1 credit.
+        """Pinterest pin details by pin URL or pin.it link: title, description, images or video, outbound link, board, pinner, creator and save, repin and comment counts. Costs 1 credit.
 
         Args:
             url: A Pinterest pin URL: `https://www.pinterest.com/pin/<id>/` on any
@@ -136,7 +136,7 @@ class PinterestV2(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PinterestV2SearchResponse:
-        """Searches pins, up to 25 per page. Pass `cursor` back until it is `null`. `trim` is accepted but does not change the response. Costs 1 credit.
+        """Pinterest search: find pins by keyword or topic, with each pin's title, images, link, domain, pinner and board. Up to 25 pins per page. Costs 1 credit.
 
         Args:
             query: What to search Pinterest pins for.
@@ -160,7 +160,7 @@ class PinterestV2(AsyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PinterestV2UserBoardsResponse:
-        """Returns a user's normalized boards, most recently pinned to first, about 25 per page. Pass `cursor` back until it is `null`. `trim` is accepted but does not change the response. Costs 1 credit.
+        """Pinterest boards of a user by username, most recently pinned to first: name, description, URL, pin and follower counts, owner and cover images. About 25 per page. Costs 1 credit.
 
         Args:
             handle: The Pinterest username, with or without a leading @.
@@ -197,7 +197,7 @@ class SyncPinterestV2(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PinterestV2BoardResponse:
-        """Returns board details and pins in board order, up to 25 per page. Pass `cursor` back until it is `null`. Board information may be up to 24 hours old. Costs 1 credit.
+        """Pinterest board pins by board URL: board name, owner, pin and follower counts, then its pins in board order with images, titles and links, up to 25 per page. Board details may be up to 24 hours old. Costs 1 credit.
 
         Args:
             url: A Pinterest board URL:
@@ -221,7 +221,7 @@ class SyncPinterestV2(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PinterestV2PinResponse:
-        """Returns one normalized pin with its creator, pinner, media and engagement. Accepts full pin URLs and pin.it URLs. `trim` is accepted but does not change the response. Costs 1 credit.
+        """Pinterest pin details by pin URL or pin.it link: title, description, images or video, outbound link, board, pinner, creator and save, repin and comment counts. Costs 1 credit.
 
         Args:
             url: A Pinterest pin URL: `https://www.pinterest.com/pin/<id>/` on any
@@ -248,7 +248,7 @@ class SyncPinterestV2(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PinterestV2SearchResponse:
-        """Searches pins, up to 25 per page. Pass `cursor` back until it is `null`. `trim` is accepted but does not change the response. Costs 1 credit.
+        """Pinterest search: find pins by keyword or topic, with each pin's title, images, link, domain, pinner and board. Up to 25 pins per page. Costs 1 credit.
 
         Args:
             query: What to search Pinterest pins for.
@@ -270,7 +270,7 @@ class SyncPinterestV2(SyncAPIResource):
         trim: bool | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> PinterestV2UserBoardsResponse:
-        """Returns a user's normalized boards, most recently pinned to first, about 25 per page. Pass `cursor` back until it is `null`. `trim` is accepted but does not change the response. Costs 1 credit.
+        """Pinterest boards of a user by username, most recently pinned to first: name, description, URL, pin and follower counts, owner and cover images. About 25 per page. Costs 1 credit.
 
         Args:
             handle: The Pinterest username, with or without a leading @.

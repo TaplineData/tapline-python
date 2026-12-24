@@ -57,6 +57,8 @@ def _search_ads(
     sort: AdSortParam = "relevance",
     status: AdStatusParam = "active",
 ) -> Request[FacebookAdSearchPage]:
+    if query is None and page_id is None:
+        raise ValueError("one of query, page_id is required")
     return Request(
         _PREFIX + "/ads",
         FacebookAdSearchPage,
@@ -95,6 +97,8 @@ def _search_ads_with_transparency(
     sort: AdSortParam = "relevance",
     status: AdStatusParam = "active",
 ) -> Request[FacebookAdSearchPageWithTransparency]:
+    if query is None and page_id is None:
+        raise ValueError("one of query, page_id is required")
     return Request(
         _PREFIX + "/ads/with-transparency",
         FacebookAdSearchPageWithTransparency,
@@ -234,7 +238,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         status: AdStatusParam = "active",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdSearchPage:
-        """Search the Ad Library by keyword or advertiser, 10 ads per page. Costs 3 credits.
+        """Facebook Ad Library (Meta Ad Library) search: find Facebook and Instagram ads by keyword or advertiser page ID, such as competitor ads. Returns ad text, creative, advertiser page and run dates. Costs 3 credits.
 
         Args:
             ad_type: Ad category.
@@ -244,8 +248,8 @@ class FacebookAdLibrary(AsyncAPIResource):
             delivered_after: Only ads shown on this day or later.
             delivered_before: Only ads shown on this day or earlier.
             include_total_count: Set to true to fill `total_count` on the first page
-                of a search sorted by relevance. That first page then holds up to 30
-                ads. Defaults to false.
+                of a search. That first page then holds up to 30 ads. Defaults to
+                false.
             languages: Only ads in these ISO 639-1 languages, such as `en`; repeat
                 for several.
             match: Match any of the words or the exact phrase.
@@ -301,7 +305,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         status: AdStatusParam = "active",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdSearchPageWithTransparency:
-        """Search the Ad Library like `/ad-library/ads`, with each ad's transparency in the same call. Costs 10 credits.
+        """Facebook Ad Library (Meta Ad Library) search with transparency: find Facebook and Instagram ads by keyword or advertiser page ID, each with its payer, beneficiary and EU reach. Costs 10 credits.
 
         Args:
             ad_type: Ad category.
@@ -353,7 +357,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         country: str = "ALL",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAd:
-        """Get one Ad Library ad by its id. Costs 3 credits.
+        """Facebook Ad Library (Meta Ad Library) ad by ID: one Facebook or Instagram ad with its text, images, videos, advertiser page, start and end dates, platforms, and spend and impressions when shown. Costs 3 credits.
 
         Args:
             ad_id: The ad's `ad_archive_id`.
@@ -373,7 +377,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         country: str = "ALL",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdTransparency:
-        """Get who paid for an ad, who it benefits, whom it reached in the EU and UK, and its political audience. Costs 3 credits.
+        """Facebook Ad Library (Meta Ad Library) ad transparency by ad ID and page ID: who paid for one ad and who benefits, its EU and UK reach by country, age and gender, and its political audience. Costs 3 credits.
 
         Args:
             ad_id: The ad's `ad_archive_id`.
@@ -397,7 +401,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         country: str = "ALL",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdvertiserSuggestions:
-        """Find advertisers by name. Costs 3 credits.
+        """Facebook Ad Library advertiser search by name: find advertiser pages in the Meta Ad Library, with each page's details, alias and country. Costs 3 credits.
 
         Args:
             query: Search text.
@@ -420,7 +424,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdvertiser:
-        """Get an advertiser's Ad Library profile and its active ads, most impressions first; `cursor` pages through the ads. Costs 3 credits.
+        """Facebook advertiser ads by page ID: all active Facebook and Instagram ads of one advertiser in the Meta Ad Library, most impressions first, with its page profile, owner business and spend. Costs 3 credits.
 
         Args:
             page_id: The advertiser's `page_id`: `page.page_id` of an ad or
@@ -444,7 +448,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         period: AudiencePeriodParam = "last_30_days",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdvertiserAudience:
-        """Get how an advertiser targeted its political and issue ads. Other advertisers answer empty lists. Costs 3 credits.
+        """Facebook Ad Library advertiser audience targeting by page ID: how one advertiser targeted its political and issue ads by location, age, gender, language, custom and lookalike audiences, with spend share. Other advertisers answer empty lists. Costs 3 credits.
 
         Args:
             page_id: The `page_id` of an advertiser that runs political or issue
@@ -466,7 +470,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdVersionsPage:
-        """List every version of an ad that ran under one creative. Costs 3 credits.
+        """Facebook ad versions by collation ID: every version of one Facebook or Instagram ad creative in the Meta Ad Library, with each version's text, images, videos and run dates. Costs 3 credits.
 
         Args:
             collation_id: `collation.id` of an ad from `/ad-library/ads`.
@@ -490,7 +494,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         period: ReportPeriodParam = "last_7_days",
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> FacebookAdReport:
-        """Get the Ad Library report on political and issue ads in a country. Can take up to 120 s. Costs 3 credits.
+        """Facebook Ad Library Report (Meta Ad Library): political and issue ad spending in one country. Returns total spend and ad count, spend by location and top keywords. Can take up to 120 s. Costs 3 credits.
 
         Args:
             country: ISO 3166-1 alpha-2 country, upper case.
@@ -518,7 +522,7 @@ class FacebookAdLibrary(AsyncAPIResource):
         sort: ReportSortParam = "spend",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdReportAdvertisersPage:
-        """List the advertisers in the Ad Library report, 20 per page. Costs 3 credits.
+        """Facebook Ad Library Report advertisers: the top political and issue ad spenders in one country. Returns each page, paid-for-by name, total spend and ad count. Costs 3 credits.
 
         Args:
             country: ISO 3166-1 alpha-2 country, upper case.
@@ -572,7 +576,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         status: AdStatusParam = "active",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdSearchPage:
-        """Search the Ad Library by keyword or advertiser, 10 ads per page. Costs 3 credits.
+        """Facebook Ad Library (Meta Ad Library) search: find Facebook and Instagram ads by keyword or advertiser page ID, such as competitor ads. Returns ad text, creative, advertiser page and run dates. Costs 3 credits.
 
         Args:
             ad_type: Ad category.
@@ -582,8 +586,8 @@ class SyncFacebookAdLibrary(SyncAPIResource):
             delivered_after: Only ads shown on this day or later.
             delivered_before: Only ads shown on this day or earlier.
             include_total_count: Set to true to fill `total_count` on the first page
-                of a search sorted by relevance. That first page then holds up to 30
-                ads. Defaults to false.
+                of a search. That first page then holds up to 30 ads. Defaults to
+                false.
             languages: Only ads in these ISO 639-1 languages, such as `en`; repeat
                 for several.
             match: Match any of the words or the exact phrase.
@@ -639,7 +643,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         status: AdStatusParam = "active",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdSearchPageWithTransparency:
-        """Search the Ad Library like `/ad-library/ads`, with each ad's transparency in the same call. Costs 10 credits.
+        """Facebook Ad Library (Meta Ad Library) search with transparency: find Facebook and Instagram ads by keyword or advertiser page ID, each with its payer, beneficiary and EU reach. Costs 10 credits.
 
         Args:
             ad_type: Ad category.
@@ -691,7 +695,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         country: str = "ALL",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAd:
-        """Get one Ad Library ad by its id. Costs 3 credits.
+        """Facebook Ad Library (Meta Ad Library) ad by ID: one Facebook or Instagram ad with its text, images, videos, advertiser page, start and end dates, platforms, and spend and impressions when shown. Costs 3 credits.
 
         Args:
             ad_id: The ad's `ad_archive_id`.
@@ -711,7 +715,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         country: str = "ALL",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdTransparency:
-        """Get who paid for an ad, who it benefits, whom it reached in the EU and UK, and its political audience. Costs 3 credits.
+        """Facebook Ad Library (Meta Ad Library) ad transparency by ad ID and page ID: who paid for one ad and who benefits, its EU and UK reach by country, age and gender, and its political audience. Costs 3 credits.
 
         Args:
             ad_id: The ad's `ad_archive_id`.
@@ -735,7 +739,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         country: str = "ALL",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdvertiserSuggestions:
-        """Find advertisers by name. Costs 3 credits.
+        """Facebook Ad Library advertiser search by name: find advertiser pages in the Meta Ad Library, with each page's details, alias and country. Costs 3 credits.
 
         Args:
             query: Search text.
@@ -758,7 +762,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdvertiser:
-        """Get an advertiser's Ad Library profile and its active ads, most impressions first; `cursor` pages through the ads. Costs 3 credits.
+        """Facebook advertiser ads by page ID: all active Facebook and Instagram ads of one advertiser in the Meta Ad Library, most impressions first, with its page profile, owner business and spend. Costs 3 credits.
 
         Args:
             page_id: The advertiser's `page_id`: `page.page_id` of an ad or
@@ -780,7 +784,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         period: AudiencePeriodParam = "last_30_days",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdvertiserAudience:
-        """Get how an advertiser targeted its political and issue ads. Other advertisers answer empty lists. Costs 3 credits.
+        """Facebook Ad Library advertiser audience targeting by page ID: how one advertiser targeted its political and issue ads by location, age, gender, language, custom and lookalike audiences, with spend share. Other advertisers answer empty lists. Costs 3 credits.
 
         Args:
             page_id: The `page_id` of an advertiser that runs political or issue
@@ -802,7 +806,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdVersionsPage:
-        """List every version of an ad that ran under one creative. Costs 3 credits.
+        """Facebook ad versions by collation ID: every version of one Facebook or Instagram ad creative in the Meta Ad Library, with each version's text, images, videos and run dates. Costs 3 credits.
 
         Args:
             collation_id: `collation.id` of an ad from `/ad-library/ads`.
@@ -826,7 +830,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         period: ReportPeriodParam = "last_7_days",
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> FacebookAdReport:
-        """Get the Ad Library report on political and issue ads in a country. Can take up to 120 s. Costs 3 credits.
+        """Facebook Ad Library Report (Meta Ad Library): political and issue ad spending in one country. Returns total spend and ad count, spend by location and top keywords. Can take up to 120 s. Costs 3 credits.
 
         Args:
             country: ISO 3166-1 alpha-2 country, upper case.
@@ -854,7 +858,7 @@ class SyncFacebookAdLibrary(SyncAPIResource):
         sort: ReportSortParam = "spend",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> FacebookAdReportAdvertisersPage:
-        """List the advertisers in the Ad Library report, 20 per page. Costs 3 credits.
+        """Facebook Ad Library Report advertisers: the top political and issue ad spenders in one country. Returns each page, paid-for-by name, total spend and ad count. Costs 3 credits.
 
         Args:
             country: ISO 3166-1 alpha-2 country, upper case.

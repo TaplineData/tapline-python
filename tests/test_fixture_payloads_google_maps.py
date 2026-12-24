@@ -17,6 +17,7 @@ import pytest
 
 from schema_drift import assert_matches_schema
 from tapline.google_maps import (
+    GoogleMapsContactsSearchPage,
     GoogleMapsContributor,
     GoogleMapsDirections,
     GoogleMapsList,
@@ -70,6 +71,7 @@ RESPONSES: dict[str, type[Any]] = {
     "get_popular_times": GoogleMapsPopularTimes,
     "reverse_geocode": GoogleMapsReverseGeocode,
     "search": GoogleMapsSearchPage,
+    "search_contacts": GoogleMapsContactsSearchPage,
     "get_share_link": GoogleMapsShareLink,
     "list_panoramas_near": GoogleMapsPanoramaArea,
     "get_panorama": GoogleMapsPanorama,
@@ -91,6 +93,7 @@ METHODS = [
     "get_popular_times",
     "reverse_geocode",
     "search",
+    "search_contacts",
     "get_share_link",
     "list_panoramas_near",
     "get_panorama",

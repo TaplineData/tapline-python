@@ -50,7 +50,7 @@ class Gemini(AsyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> GeminiAnswer:
-        """Ask Gemini a question and get its answer with its sources. Can take up to 120 s. Costs 5 credits.
+        """Gemini answer with cited sources: ask Google Gemini a question (prompt) from one country and get its answer text, every cited source with URL, products and follow-up questions. Can take up to 120 s. Costs 5 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.
@@ -89,7 +89,7 @@ class SyncGemini(SyncAPIResource):
         retry_on_refusal: bool = False,
         timeout: float | Timeout | NotGiven | None = 120.0,
     ) -> GeminiAnswer:
-        """Ask Gemini a question and get its answer with its sources. Can take up to 120 s. Costs 5 credits.
+        """Gemini answer with cited sources: ask Google Gemini a question (prompt) from one country and get its answer text, every cited source with URL, products and follow-up questions. Can take up to 120 s. Costs 5 credits.
 
         Args:
             prompt: The question to ask, up to 1,500 characters.

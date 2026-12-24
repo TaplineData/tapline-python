@@ -10,7 +10,7 @@ from typing import Annotated, Any, Literal, TypeAlias
 
 from pydantic import Field
 
-from tapline._models import PREFER_ENUM, BaseModel
+from tapline._models import PREFER_ENUM, BaseModel, RootModel
 
 
 class AdMatch(str, Enum):
@@ -1046,19 +1046,19 @@ class ListAdVersionsParams(BaseModel):
     """
 
 
-class SearchAdsParams(BaseModel):
+class SearchAdsParams1(BaseModel):
     cursor: str | None = ""
     """
     `pagination.next_cursor` from the previous page; empty for the first page.
     """
     include_total_count: bool | None = False
     """
-    Set to true to fill `total_count` on the first page of a search sorted by relevance. That first page then holds up to 30 ads. Defaults to false.
+    Set to true to fill `total_count` on the first page of a search. That first page then holds up to 30 ads. Defaults to false.
     """
     query: Annotated[
-        str | None,
-        Field(examples=["nike"], max_length=100, min_length=1, pattern="\\S"),
-    ] = None
+        str,
+        Field(examples=["nike", "nike"], max_length=100, min_length=1, pattern="\\S"),
+    ]
     """
     Search text.
     """
@@ -1108,7 +1108,131 @@ class SearchAdsParams(BaseModel):
     """
 
 
-class SearchAdsWithTransparencyParams(BaseModel):
+class SearchAdsParams2(BaseModel):
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first page.
+    """
+    include_total_count: bool | None = False
+    """
+    Set to true to fill `total_count` on the first page of a search. That first page then holds up to 30 ads. Defaults to false.
+    """
+    query: Annotated[
+        str | None,
+        Field(examples=["nike"], max_length=100, min_length=1, pattern="\\S"),
+    ] = None
+    """
+    Search text.
+    """
+    page_id: Annotated[str, Field(pattern="^\\d{1,20}$")]
+    """
+    Numeric advertiser id, such as `15087023444`, from `/ad-library/advertisers/search`. One of `query` or `page_id` is required.
+    """
+    match: AdMatch | None = AdMatch.ANY_WORDS
+    """
+    Match any of the words or the exact phrase.
+    """
+    country: Annotated[str | None, Field(examples=["US"], pattern="^(?:[A-Z]{2}|ALL)$")] = "ALL"
+    """
+    ISO 3166-1 alpha-2 country, upper case, or `ALL`.
+    """
+    status: AdStatus | None = AdStatus.ACTIVE
+    """
+    Running, stopped or both.
+    """
+    ad_type: AdType | None = AdType.ALL
+    """
+    Ad category.
+    """
+    media_type: AdMediaType | None = AdMediaType.ALL
+    """
+    Creative format.
+    """
+    platforms: list[AdPlatform] | None = []
+    """
+    Only ads shown on these platforms; repeat the parameter for several.
+    """
+    languages: list[str] | None = []
+    """
+    Only ads in these ISO 639-1 languages, such as `en`; repeat for several.
+    """
+    delivered_after: date_aliased | None = None
+    """
+    Only ads shown on this day or later.
+    """
+    delivered_before: date_aliased | None = None
+    """
+    Only ads shown on this day or earlier.
+    """
+    sort: AdSort | None = AdSort.RELEVANCE
+    """
+    Result order.
+    """
+
+
+class SearchAdsParams(RootModel[SearchAdsParams1 | SearchAdsParams2]):
+    root: SearchAdsParams1 | SearchAdsParams2
+
+
+class SearchAdsWithTransparencyParams1(BaseModel):
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first page.
+    """
+    query: Annotated[
+        str,
+        Field(examples=["nike", "nike"], max_length=100, min_length=1, pattern="\\S"),
+    ]
+    """
+    Search text.
+    """
+    page_id: Annotated[str | None, Field(pattern="^\\d{1,20}$")] = None
+    """
+    Numeric advertiser id, such as `15087023444`, from `/ad-library/advertisers/search`. One of `query` or `page_id` is required.
+    """
+    match: AdMatch | None = AdMatch.ANY_WORDS
+    """
+    Match any of the words or the exact phrase.
+    """
+    country: Annotated[str | None, Field(examples=["US"], pattern="^(?:[A-Z]{2}|ALL)$")] = "ALL"
+    """
+    ISO 3166-1 alpha-2 country, upper case, or `ALL`.
+    """
+    status: AdStatus | None = AdStatus.ACTIVE
+    """
+    Running, stopped or both.
+    """
+    ad_type: AdType | None = AdType.ALL
+    """
+    Ad category.
+    """
+    media_type: AdMediaType | None = AdMediaType.ALL
+    """
+    Creative format.
+    """
+    platforms: list[AdPlatform] | None = []
+    """
+    Only ads shown on these platforms; repeat the parameter for several.
+    """
+    languages: list[str] | None = []
+    """
+    Only ads in these ISO 639-1 languages, such as `en`; repeat for several.
+    """
+    delivered_after: date_aliased | None = None
+    """
+    Only ads shown on this day or later.
+    """
+    delivered_before: date_aliased | None = None
+    """
+    Only ads shown on this day or earlier.
+    """
+    sort: AdSort | None = AdSort.RELEVANCE
+    """
+    Result order.
+    """
+
+
+class SearchAdsWithTransparencyParams2(BaseModel):
     cursor: str | None = ""
     """
     `pagination.next_cursor` from the previous page; empty for the first page.
@@ -1120,7 +1244,7 @@ class SearchAdsWithTransparencyParams(BaseModel):
     """
     Search text.
     """
-    page_id: Annotated[str | None, Field(pattern="^\\d{1,20}$")] = None
+    page_id: Annotated[str, Field(pattern="^\\d{1,20}$")]
     """
     Numeric advertiser id, such as `15087023444`, from `/ad-library/advertisers/search`. One of `query` or `page_id` is required.
     """
@@ -1164,6 +1288,12 @@ class SearchAdsWithTransparencyParams(BaseModel):
     """
     Result order.
     """
+
+
+class SearchAdsWithTransparencyParams(
+    RootModel[SearchAdsWithTransparencyParams1 | SearchAdsWithTransparencyParams2]
+):
+    root: SearchAdsWithTransparencyParams1 | SearchAdsWithTransparencyParams2
 
 
 class SearchAdvertisersParams(BaseModel):

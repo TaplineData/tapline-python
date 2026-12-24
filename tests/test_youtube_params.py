@@ -32,6 +32,7 @@ from tapline import not_given
 from tapline.resources.youtube import SyncYouTube, YouTube
 from tapline.youtube import (
     ChannelContentType,
+    ChannelVideoSort,
     CommentSortOrder,
     Feature,
     SearchSort,
@@ -133,10 +134,14 @@ ENDPOINTS = (
         args=(CHANNEL_ID,),
         optional={
             "content_type": ChannelContentType.SHORTS,
+            "sort": ChannelVideoSort.POPULAR,
+            "shorts_length_and_likes": True,
             "cursor": "4qmFsgKPARIY==",
         },
         default_query="content_type=videos",
-        explicit_query="content_type=shorts&cursor=4qmFsgKPARIY%3D%3D",
+        explicit_query=(
+            "content_type=shorts&sort=popular&shorts_length_and_likes=true&cursor=4qmFsgKPARIY%3D%3D"
+        ),
     ),
     Endpoint(
         method="playlist",
@@ -158,11 +163,11 @@ ENDPOINTS = (
             "webpage_url": None,
             "returned_count": 0,
             "entries": [],
+            "pagination": PAGINATION,
         },
         args=(PLAYLIST_ID,),
-        optional={"limit": 100},
-        default_query="limit=50",
-        explicit_query="limit=100",
+        optional={"cursor": "4qmFsgKPARIY=="},
+        explicit_query="cursor=4qmFsgKPARIY%3D%3D",
     ),
     Endpoint(
         method="metadata",

@@ -249,7 +249,7 @@ class Imovelweb(AsyncAPIResource):
         without_guarantor: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingsPage:
-        """Searches homes, commercial properties, and developments for sale or rent. Returns 30 listings per page with price, property details, location, photos, and publisher data. Costs 2 credits.
+        """Imóveis à venda e aluguel no imovelweb: apartamentos e casas por cidade e bairro, com preço em R$, condomínio, quartos, fotos e anunciante. Brazil property listings for sale or rent, 30 per page. Costs 2 credits.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -268,7 +268,8 @@ class Imovelweb(AsyncAPIResource):
             keyword: Free-text keyword matched against listing text, such as
                 `piscina`.
             location_id: Location `id` from `/v1/imovelweb/locations`; repeat for
-                several.
+                several. `/listings/map` needs one for a `sale` search with no
+                narrowing filter.
             max_age: Building age: `under_construction`, `launching_soon`, at most
                 `5_years` to `50_years`, or `over_50_years`.
             max_bedrooms: Maximum bedrooms. imovelweb's top bucket is 5 or more, so
@@ -385,7 +386,7 @@ class Imovelweb(AsyncAPIResource):
         without_guarantor: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingsMap:
-        """Returns map markers for the top 100 listings; a sale search needs a `location_id`. Costs 1 credit.
+        """Mapa de imóveis no imovelweb: marcadores dos 100 principais anúncios com preço, operação e coordenadas. Brazil property listings map with price, latitude and longitude. Costs 1 credit.
 
         Args:
             development_stage: Development stage; repeat for several, a development
@@ -396,7 +397,8 @@ class Imovelweb(AsyncAPIResource):
             keyword: Free-text keyword matched against listing text, such as
                 `piscina`.
             location_id: Location `id` from `/v1/imovelweb/locations`; repeat for
-                several.
+                several. `/listings/map` needs one for a `sale` search with no
+                narrowing filter.
             max_age: Building age: `under_construction`, `launching_soon`, at most
                 `5_years` to `50_years`, or `over_50_years`.
             max_bedrooms: Maximum bedrooms. imovelweb's top bucket is 5 or more, so
@@ -480,7 +482,7 @@ class Imovelweb(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingDetail:
-        """Returns one listing with its description, prices, fees, location, photos, floor plans, amenities, publisher, and development details when applicable. Costs 2 credits.
+        """Detalhes do imóvel no imovelweb por posting_id: preço de venda ou aluguel, condomínio, IPTU, endereço, quartos, área em m², fotos, plantas e anunciante. Brazil property listing details. Costs 2 credits.
 
         Args:
             posting_id: imovelweb listing id: the number at the end of a listing
@@ -498,11 +500,12 @@ class Imovelweb(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingPublishers:
-        """Returns every publisher advertising the same property as this listing. Costs 1 credit.
+        """Anunciantes do mesmo imóvel no imovelweb por posting_id: cada imobiliária ou corretor com nome, logo e link do anúncio. Brazil listing publishers and brokers. Costs 1 credit.
 
         Args:
             posting_id: imovelweb listing id: the number at the end of a listing
-                URL. Listings with a `duplicate` have other publishers.
+                URL. Listings with a `duplicate` in `/v1/imovelweb/listings` have
+                other publishers.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -517,7 +520,7 @@ class Imovelweb(AsyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebSimilarListings:
-        """Returns listings with a similar area, property type, and price range. Each item includes its operation, price, rooms, area, address, and photos. Costs 1 credit.
+        """Imóveis similares no imovelweb por posting_id: área, tipo e faixa de preço parecidos, com preço, quartos, área, endereço e fotos. Brazil similar property listings. Costs 1 credit.
 
         Args:
             posting_id: imovelweb listing id: the number at the end of a listing
@@ -537,7 +540,7 @@ class Imovelweb(AsyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebLocations:
-        """Returns up to 10 states, cities and neighbourhoods matching a place name. Costs 1 credit.
+        """Busca de cidade e bairro no imovelweb: transforma o nome de uma cidade, bairro ou estado do Brasil no location_id da busca de imóveis. Brazil location lookup: up to 10 matches with id, name, label and level. Costs 1 credit.
 
         Args:
             query: Place name.
@@ -555,7 +558,7 @@ class Imovelweb(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebPublisher:
-        """Returns a broker or developer profile with contact details, address, logo, listing counts, and buyer ratings. Use `/listings?publisher_id=` for its listings. Costs 2 credits.
+        """Perfil de imobiliária, corretor ou construtora no imovelweb por publisher_id: telefones, endereço, logo, total de anúncios e avaliações. Brazil real estate broker profile. Costs 2 credits.
 
         Args:
             publisher_id: imovelweb publisher (agency, developer or owner) id:
@@ -613,7 +616,7 @@ class SyncImovelweb(SyncAPIResource):
         without_guarantor: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingsPage:
-        """Searches homes, commercial properties, and developments for sale or rent. Returns 30 listings per page with price, property details, location, photos, and publisher data. Costs 2 credits.
+        """Imóveis à venda e aluguel no imovelweb: apartamentos e casas por cidade e bairro, com preço em R$, condomínio, quartos, fotos e anunciante. Brazil property listings for sale or rent, 30 per page. Costs 2 credits.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -632,7 +635,8 @@ class SyncImovelweb(SyncAPIResource):
             keyword: Free-text keyword matched against listing text, such as
                 `piscina`.
             location_id: Location `id` from `/v1/imovelweb/locations`; repeat for
-                several.
+                several. `/listings/map` needs one for a `sale` search with no
+                narrowing filter.
             max_age: Building age: `under_construction`, `launching_soon`, at most
                 `5_years` to `50_years`, or `over_50_years`.
             max_bedrooms: Maximum bedrooms. imovelweb's top bucket is 5 or more, so
@@ -749,7 +753,7 @@ class SyncImovelweb(SyncAPIResource):
         without_guarantor: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingsMap:
-        """Returns map markers for the top 100 listings; a sale search needs a `location_id`. Costs 1 credit.
+        """Mapa de imóveis no imovelweb: marcadores dos 100 principais anúncios com preço, operação e coordenadas. Brazil property listings map with price, latitude and longitude. Costs 1 credit.
 
         Args:
             development_stage: Development stage; repeat for several, a development
@@ -760,7 +764,8 @@ class SyncImovelweb(SyncAPIResource):
             keyword: Free-text keyword matched against listing text, such as
                 `piscina`.
             location_id: Location `id` from `/v1/imovelweb/locations`; repeat for
-                several.
+                several. `/listings/map` needs one for a `sale` search with no
+                narrowing filter.
             max_age: Building age: `under_construction`, `launching_soon`, at most
                 `5_years` to `50_years`, or `over_50_years`.
             max_bedrooms: Maximum bedrooms. imovelweb's top bucket is 5 or more, so
@@ -844,7 +849,7 @@ class SyncImovelweb(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingDetail:
-        """Returns one listing with its description, prices, fees, location, photos, floor plans, amenities, publisher, and development details when applicable. Costs 2 credits.
+        """Detalhes do imóvel no imovelweb por posting_id: preço de venda ou aluguel, condomínio, IPTU, endereço, quartos, área em m², fotos, plantas e anunciante. Brazil property listing details. Costs 2 credits.
 
         Args:
             posting_id: imovelweb listing id: the number at the end of a listing
@@ -862,11 +867,12 @@ class SyncImovelweb(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebListingPublishers:
-        """Returns every publisher advertising the same property as this listing. Costs 1 credit.
+        """Anunciantes do mesmo imóvel no imovelweb por posting_id: cada imobiliária ou corretor com nome, logo e link do anúncio. Brazil listing publishers and brokers. Costs 1 credit.
 
         Args:
             posting_id: imovelweb listing id: the number at the end of a listing
-                URL. Listings with a `duplicate` have other publishers.
+                URL. Listings with a `duplicate` in `/v1/imovelweb/listings` have
+                other publishers.
             timeout: Overrides the client's timeout for this request.
 
         Returns:
@@ -881,7 +887,7 @@ class SyncImovelweb(SyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebSimilarListings:
-        """Returns listings with a similar area, property type, and price range. Each item includes its operation, price, rooms, area, address, and photos. Costs 1 credit.
+        """Imóveis similares no imovelweb por posting_id: área, tipo e faixa de preço parecidos, com preço, quartos, área, endereço e fotos. Brazil similar property listings. Costs 1 credit.
 
         Args:
             posting_id: imovelweb listing id: the number at the end of a listing
@@ -901,7 +907,7 @@ class SyncImovelweb(SyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebLocations:
-        """Returns up to 10 states, cities and neighbourhoods matching a place name. Costs 1 credit.
+        """Busca de cidade e bairro no imovelweb: transforma o nome de uma cidade, bairro ou estado do Brasil no location_id da busca de imóveis. Brazil location lookup: up to 10 matches with id, name, label and level. Costs 1 credit.
 
         Args:
             query: Place name.
@@ -919,7 +925,7 @@ class SyncImovelweb(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ImovelwebPublisher:
-        """Returns a broker or developer profile with contact details, address, logo, listing counts, and buyer ratings. Use `/listings?publisher_id=` for its listings. Costs 2 credits.
+        """Perfil de imobiliária, corretor ou construtora no imovelweb por publisher_id: telefones, endereço, logo, total de anúncios e avaliações. Brazil real estate broker profile. Costs 2 credits.
 
         Args:
             publisher_id: imovelweb publisher (agency, developer or owner) id:

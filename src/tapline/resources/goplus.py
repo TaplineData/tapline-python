@@ -66,7 +66,7 @@ class Goplus(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetEvmTokenSecurityResponse:
-        """Returns security checks for an EVM token, including honeypot, tax, ownership, mint, holder, and liquidity data. Costs 3 credits.
+        """GoPlus EVM token security check by chain ID and contract address: honeypot, buy and sell tax, mintable, owner and proxy flags, blacklist, holders and LP holders. Screen for rug pull risk. Costs 3 credits.
 
         Args:
             chain_id: EVM chain id as GoPlus numbers it, such as 1 Ethereum, 56 BNB
@@ -86,7 +86,7 @@ class Goplus(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSolanaTokenSecurityResponse:
-        """Returns security checks for a Solana token, including authority, Token-2022, holder, and liquidity data. Costs 3 credits.
+        """GoPlus Solana token security check by mint address: mint, freeze and metadata authorities, Token-2022 transfer fee, holders, LP holders and DEX pools. Screen for rug pull risk. Costs 3 credits.
 
         Args:
             mint: Token mint address, base58.
@@ -103,7 +103,7 @@ class Goplus(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTronTokenSecurityResponse:
-        """Returns security checks for a Tron TRC-20 token, including honeypot, tax, ownership, mint, blacklist, holder, and exchange data. Costs 3 credits.
+        """GoPlus Tron TRC-20 token security check by contract address: honeypot, buy and sell tax, mintable, owner, blacklist, holders and DEX listings. Screen for rug pull risk. Costs 3 credits.
 
         Args:
             address: TRC-20 token contract address, base58 starting with T.
@@ -134,7 +134,7 @@ class SyncGoplus(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetEvmTokenSecurityResponse:
-        """Returns security checks for an EVM token, including honeypot, tax, ownership, mint, holder, and liquidity data. Costs 3 credits.
+        """GoPlus EVM token security check by chain ID and contract address: honeypot, buy and sell tax, mintable, owner and proxy flags, blacklist, holders and LP holders. Screen for rug pull risk. Costs 3 credits.
 
         Args:
             chain_id: EVM chain id as GoPlus numbers it, such as 1 Ethereum, 56 BNB
@@ -154,7 +154,7 @@ class SyncGoplus(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetSolanaTokenSecurityResponse:
-        """Returns security checks for a Solana token, including authority, Token-2022, holder, and liquidity data. Costs 3 credits.
+        """GoPlus Solana token security check by mint address: mint, freeze and metadata authorities, Token-2022 transfer fee, holders, LP holders and DEX pools. Screen for rug pull risk. Costs 3 credits.
 
         Args:
             mint: Token mint address, base58.
@@ -171,7 +171,7 @@ class SyncGoplus(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GetTronTokenSecurityResponse:
-        """Returns security checks for a Tron TRC-20 token, including honeypot, tax, ownership, mint, blacklist, holder, and exchange data. Costs 3 credits.
+        """GoPlus Tron TRC-20 token security check by contract address: honeypot, buy and sell tax, mintable, owner, blacklist, holders and DEX listings. Screen for rug pull risk. Costs 3 credits.
 
         Args:
             address: TRC-20 token contract address, base58 starting with T.

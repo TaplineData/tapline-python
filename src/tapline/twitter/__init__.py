@@ -14,6 +14,8 @@ from .models import (
     GetCommunityParams,
     GetCommunityTweetsParams,
     GetProfileParams,
+    GetProfileParams1,
+    GetProfileParams2,
     GetTweetParams,
     GetUserHighlightsParams,
     GetUserTweetsParams,
@@ -64,6 +66,7 @@ from .models import (
     TwitterUserLabel,
     TwitterUserLabelMention,
     TwitterUserMention,
+    TwitterUserTweetsPagination,
     TwitterUserTweetsResponse,
     TwitterVideoVariant,
 )
@@ -75,6 +78,8 @@ __all__ = [
     "GetCommunityParams",
     "GetCommunityTweetsParams",
     "GetProfileParams",
+    "GetProfileParams1",
+    "GetProfileParams2",
     "GetTweetParams",
     "GetUserHighlightsParams",
     "GetUserTweetsParams",
@@ -125,6 +130,7 @@ __all__ = [
     "TwitterUserLabel",
     "TwitterUserLabelMention",
     "TwitterUserMention",
+    "TwitterUserTweetsPagination",
     "TwitterUserTweetsResponse",
     "TwitterVideoVariant",
 ]

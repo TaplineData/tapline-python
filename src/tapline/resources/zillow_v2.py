@@ -111,6 +111,8 @@ def _search_agents(
     name: str | None = None,
     specialties: Sequence[ZillowV2AgentSpecialtyParam] | None = None,
 ) -> Request[ZillowV2AgentSearchPage]:
+    if location is None and name is None:
+        raise ValueError("one of location, name is required")
     return Request(
         _PREFIX + "/agents",
         ZillowV2AgentSearchPage,
@@ -272,6 +274,8 @@ def _list_map_homes(
     west: float | None = None,
     zip: str | None = None,
 ) -> Request[ZillowV2MapHomes]:
+    if latitude is None and north is None:
+        raise ValueError("one of latitude, north is required")
     return Request(
         _PREFIX + "/map-homes",
         ZillowV2MapHomes,
@@ -292,6 +296,8 @@ def _list_map_homes(
 def _get_home_values(
     *, location: str | None = None, region_id: int | None = None
 ) -> Request[ZillowV2HomeValues]:
+    if location is None and region_id is None:
+        raise ValueError("one of location, region_id is required")
     return Request(
         _PREFIX + "/markets/home-values",
         ZillowV2HomeValues,
@@ -305,6 +311,8 @@ def _get_home_value_history(
     location: str | None = None,
     region_id: int | None = None,
 ) -> Request[ZillowV2HomeValueHistory]:
+    if location is None and region_id is None:
+        raise ValueError("one of location, region_id is required")
     return Request(
         _PREFIX + "/markets/home-values/history",
         ZillowV2HomeValueHistory,
@@ -516,6 +524,8 @@ def _search_homes(
     views: Sequence[ZillowV2HomeViewParam] | None = None,
     waterfront: bool = False,
 ) -> Request[ZillowV2SearchPage]:
+    if location is None and region_id is None:
+        raise ValueError("one of location, region_id is required")
     return Request(
         _PREFIX + "/search",
         ZillowV2SearchPage,
@@ -732,6 +742,8 @@ def _search_homes_in_bulk(
     waterfront: bool = False,
     west: float | None = None,
 ) -> Request[ZillowV2BulkSearch]:
+    if location is None and region_id is None and north is None:
+        raise ValueError("one of location, region_id, north is required")
     return Request(
         _PREFIX + "/search/bulk",
         ZillowV2BulkSearch,
@@ -1064,7 +1076,7 @@ class ZillowV2(AsyncAPIResource):
         specialties: Sequence[ZillowV2AgentSpecialtyParam] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AgentSearchPage:
-        """Searches real estate agents by place, name, or both. Returns 15 agents per page, up to 25 pages. Costs 2 credits.
+        """Zillow real estate agent search by city, ZIP code or agent name. Returns name, rating, review count, recent sales, phone, email and brokerage. 15 agents per page, up to 25 pages. Costs 2 credits.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -1082,7 +1094,7 @@ class ZillowV2(AsyncAPIResource):
             max_price: Highest home price in USD the agent has worked with.
             min_price: Lowest home price in USD the agent has worked with.
             name: Agent or team name to match; without `location` it searches the
-                whole US.
+                whole US. Send this, `location`, or both.
             specialties: Keep only agents with these specialties; repeat the
                 parameter or separate with commas
                 (`specialties=luxury_homes,relocation`).
@@ -1116,7 +1128,7 @@ class ZillowV2(AsyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AgentListings:
-        """Lists an agent's homes for sale, for rent, or sold. An unknown `encoded_zuid` answers an empty `items` list. Costs 2 credits.
+        """Zillow agent listings by encoded_zuid: a real estate agent's homes for sale, for rent or sold, with zpid, address, price, status, beds and baths. Empty for an unknown encoded_zuid. Costs 2 credits.
 
         Args:
             encoded_zuid: The professional's `id` from a `/v2/zillow/agents` result,
@@ -1147,7 +1159,7 @@ class ZillowV2(AsyncAPIResource):
         sort: ZillowV2AgentReviewSortParam = "newest",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AgentReviews:
-        """Lists the reviews of any real estate professional (agent, property manager, inspector, photographer and more) by `encoded_zuid`. Costs 2 credits.
+        """Zillow agent reviews by encoded_zuid: reviews of a real estate agent, property manager or other professional, with rating, sub-ratings, comment, date and reply. Costs 2 credits.
 
         Args:
             encoded_zuid: The professional's `id` from a `/v2/zillow/agents` result,
@@ -1179,7 +1191,7 @@ class ZillowV2(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AgentProfile:
-        """Returns a real estate agent's profile by screen name. Costs 2 credits.
+        """Zillow real estate agent profile by screen name: contact details, licenses, service areas, team, listings for sale and rent, past sales, sales stats and reviews. Costs 2 credits.
 
         Args:
             screen_name: The agent's Zillow screen name: `screen_name` on a
@@ -1198,7 +1210,7 @@ class ZillowV2(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2RegionBoundary:
-        """Returns a state's, county's, city's, ZIP code's or neighborhood's boundary as a GeoJSON MultiPolygon, read from the site's map tiles. Costs 3 credits.
+        """Zillow region boundary by region_id: the GeoJSON MultiPolygon outline and bounding box of a state, county, city, ZIP code or neighborhood, traced from map tiles. Costs 3 credits.
 
         Args:
             region_id: Zillow region id of a state, county, city, ZIP code,
@@ -1217,7 +1229,7 @@ class ZillowV2(AsyncAPIResource):
         address: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AddressBuildings:
-        """Finds the apartment buildings and communities at an address, with the lot id the building route takes. Most condo buildings have no lot id. Costs 2 credits.
+        """Zillow apartment building lookup by street address: the buildings and communities at an address with name, address and the lot_id for Zillow building details. Most condo buildings have no lot_id. Costs 2 credits.
 
         Args:
             address: An apartment building's or community's full US address.
@@ -1234,7 +1246,7 @@ class ZillowV2(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Building:
-        """Returns one apartment building or community by its lot id. Costs 2 credits.
+        """Zillow apartment building details by lot_id: rent range, floor plans, fees, amenities, pet policy, schools and address of a rental building or community. Costs 2 credits.
 
         Args:
             lot_id: Zillow building lot id: `lotId` of a search item or `lot_id` of
@@ -1252,7 +1264,7 @@ class ZillowV2(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2SimilarBuildings:
-        """Lists the rental buildings shown as similar to a building; empty for an unknown lot id. Costs 2 credits.
+        """Zillow similar rental buildings by lot_id: the apartment buildings shown as similar, with rent range, beds, baths, area, address and photo. Empty for an unknown lot_id. Costs 2 credits.
 
         Args:
             lot_id: Zillow building lot id: `lotId` of a search item or `lot_id` of
@@ -1271,7 +1283,7 @@ class ZillowV2(AsyncAPIResource):
         longitude: float,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PointEstimate:
-        """Returns the value and rent estimates of the home nearest a point, with its distance and the other homes within 55 m. The nearest home is often a neighbour of the one meant: check `distance_m` and `candidates`. Costs 3 credits.
+        """Zillow home value estimate at a latitude and longitude: the nearest home's Zestimate, rent Zestimate, zpid, address, tax assessed value and distance, plus other homes within 55 m. The nearest home is often a neighbour; check distance and candidates. Costs 3 credits.
 
         Args:
             latitude: The point's latitude.
@@ -1294,7 +1306,7 @@ class ZillowV2(AsyncAPIResource):
         since: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2StatusFeed:
-        """Lists the homes that changed in one listing status since a time, newest first, from the site's status sitemap: up to 50,000 homes, rewritten once a day near 08:00 UTC. Costs 2 credits.
+        """Zillow listing change feed by status: homes newly for sale, for rent, pending, recently sold, FSBO, auction or new construction since a time, newest first, with zpid and change time. Up to 50,000 homes; the feed refreshes once a day near 08:00 UTC. Costs 2 credits.
 
         Args:
             status: The status sitemap to read: `for_sale` lists homes for sale by
@@ -1324,7 +1336,7 @@ class ZillowV2(AsyncAPIResource):
         sort: ZillowV2LenderSortParam = "relevance",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2LenderSearchPage:
-        """Searches mortgage lenders by place. Returns 20 lenders per page. Costs 3 credits.
+        """Zillow mortgage lender search by place: lenders with name, company, NMLS ID, rating and review count, 20 per page. Costs 3 credits.
 
         Args:
             location: City and state, state, or ZIP code to find lenders for.
@@ -1359,7 +1371,7 @@ class ZillowV2(AsyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2LenderReviews:
-        """Lists a mortgage lender's reviews, newest first. Costs 3 credits.
+        """Zillow mortgage lender reviews by lender_id, newest first: rating, sub-ratings, comment, service provided, date and lender reply, with the total count. Costs 3 credits.
 
         Args:
             lender_id: The lender's `id` from `/v2/zillow/lenders` or
@@ -1384,7 +1396,7 @@ class ZillowV2(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2LenderProfile:
-        """Returns a mortgage lender's profile by screen name. Costs 3 credits.
+        """Zillow mortgage lender profile by screen name: NMLS ID, company, rating, review count, licenses, address, phone numbers, languages and about text. Costs 3 credits.
 
         Args:
             screen_name: The lender's `screen_name` from a `/v2/zillow/lenders`
@@ -1404,7 +1416,7 @@ class ZillowV2(AsyncAPIResource):
         type: ZillowV2LocationTypeParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Locations:
-        """Suggests US and Canadian places and addresses for a partial address or place. Costs 1 credit.
+        """Zillow location autocomplete: suggest US and Canadian addresses, cities, ZIP codes and neighborhoods for partial text, with zpid or region_id and coordinates. Costs 1 credit.
 
         Args:
             query: Text to complete: part of an address, a city, ZIP code or
@@ -1429,7 +1441,7 @@ class ZillowV2(AsyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AddressMatches:
-        """Resolves up to 50 addresses to zpids, one match per address in input order. Costs 2 credits per 1 results.
+        """Zillow bulk address matching: resolve up to 50 street addresses to zpids in one call, one match per address in input order, with display address, unit and coordinates. Costs 2 credits per 1 results.
 
         Args:
             addresses: Full US addresses, units included; at most 50.
@@ -1454,12 +1466,13 @@ class ZillowV2(AsyncAPIResource):
         zip: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2MapHomes:
-        """Lists the off-market or listed homes drawn on a small map area. Costs 3 credits.
+        """Zillow map homes: the off-market and listed homes drawn on a small map area, with zpid, price, status, address, coordinates and tax assessed value. Costs 3 credits.
 
         Args:
             east: Eastern edge longitude.
-            latitude: Center latitude.
-            longitude: Center longitude.
+            latitude: Center latitude; send with `longitude`. Send a center or a map
+                box (`north`, `south`, `east`, `west`).
+            longitude: Center longitude; send with `latitude`.
             north: Northern edge latitude.
             radius_miles: Circle radius in miles; Zillow returns about 250 homes per
                 map, so keep it small.
@@ -1497,7 +1510,7 @@ class ZillowV2(AsyncAPIResource):
         region_id: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2HomeValues:
-        """Returns a region's home value index, rent index and housing market stats. Costs 3 credits.
+        """Zillow home values for a city, ZIP, county, state or neighborhood: home value index (ZHVI), monthly change, forecast, rent index range, sale and listing prices and neighborhood values. Costs 3 credits.
 
         Args:
             location: A state, county, city, ZIP code, neighborhood or borough, as
@@ -1523,7 +1536,7 @@ class ZillowV2(AsyncAPIResource):
         region_id: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2HomeValueHistory:
-        """Returns a region's monthly home value index history for all homes, single-family homes or condos. Costs 3 credits.
+        """Zillow home value history for a region: the monthly home value index (ZHVI) series for all homes, single-family homes or condos. Costs 3 credits.
 
         Args:
             home_type: Which homes the index covers.
@@ -1551,7 +1564,7 @@ class ZillowV2(AsyncAPIResource):
         property_types: Sequence[ZillowV2RentalPropertyTypeParam] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2RentalMarket:
-        """Returns rent trends for a city, ZIP code or state. Costs 3 credits.
+        """Zillow rental market trends for a city, ZIP code or state: median, min and max rent, monthly and yearly change, available rentals, days on market and median rent by bedroom count. Costs 3 credits.
 
         Args:
             location: A city with its state (`Austin, TX`), a ZIP code (`78745`) or
@@ -1585,7 +1598,7 @@ class ZillowV2(AsyncAPIResource):
         state: ZillowV2MortgageStateParam = "US",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2MortgageRates:
-        """Returns current mortgage rates, or their history, for one or more loan programs. Costs 3 credits.
+        """Zillow mortgage rates today or over time for fixed and adjustable-rate loan programs: rate, APR and sample count per program. Costs 3 credits.
 
         Args:
             aggregation: Spacing of the history samples; needs `days`.
@@ -1628,7 +1641,7 @@ class ZillowV2(AsyncAPIResource):
         zpids: Sequence[int],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2BatchHomes:
-        """Returns up to 25 homes by zpid in one call, in the order sent. Costs 3 credits.
+        """Zillow bulk property lookup: up to 25 homes by zpid in one call, in the order sent, with price, status, address, beds, baths, living area and photos. Costs 3 credits.
 
         Args:
             zpids: Zillow property ids, as numbers or digit strings; at most 25.
@@ -1645,7 +1658,7 @@ class ZillowV2(AsyncAPIResource):
         address: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Property:
-        """Returns one property by its street address, in the `/properties/{zpid}` shape. Costs 3 credits.
+        """Zillow property lookup by full US street address: one home's zpid, price, Zestimate, rent Zestimate, beds, baths, living area, price history and description. Costs 3 credits.
 
         Args:
             address: A home's full US address, unit included.
@@ -1662,7 +1675,7 @@ class ZillowV2(AsyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Property:
-        """Returns one property by its home page URL, in the `/properties/{zpid}` shape. Costs 3 credits.
+        """Zillow property lookup by home page URL: one home's zpid, price, Zestimate, rent Zestimate, beds, baths, living area, price history and description. Costs 3 credits.
 
         Args:
             url: A Zillow home URL with the zpid in it.
@@ -1679,7 +1692,7 @@ class ZillowV2(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Property:
-        """Returns one home by `zpid`. Costs 3 credits.
+        """Zillow property details by zpid: full facts for one home with price history, Zestimate, rent Zestimate, tax assessed value, HOA fee, description, listing agent and nearby homes. Costs 3 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -1698,7 +1711,7 @@ class ZillowV2(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Comparables:
-        """Returns comparable homes used for a property's value estimate, including price, beds, baths, area, lot, status, location, photo, and listing attribution. Costs 2 credits.
+        """Zillow comparable homes (comps) by zpid: the homes used for a property's value estimate, with each comp's zpid, price, Zestimate, beds, baths, living area, lot size, status and address. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -1719,7 +1732,7 @@ class ZillowV2(AsyncAPIResource):
         period: ZillowV2HistoryPeriodParam = "ten_years",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PropertyHistory:
-        """Returns a property's home estimate, rent estimate, value change, property tax, or assessed-value history as timestamped series. Select the series with `metric`. Costs 2 credits.
+        """Zillow value history by zpid: Zestimate, rent Zestimate, value change, listing price, property tax or assessed value as a timestamped series over up to ten years. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -1743,7 +1756,7 @@ class ZillowV2(AsyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2NearbyHomes:
-        """Lists the homes nearest to a property, of any status. Costs 2 credits.
+        """Zillow nearby homes by zpid: the homes nearest a property, of any status, with each home's zpid, price, status, address, beds, baths and living area. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -1765,7 +1778,7 @@ class ZillowV2(AsyncAPIResource):
         down_payment: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PropertyPayment:
-        """Returns the estimated monthly payment for a property, for an optional down payment and credit score. Costs 2 credits.
+        """Zillow monthly mortgage payment estimate by zpid: total monthly cost split into principal and interest, property tax, homeowners insurance, mortgage insurance and HOA fees. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -1794,7 +1807,7 @@ class ZillowV2(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PropertyRecords:
-        """Returns a home's full public record by `zpid`. Costs 2 credits.
+        """Zillow property public records by zpid: parcel ID, sale and price history with agents, last sold price, Zestimate, tax history, schools and the listing agent's contact details. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -1813,7 +1826,7 @@ class ZillowV2(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PropertyScores:
-        """Returns a property's Walk Score, Transit Score and Bike Score. Costs 2 credits.
+        """Zillow Walk Score, Transit Score and Bike Score of a property by zpid, each with its score and description. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -1833,7 +1846,7 @@ class ZillowV2(AsyncAPIResource):
         status: ZillowV2SimilarHomesStatusParam = "for_sale",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2SimilarHomes:
-        """Lists the homes for sale or for rent shown as similar to a property. Costs 2 credits.
+        """Zillow similar homes by zpid: the homes for sale or for rent shown as similar to a property, with each home's zpid, price, address, beds, baths, living area, home type and photos. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -1861,7 +1874,7 @@ class ZillowV2(AsyncAPIResource):
         unit: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2RentEstimate:
-        """Returns the estimated monthly rent for an address, with comparable rentals nearby. Costs 3 credits.
+        """Zillow rent estimate for a US address: estimated monthly rent with comparable rentals nearby, local median rent and its monthly and yearly change. Costs 3 credits.
 
         Args:
             city: City.
@@ -1949,7 +1962,7 @@ class ZillowV2(AsyncAPIResource):
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2SearchPage:
-        """Searches homes for sale, for rent or recently sold in a US or Canadian place; Canadian prices are in CAD. Costs 3 credits.
+        """Zillow home search by location: find homes for sale, for rent or sold in a US or Canadian city or ZIP. Returns zpid, address, price, Zestimate, beds, baths and home type. Canadian prices are in CAD. Costs 3 credits.
 
         Args:
             air_conditioning: Homes with air conditioning only.
@@ -2134,7 +2147,7 @@ class ZillowV2(AsyncAPIResource):
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2MapSearchPage:
-        """Searches homes inside a map box, with every `/search` filter. Costs 3 credits.
+        """Zillow search by map bounds: find homes for sale, for rent or sold inside a north, south, east and west bounding box. Returns zpid, address, price, coordinates, beds and baths. Costs 3 credits.
 
         Args:
             east: Eastern edge longitude.
@@ -2321,7 +2334,7 @@ class ZillowV2(AsyncAPIResource):
         west: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2BulkSearch:
-        """Returns up to about 500 homes of a place or map box as map pins. Costs 1 credit, plus 1 per 128 homes, at least 3 when any return.
+        """Zillow bulk search: about 500 homes of a whole city, ZIP or map box in one call as map pins, for sale, for rent or sold. Returns zpid, price and coordinates. Costs 1 credit, plus 1 per 128 homes, at least 3 when any return.
 
         Args:
             air_conditioning: Homes with air conditioning only.
@@ -2376,7 +2389,8 @@ class ZillowV2(AsyncAPIResource):
             price_reduced: Homes with a price cut only. Homes for sale only.
             region_id: Zillow region id, the `region_id` of a `/v2/zillow/locations`
                 region suggestion. Send with `region_type`, instead of `location`,
-                to search exactly that region.
+                to search exactly that region. Send `location`, `region_id`, or a
+                map box from `north`.
             region_type: The region suggestion's `region_type`; required with
                 `region_id`.
             rental_amenities: Rentals with all these amenities
@@ -2470,7 +2484,7 @@ class ZillowV2(AsyncAPIResource):
         status: ZillowV2ListingStatusParam = "for_sale",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2MapSearchPage:
-        """Finds homes by MLS number anywhere in the US. The match is a keyword search for the number: results carry no MLS number to check, so a number that appears in another listing's text can return that listing too. Costs 3 credits.
+        """Zillow MLS lookup: find a home listing by its MLS number anywhere in the US. Returns zpid, address, price and beds. A listing whose text mentions the number can also appear. Costs 3 credits.
 
         Args:
             mls_id: The listing's MLS number.
@@ -2500,7 +2514,7 @@ class ZillowV2(AsyncAPIResource):
         longitude: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PromptSearchPage:
-        """Searches homes from a plain-language prompt. Costs 3 credits.
+        """Zillow natural language search: describe the home you want in plain English and get matching homes. Returns zpid, address and price, plus the parsed place and filters. Costs 3 credits.
 
         Args:
             prompt: A home search in plain words.
@@ -2527,7 +2541,7 @@ class ZillowV2(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2UrlSearchPage:
-        """Runs a search page URL and returns one page of its homes. Costs 3 credits.
+        """Zillow search by URL: run a zillow.com search page URL and get the homes it shows, with its place, map area and filters. Returns zpid, address, price, beds and baths. Costs 3 credits.
 
         Args:
             url: A zillow.com search page URL.
@@ -2548,7 +2562,7 @@ class ZillowV2(AsyncAPIResource):
         longitude: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2ParsedPrompt:
-        """Reads a plain-language home search into a place and `/search` filters. Costs 3 credits.
+        """Zillow prompt parser: read a plain-English home search into regions and search filters without running the search. Returns regions, filters, unapplied filters and the search URL. Costs 3 credits.
 
         Args:
             prompt: A home search in plain words.
@@ -2614,7 +2628,7 @@ class ZillowV2(AsyncAPIResource):
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2MapSearchPage:
-        """Searches homes inside a polygon you draw, with every `/search` filter. Costs 3 credits.
+        """Zillow search by polygon: find homes for sale, for rent or sold inside a custom drawn area. Returns zpid, address, price, coordinates, beds and baths. Costs 3 credits.
 
         Args:
             polygon: 3 to 200 `latitude longitude` points, comma-separated.
@@ -2791,7 +2805,7 @@ class ZillowV2(AsyncAPIResource):
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2RadiusSearchPage:
-        """Searches homes within a radius of a point, with each home's distance. Pages walk the circle's bounding box minus homes outside the circle, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set. Costs 3 credits.
+        """Zillow search by radius: homes for sale, for rent or sold within some miles of a latitude and longitude, with distance, zpid and price. A page can be short or empty while next_cursor is set. Costs 3 credits.
 
         Args:
             latitude: Center latitude.
@@ -2948,7 +2962,7 @@ class SyncZillowV2(SyncAPIResource):
         specialties: Sequence[ZillowV2AgentSpecialtyParam] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AgentSearchPage:
-        """Searches real estate agents by place, name, or both. Returns 15 agents per page, up to 25 pages. Costs 2 credits.
+        """Zillow real estate agent search by city, ZIP code or agent name. Returns name, rating, review count, recent sales, phone, email and brokerage. 15 agents per page, up to 25 pages. Costs 2 credits.
 
         Args:
             cursor: `pagination.next_cursor` from the previous page; empty for the
@@ -2966,7 +2980,7 @@ class SyncZillowV2(SyncAPIResource):
             max_price: Highest home price in USD the agent has worked with.
             min_price: Lowest home price in USD the agent has worked with.
             name: Agent or team name to match; without `location` it searches the
-                whole US.
+                whole US. Send this, `location`, or both.
             specialties: Keep only agents with these specialties; repeat the
                 parameter or separate with commas
                 (`specialties=luxury_homes,relocation`).
@@ -3000,7 +3014,7 @@ class SyncZillowV2(SyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AgentListings:
-        """Lists an agent's homes for sale, for rent, or sold. An unknown `encoded_zuid` answers an empty `items` list. Costs 2 credits.
+        """Zillow agent listings by encoded_zuid: a real estate agent's homes for sale, for rent or sold, with zpid, address, price, status, beds and baths. Empty for an unknown encoded_zuid. Costs 2 credits.
 
         Args:
             encoded_zuid: The professional's `id` from a `/v2/zillow/agents` result,
@@ -3031,7 +3045,7 @@ class SyncZillowV2(SyncAPIResource):
         sort: ZillowV2AgentReviewSortParam = "newest",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AgentReviews:
-        """Lists the reviews of any real estate professional (agent, property manager, inspector, photographer and more) by `encoded_zuid`. Costs 2 credits.
+        """Zillow agent reviews by encoded_zuid: reviews of a real estate agent, property manager or other professional, with rating, sub-ratings, comment, date and reply. Costs 2 credits.
 
         Args:
             encoded_zuid: The professional's `id` from a `/v2/zillow/agents` result,
@@ -3063,7 +3077,7 @@ class SyncZillowV2(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AgentProfile:
-        """Returns a real estate agent's profile by screen name. Costs 2 credits.
+        """Zillow real estate agent profile by screen name: contact details, licenses, service areas, team, listings for sale and rent, past sales, sales stats and reviews. Costs 2 credits.
 
         Args:
             screen_name: The agent's Zillow screen name: `screen_name` on a
@@ -3082,7 +3096,7 @@ class SyncZillowV2(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2RegionBoundary:
-        """Returns a state's, county's, city's, ZIP code's or neighborhood's boundary as a GeoJSON MultiPolygon, read from the site's map tiles. Costs 3 credits.
+        """Zillow region boundary by region_id: the GeoJSON MultiPolygon outline and bounding box of a state, county, city, ZIP code or neighborhood, traced from map tiles. Costs 3 credits.
 
         Args:
             region_id: Zillow region id of a state, county, city, ZIP code,
@@ -3101,7 +3115,7 @@ class SyncZillowV2(SyncAPIResource):
         address: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AddressBuildings:
-        """Finds the apartment buildings and communities at an address, with the lot id the building route takes. Most condo buildings have no lot id. Costs 2 credits.
+        """Zillow apartment building lookup by street address: the buildings and communities at an address with name, address and the lot_id for Zillow building details. Most condo buildings have no lot_id. Costs 2 credits.
 
         Args:
             address: An apartment building's or community's full US address.
@@ -3118,7 +3132,7 @@ class SyncZillowV2(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Building:
-        """Returns one apartment building or community by its lot id. Costs 2 credits.
+        """Zillow apartment building details by lot_id: rent range, floor plans, fees, amenities, pet policy, schools and address of a rental building or community. Costs 2 credits.
 
         Args:
             lot_id: Zillow building lot id: `lotId` of a search item or `lot_id` of
@@ -3136,7 +3150,7 @@ class SyncZillowV2(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2SimilarBuildings:
-        """Lists the rental buildings shown as similar to a building; empty for an unknown lot id. Costs 2 credits.
+        """Zillow similar rental buildings by lot_id: the apartment buildings shown as similar, with rent range, beds, baths, area, address and photo. Empty for an unknown lot_id. Costs 2 credits.
 
         Args:
             lot_id: Zillow building lot id: `lotId` of a search item or `lot_id` of
@@ -3155,7 +3169,7 @@ class SyncZillowV2(SyncAPIResource):
         longitude: float,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PointEstimate:
-        """Returns the value and rent estimates of the home nearest a point, with its distance and the other homes within 55 m. The nearest home is often a neighbour of the one meant: check `distance_m` and `candidates`. Costs 3 credits.
+        """Zillow home value estimate at a latitude and longitude: the nearest home's Zestimate, rent Zestimate, zpid, address, tax assessed value and distance, plus other homes within 55 m. The nearest home is often a neighbour; check distance and candidates. Costs 3 credits.
 
         Args:
             latitude: The point's latitude.
@@ -3178,7 +3192,7 @@ class SyncZillowV2(SyncAPIResource):
         since: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2StatusFeed:
-        """Lists the homes that changed in one listing status since a time, newest first, from the site's status sitemap: up to 50,000 homes, rewritten once a day near 08:00 UTC. Costs 2 credits.
+        """Zillow listing change feed by status: homes newly for sale, for rent, pending, recently sold, FSBO, auction or new construction since a time, newest first, with zpid and change time. Up to 50,000 homes; the feed refreshes once a day near 08:00 UTC. Costs 2 credits.
 
         Args:
             status: The status sitemap to read: `for_sale` lists homes for sale by
@@ -3208,7 +3222,7 @@ class SyncZillowV2(SyncAPIResource):
         sort: ZillowV2LenderSortParam = "relevance",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2LenderSearchPage:
-        """Searches mortgage lenders by place. Returns 20 lenders per page. Costs 3 credits.
+        """Zillow mortgage lender search by place: lenders with name, company, NMLS ID, rating and review count, 20 per page. Costs 3 credits.
 
         Args:
             location: City and state, state, or ZIP code to find lenders for.
@@ -3243,7 +3257,7 @@ class SyncZillowV2(SyncAPIResource):
         limit: int = 10,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2LenderReviews:
-        """Lists a mortgage lender's reviews, newest first. Costs 3 credits.
+        """Zillow mortgage lender reviews by lender_id, newest first: rating, sub-ratings, comment, service provided, date and lender reply, with the total count. Costs 3 credits.
 
         Args:
             lender_id: The lender's `id` from `/v2/zillow/lenders` or
@@ -3268,7 +3282,7 @@ class SyncZillowV2(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2LenderProfile:
-        """Returns a mortgage lender's profile by screen name. Costs 3 credits.
+        """Zillow mortgage lender profile by screen name: NMLS ID, company, rating, review count, licenses, address, phone numbers, languages and about text. Costs 3 credits.
 
         Args:
             screen_name: The lender's `screen_name` from a `/v2/zillow/lenders`
@@ -3288,7 +3302,7 @@ class SyncZillowV2(SyncAPIResource):
         type: ZillowV2LocationTypeParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Locations:
-        """Suggests US and Canadian places and addresses for a partial address or place. Costs 1 credit.
+        """Zillow location autocomplete: suggest US and Canadian addresses, cities, ZIP codes and neighborhoods for partial text, with zpid or region_id and coordinates. Costs 1 credit.
 
         Args:
             query: Text to complete: part of an address, a city, ZIP code or
@@ -3311,7 +3325,7 @@ class SyncZillowV2(SyncAPIResource):
         addresses: Sequence[str],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2AddressMatches:
-        """Resolves up to 50 addresses to zpids, one match per address in input order. Costs 2 credits per 1 results.
+        """Zillow bulk address matching: resolve up to 50 street addresses to zpids in one call, one match per address in input order, with display address, unit and coordinates. Costs 2 credits per 1 results.
 
         Args:
             addresses: Full US addresses, units included; at most 50.
@@ -3336,12 +3350,13 @@ class SyncZillowV2(SyncAPIResource):
         zip: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2MapHomes:
-        """Lists the off-market or listed homes drawn on a small map area. Costs 3 credits.
+        """Zillow map homes: the off-market and listed homes drawn on a small map area, with zpid, price, status, address, coordinates and tax assessed value. Costs 3 credits.
 
         Args:
             east: Eastern edge longitude.
-            latitude: Center latitude.
-            longitude: Center longitude.
+            latitude: Center latitude; send with `longitude`. Send a center or a map
+                box (`north`, `south`, `east`, `west`).
+            longitude: Center longitude; send with `latitude`.
             north: Northern edge latitude.
             radius_miles: Circle radius in miles; Zillow returns about 250 homes per
                 map, so keep it small.
@@ -3379,7 +3394,7 @@ class SyncZillowV2(SyncAPIResource):
         region_id: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2HomeValues:
-        """Returns a region's home value index, rent index and housing market stats. Costs 3 credits.
+        """Zillow home values for a city, ZIP, county, state or neighborhood: home value index (ZHVI), monthly change, forecast, rent index range, sale and listing prices and neighborhood values. Costs 3 credits.
 
         Args:
             location: A state, county, city, ZIP code, neighborhood or borough, as
@@ -3403,7 +3418,7 @@ class SyncZillowV2(SyncAPIResource):
         region_id: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2HomeValueHistory:
-        """Returns a region's monthly home value index history for all homes, single-family homes or condos. Costs 3 credits.
+        """Zillow home value history for a region: the monthly home value index (ZHVI) series for all homes, single-family homes or condos. Costs 3 credits.
 
         Args:
             home_type: Which homes the index covers.
@@ -3431,7 +3446,7 @@ class SyncZillowV2(SyncAPIResource):
         property_types: Sequence[ZillowV2RentalPropertyTypeParam] | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2RentalMarket:
-        """Returns rent trends for a city, ZIP code or state. Costs 3 credits.
+        """Zillow rental market trends for a city, ZIP code or state: median, min and max rent, monthly and yearly change, available rentals, days on market and median rent by bedroom count. Costs 3 credits.
 
         Args:
             location: A city with its state (`Austin, TX`), a ZIP code (`78745`) or
@@ -3465,7 +3480,7 @@ class SyncZillowV2(SyncAPIResource):
         state: ZillowV2MortgageStateParam = "US",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2MortgageRates:
-        """Returns current mortgage rates, or their history, for one or more loan programs. Costs 3 credits.
+        """Zillow mortgage rates today or over time for fixed and adjustable-rate loan programs: rate, APR and sample count per program. Costs 3 credits.
 
         Args:
             aggregation: Spacing of the history samples; needs `days`.
@@ -3508,7 +3523,7 @@ class SyncZillowV2(SyncAPIResource):
         zpids: Sequence[int],
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2BatchHomes:
-        """Returns up to 25 homes by zpid in one call, in the order sent. Costs 3 credits.
+        """Zillow bulk property lookup: up to 25 homes by zpid in one call, in the order sent, with price, status, address, beds, baths, living area and photos. Costs 3 credits.
 
         Args:
             zpids: Zillow property ids, as numbers or digit strings; at most 25.
@@ -3525,7 +3540,7 @@ class SyncZillowV2(SyncAPIResource):
         address: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Property:
-        """Returns one property by its street address, in the `/properties/{zpid}` shape. Costs 3 credits.
+        """Zillow property lookup by full US street address: one home's zpid, price, Zestimate, rent Zestimate, beds, baths, living area, price history and description. Costs 3 credits.
 
         Args:
             address: A home's full US address, unit included.
@@ -3542,7 +3557,7 @@ class SyncZillowV2(SyncAPIResource):
         url: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Property:
-        """Returns one property by its home page URL, in the `/properties/{zpid}` shape. Costs 3 credits.
+        """Zillow property lookup by home page URL: one home's zpid, price, Zestimate, rent Zestimate, beds, baths, living area, price history and description. Costs 3 credits.
 
         Args:
             url: A Zillow home URL with the zpid in it.
@@ -3559,7 +3574,7 @@ class SyncZillowV2(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Property:
-        """Returns one home by `zpid`. Costs 3 credits.
+        """Zillow property details by zpid: full facts for one home with price history, Zestimate, rent Zestimate, tax assessed value, HOA fee, description, listing agent and nearby homes. Costs 3 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -3578,7 +3593,7 @@ class SyncZillowV2(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2Comparables:
-        """Returns comparable homes used for a property's value estimate, including price, beds, baths, area, lot, status, location, photo, and listing attribution. Costs 2 credits.
+        """Zillow comparable homes (comps) by zpid: the homes used for a property's value estimate, with each comp's zpid, price, Zestimate, beds, baths, living area, lot size, status and address. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -3599,7 +3614,7 @@ class SyncZillowV2(SyncAPIResource):
         period: ZillowV2HistoryPeriodParam = "ten_years",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PropertyHistory:
-        """Returns a property's home estimate, rent estimate, value change, property tax, or assessed-value history as timestamped series. Select the series with `metric`. Costs 2 credits.
+        """Zillow value history by zpid: Zestimate, rent Zestimate, value change, listing price, property tax or assessed value as a timestamped series over up to ten years. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -3623,7 +3638,7 @@ class SyncZillowV2(SyncAPIResource):
         limit: int = 20,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2NearbyHomes:
-        """Lists the homes nearest to a property, of any status. Costs 2 credits.
+        """Zillow nearby homes by zpid: the homes nearest a property, of any status, with each home's zpid, price, status, address, beds, baths and living area. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -3645,7 +3660,7 @@ class SyncZillowV2(SyncAPIResource):
         down_payment: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PropertyPayment:
-        """Returns the estimated monthly payment for a property, for an optional down payment and credit score. Costs 2 credits.
+        """Zillow monthly mortgage payment estimate by zpid: total monthly cost split into principal and interest, property tax, homeowners insurance, mortgage insurance and HOA fees. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -3674,7 +3689,7 @@ class SyncZillowV2(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PropertyRecords:
-        """Returns a home's full public record by `zpid`. Costs 2 credits.
+        """Zillow property public records by zpid: parcel ID, sale and price history with agents, last sold price, Zestimate, tax history, schools and the listing agent's contact details. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -3693,7 +3708,7 @@ class SyncZillowV2(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PropertyScores:
-        """Returns a property's Walk Score, Transit Score and Bike Score. Costs 2 credits.
+        """Zillow Walk Score, Transit Score and Bike Score of a property by zpid, each with its score and description. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -3713,7 +3728,7 @@ class SyncZillowV2(SyncAPIResource):
         status: ZillowV2SimilarHomesStatusParam = "for_sale",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2SimilarHomes:
-        """Lists the homes for sale or for rent shown as similar to a property. Costs 2 credits.
+        """Zillow similar homes by zpid: the homes for sale or for rent shown as similar to a property, with each home's zpid, price, address, beds, baths, living area, home type and photos. Costs 2 credits.
 
         Args:
             zpid: Zillow property id: the digits before `_zpid` in a home's Zillow
@@ -3741,7 +3756,7 @@ class SyncZillowV2(SyncAPIResource):
         unit: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2RentEstimate:
-        """Returns the estimated monthly rent for an address, with comparable rentals nearby. Costs 3 credits.
+        """Zillow rent estimate for a US address: estimated monthly rent with comparable rentals nearby, local median rent and its monthly and yearly change. Costs 3 credits.
 
         Args:
             city: City.
@@ -3829,7 +3844,7 @@ class SyncZillowV2(SyncAPIResource):
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2SearchPage:
-        """Searches homes for sale, for rent or recently sold in a US or Canadian place; Canadian prices are in CAD. Costs 3 credits.
+        """Zillow home search by location: find homes for sale, for rent or sold in a US or Canadian city or ZIP. Returns zpid, address, price, Zestimate, beds, baths and home type. Canadian prices are in CAD. Costs 3 credits.
 
         Args:
             air_conditioning: Homes with air conditioning only.
@@ -4014,7 +4029,7 @@ class SyncZillowV2(SyncAPIResource):
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2MapSearchPage:
-        """Searches homes inside a map box, with every `/search` filter. Costs 3 credits.
+        """Zillow search by map bounds: find homes for sale, for rent or sold inside a north, south, east and west bounding box. Returns zpid, address, price, coordinates, beds and baths. Costs 3 credits.
 
         Args:
             east: Eastern edge longitude.
@@ -4201,7 +4216,7 @@ class SyncZillowV2(SyncAPIResource):
         west: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2BulkSearch:
-        """Returns up to about 500 homes of a place or map box as map pins. Costs 1 credit, plus 1 per 128 homes, at least 3 when any return.
+        """Zillow bulk search: about 500 homes of a whole city, ZIP or map box in one call as map pins, for sale, for rent or sold. Returns zpid, price and coordinates. Costs 1 credit, plus 1 per 128 homes, at least 3 when any return.
 
         Args:
             air_conditioning: Homes with air conditioning only.
@@ -4256,7 +4271,8 @@ class SyncZillowV2(SyncAPIResource):
             price_reduced: Homes with a price cut only. Homes for sale only.
             region_id: Zillow region id, the `region_id` of a `/v2/zillow/locations`
                 region suggestion. Send with `region_type`, instead of `location`,
-                to search exactly that region.
+                to search exactly that region. Send `location`, `region_id`, or a
+                map box from `north`.
             region_type: The region suggestion's `region_type`; required with
                 `region_id`.
             rental_amenities: Rentals with all these amenities
@@ -4350,7 +4366,7 @@ class SyncZillowV2(SyncAPIResource):
         status: ZillowV2ListingStatusParam = "for_sale",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2MapSearchPage:
-        """Finds homes by MLS number anywhere in the US. The match is a keyword search for the number: results carry no MLS number to check, so a number that appears in another listing's text can return that listing too. Costs 3 credits.
+        """Zillow MLS lookup: find a home listing by its MLS number anywhere in the US. Returns zpid, address, price and beds. A listing whose text mentions the number can also appear. Costs 3 credits.
 
         Args:
             mls_id: The listing's MLS number.
@@ -4380,7 +4396,7 @@ class SyncZillowV2(SyncAPIResource):
         longitude: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2PromptSearchPage:
-        """Searches homes from a plain-language prompt. Costs 3 credits.
+        """Zillow natural language search: describe the home you want in plain English and get matching homes. Returns zpid, address and price, plus the parsed place and filters. Costs 3 credits.
 
         Args:
             prompt: A home search in plain words.
@@ -4407,7 +4423,7 @@ class SyncZillowV2(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2UrlSearchPage:
-        """Runs a search page URL and returns one page of its homes. Costs 3 credits.
+        """Zillow search by URL: run a zillow.com search page URL and get the homes it shows, with its place, map area and filters. Returns zpid, address, price, beds and baths. Costs 3 credits.
 
         Args:
             url: A zillow.com search page URL.
@@ -4428,7 +4444,7 @@ class SyncZillowV2(SyncAPIResource):
         longitude: float | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2ParsedPrompt:
-        """Reads a plain-language home search into a place and `/search` filters. Costs 3 credits.
+        """Zillow prompt parser: read a plain-English home search into regions and search filters without running the search. Returns regions, filters, unapplied filters and the search URL. Costs 3 credits.
 
         Args:
             prompt: A home search in plain words.
@@ -4494,7 +4510,7 @@ class SyncZillowV2(SyncAPIResource):
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2MapSearchPage:
-        """Searches homes inside a polygon you draw, with every `/search` filter. Costs 3 credits.
+        """Zillow search by polygon: find homes for sale, for rent or sold inside a custom drawn area. Returns zpid, address, price, coordinates, beds and baths. Costs 3 credits.
 
         Args:
             polygon: 3 to 200 `latitude longitude` points, comma-separated.
@@ -4671,7 +4687,7 @@ class SyncZillowV2(SyncAPIResource):
         waterfront: bool = False,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ZillowV2RadiusSearchPage:
-        """Searches homes within a radius of a point, with each home's distance. Pages walk the circle's bounding box minus homes outside the circle, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set. Costs 3 credits.
+        """Zillow search by radius: homes for sale, for rent or sold within some miles of a latitude and longitude, with distance, zpid and price. A page can be short or empty while next_cursor is set. Costs 3 credits.
 
         Args:
             latitude: Center latitude.

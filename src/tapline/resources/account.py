@@ -40,7 +40,7 @@ class Account(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> AccountCreditsView:
-        """Returns the account's remaining plan and prepaid credits, plus renewal details. This check is free and has no rate limit.
+        """Tapline account credit balance: total credits remaining, plan credits remaining and included, prepaid credits and the subscription renewal date. This check is free and has no rate limit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -68,7 +68,7 @@ class SyncAccount(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> AccountCreditsView:
-        """Returns the account's remaining plan and prepaid credits, plus renewal details. This check is free and has no rate limit.
+        """Tapline account credit balance: total credits remaining, plan credits remaining and included, prepaid credits and the subscription renewal date. This check is free and has no rate limit.
 
         Args:
             timeout: Overrides the client's timeout for this request.

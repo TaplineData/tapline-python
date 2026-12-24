@@ -12,10 +12,32 @@
     "http://reddit.com/r/MKBHD",
     "http://discord.gg/MKBHD"
   ],
+  "titled_links": [
+    {
+      "title": "Twitter",
+      "url": "http://twitter.com/MKBHD"
+    },
+    {
+      "title": "Instagram",
+      "url": "http://instagram.com/MKBHD"
+    },
+    {
+      "title": "The Studio",
+      "url": "https://youtube.com/c/TheStudio"
+    },
+    {
+      "title": "Reddit",
+      "url": "http://reddit.com/r/MKBHD"
+    },
+    {
+      "title": "Discord",
+      "url": "http://discord.gg/MKBHD"
+    }
+  ],
   "facebook_profile_id": null,
   "channel_follower_count": 21500000,
-  "video_count": 1868,
-  "view_count": 5915397400,
+  "video_count": 1877,
+  "view_count": 5976394096,
   "is_verified": true,
   "joined_date": "2008-03-21",
   "tags": [
@@ -34,7 +56,7 @@
       "height": 900
     },
     {
-      "url": "https://yt3.googleusercontent.com/qu4TmIaYUlS41-dJ9gZ7DUR3nilvmB5_11i6OKSdvNnBNiyOusZP1bMN6ICnuxtjFBb6ioKgRQ=s200-c-k-c0x00ffffff-no-rj?days_since_epoch=20781",
+      "url": "https://yt3.googleusercontent.com/qu4TmIaYUlS41-dJ9gZ7DUR3nilvmB5_11i6OKSdvNnBNiyOusZP1bMN6ICnuxtjFBb6ioKgRQ=s200-c-k-c0x00ffffff-no-rj?days_since_epoch=20811",
       "width": 200,
       "height": 200
     }

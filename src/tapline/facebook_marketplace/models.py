@@ -18,6 +18,11 @@ class ListedWithin(IntEnum):
     INTEGER_30 = 30
 
 
+class ListingAvailability(str, Enum):
+    AVAILABLE = "available"
+    SOLD = "sold"
+
+
 class ListingCondition(str, Enum):
     NEW = "new"
     USED_LIKE_NEW = "used_like_new"
@@ -147,6 +152,10 @@ class FacebookListing(BaseModel):
     description: str | None
     """
     Listing description from the seller.
+    """
+    listing_age_text: str | None
+    """
+    How long ago it was listed, as Facebook words it (`Listed over a week ago`). Homes and rentals show this and no date.
     """
     share_url: str | None
     price: FacebookMoney | None
@@ -433,6 +442,10 @@ class FacebookListingWithMedia(BaseModel):
     description: str | None
     """
     Listing description from the seller.
+    """
+    listing_age_text: str | None
+    """
+    How long ago it was listed, as Facebook words it (`Listed over a week ago`). Homes and rentals show this and no date.
     """
     share_url: str | None
     price: FacebookMoney | None
@@ -841,9 +854,14 @@ class SearchMarketplaceParams(BaseModel):
     """
     Result order.
     """
+    availability: ListingAvailability | None = ListingAvailability.AVAILABLE
+    """
+    Listings still for sale, or sold ones.
+    """
 
 
 ListedWithinParam: TypeAlias = ListedWithin | Literal[1, 7, 30]
+ListingAvailabilityParam: TypeAlias = ListingAvailability | Literal["available", "sold"]
 ListingConditionParam: TypeAlias = (
     ListingCondition | Literal["new", "used_like_new", "used_good", "used_fair"]
 )

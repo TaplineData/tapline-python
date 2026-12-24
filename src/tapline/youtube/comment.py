@@ -29,6 +29,14 @@ class CommentItem(BaseModel):
     published_at: str | None
     """YouTube's relative phrasing, such as ``"3 years ago"``."""
 
+    published_time_text: str | None
+    """When the comment was posted, as YouTube labels it, such as
+    ``"3 days ago (edited)"``."""
+
+    reply_count: int | None
+    """Replies to the comment, as its reply button counts them: ``0`` when it
+    has none. ``None`` when YouTube sends no reply count."""
+
     is_pinned: bool | None
 
     is_favorited: bool | None

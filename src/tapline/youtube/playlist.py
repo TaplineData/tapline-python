@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from .._models import BaseModel
+from .._pagination import CursorPagination
 from .thumbnail import ThumbnailItem
 from .video import VideoListItem
 
@@ -39,11 +40,12 @@ class PlaylistResponse(BaseModel):
     """``YYYY-MM-DD``."""
 
     total_count: int | None
-    """Videos in the playlist, which exceeds ``returned_count`` when ``limit``
-    cuts the listing short."""
+    """Videos in the playlist, across every page."""
 
     webpage_url: str | None
 
     returned_count: int
 
     entries: list[VideoListItem]
+
+    pagination: CursorPagination

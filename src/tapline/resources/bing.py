@@ -381,7 +381,7 @@ class Bing(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingCopilotAnswer:
-        """Answer a question with an AI-written summary and its sources. Costs 9 credits.
+        """Bing Copilot answer: ask a question and get an AI-written answer as markdown and text, with tables, cited sources with URLs and follow-up questions. Costs 9 credits.
 
         Args:
             query: The question to answer.
@@ -400,7 +400,7 @@ class Bing(AsyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingDailyImages:
-        """List the homepage images, newest first. Costs 1 credit.
+        """Bing homepage image of the day (daily wallpaper), newest first: title, caption, photo credit, image URL and the dates each image ran. Costs 1 credit.
 
         Args:
             limit: Number of images.
@@ -422,7 +422,7 @@ class Bing(AsyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingFlightPlaces:
-        """Suggest flight routes and airport codes for a city or airport. Costs 1 credit.
+        """Bing flights airport and city lookup: airport codes and flight routes for partly typed city or airport text, with origin and destination codes. Costs 1 credit.
 
         Args:
             query: City or airport name.
@@ -446,7 +446,7 @@ class Bing(AsyncAPIResource):
         return_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingFlightSearchStarted:
-        """Start a flight search; fetch its offers with `/flights/search/{search_id}`. Costs 5 credits.
+        """Bing flight search: start a search for flights between two airports on a departure date, one way or return. Returns a search_id; get the offers from Bing flight results. Costs 5 credits.
 
         Args:
             departure_date: Departure date, `YYYY-MM-DD`: from today at UTC-12 to a
@@ -483,7 +483,7 @@ class Bing(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingFlightResults:
-        """Get a flight search's itineraries and fare quotes; poll every 10 to 15 seconds while `results_are_partial` is true. Most searches finish within 30 seconds; one still empty after 2 minutes answers 404. Costs 5 credits.
+        """Bing flight results by search_id: itineraries with fare offers, base price, tax, price prediction and booking providers. Poll every 10 to 15 s while `results_are_partial` is true; a search still empty after 2 minutes answers 404. Costs 5 credits.
 
         Args:
             search_id: `search_id` from `/flights/search`.
@@ -504,7 +504,7 @@ class Bing(AsyncAPIResource):
         guests: int = 2,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingHotelsPage:
-        """Search hotels with their nightly rates for a stay. Later pages can repeat a few hotels from earlier ones. Costs 1 credit.
+        """Bing hotel search: hotels in a place for check-in and check-out dates and guests, with name, nightly price, currency, review sites, coordinates and thumbnail. Later pages can repeat a few hotels. Costs 1 credit.
 
         Args:
             check_in: Check-in date, `YYYY-MM-DD`: from today at UTC-12 to a year
@@ -544,7 +544,7 @@ class Bing(AsyncAPIResource):
         type: BingImageTypeParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingImagesPage:
-        """Search images. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 5 credits.
+        """Bing image search by keyword: image URL, thumbnail, title, source page, width and height, plus collections, AI overview and related searches. `site:` and unsupported operators get a 422. Costs 5 credits.
 
         Args:
             query: Search text. `site:`, `( )` groups and operators Bing doesn't
@@ -590,7 +590,7 @@ class Bing(AsyncAPIResource):
         market: BingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingVisualSearch:
-        """Search the web with an image. Costs 4 credits.
+        """Bing reverse image search (visual search) by image URL: visually similar images, a best guess of what the image shows, matching web pages and a knowledge panel. Costs 4 credits.
 
         Args:
             image_url: Public URL of the image to search with.
@@ -611,7 +611,7 @@ class Bing(AsyncAPIResource):
         market: BingNewsSearchMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingNewsPage:
-        """Search news articles. Costs 5 credits.
+        """Bing News search: news headlines about a keyword in one market, with source, exact publish time, snippet and URL, plus a next-page cursor. For full article text use Bing news articles. Costs 5 credits.
 
         Args:
             query: Search text. `( )` groups and operators Bing doesn't apply get a
@@ -637,7 +637,7 @@ class Bing(AsyncAPIResource):
         market: BingNewsSearchMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingNewsArticles:
-        """Search news articles and read each one's full text from its publisher. Costs 7 credits per 1 results.
+        """Bing News search with full article text: news articles for a keyword, each with its full body text read from the publisher, authors, source, publish time and URL. Costs 7 credits per 1 results.
 
         Args:
             query: Search text. `( )` groups and operators Bing doesn't apply get a
@@ -662,7 +662,7 @@ class Bing(AsyncAPIResource):
         market: BingNewsSectionMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingNewsCategoryPage:
-        """List the latest articles in a news section. Costs 3 credits.
+        """Bing News category feed: the latest articles in one news section such as world, business, technology or sports, with title, source, publish time and URL, plus trending topics. Costs 3 credits.
 
         Args:
             category: News section.
@@ -681,7 +681,7 @@ class Bing(AsyncAPIResource):
         market: BingTopStoriesMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingTopStories:
-        """List today's top news stories. Costs 2 credits.
+        """Bing News top stories: today's top news headlines in one market, with title, source, publish time and URL, plus trending topics and the news search query each opens. Costs 2 credits.
 
         Args:
             market: Bing market, e.g. `en-us`, any letter case; top stories are
@@ -700,7 +700,7 @@ class Bing(AsyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingPlacesPage:
-        """Search local businesses and places; for hotels with rates, use `/hotels`. Later pages can repeat a few places from earlier ones. Costs 2 credits.
+        """Bing local search: businesses and places for a query, with address, phone, website, category, open status and coordinates. For hotel rates use Bing hotel search. Later pages can repeat a few places. Costs 2 credits.
 
         Args:
             query: What and where, e.g. `pizza chicago`; without a place, Bing
@@ -721,7 +721,7 @@ class Bing(AsyncAPIResource):
         name: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingPlace:
-        """Get a place's details. Costs 3 credits.
+        """Bing place details by place_id: one business's address, phone, website, opening hours, review sites with ratings, category, services, images and coordinates. Costs 3 credits.
 
         Args:
             place_id: `results[].place_id` from `/places`.
@@ -741,7 +741,7 @@ class Bing(AsyncAPIResource):
         name: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingPlaceReviews:
-        """List the web pages on a place's Reviews tab; places that share its name can appear. Costs 1 credit.
+        """Bing place reviews by place_id: the review web pages on a place's Reviews tab, with title, snippet, URL and site name. Places that share its name can appear. Costs 1 credit.
 
         Args:
             place_id: `results[].place_id` from `/places`.
@@ -764,7 +764,7 @@ class Bing(AsyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingWebPage:
-        """Search the web. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 4 credits.
+        """Bing web search (SERP): organic results for a query in one market, with position, title, URL and snippet, plus ads, Bing AI summary and related questions. `site:` runs as `domain:`; unsupported operators get a 422. Costs 4 credits.
 
         Args:
             query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
@@ -801,7 +801,7 @@ class Bing(AsyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingArticleSectionsPage:
-        """Get every section excerpt of the encyclopedia articles a web search expands. Costs 10 credits.
+        """Bing encyclopedia article sections for a web search query: every section excerpt of the articles the results page expands, with title, URL and site name. Costs 10 credits.
 
         Args:
             query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
@@ -832,7 +832,7 @@ class Bing(AsyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingRelatedQuestionsPage:
-        """Get the questions people also ask about a web search, each with its answer. Costs 8 credits.
+        """Bing People Also Ask questions for a web search query, each with its answer, source title, URL and site name. Costs 8 credits.
 
         Args:
             query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
@@ -862,7 +862,7 @@ class Bing(AsyncAPIResource):
         market: BingShoppingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingShoppingPage:
-        """Search products with prices and sellers. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 3 credits.
+        """Bing Shopping search: products for a keyword across online stores, with price, original price, discount, rating and seller, plus filters and shopping ads. `site:` and unsupported operators get a 422. Costs 3 credits.
 
         Args:
             query: Search text. `site:`, `( )` groups and operators Bing doesn't
@@ -888,7 +888,7 @@ class Bing(AsyncAPIResource):
         market: BingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingProduct:
-        """Get a product's offers, images and description, and its price history when tracked. Costs 5 credits.
+        """Bing Shopping product details by offer_id: title, description, price, seller and every store offer, plus variants, related products and price history when tracked. Costs 5 credits.
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
@@ -913,7 +913,7 @@ class Bing(AsyncAPIResource):
         market: BingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingProductDescription:
-        """Get a product's full description. Costs 1 credit.
+        """Bing Shopping product full description by offer_id, with title, price, seller, delivery details and images. Costs 1 credit.
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
@@ -940,7 +940,7 @@ class Bing(AsyncAPIResource):
         market: BingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingProductRatings:
-        """Get a product's ratings, reviews and specifications. Costs 5 credits.
+        """Bing Shopping product reviews and ratings by offer_id: average rating, rating histogram, aspect ratings and reviews with text, reviewer and date, plus store offers. Costs 5 credits.
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
@@ -965,7 +965,7 @@ class Bing(AsyncAPIResource):
         market: BingTrendingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingTrendingProducts:
-        """List trending products. Costs 2 credits.
+        """Bing Shopping trending products in one market, with title, price, original price, discount, rating, seller and URL. Costs 2 credits.
 
         Args:
             market: Bing market, e.g. `en-us`, any letter case; trending products
@@ -984,7 +984,7 @@ class Bing(AsyncAPIResource):
         market: BingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingSuggestions:
-        """Autocomplete search text. Costs 1 credit.
+        """Bing autocomplete: search suggestions for partly typed text in one market, each with its text, type and score. Costs 1 credit.
 
         Args:
             query: Search text.
@@ -1011,7 +1011,7 @@ class Bing(AsyncAPIResource):
         source: BingVideoSourceParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingVideosPage:
-        """Search videos. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 5 credits.
+        """Bing video search by keyword: each video's title, URL, view count, duration, publish date, channel and thumbnail. `site:` runs as `domain:`; unsupported operators get a 422. Costs 5 credits.
 
         Args:
             query: Search text. `site:` runs as `domain:`; `( )` groups and
@@ -1055,7 +1055,7 @@ class Bing(AsyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingShortsPage:
-        """Search short vertical videos. Costs 2 credits.
+        """Bing shorts search: short vertical videos for a keyword, with title, URL, view count, duration, publish date, channel and thumbnail. For regular videos use Bing video search. Costs 2 credits.
 
         Args:
             query: Search text. `( )` groups and operators Bing doesn't apply get a
@@ -1091,7 +1091,7 @@ class SyncBing(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingCopilotAnswer:
-        """Answer a question with an AI-written summary and its sources. Costs 9 credits.
+        """Bing Copilot answer: ask a question and get an AI-written answer as markdown and text, with tables, cited sources with URLs and follow-up questions. Costs 9 credits.
 
         Args:
             query: The question to answer.
@@ -1110,7 +1110,7 @@ class SyncBing(SyncAPIResource):
         offset: int = 0,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingDailyImages:
-        """List the homepage images, newest first. Costs 1 credit.
+        """Bing homepage image of the day (daily wallpaper), newest first: title, caption, photo credit, image URL and the dates each image ran. Costs 1 credit.
 
         Args:
             limit: Number of images.
@@ -1130,7 +1130,7 @@ class SyncBing(SyncAPIResource):
         query: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingFlightPlaces:
-        """Suggest flight routes and airport codes for a city or airport. Costs 1 credit.
+        """Bing flights airport and city lookup: airport codes and flight routes for partly typed city or airport text, with origin and destination codes. Costs 1 credit.
 
         Args:
             query: City or airport name.
@@ -1154,7 +1154,7 @@ class SyncBing(SyncAPIResource):
         return_date: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingFlightSearchStarted:
-        """Start a flight search; fetch its offers with `/flights/search/{search_id}`. Costs 5 credits.
+        """Bing flight search: start a search for flights between two airports on a departure date, one way or return. Returns a search_id; get the offers from Bing flight results. Costs 5 credits.
 
         Args:
             departure_date: Departure date, `YYYY-MM-DD`: from today at UTC-12 to a
@@ -1191,7 +1191,7 @@ class SyncBing(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingFlightResults:
-        """Get a flight search's itineraries and fare quotes; poll every 10 to 15 seconds while `results_are_partial` is true. Most searches finish within 30 seconds; one still empty after 2 minutes answers 404. Costs 5 credits.
+        """Bing flight results by search_id: itineraries with fare offers, base price, tax, price prediction and booking providers. Poll every 10 to 15 s while `results_are_partial` is true; a search still empty after 2 minutes answers 404. Costs 5 credits.
 
         Args:
             search_id: `search_id` from `/flights/search`.
@@ -1212,7 +1212,7 @@ class SyncBing(SyncAPIResource):
         guests: int = 2,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingHotelsPage:
-        """Search hotels with their nightly rates for a stay. Later pages can repeat a few hotels from earlier ones. Costs 1 credit.
+        """Bing hotel search: hotels in a place for check-in and check-out dates and guests, with name, nightly price, currency, review sites, coordinates and thumbnail. Later pages can repeat a few hotels. Costs 1 credit.
 
         Args:
             check_in: Check-in date, `YYYY-MM-DD`: from today at UTC-12 to a year
@@ -1252,7 +1252,7 @@ class SyncBing(SyncAPIResource):
         type: BingImageTypeParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingImagesPage:
-        """Search images. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 5 credits.
+        """Bing image search by keyword: image URL, thumbnail, title, source page, width and height, plus collections, AI overview and related searches. `site:` and unsupported operators get a 422. Costs 5 credits.
 
         Args:
             query: Search text. `site:`, `( )` groups and operators Bing doesn't
@@ -1298,7 +1298,7 @@ class SyncBing(SyncAPIResource):
         market: BingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingVisualSearch:
-        """Search the web with an image. Costs 4 credits.
+        """Bing reverse image search (visual search) by image URL: visually similar images, a best guess of what the image shows, matching web pages and a knowledge panel. Costs 4 credits.
 
         Args:
             image_url: Public URL of the image to search with.
@@ -1319,7 +1319,7 @@ class SyncBing(SyncAPIResource):
         market: BingNewsSearchMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingNewsPage:
-        """Search news articles. Costs 5 credits.
+        """Bing News search: news headlines about a keyword in one market, with source, exact publish time, snippet and URL, plus a next-page cursor. For full article text use Bing news articles. Costs 5 credits.
 
         Args:
             query: Search text. `( )` groups and operators Bing doesn't apply get a
@@ -1343,7 +1343,7 @@ class SyncBing(SyncAPIResource):
         market: BingNewsSearchMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingNewsArticles:
-        """Search news articles and read each one's full text from its publisher. Costs 7 credits per 1 results.
+        """Bing News search with full article text: news articles for a keyword, each with its full body text read from the publisher, authors, source, publish time and URL. Costs 7 credits per 1 results.
 
         Args:
             query: Search text. `( )` groups and operators Bing doesn't apply get a
@@ -1366,7 +1366,7 @@ class SyncBing(SyncAPIResource):
         market: BingNewsSectionMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingNewsCategoryPage:
-        """List the latest articles in a news section. Costs 3 credits.
+        """Bing News category feed: the latest articles in one news section such as world, business, technology or sports, with title, source, publish time and URL, plus trending topics. Costs 3 credits.
 
         Args:
             category: News section.
@@ -1385,7 +1385,7 @@ class SyncBing(SyncAPIResource):
         market: BingTopStoriesMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingTopStories:
-        """List today's top news stories. Costs 2 credits.
+        """Bing News top stories: today's top news headlines in one market, with title, source, publish time and URL, plus trending topics and the news search query each opens. Costs 2 credits.
 
         Args:
             market: Bing market, e.g. `en-us`, any letter case; top stories are
@@ -1404,7 +1404,7 @@ class SyncBing(SyncAPIResource):
         cursor: str = "",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingPlacesPage:
-        """Search local businesses and places; for hotels with rates, use `/hotels`. Later pages can repeat a few places from earlier ones. Costs 2 credits.
+        """Bing local search: businesses and places for a query, with address, phone, website, category, open status and coordinates. For hotel rates use Bing hotel search. Later pages can repeat a few places. Costs 2 credits.
 
         Args:
             query: What and where, e.g. `pizza chicago`; without a place, Bing
@@ -1425,7 +1425,7 @@ class SyncBing(SyncAPIResource):
         name: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingPlace:
-        """Get a place's details. Costs 3 credits.
+        """Bing place details by place_id: one business's address, phone, website, opening hours, review sites with ratings, category, services, images and coordinates. Costs 3 credits.
 
         Args:
             place_id: `results[].place_id` from `/places`.
@@ -1445,7 +1445,7 @@ class SyncBing(SyncAPIResource):
         name: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingPlaceReviews:
-        """List the web pages on a place's Reviews tab; places that share its name can appear. Costs 1 credit.
+        """Bing place reviews by place_id: the review web pages on a place's Reviews tab, with title, snippet, URL and site name. Places that share its name can appear. Costs 1 credit.
 
         Args:
             place_id: `results[].place_id` from `/places`.
@@ -1468,7 +1468,7 @@ class SyncBing(SyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingWebPage:
-        """Search the web. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 4 credits.
+        """Bing web search (SERP): organic results for a query in one market, with position, title, URL and snippet, plus ads, Bing AI summary and related questions. `site:` runs as `domain:`; unsupported operators get a 422. Costs 4 credits.
 
         Args:
             query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
@@ -1505,7 +1505,7 @@ class SyncBing(SyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingArticleSectionsPage:
-        """Get every section excerpt of the encyclopedia articles a web search expands. Costs 10 credits.
+        """Bing encyclopedia article sections for a web search query: every section excerpt of the articles the results page expands, with title, URL and site name. Costs 10 credits.
 
         Args:
             query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
@@ -1536,7 +1536,7 @@ class SyncBing(SyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingRelatedQuestionsPage:
-        """Get the questions people also ask about a web search, each with its answer. Costs 8 credits.
+        """Bing People Also Ask questions for a web search query, each with its answer, source title, URL and site name. Costs 8 credits.
 
         Args:
             query: Search text. `site:` runs as `domain:`; `( )` groups, `url:`,
@@ -1566,7 +1566,7 @@ class SyncBing(SyncAPIResource):
         market: BingShoppingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingShoppingPage:
-        """Search products with prices and sellers. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 3 credits.
+        """Bing Shopping search: products for a keyword across online stores, with price, original price, discount, rating and seller, plus filters and shopping ads. `site:` and unsupported operators get a 422. Costs 3 credits.
 
         Args:
             query: Search text. `site:`, `( )` groups and operators Bing doesn't
@@ -1592,7 +1592,7 @@ class SyncBing(SyncAPIResource):
         market: BingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingProduct:
-        """Get a product's offers, images and description, and its price history when tracked. Costs 5 credits.
+        """Bing Shopping product details by offer_id: title, description, price, seller and every store offer, plus variants, related products and price history when tracked. Costs 5 credits.
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
@@ -1617,7 +1617,7 @@ class SyncBing(SyncAPIResource):
         market: BingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingProductDescription:
-        """Get a product's full description. Costs 1 credit.
+        """Bing Shopping product full description by offer_id, with title, price, seller, delivery details and images. Costs 1 credit.
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
@@ -1644,7 +1644,7 @@ class SyncBing(SyncAPIResource):
         market: BingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingProductRatings:
-        """Get a product's ratings, reviews and specifications. Costs 5 credits.
+        """Bing Shopping product reviews and ratings by offer_id: average rating, rating histogram, aspect ratings and reviews with text, reviewer and date, plus store offers. Costs 5 credits.
 
         Args:
             offer_id: `products[].offer_id` from `/shopping` or
@@ -1667,7 +1667,7 @@ class SyncBing(SyncAPIResource):
         market: BingTrendingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingTrendingProducts:
-        """List trending products. Costs 2 credits.
+        """Bing Shopping trending products in one market, with title, price, original price, discount, rating, seller and URL. Costs 2 credits.
 
         Args:
             market: Bing market, e.g. `en-us`, any letter case; trending products
@@ -1686,7 +1686,7 @@ class SyncBing(SyncAPIResource):
         market: BingMarketParam = "en-us",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingSuggestions:
-        """Autocomplete search text. Costs 1 credit.
+        """Bing autocomplete: search suggestions for partly typed text in one market, each with its text, type and score. Costs 1 credit.
 
         Args:
             query: Search text.
@@ -1713,7 +1713,7 @@ class SyncBing(SyncAPIResource):
         source: BingVideoSourceParam = "any",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingVideosPage:
-        """Search videos. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 5 credits.
+        """Bing video search by keyword: each video's title, URL, view count, duration, publish date, channel and thumbnail. `site:` runs as `domain:`; unsupported operators get a 422. Costs 5 credits.
 
         Args:
             query: Search text. `site:` runs as `domain:`; `( )` groups and
@@ -1757,7 +1757,7 @@ class SyncBing(SyncAPIResource):
         safe_search: BingSafeSearchParam = "moderate",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BingShortsPage:
-        """Search short vertical videos. Costs 2 credits.
+        """Bing shorts search: short vertical videos for a keyword, with title, URL, view count, duration, publish date, channel and thumbnail. For regular videos use Bing video search. Costs 2 credits.
 
         Args:
             query: Search text. `( )` groups and operators Bing doesn't apply get a

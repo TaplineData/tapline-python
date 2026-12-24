@@ -62,6 +62,18 @@ class InstagramMediaType(str, Enum):
     VIDEO = "video"
 
 
+class InstagramPostFreshness(str, Enum):
+    """
+    How long ago the web index first saw a post: a window on crawl dates, not on the day Instagram published it.
+    """
+
+    ANY = "any"
+    DAY = "day"
+    WEEK = "week"
+    MONTH = "month"
+    YEAR = "year"
+
+
 class InstagramPostKind(str, Enum):
     """
     What an Instagram post holds: one image, one video, or a carousel of several.
@@ -86,6 +98,7 @@ class InstagramProfileResponseRecentPostsStatus(str, Enum):
     AVAILABLE = "available"
     PRIVATE = "private"
     UNAVAILABLE = "unavailable"
+    SKIPPED = "skipped"
 
 
 class InstagramSearchPostLinkType(str, Enum):
@@ -196,7 +209,7 @@ class GetAudioReelsParams(BaseModel):
         str | None, Field(max_length=512, pattern="^[A-Za-z0-9+/=_\\-:.]{1,512}$")
     ] = None
     """
-    The `cursor` from the previous page. Omit it for the first page.
+    The `pagination.next_cursor` from the previous page, while `pagination.has_more` is true. Omit it for the first page.
     """
 
 
@@ -261,7 +274,7 @@ class GetPostCommentsParams(BaseModel):
         str | None, Field(max_length=512, pattern="^[A-Za-z0-9+/=_\\-:.]{1,512}$")
     ] = None
     """
-    The `cursor` from the previous page. Omit it for the first page.
+    The `pagination.next_cursor` from the previous page, while `pagination.has_more` is true. Omit it for the first page.
     """
     include_replies: IncludeReplies | None = None
     """
@@ -291,7 +304,7 @@ class GetPostParams(BaseModel):
     """
     trim: bool | None = False
     """
-    Set to true to return fewer fields per item.
+    Accepted for compatibility. It does not remove fields.
     """
     download_media: DownloadMedia | None = None
     """
@@ -322,11 +335,15 @@ class GetProfileParams(BaseModel):
     """
     trim: bool | None = False
     """
-    Set to true to return fewer fields per item.
+    Accepted for compatibility. It does not remove fields.
     """
     media: GetProfileParamsMedia | None = GetProfileParamsMedia.COMPACT
     """
     Defaults to `compact`: the largest image and best video per media item. Set to `full` for every size.
+    """
+    include_recent_media: bool | None = True
+    """
+    Set to false to skip the recent posts and reels for a lighter, faster call: `recent_posts` and `recent_reels` come back null and `recent_posts_status` is `skipped`. Defaults to true.
     """
     cache_max_age: GetProfileParamsCacheMaxAge | None = None
     """
@@ -345,9 +362,13 @@ class GetUserPostsParams(BaseModel):
     """
     The `pagination.next_cursor` from the previous page, or `recent_posts.pagination.next_cursor` from `/v1/instagram/profile`. Omit it for the first page.
     """
+    region: Annotated[str | None, Field(examples=["US"], pattern="^[A-Za-z]{2}$")] = None
+    """
+    Two-letter country code for the exit the request leaves from. Defaults to US, where Instagram shows licensed music.
+    """
     trim: bool | None = False
     """
-    Set to true to return fewer fields per item.
+    Accepted for compatibility. It does not remove fields.
     """
 
 
@@ -360,7 +381,7 @@ class GetUserReelsParams1(BaseModel):
     """
     trim: bool | None = False
     """
-    Set to true to return fewer fields per item.
+    Accepted for compatibility. It does not remove fields.
     """
     user_id: Annotated[str | None, Field(examples=["13460080"], pattern="^[0-9]{1,20}$")] = None
     """
@@ -381,7 +402,7 @@ class GetUserReelsParams2(BaseModel):
     """
     trim: bool | None = False
     """
-    Set to true to return fewer fields per item.
+    Accepted for compatibility. It does not remove fields.
     """
     user_id: Annotated[str, Field(examples=["13460080", "13460080"], pattern="^[0-9]{1,20}$")]
     """
@@ -1335,13 +1356,17 @@ class SearchInstagramPostsParams(BaseModel):
     """
     `reel` for /reel/ links, `post` for /p/ links, `all` for both.
     """
+    freshness: InstagramPostFreshness | None = InstagramPostFreshness.ANY
+    """
+    Only posts the web indexes first saw in the past `day`, `week`, `month` or `year`; `any` for all. Indexes date a post when they crawl it, so an older post can show up.
+    """
     country: InstagramUserSearchCountry | None = InstagramUserSearchCountry.US
     """
     Country to search from, any letter case.
     """
     cursor: str | None = ""
     """
-    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, type and country.
+    `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, type, freshness and country.
     """
 
 
@@ -1372,10 +1397,13 @@ class SearchPopularParams(BaseModel):
         str | None, Field(max_length=512, pattern="^[A-Za-z0-9+/=_\\-:.]{1,512}$")
     ] = None
     """
-    The `cursor` from the previous page. Omit it for the first page.
+    The `pagination.next_cursor` from the previous page, while `pagination.has_more` is true. Omit it for the first page.
     """
 
 
+InstagramPostFreshnessParam: TypeAlias = (
+    InstagramPostFreshness | Literal["any", "day", "week", "month", "year"]
+)
 InstagramPostTypeFilterParam: TypeAlias = InstagramPostTypeFilter | Literal["reel", "post", "all"]
 InstagramUserSearchCountryParam: TypeAlias = (
     InstagramUserSearchCountry

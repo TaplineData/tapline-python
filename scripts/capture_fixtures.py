@@ -99,7 +99,7 @@ CAPTURES: tuple[Capture, ...] = (
     Capture(
         name="search",
         method="search",
-        model="SearchResponse",
+        model="YoutubeSearchResponse",
         template="/search",
         params={"query": "veritasium"},
     ),
@@ -116,7 +116,6 @@ CAPTURES: tuple[Capture, ...] = (
         model="ChannelVideosResponse",
         template="/channels/{channel_id}/videos",
         segments={"channel_id": "@veritasium"},
-        params={"limit": 5},
     ),
     Capture(
         name="playlist",
@@ -124,7 +123,6 @@ CAPTURES: tuple[Capture, ...] = (
         model="PlaylistResponse",
         template="/playlist/{playlist_id}",
         segments={"playlist_id": VERITASIUM_UPLOADS},
-        params={"limit": 5},
     ),
     Capture(
         name="metadata",
@@ -154,7 +152,7 @@ CAPTURES: tuple[Capture, ...] = (
         model="CommentsResponse",
         template="/videos/{video_id}/comments",
         segments={"video_id": CHAPTERED_VIDEO},
-        params={"sort": "top", "limit": 10},
+        params={"sort": "top"},
     ),
     Capture(
         name="formats",
@@ -173,7 +171,7 @@ CAPTURES: tuple[Capture, ...] = (
     Capture(
         name="search_filtered",
         method="search",
-        model="SearchResponse",
+        model="YoutubeSearchResponse",
         template="/search",
         params={
             "query": "drone footage",
@@ -196,7 +194,7 @@ CAPTURES: tuple[Capture, ...] = (
         model="ChannelVideosResponse",
         template="/channels/{channel_id}/videos",
         segments={"channel_id": MKBHD_ID},
-        params={"content_type": "shorts", "limit": 5},
+        params={"content_type": "shorts"},
     ),
     Capture(
         name="subtitles_json3",
@@ -224,7 +222,7 @@ CAPTURES: tuple[Capture, ...] = (
     Capture(
         name="search_movies",
         method="search",
-        model="SearchResponse",
+        model="YoutubeSearchResponse",
         template="/search",
         params={"query": "the matrix", "search_type": "movie", "country": "US"},
     ),
@@ -234,7 +232,7 @@ CAPTURES: tuple[Capture, ...] = (
         model="ChannelVideosResponse",
         template="/channels/{channel_id}/videos",
         segments={"channel_id": MKBHD_ID},
-        params={"content_type": "streams", "limit": 5},
+        params={"content_type": "streams"},
     ),
     Capture(
         name="subtitles_json3_auto",

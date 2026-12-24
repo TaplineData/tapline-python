@@ -173,7 +173,7 @@ async def main() -> int:
         await check("channel", yt.channel(CHANNEL), "@handle")
         await check("channel (by id)", yt.channel(CHANNEL_BY_ID), "UC… id")
         await check("channel_videos", yt.channel_videos(CHANNEL))
-        await check("playlist", yt.playlist(PLAYLIST, limit=3))
+        await check("playlist", yt.playlist(PLAYLIST))
         await check("metadata", yt.metadata(VIDEO))
         await check(
             "metadata (url)",

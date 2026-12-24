@@ -172,7 +172,7 @@ class Airbnb(AsyncAPIResource):
         currency: str = "USD",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedCalendarResponse:
-        """Check a listing's availability and stay rules by month. Prices are not included; use `/price` for them. Costs 1 credit.
+        """Airbnb availability calendar by room_id and month: which nights are available, check-in and check-out days, minimum and maximum stay. No prices; for prices use Airbnb listing price. Costs 1 credit.
 
         Args:
             month: Starting month (1-12)
@@ -197,7 +197,7 @@ class Airbnb(AsyncAPIResource):
         room_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedDetailsResponse:
-        """Get details about a listing. Costs 5 credits.
+        """Airbnb listing details by room_id: description, amenities, photos, host, ratings, location, house rules and cancellation policy. For dated prices or open nights use Airbnb listing price or calendar. Costs 5 credits.
 
         Args:
             room_id: Airbnb listing ID. Listings get delisted, so any given ID
@@ -216,7 +216,7 @@ class Airbnb(AsyncAPIResource):
         language: str = "en",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedAutocompleteResponse:
-        """Find locations matching a text query. Costs 1 credit.
+        """Airbnb location lookup and autocomplete: turn a city or place name into a place_id with coordinates and bounding box. Then pass the place_id to Airbnb listings search. Costs 1 credit.
 
         Args:
             query: Free-text location query (e.g. 'London', 'Rio de Janeiro')
@@ -238,7 +238,7 @@ class Airbnb(AsyncAPIResource):
         currency: str = "USD",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedPriceResponse:
-        """Get the price for a listing over a date range. Costs 2 credits.
+        """Airbnb price quote for one listing by room_id and stay dates: total stay price, nightly rate, fees, discounts and whether the dates are available. Costs 2 credits.
 
         Args:
             check_in: Check-in date (YYYY-MM-DD)
@@ -272,7 +272,7 @@ class Airbnb(AsyncAPIResource):
         sort: ReviewSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedReviewsResponse:
-        """Get reviews for a listing. Costs 2 credits.
+        """Airbnb reviews of one listing by room_id: guest review text, rating, date, reviewer, host response and translation, with the total review count. Costs 2 credits.
 
         Args:
             room_id: Airbnb listing ID
@@ -317,7 +317,7 @@ class Airbnb(AsyncAPIResource):
         zoom: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedSearchResponse:
-        """Search listings within a radius, by place ID, or by text query. Costs 5 credits.
+        """Search Airbnb stays: find rental listings in a city, place_id or map area for travel dates and guests. Returns room_id, total stay price, rating, beds and photos. Costs 5 credits.
 
         Args:
             adults: Number of adults
@@ -333,20 +333,24 @@ class Airbnb(AsyncAPIResource):
             cursor: Pagination cursor from previous response
             free_cancellation: Filter for free cancellation listings
             infants: Number of infants
-            lat: Center latitude for radius search
-            lon: Center longitude for radius search
+            lat: Center latitude for radius search, e.g. 51.51; send with `lon` and
+                `radius_km`
+            lon: Center longitude for radius search, e.g. -0.12; send with `lat` and
+                `radius_km`
             min_bathrooms: Minimum number of bathrooms
             min_bedrooms: Minimum number of bedrooms
             min_beds: Minimum number of beds
             ne_lat: Northeast latitude of bounding box
             ne_long: Northeast longitude of bounding box
-            place_id: Google Place ID for the search area, from the `GET
-                /v1/airbnb/locations` endpoint (`suggestions[].place_id`).
+            place_id: Google Place ID for the search area, e.g.
+                ChIJdd4hrwug2EcRmSrV3Vo6llI, from the `GET /v1/airbnb/locations`
+                endpoint (`suggestions[].place_id`).
             price_max: Maximum price filter
             price_min: Minimum price filter
             query: Text location query (e.g. 'London, United Kingdom')
-            radius_km: Search radius in km around (lat, lon). Recommended way to set
-                the area — the bounding box and map zoom are derived automatically.
+            radius_km: Search radius in km around (lat, lon), e.g. 2. Recommended
+                way to set the area — the bounding box and map zoom are derived
+                automatically.
             sw_lat: Southwest latitude of bounding box
             sw_long: Southwest longitude of bounding box
             zoom: Map zoom level, 1–20 (1 ≈ whole world, ~12 ≈ city, ~16 ≈ street,
@@ -411,7 +415,7 @@ class SyncAirbnb(SyncAPIResource):
         currency: str = "USD",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedCalendarResponse:
-        """Check a listing's availability and stay rules by month. Prices are not included; use `/price` for them. Costs 1 credit.
+        """Airbnb availability calendar by room_id and month: which nights are available, check-in and check-out days, minimum and maximum stay. No prices; for prices use Airbnb listing price. Costs 1 credit.
 
         Args:
             month: Starting month (1-12)
@@ -436,7 +440,7 @@ class SyncAirbnb(SyncAPIResource):
         room_id: str,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedDetailsResponse:
-        """Get details about a listing. Costs 5 credits.
+        """Airbnb listing details by room_id: description, amenities, photos, host, ratings, location, house rules and cancellation policy. For dated prices or open nights use Airbnb listing price or calendar. Costs 5 credits.
 
         Args:
             room_id: Airbnb listing ID. Listings get delisted, so any given ID
@@ -455,7 +459,7 @@ class SyncAirbnb(SyncAPIResource):
         language: str = "en",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedAutocompleteResponse:
-        """Find locations matching a text query. Costs 1 credit.
+        """Airbnb location lookup and autocomplete: turn a city or place name into a place_id with coordinates and bounding box. Then pass the place_id to Airbnb listings search. Costs 1 credit.
 
         Args:
             query: Free-text location query (e.g. 'London', 'Rio de Janeiro')
@@ -477,7 +481,7 @@ class SyncAirbnb(SyncAPIResource):
         currency: str = "USD",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedPriceResponse:
-        """Get the price for a listing over a date range. Costs 2 credits.
+        """Airbnb price quote for one listing by room_id and stay dates: total stay price, nightly rate, fees, discounts and whether the dates are available. Costs 2 credits.
 
         Args:
             check_in: Check-in date (YYYY-MM-DD)
@@ -511,7 +515,7 @@ class SyncAirbnb(SyncAPIResource):
         sort: ReviewSortParam | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedReviewsResponse:
-        """Get reviews for a listing. Costs 2 credits.
+        """Airbnb reviews of one listing by room_id: guest review text, rating, date, reviewer, host response and translation, with the total review count. Costs 2 credits.
 
         Args:
             room_id: Airbnb listing ID
@@ -556,7 +560,7 @@ class SyncAirbnb(SyncAPIResource):
         zoom: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> ParsedSearchResponse:
-        """Search listings within a radius, by place ID, or by text query. Costs 5 credits.
+        """Search Airbnb stays: find rental listings in a city, place_id or map area for travel dates and guests. Returns room_id, total stay price, rating, beds and photos. Costs 5 credits.
 
         Args:
             adults: Number of adults
@@ -572,20 +576,24 @@ class SyncAirbnb(SyncAPIResource):
             cursor: Pagination cursor from previous response
             free_cancellation: Filter for free cancellation listings
             infants: Number of infants
-            lat: Center latitude for radius search
-            lon: Center longitude for radius search
+            lat: Center latitude for radius search, e.g. 51.51; send with `lon` and
+                `radius_km`
+            lon: Center longitude for radius search, e.g. -0.12; send with `lat` and
+                `radius_km`
             min_bathrooms: Minimum number of bathrooms
             min_bedrooms: Minimum number of bedrooms
             min_beds: Minimum number of beds
             ne_lat: Northeast latitude of bounding box
             ne_long: Northeast longitude of bounding box
-            place_id: Google Place ID for the search area, from the `GET
-                /v1/airbnb/locations` endpoint (`suggestions[].place_id`).
+            place_id: Google Place ID for the search area, e.g.
+                ChIJdd4hrwug2EcRmSrV3Vo6llI, from the `GET /v1/airbnb/locations`
+                endpoint (`suggestions[].place_id`).
             price_max: Maximum price filter
             price_min: Minimum price filter
             query: Text location query (e.g. 'London, United Kingdom')
-            radius_km: Search radius in km around (lat, lon). Recommended way to set
-                the area — the bounding box and map zoom are derived automatically.
+            radius_km: Search radius in km around (lat, lon), e.g. 2. Recommended
+                way to set the area — the bounding box and map zoom are derived
+                automatically.
             sw_lat: Southwest latitude of bounding box
             sw_long: Southwest longitude of bounding box
             zoom: Map zoom level, 1–20 (1 ≈ whole world, ~12 ≈ city, ~16 ≈ street,

@@ -6,7 +6,16 @@ from .response_enums import ChannelContentTypeValue
 from .thumbnail import ThumbnailItem
 from .video import VideoListItem
 
-__all__ = ["ChannelResponse", "ChannelVideoItem", "ChannelVideosResponse"]
+__all__ = ["ChannelLink", "ChannelResponse", "ChannelVideoItem", "ChannelVideosResponse"]
+
+
+class ChannelLink(BaseModel):
+    """One link from a channel's About panel."""
+
+    title: str | None
+    """The label the channel gave the link, such as ``"Twitter"``."""
+
+    url: str
 
 
 class ChannelResponse(BaseModel):
@@ -31,6 +40,10 @@ class ChannelResponse(BaseModel):
     links: list[str] | None
     """Bio links from the channel's About panel. ``None`` on Tapline's fallback
     scraper."""
+
+    titled_links: list[ChannelLink] | None
+    """The About panel links with the label the channel gave each, in the order
+    shown. ``None`` on Tapline's fallback scraper."""
 
     facebook_profile_id: str | None
     """Facebook ID the channel linked, usually the page's username."""
@@ -92,6 +105,14 @@ class ChannelVideoItem(VideoListItem):
 
     channel_thumbnail: str | None
     """URL of the channel's profile picture."""
+
+    like_count: int | None
+    """Exact like count. Set on the first 15 Shorts of a page when
+    ``shorts_length_and_likes`` is set; ``None`` otherwise."""
+
+    timestamp: int | None = None
+    """Publish time as Unix seconds. Set on the first 15 Shorts of a page when
+    ``shorts_length_and_likes`` is set."""
 
 
 class ChannelVideosResponse(BaseModel):

@@ -383,6 +383,177 @@ class GoogleMapsCode(BaseModel):
     label: str | None
 
 
+class GoogleMapsContactsPlace(BaseModel):
+    feature_id: str | None
+    cid: str | None
+    """
+    Customer id (CID): Google's decimal place number.
+    """
+    place_id: str | None
+    kgmid: str | None
+    """
+    Knowledge Graph id, `/g/…` or `/m/…`.
+    """
+    business_profile_id: str | None
+    """
+    Google Business Profile id.
+    """
+    name: str | None
+    native_name: str | None
+    """
+    The name in the local language, where it differs.
+    """
+    address: str | None
+    description: str | None
+    short_description: str | None
+    description_paragraphs: list[str]
+    long_description: str | None
+    card_text: str | None
+    """
+    Card details: the line Maps shows under the name.
+    """
+    name_language: str | None
+    native_name_language: str | None
+    url: str | None
+    reviews_url: str | None
+    """
+    Reviews link: the place's Google reviews page.
+    """
+    directions_url: str | None
+    """
+    Directions link: Google Maps directions to the place.
+    """
+    knowledge_graph_url: str | None
+    """
+    Knowledge Graph link: the Google Search page of `kgmid`.
+    """
+    website: GoogleMapsLink | None
+    phone: GoogleMapsPhone | None
+    reservation_links: list[GoogleMapsLink]
+    """
+    Booking links to the place's own reservation pages.
+    """
+    action_links: list[GoogleMapsActionLink]
+    """
+    Booking and order links: reserve a table, book online, order online.
+    """
+    claim_url: str | None
+    price: GoogleMapsMoney | None
+    """
+    Hotel price for a night, or the place's price text.
+    """
+    price_level: str | None
+    """
+    Price level, such as `$$`.
+    """
+    rating: float | None
+    review_count: int | None
+    rating_counts: list[GoogleMapsRatingCount]
+    """
+    Rating distribution: reviews per star.
+    """
+    photo_count: int | None
+    open_status: str | None
+    """
+    Hours today, as Maps shows them: `Open · Closes 11 PM`.
+    """
+    open_state: GoogleMapsCode
+    """
+    Open now: open, closing soon or closed.
+    """
+    open_state_changes_at: str | None
+    hours: list[GoogleMapsDayHours]
+    """
+    Opening hours for each day of the coming week.
+    """
+    secondary_hours: list[GoogleMapsSecondaryHours]
+    """
+    Service hours, such as delivery, takeout, brunch or happy hours.
+    """
+    business_status: GoogleMapsCode
+    """
+    Status: operational, temporarily closed or permanently closed.
+    """
+    is_operating_business: bool | None
+    is_claimed: bool
+    """
+    Claimed: the business manages its Google profile.
+    """
+    notices: list[GoogleMapsNotice]
+    notice_summaries: list[str]
+    posting_restrictions: list[GoogleMapsPostingRestriction]
+    location: GoogleMapsPlaceLocation
+    owner: GoogleMapsContributorSummary | None
+    """
+    The owner: owner id, owner name, owner link and the business logo in `avatar_url`.
+    """
+    located_in: GoogleMapsPlaceSummary | None
+    """
+    Parent place, such as the mall a store is in.
+    """
+    area: GoogleMapsPlaceArea | None
+    containing_regions: list[GoogleMapsContainingRegion]
+    places_inside: list[GoogleMapsPlaceInside]
+    """
+    Child places, such as a mall's stores.
+    """
+    directory_categories: list[GoogleMapsDirectoryCategory]
+    top_reviews: list[GoogleMapsReview]
+    review_quotes: list[GoogleMapsReviewQuote]
+    """
+    Review snippets Maps quotes for the place.
+    """
+    partner_reviews: list[GoogleMapsPartnerReviews]
+    review_topics: list[GoogleMapsReviewTopic]
+    """
+    Review tags: topics reviews mention, with counts.
+    """
+    categories: list[str]
+    """
+    Main category first, then more categories.
+    """
+    category_gcids: list[str]
+    """
+    Category id of the main category, such as `restaurant`.
+    """
+    result_type: str | None
+    result_type_tags: list[str]
+    place_kind: GoogleMapsCode
+    commerce_kind: GoogleMapsCode
+    attributes: list[GoogleMapsAttributeGroup]
+    """
+    About: attribute groups such as accessibility (wheelchair access), service options, amenities and payments. Search results carry fewer groups than the place route.
+    """
+    highlights: list[GoogleMapsHighlight]
+    """
+    From the business: lines such as `LGBTQ+ friendly` or `Identifies as women-owned`.
+    """
+    hotel: GoogleMapsHotel | None
+    """
+    Hotel class, offers and amenities; null for a place that is not lodging.
+    """
+    travel_times: list[GoogleMapsTravelTime]
+    photos: list[GoogleMapsPhoto]
+    cover_photos: list[GoogleMapsPhoto]
+    other_photos: list[GoogleMapsPhoto]
+    contacts: GoogleMapsPlaceContacts | None
+    """
+    Null when the place lists no website or its home page cannot be read in time.
+    """
+
+
+class GoogleMapsContactsSearchPage(BaseModel):
+    """
+    The places of a search page, each with the emails, phones and social profiles its website shows. Up to `limit` places a page (1 to 20, default 20); `pagination.next_cursor` asks for the next page.
+    """
+
+    results: list[GoogleMapsContactsPlace]
+    searched_area: GoogleMapsSearchArea | None
+    query: GoogleMapsSearchQuery
+    results_meta: GoogleMapsSearchMeta
+    pagination: GoogleMapsCursorPagination
+
+
 class GoogleMapsContainingRegion(BaseModel):
     """
     `weight` is a score Google attaches to the place's link with the region (0.75 to 1.0 seen); its scale is not documented.
@@ -1124,6 +1295,22 @@ class GoogleMapsPlaceArea(BaseModel):
     ratings: list[GoogleMapsAreaRating]
 
 
+class GoogleMapsPlaceContacts(BaseModel):
+    """
+    What the place's website shows on its home page and, when the home page lacks an email or a social link, up to two contact or about pages.
+    """
+
+    emails: list[str]
+    """
+    Business emails: the site's own domain, or an address the page shows as its contact. Builder credits, platform notices and placeholders are left out.
+    """
+    phones: list[str]
+    """
+    The Maps phone in E.164 first, then each other number the website links with `tel:`.
+    """
+    social_profiles: GoogleMapsSocialProfiles
+
+
 class GoogleMapsPlaceIds(BaseModel):
     place_id: str
     feature_id: str
@@ -1649,6 +1836,19 @@ class GoogleMapsSocialPostAuthor(BaseModel):
     name: str | None
 
 
+class GoogleMapsSocialProfiles(BaseModel):
+    """
+    Profile links the website shows, one list per network; share and login links are left out.
+    """
+
+    facebook: list[str]
+    instagram: list[str]
+    linkedin: list[str]
+    twitter: list[str]
+    tiktok: list[str]
+    youtube: list[str]
+
+
 class GoogleMapsStreet(BaseModel):
     feature_id: str | None
     name: str | None
@@ -2011,6 +2211,61 @@ class ReverseGeocodeParams(BaseModel):
     ] = "en"
     """
     Google language code for the answer's text.
+    """
+    gl: Annotated[str | None, Field(examples=["us"], pattern="^[A-Za-z]{2}$")] = "us"
+    """
+    Two-letter region; sets ranking, currency and units.
+    """
+
+
+class SearchContactsParams(BaseModel):
+    query: Annotated[
+        str,
+        Field(
+            examples=["coffee in Austin TX"],
+            max_length=300,
+            min_length=1,
+            pattern="\\S",
+        ),
+    ]
+    """
+    What to search for, as typed in the Maps search box.
+    """
+    open_now: bool | None = False
+    """
+    Only places open at the time of the request.
+    """
+    min_rating: Annotated[float | None, Field(examples=[4.0], ge=2.0, le=4.5, multiple_of=0.5)] = (
+        None
+    )
+    """
+    Lowest star rating, 2.0 to 4.5 in steps of 0.5.
+    """
+    cursor: str | None = ""
+    """
+    `pagination.next_cursor` from the previous page; empty for the first.
+    """
+    latitude: Annotated[float | None, Field(ge=-85.05112878, le=85.05112878)] = None
+    """
+    Latitude to search around, within the ±85.05° the map covers; send with `longitude`.
+    """
+    longitude: Annotated[float | None, Field(ge=-180.0, le=180.0)] = None
+    """
+    Longitude to search around; send with `latitude`.
+    """
+    zoom: Annotated[int | None, Field(ge=3, le=21)] = None
+    """
+    Map zoom around the point, as in `/maps/@lat,lng,14z`; 14 when omitted. Needs `latitude` and `longitude`.
+    """
+    limit: Annotated[int | None, Field(ge=1, le=20)] = 20
+    """
+    Places per page.
+    """
+    hl: Annotated[
+        str | None, Field(examples=["de"], pattern="^[A-Za-z]{2,3}(-[A-Za-z]{2,4})?$")
+    ] = "en"
+    """
+    Google language code for the answer's text; hotel check-in and check-out times are read only for `en`.
     """
     gl: Annotated[str | None, Field(examples=["us"], pattern="^[A-Za-z]{2}$")] = "us"
     """

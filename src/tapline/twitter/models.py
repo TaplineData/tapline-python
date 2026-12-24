@@ -9,7 +9,7 @@ from typing import Annotated, Any, Literal, TypeAlias
 
 from pydantic import Field
 
-from tapline._models import PREFER_ENUM, BaseModel
+from tapline._models import PREFER_ENUM, BaseModel, RootModel
 
 
 class CacheMaxAge(str, Enum):
@@ -92,7 +92,25 @@ class GetCommunityTweetsParams(BaseModel):
     """
 
 
-class GetProfileParams(BaseModel):
+class GetProfileParams1(BaseModel):
+    cache_max_age: CacheMaxAge | None = None
+    """
+    Ignored. Profile data may use a two-minute cache.
+    """
+    handle: Annotated[
+        str,
+        Field(examples=["shivanipod", "shivanipod"], pattern="^@?[A-Za-z0-9_]{1,15}$"),
+    ]
+    """
+    X handle, with or without a leading @. One of `handle` or `user_id` is required.
+    """
+    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,19}$")] = None
+    """
+    Numeric X user id, such as `1952858158382428160`; it survives handle changes. One of `handle` or `user_id` is required.
+    """
+
+
+class GetProfileParams2(BaseModel):
     cache_max_age: CacheMaxAge | None = None
     """
     Ignored. Profile data may use a two-minute cache.
@@ -103,10 +121,14 @@ class GetProfileParams(BaseModel):
     """
     X handle, with or without a leading @. One of `handle` or `user_id` is required.
     """
-    user_id: Annotated[str | None, Field(pattern="^[0-9]{1,19}$")] = None
+    user_id: Annotated[str, Field(pattern="^[0-9]{1,19}$")]
     """
     Numeric X user id, such as `1952858158382428160`; it survives handle changes. One of `handle` or `user_id` is required.
     """
+
+
+class GetProfileParams(RootModel[GetProfileParams1 | GetProfileParams2]):
+    root: GetProfileParams1 | GetProfileParams2
 
 
 class GetTweetParams(BaseModel):
@@ -490,6 +512,10 @@ class TwitterPost(BaseModel):
     post_type: TwitterPostPostTypeValue
     """
     Post type: `reply` when it answers another post, else `quote` when it quotes one, else `post`.
+    """
+    source: str | None = None
+    """
+    Source: the app the post was sent from, such as `Twitter for iPhone`; absent when x.com does not send it.
     """
     is_pinned: bool | None = None
     """
@@ -876,6 +902,10 @@ class TwitterTweetResponse(BaseModel):
     """
     Post type: `reply` when it answers another post, else `quote` when it quotes one, else `post`.
     """
+    source: str | None = None
+    """
+    Source: the app the post was sent from, such as `Twitter for iPhone`; absent when x.com does not send it.
+    """
     is_pinned: bool | None = None
     """
     Is pinned: the account pinned this post to its profile.
@@ -1171,8 +1201,16 @@ class TwitterUserMention(BaseModel):
     indices: list[int] | None = None
 
 
+class TwitterUserTweetsPagination(BaseModel):
+    next_cursor: str | None
+    """
+    Pass back as `cursor` for the next page; null on the last page and for accounts whose newest posts x.com does not page.
+    """
+
+
 class TwitterUserTweetsResponse(BaseModel):
     tweets: list[TwitterPost]
+    pagination: TwitterUserTweetsPagination
 
 
 class TwitterVideoVariant(BaseModel):

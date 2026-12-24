@@ -1500,7 +1500,7 @@ class ClipsById(BaseModel):
 
 class Coin(BaseModel):
     mint: str
-    initialized: bool
+    initialized: bool | None = None
     name: str
     symbol: str
     image_uri: str | None = None
@@ -1509,18 +1509,20 @@ class Coin(BaseModel):
     bonding_curve: str | None = None
     associated_bonding_curve: str | None = None
     creator: str | None = None
+    creator_signed_launch: bool | None = None
     created_timestamp: int
     complete: bool
+    graduated_timestamp: int | None = None
     virtual_sol_reserves: int | None = None
     virtual_token_reserves: int | None = None
     total_supply: int | str | None = None
     website: str | None = None
-    show_name: bool
+    show_name: bool | None = None
     last_trade_timestamp: int | None = None
     market_cap: float | None = None
-    nsfw: bool
+    nsfw: bool | None = None
     inverted: bool | None = None
-    is_banned: bool
+    is_banned: bool | None = None
     pump_swap_pool: str | None = None
     real_sol_reserves: int | None = None
     real_token_reserves: int | None = None
@@ -1530,17 +1532,18 @@ class Coin(BaseModel):
     reply_count: int | None = None
     is_currently_live: bool
     ath_market_cap: float | None = None
+    ath_market_cap_native: float | None = None
     ath_market_cap_timestamp: int | None = None
-    hide_banner: bool
+    hide_banner: bool | None = None
     program: str | None = None
     token_program: str | None = None
     quote_mint: str | None = None
     base_decimals: int
     quote_decimals: int | None = None
-    pool_address: str
+    pool_address: str | None = None
     is_cashback_enabled: bool | None = None
     chain_id: str
-    multichain_family: int
+    multichain_family: int | None = None
     protocol: str | None = None
     total_supply_str: str
     market_cap_usd: float | None = None
@@ -1548,7 +1551,7 @@ class Coin(BaseModel):
     real_quote_reserves: int | None = None
     market_cap_quote: float | None = None
     boost_mode: str | None = None
-    verified: bool
+    verified: bool | None = None
     quote_token_program: str | None = None
     is_holder_reward: bool
     transfer_fee_bps: int | None = None
@@ -1556,12 +1559,18 @@ class Coin(BaseModel):
     depth: int | None = None
     security_verdict: SecurityVerdict | None = None
     usd_market_cap: float | None = None
+    holder_count: int | None = None
+    top10_share_bps: int | None = None
+    dev_share_bps: int | None = None
+    sniper_share_bps: int | None = None
+    bundler_share_bps: int | None = None
     volume_1h_usd: float | None = None
     canonical_pool_liquidity_usd: float | None = None
     circulating_supply_str: str | None = None
     description: str | None = None
     telegram: str | None = None
     platform: str | None = None
+    launchpad: str | None = None
     graduated_pool: str | None = None
     mayhem_state: str | None = None
     mayhem: Mayhem | None = None
@@ -1581,6 +1590,13 @@ class Coin(BaseModel):
     price_usd: float | None = None
     source: str | None = None
     volume_24h_usd: float | None = None
+    buys_24h: int | None = None
+    sells_24h: int | None = None
+    swaps_24h: int | None = None
+    all_time_buys: int | None = None
+    all_time_sells: int | None = None
+    all_time_swaps: int | None = None
+    lifetime_trader_fees_sol: float | None = None
     price_change_24h_bps: int | None = None
     is_validated_mint: bool | None = None
     marked_timestamp: int | None = None
@@ -2117,7 +2133,7 @@ class Competition(BaseModel):
     title: str
     description: str
     prizeCopy: str
-    imageUrl: str
+    imageUrl: str | None
     prizes: list[Prize]
     registrationOpensAt: str
     registrationClosesAt: str
@@ -2134,6 +2150,11 @@ class Competition(BaseModel):
     top: list[Top]
     winners: list[CompetitionWinner]
     scoringRule: str | None = None
+    assetKinds: list[str] | None = None
+    seedOpenPositions: bool | None = None
+    allowanceUsd: float | None = None
+    maxSupplyShare: float | None = None
+    heroFilm: CompetitionHeroFilm | None = None
 
 
 class CompetitionEntryHighlightsParams(BaseModel):
@@ -2217,6 +2238,11 @@ class CompetitionEntryPositionsParams(BaseModel):
     """
 
 
+class CompetitionHeroFilm(BaseModel):
+    videoUrl: str
+    posterUrl: str
+
+
 class CompetitionHighlightsParams(BaseModel):
     competition_id: Annotated[
         str,
@@ -2274,7 +2300,7 @@ class CompetitionWinner(BaseModel):
     xUsername: str | None = None
     isVerified: bool
     verifiedBadgeVisible: bool
-    prize: str
+    prize: str | None
     resolvedAvatarDecoration: str | None = None
 
 
@@ -3313,7 +3339,7 @@ class GetGroupPnlLeaderboardResponseEntry(BaseModel):
 class GetHolderRewardsResponse(BaseModel):
     generatedAt: str
     coins: list[GetHolderRewardsResponseCoin]
-    next: None
+    next: str | None
     quotes: dict[str, QuoteEntry]
     totals: Total
     matchingCount: int
@@ -6275,7 +6301,7 @@ class PredictionEventSummary(BaseModel):
     title: str
     volume24hUsd: str
     outcomeCount: int
-    leader: PredictionLeader
+    leader: PredictionLeader | None
     topics: list[PredictionEventTopic] | None = None
     comboEnabled: bool
     recurrence: str | None = None
@@ -6347,6 +6373,8 @@ class PredictionMarket(BaseModel):
     game: PredictionGame | None = None
     reference: PredictionReference | None = None
     image: str | None = None
+    createdAt: str | None = None
+    volumeTotalUsd: str | None = None
 
 
 class PredictionOutcome(BaseModel):
@@ -7690,33 +7718,37 @@ class SimilarCoinResult(BaseModel):
     name: str
     symbol: str
     image_uri: str
-    metadata_uri: str
+    metadata_uri: str | None = None
     twitter: str | None = None
     telegram: str | None = None
-    bonding_curve: str
-    associated_bonding_curve: str
-    creator: str
+    bonding_curve: str | None = None
+    associated_bonding_curve: str | None = None
+    creator: str | None = None
+    creator_signed_launch: bool | None = None
     created_timestamp: int
     complete: bool
     virtual_sol_reserves: int | None = None
     virtual_token_reserves: int | None = None
-    total_supply: int | str
+    total_supply: int | str | None = None
     website: str | None = None
     show_name: bool
     last_trade_timestamp: int | None = None
     market_cap: float | None = None
     nsfw: bool
     is_banned: bool
+    moderation_version: int | None = None
     real_sol_reserves: int | None = None
     real_token_reserves: int | None = None
     updated_at: int | None = None
-    livestream_ban_expiry: int
+    livestream_ban_expiry: int | None = None
     reply_count: int | None = None
     is_currently_live: bool
     ath_market_cap: float | None = None
     ath_market_cap_timestamp: int | None = None
+    ath_market_cap_native: float | None = None
+    ath_market_cap_native_timestamp: int | None = None
     hide_banner: bool
-    program: str
+    program: str | None = None
     platform: str | None = None
     token_program: str | None = None
     mayhem_state: str | None = None
@@ -7732,7 +7764,7 @@ class SimilarCoinResult(BaseModel):
     virtual_quote_reserves: int | None = None
     real_quote_reserves: int | None = None
     market_cap_quote: float | None = None
-    boost_mode: str
+    boost_mode: str | None = None
     verified: bool
     quote_token_program: str | None = None
     is_holder_reward: bool | None = None

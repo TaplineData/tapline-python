@@ -1,19 +1,13 @@
 {
-  "source": "spec/openapi.json, dumped offline from scraping-api c2ab0122",
-  "captured_at": "2026-10-28T00:02:55+00:00",
+  "source": "spec/openapi.json, dumped offline from scraping-api fe760d8d",
+  "captured_at": "2026-12-24T04:41:30+00:00",
   "paths": {
     "/v1/youtube/demo/search": {
       "credits": null,
-      "response_model": "SearchResponse",
+      "response_model": "YoutubeSearchResponseDemo",
       "query_params": {
         "query": null,
-        "country": null,
-        "sort": "relevance",
-        "upload_date": null,
-        "search_type": null,
-        "duration": null,
-        "features": null,
-        "cursor": ""
+        "sort": "relevance"
       },
       "required": [
         "query"
@@ -38,17 +32,13 @@
         ],
         "500": [
           "internal_error"
-        ],
-        "400": [
-          "invalid_cursor"
         ]
       }
     },
     "/v1/youtube/demo/channels/{channel_id}/videos": {
       "credits": null,
-      "response_model": "ChannelVideosResponse",
+      "response_model": "ChannelVideosResponseDemo",
       "query_params": {
-        "limit": 30,
         "content_type": "videos"
       },
       "required": [],
@@ -105,10 +95,8 @@
     },
     "/v1/youtube/demo/playlist/{playlist_id}": {
       "credits": null,
-      "response_model": "PlaylistResponse",
-      "query_params": {
-        "limit": 50
-      },
+      "response_model": "PlaylistResponseDemo",
+      "query_params": {},
       "required": [],
       "errors": {
         "503": [
@@ -136,10 +124,7 @@
     "/v1/youtube/demo/videos/{video_id}/metadata": {
       "credits": null,
       "response_model": "VideoMetadataResponse",
-      "query_params": {
-        "fields": null,
-        "country": null
-      },
+      "query_params": {},
       "required": [],
       "errors": {
         "503": [
@@ -198,11 +183,7 @@
       "credits": null,
       "response_model": "SubtitleResponse",
       "query_params": {
-        "language": "en",
-        "subtitle_format": "srt",
-        "source": "any",
-        "country": null,
-        "fallback_languages": null
+        "language": "en"
       },
       "required": [],
       "errors": {
@@ -230,10 +211,9 @@
     },
     "/v1/youtube/demo/videos/{video_id}/comments": {
       "credits": null,
-      "response_model": "CommentsResponse",
+      "response_model": "CommentsResponseDemo",
       "query_params": {
-        "sort": "top",
-        "limit": 20
+        "sort": "top"
       },
       "required": [],
       "errors": {
@@ -317,7 +297,7 @@
     },
     "/v1/youtube/search": {
       "credits": 3,
-      "response_model": "SearchResponse",
+      "response_model": "YoutubeSearchResponse",
       "query_params": {
         "query": null,
         "country": null,
@@ -369,6 +349,8 @@
       "response_model": "ChannelVideosResponse",
       "query_params": {
         "content_type": "videos",
+        "sort": "newest",
+        "shorts_length_and_likes": false,
         "cursor": ""
       },
       "required": [],
@@ -444,7 +426,7 @@
       "credits": 2,
       "response_model": "PlaylistResponse",
       "query_params": {
-        "limit": 50
+        "cursor": ""
       },
       "required": [],
       "errors": {
@@ -474,6 +456,9 @@
         ],
         "500": [
           "internal_error"
+        ],
+        "400": [
+          "invalid_cursor"
         ]
       }
     },
@@ -557,10 +542,10 @@
       "response_model": "SubtitleResponse",
       "query_params": {
         "language": "en",
+        "fallback_languages": null,
         "subtitle_format": "srt",
         "source": "any",
-        "country": null,
-        "fallback_languages": null
+        "country": null
       },
       "required": [],
       "errors": {

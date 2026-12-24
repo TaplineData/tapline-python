@@ -265,7 +265,7 @@ class Birdeye(AsyncAPIResource):
         stage: BirdeyeListingStageParam = "new",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeNewListings:
-        """Up to 30 launchpad tokens at one stage: `new` (newest first), `final_curve` (closest to graduating first, by `progress`), `migrated` (most recently graduated first). Costs 1 credit.
+        """Birdeye new token listings from launchpads: new, about-to-graduate and just-migrated tokens with market cap, bonding curve progress, volume, creator and sniper and insider share. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -286,7 +286,7 @@ class Birdeye(AsyncAPIResource):
         sort_by: BirdeyeMarketSortParam = "volume_24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTokenMarkets:
-        """Every pool trading the token (up to 300): pool address, pair name (such as `JUP-SOL`), venue, liquidity and 24h volume. Pools without liquidity data sort first in ascending order. Costs 1 credit.
+        """Birdeye token markets by chain and token address: up to 300 pools trading the token, with pool address, pair name, DEX, liquidity and 24h volume. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -313,7 +313,7 @@ class Birdeye(AsyncAPIResource):
         to: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeOhlcv:
-        """Returns USD price and volume candles in oldest-first order. Periods with no trades are omitted, and unknown tokens return empty results. Costs 1 credit.
+        """Birdeye token OHLCV by chain and token address: USD price and volume candles (open, high, low, close) at 1s to 1mo intervals, up to 1000 bars. Periods with no trades are omitted; an unknown token returns no candles. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -338,7 +338,7 @@ class Birdeye(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTokenOverview:
-        """Returns a token market overview with price, market cap, liquidity, supply, holders, social links, trading activity, and changes across available time windows. Costs 1 credit.
+        """Birdeye token overview by chain and token address: price, market cap, liquidity, volume, holders, supply, buy and sell counts, price change from 1m to 30d and social links. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -358,7 +358,7 @@ class Birdeye(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTokenSecurity:
-        """Returns token security checks grouped by severity, with values, levels, and messages. Costs 1 credit.
+        """Birdeye token security check by chain and token address: safety checks grouped by severity, each with value, risk level and message. Screen a token for rug pull risk. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -382,7 +382,7 @@ class Birdeye(AsyncAPIResource):
         sort_by: BirdeyeTraderSortParam = "total_pnl",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTopTradersPage:
-        """Wallets that traded the token ranked by PnL on it: realized and unrealized PnL, volumes, average buy and sell prices, current balance, and wallet tags. Empty values may be omitted. Costs 2 credits.
+        """Birdeye top traders of a token by chain and address: wallets ranked by PnL, with realized and unrealized PnL, buy and sell volume, average prices, balance and wallet tags. Empty values may be omitted. Costs 2 credits.
 
         Args:
             chain: Chain of the wallet PnL data. birdeye computes PnL on these
@@ -419,7 +419,7 @@ class Birdeye(AsyncAPIResource):
         side: BirdeyeTradeSideParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTokenTradesPage:
-        """Returns a token's trades and liquidity events across pools, newest first, with USD volume, price, wallet, venue, and wallet tags. Dedupe paged results by `id`. Costs 1 credit.
+        """Birdeye token trades by chain and token address: swaps and liquidity events across pools, newest first, with USD volume, price, wallet, DEX and wallet tags. Pages can repeat a trade; dedupe by id. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -454,7 +454,7 @@ class Birdeye(AsyncAPIResource):
         sort_by: BirdeyeLeaderboardSortParam = "total_pnl",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeLeaderboardPage:
-        """Returns a trader leaderboard for a period with realized, unrealized, and total PnL, volume, trade counts, and wallet tags. Empty values may be omitted. Costs 2 credits.
+        """Birdeye top trader leaderboard on a chain for a period: wallets with realized, unrealized and total PnL, win rate, volume, trade count and wallet tags. Empty values may be omitted. Costs 2 credits.
 
         Args:
             chain: Chain of the wallet PnL data. birdeye computes PnL on these
@@ -486,7 +486,7 @@ class Birdeye(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTrendingTokens:
-        """Returns 20 trending tokens on a chain, or across chains with `all`, with price, liquidity, volume and token metadata. `all` can include chains this API does not serve on other routes; check each item's `network`. Costs 1 credit.
+        """Birdeye trending tokens on a chain or on all chains: 20 tokens with price, liquidity, 24h volume, price change, market cap and trending score. All-chain results can include chains other routes do not serve. Costs 1 credit.
 
         Args:
             chain: Chain to rank tokens on, or `all` for birdeye's multichain
@@ -506,7 +506,7 @@ class Birdeye(AsyncAPIResource):
         period: BirdeyePnlPeriodParam = "30d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeWalletPnlSummary:
-        """Returns a wallet's realized, unrealized, and total PnL over `period`, plus volume, trade counts, average trade size, return distribution, and available win-rate data. Costs 2 credits.
+        """Birdeye wallet PnL summary by chain and wallet address: realized, unrealized and total PnL, win rate, volume, trade counts and return distribution. For per-token PnL use Birdeye wallet token PnL. Costs 2 credits.
 
         Args:
             chain: Chain of the wallet PnL data. birdeye computes PnL on these
@@ -534,7 +534,7 @@ class Birdeye(AsyncAPIResource):
         sort_by: BirdeyeWalletTokenSortParam = "last_trade",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeWalletTokensPage:
-        """Per-token PnL for every token a wallet traded: trade counts, volumes, realized and unrealized PnL, average prices, and holding. Empty values may be omitted. Costs 2 credits.
+        """Birdeye per-token PnL of a wallet by chain and address: every token traded, with trade counts, volume, realized and unrealized PnL, average buy and sell price and holding. Empty values may be omitted. Costs 2 credits.
 
         Args:
             chain: Chain of the wallet PnL data. birdeye computes PnL on these
@@ -571,7 +571,7 @@ class Birdeye(AsyncAPIResource):
         token: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeWalletTransactionsPage:
-        """Returns a wallet's swaps, newest first, with amounts, prices, and USD values. Multi-token swaps may appear more than once. Costs 2 credits.
+        """Birdeye wallet swap history by chain and wallet address: each swap with tokens in and out, amounts, prices and USD value, newest first. A multi-token swap may appear more than once. Costs 2 credits.
 
         Args:
             chain: Chain of the wallet PnL data. birdeye computes PnL on these
@@ -602,7 +602,7 @@ class Birdeye(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeFirstBuyers:
-        """A Solana token's first buyers and what each did since: bought more, sold part, sold all or held, with amounts and PnL, plus a summary of the cohort. An unknown token answers an empty `buyers` list. Costs 2 credits.
+        """Birdeye first buyers of a Solana token: each early wallet's first and total buy, initial and current holding and status (bought more, sold part, sold all), plus a summary. An unknown token returns an empty list. Costs 2 credits.
 
         Args:
             address: Solana token mint, base58.
@@ -619,7 +619,7 @@ class Birdeye(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTokenHolders:
-        """A Solana token's top 100 holders with balance, USD value, the holder's net worth, SOL balance, first transaction time, funding source and wallet tags. An unknown token answers an empty `items` list. Costs 2 credits.
+        """Birdeye top 100 holders of a Solana token: balance, USD value, net worth, SOL balance, PnL, funding source and wallet tags per holder. An unknown token returns an empty list. Costs 2 credits.
 
         Args:
             address: Solana token mint, base58.
@@ -638,7 +638,7 @@ class Birdeye(AsyncAPIResource):
         interval: BirdeyeNetWorthIntervalParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeNetWorthHistory:
-        """Returns a Solana wallet's net worth over time, newest first. Unknown wallets return no history. Costs 2 credits.
+        """Birdeye Solana wallet net worth history: net worth and its change and percent change at each timestamp, newest first. An unknown wallet returns no history. Costs 2 credits.
 
         Args:
             wallet: Solana wallet address, base58.
@@ -661,7 +661,7 @@ class Birdeye(AsyncAPIResource):
         limit: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeWalletPortfolioPage:
-        """A Solana wallet's current token holdings by USD value, largest first, with the wallet's total value. An empty wallet answers an empty `items` list. Costs 2 credits.
+        """Birdeye Solana wallet portfolio: current token holdings with balance, price and USD value, largest first, plus the wallet's total value. An empty wallet returns an empty list. Costs 2 credits.
 
         Args:
             wallet: Solana wallet address, base58.
@@ -700,7 +700,7 @@ class SyncBirdeye(SyncAPIResource):
         stage: BirdeyeListingStageParam = "new",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeNewListings:
-        """Up to 30 launchpad tokens at one stage: `new` (newest first), `final_curve` (closest to graduating first, by `progress`), `migrated` (most recently graduated first). Costs 1 credit.
+        """Birdeye new token listings from launchpads: new, about-to-graduate and just-migrated tokens with market cap, bonding curve progress, volume, creator and sniper and insider share. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -721,7 +721,7 @@ class SyncBirdeye(SyncAPIResource):
         sort_by: BirdeyeMarketSortParam = "volume_24h",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTokenMarkets:
-        """Every pool trading the token (up to 300): pool address, pair name (such as `JUP-SOL`), venue, liquidity and 24h volume. Pools without liquidity data sort first in ascending order. Costs 1 credit.
+        """Birdeye token markets by chain and token address: up to 300 pools trading the token, with pool address, pair name, DEX, liquidity and 24h volume. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -748,7 +748,7 @@ class SyncBirdeye(SyncAPIResource):
         to: int | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeOhlcv:
-        """Returns USD price and volume candles in oldest-first order. Periods with no trades are omitted, and unknown tokens return empty results. Costs 1 credit.
+        """Birdeye token OHLCV by chain and token address: USD price and volume candles (open, high, low, close) at 1s to 1mo intervals, up to 1000 bars. Periods with no trades are omitted; an unknown token returns no candles. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -773,7 +773,7 @@ class SyncBirdeye(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTokenOverview:
-        """Returns a token market overview with price, market cap, liquidity, supply, holders, social links, trading activity, and changes across available time windows. Costs 1 credit.
+        """Birdeye token overview by chain and token address: price, market cap, liquidity, volume, holders, supply, buy and sell counts, price change from 1m to 30d and social links. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -793,7 +793,7 @@ class SyncBirdeye(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTokenSecurity:
-        """Returns token security checks grouped by severity, with values, levels, and messages. Costs 1 credit.
+        """Birdeye token security check by chain and token address: safety checks grouped by severity, each with value, risk level and message. Screen a token for rug pull risk. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -817,7 +817,7 @@ class SyncBirdeye(SyncAPIResource):
         sort_by: BirdeyeTraderSortParam = "total_pnl",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTopTradersPage:
-        """Wallets that traded the token ranked by PnL on it: realized and unrealized PnL, volumes, average buy and sell prices, current balance, and wallet tags. Empty values may be omitted. Costs 2 credits.
+        """Birdeye top traders of a token by chain and address: wallets ranked by PnL, with realized and unrealized PnL, buy and sell volume, average prices, balance and wallet tags. Empty values may be omitted. Costs 2 credits.
 
         Args:
             chain: Chain of the wallet PnL data. birdeye computes PnL on these
@@ -854,7 +854,7 @@ class SyncBirdeye(SyncAPIResource):
         side: BirdeyeTradeSideParam = "all",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTokenTradesPage:
-        """Returns a token's trades and liquidity events across pools, newest first, with USD volume, price, wallet, venue, and wallet tags. Dedupe paged results by `id`. Costs 1 credit.
+        """Birdeye token trades by chain and token address: swaps and liquidity events across pools, newest first, with USD volume, price, wallet, DEX and wallet tags. Pages can repeat a trade; dedupe by id. Costs 1 credit.
 
         Args:
             chain: Chain the token lives on, as birdeye names it.
@@ -889,7 +889,7 @@ class SyncBirdeye(SyncAPIResource):
         sort_by: BirdeyeLeaderboardSortParam = "total_pnl",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeLeaderboardPage:
-        """Returns a trader leaderboard for a period with realized, unrealized, and total PnL, volume, trade counts, and wallet tags. Empty values may be omitted. Costs 2 credits.
+        """Birdeye top trader leaderboard on a chain for a period: wallets with realized, unrealized and total PnL, win rate, volume, trade count and wallet tags. Empty values may be omitted. Costs 2 credits.
 
         Args:
             chain: Chain of the wallet PnL data. birdeye computes PnL on these
@@ -921,7 +921,7 @@ class SyncBirdeye(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTrendingTokens:
-        """Returns 20 trending tokens on a chain, or across chains with `all`, with price, liquidity, volume and token metadata. `all` can include chains this API does not serve on other routes; check each item's `network`. Costs 1 credit.
+        """Birdeye trending tokens on a chain or on all chains: 20 tokens with price, liquidity, 24h volume, price change, market cap and trending score. All-chain results can include chains other routes do not serve. Costs 1 credit.
 
         Args:
             chain: Chain to rank tokens on, or `all` for birdeye's multichain
@@ -941,7 +941,7 @@ class SyncBirdeye(SyncAPIResource):
         period: BirdeyePnlPeriodParam = "30d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeWalletPnlSummary:
-        """Returns a wallet's realized, unrealized, and total PnL over `period`, plus volume, trade counts, average trade size, return distribution, and available win-rate data. Costs 2 credits.
+        """Birdeye wallet PnL summary by chain and wallet address: realized, unrealized and total PnL, win rate, volume, trade counts and return distribution. For per-token PnL use Birdeye wallet token PnL. Costs 2 credits.
 
         Args:
             chain: Chain of the wallet PnL data. birdeye computes PnL on these
@@ -967,7 +967,7 @@ class SyncBirdeye(SyncAPIResource):
         sort_by: BirdeyeWalletTokenSortParam = "last_trade",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeWalletTokensPage:
-        """Per-token PnL for every token a wallet traded: trade counts, volumes, realized and unrealized PnL, average prices, and holding. Empty values may be omitted. Costs 2 credits.
+        """Birdeye per-token PnL of a wallet by chain and address: every token traded, with trade counts, volume, realized and unrealized PnL, average buy and sell price and holding. Empty values may be omitted. Costs 2 credits.
 
         Args:
             chain: Chain of the wallet PnL data. birdeye computes PnL on these
@@ -1004,7 +1004,7 @@ class SyncBirdeye(SyncAPIResource):
         token: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeWalletTransactionsPage:
-        """Returns a wallet's swaps, newest first, with amounts, prices, and USD values. Multi-token swaps may appear more than once. Costs 2 credits.
+        """Birdeye wallet swap history by chain and wallet address: each swap with tokens in and out, amounts, prices and USD value, newest first. A multi-token swap may appear more than once. Costs 2 credits.
 
         Args:
             chain: Chain of the wallet PnL data. birdeye computes PnL on these
@@ -1035,7 +1035,7 @@ class SyncBirdeye(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeFirstBuyers:
-        """A Solana token's first buyers and what each did since: bought more, sold part, sold all or held, with amounts and PnL, plus a summary of the cohort. An unknown token answers an empty `buyers` list. Costs 2 credits.
+        """Birdeye first buyers of a Solana token: each early wallet's first and total buy, initial and current holding and status (bought more, sold part, sold all), plus a summary. An unknown token returns an empty list. Costs 2 credits.
 
         Args:
             address: Solana token mint, base58.
@@ -1052,7 +1052,7 @@ class SyncBirdeye(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeTokenHolders:
-        """A Solana token's top 100 holders with balance, USD value, the holder's net worth, SOL balance, first transaction time, funding source and wallet tags. An unknown token answers an empty `items` list. Costs 2 credits.
+        """Birdeye top 100 holders of a Solana token: balance, USD value, net worth, SOL balance, PnL, funding source and wallet tags per holder. An unknown token returns an empty list. Costs 2 credits.
 
         Args:
             address: Solana token mint, base58.
@@ -1071,7 +1071,7 @@ class SyncBirdeye(SyncAPIResource):
         interval: BirdeyeNetWorthIntervalParam = "1d",
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeNetWorthHistory:
-        """Returns a Solana wallet's net worth over time, newest first. Unknown wallets return no history. Costs 2 credits.
+        """Birdeye Solana wallet net worth history: net worth and its change and percent change at each timestamp, newest first. An unknown wallet returns no history. Costs 2 credits.
 
         Args:
             wallet: Solana wallet address, base58.
@@ -1094,7 +1094,7 @@ class SyncBirdeye(SyncAPIResource):
         limit: int = 50,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> BirdeyeWalletPortfolioPage:
-        """A Solana wallet's current token holdings by USD value, largest first, with the wallet's total value. An empty wallet answers an empty `items` list. Costs 2 credits.
+        """Birdeye Solana wallet portfolio: current token holdings with balance, price and USD value, largest first, plus the wallet's total value. An empty wallet returns an empty list. Costs 2 credits.
 
         Args:
             wallet: Solana wallet address, base58.

@@ -13,6 +13,19 @@ from pydantic import Field
 from tapline._models import PREFER_ENUM, BaseModel
 
 
+class CityEventTime(str, Enum):
+    """
+    The time windows Facebook's city events page filters by, counted in the city's own time zone.
+    """
+
+    TODAY = "today"
+    TOMORROW = "tomorrow"
+    THIS_WEEK = "this_week"
+    THIS_WEEKEND = "this_weekend"
+    NEXT_WEEK = "next_week"
+    NEXT_WEEKEND = "next_weekend"
+
+
 class CommentSort(str, Enum):
     RELEVANT = "relevant"
     NEWEST = "newest"
@@ -116,6 +129,10 @@ class FacebookAttachment(BaseModel):
     """
     The outside site a link card points to.
     """
+    item_count: int | None
+    """
+    How many photos and videos the album holds; `items` shows only the first few.
+    """
     target: FacebookAttachmentTarget
     items: list[FacebookPhoto | FacebookVideo | FacebookOtherMedia]
     """
@@ -197,6 +214,10 @@ class FacebookComment(BaseModel):
     attachments: list[FacebookAttachment]
     engagement: FacebookCommentEngagement
     replies_cursor: str | None
+    expansion_token: str | None
+    """
+    Facebook's token for expanding this comment's replies.
+    """
     depth: int | None
     legacy_token: str | None
 
@@ -407,6 +428,10 @@ class FacebookEventMetrics(BaseModel):
 class FacebookEventSearchPage(BaseModel):
     events: list[FacebookEventCard]
     filters: list[FacebookSearchFilter]
+    is_query_withheld: bool
+    """
+    Whether Facebook withholds this query's events from logged-out viewers, as it does for alcohol and drug words; the empty list then does not mean no event matches.
+    """
     pagination: FacebookCursorPagination
 
 
@@ -811,6 +836,7 @@ class FacebookPageSummary(BaseModel):
     description: str | None
     open_graph_type: str | None
     locale: str | None
+    bio: str | None
 
 
 class FacebookPageTab(BaseModel):
@@ -1340,6 +1366,10 @@ class ListCityEventsParams(BaseModel):
     """
     A city page id: `locations[].city_id` from `/marketplace/locations`.
     """
+    time: CityEventTime | None = None
+    """
+    Only events in this time window, in the city's own time zone. Leave out for every upcoming event.
+    """
     cursor: str | None = ""
     """
     `pagination.next_cursor` from the previous page; empty for the first page.
@@ -1568,6 +1598,10 @@ class SearchVideosParams(BaseModel):
     """
 
 
+CityEventTimeParam: TypeAlias = (
+    CityEventTime
+    | Literal["today", "tomorrow", "this_week", "this_weekend", "next_week", "next_weekend"]
+)
 CommentSortParam: TypeAlias = CommentSort | Literal["relevant", "newest", "all"]
 EventDateRangeParam: TypeAlias = (
     EventDateRange

@@ -165,7 +165,7 @@ class GoogleNews(AsyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsEditions:
-        """List the Google News editions: each country and language pair it publishes. Costs 1 credit.
+        """Google News editions: every country and language edition Google News publishes, with its ceid, name, language and country. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -183,7 +183,7 @@ class GoogleNews(AsyncAPIResource):
         limit: int = 100,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsHeadlinesPage:
-        """Get the Google News home page's top stories for an edition. Costs 6 credits.
+        """Google News top headlines: the home page's top stories for one country edition, with title, source, publish time and URL, plus home sections and topics. Costs 6 credits.
 
         Args:
             gl: Two-letter country code, any case; it picks the Google News edition,
@@ -207,7 +207,7 @@ class GoogleNews(AsyncAPIResource):
         hl: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsLocalTopic:
-        """Find the local news topic of a city, region or country, for `/topic`. Costs 1 credit.
+        """Google News local news: find the local news topic of a city, region or country, with its topic token and name, for the Google News topic feed. Costs 1 credit.
 
         Args:
             place: City, region or country name.
@@ -233,7 +233,7 @@ class GoogleNews(AsyncAPIResource):
         section_token: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsPublicationPage:
-        """Get a publisher's latest articles on Google News, or one section's. A publisher Google leaves out of the requested edition is read in `US:en`; `edition` shows which. Costs 6 credits.
+        """Google News publisher feed: a publisher's latest articles, or one section's, with title, snippet, authors, publish time and URL. A publisher missing from the requested edition is read in `US:en`; `edition` shows which. Costs 6 credits.
 
         Args:
             publication_token: Publication token: an article's
@@ -269,7 +269,7 @@ class GoogleNews(AsyncAPIResource):
         hl: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsPublicationSections:
-        """Get a publisher's name, icon and section tokens on Google News. Costs 6 credits.
+        """Google News publisher sections: a publisher's name, domain, icon and section tokens, for the Google News publisher articles feed. Costs 6 credits.
 
         Args:
             publication_token: Publication token: an article's
@@ -301,7 +301,7 @@ class GoogleNews(AsyncAPIResource):
         timeframe: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsSearchPage:
-        """Search Google News articles by text, in any country and language edition. Costs 2 credits.
+        """Google News search: news articles for a keyword in any country and language edition, with title, snippet, source, authors, publish time and URL. Costs 2 credits.
 
         Args:
             query: Search text; `-word`, `OR`, `site:`, `"exact phrase"`, `when:`,
@@ -348,7 +348,7 @@ class GoogleNews(AsyncAPIResource):
         section_token: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsStoryPage:
-        """Get a story's full coverage: its articles from every publisher and the social posts quoted beside them. Costs 6 credits.
+        """Google News full coverage of one story: its articles from every publisher and the social posts quoted beside them, with title, source, publish time and URL. Costs 6 credits.
 
         Args:
             story_token: Story token: an article's `story.story_token` or a URL
@@ -383,7 +383,7 @@ class GoogleNews(AsyncAPIResource):
         topic_token: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsTopicPage:
-        """Get a topic's or a topic section's latest articles, by topic token or Knowledge Graph id. Costs 7 credits.
+        """Google News topic feed: the latest articles of a topic such as Business or Technology, or of one of its sections, with title, source, publish time and URL, plus market quotes. Costs 7 credits.
 
         Args:
             gl: Two-letter country code, any case; it picks the Google News edition,
@@ -433,7 +433,7 @@ class SyncGoogleNews(SyncAPIResource):
         *,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsEditions:
-        """List the Google News editions: each country and language pair it publishes. Costs 1 credit.
+        """Google News editions: every country and language edition Google News publishes, with its ceid, name, language and country. Costs 1 credit.
 
         Args:
             timeout: Overrides the client's timeout for this request.
@@ -451,7 +451,7 @@ class SyncGoogleNews(SyncAPIResource):
         limit: int = 100,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsHeadlinesPage:
-        """Get the Google News home page's top stories for an edition. Costs 6 credits.
+        """Google News top headlines: the home page's top stories for one country edition, with title, source, publish time and URL, plus home sections and topics. Costs 6 credits.
 
         Args:
             gl: Two-letter country code, any case; it picks the Google News edition,
@@ -475,7 +475,7 @@ class SyncGoogleNews(SyncAPIResource):
         hl: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsLocalTopic:
-        """Find the local news topic of a city, region or country, for `/topic`. Costs 1 credit.
+        """Google News local news: find the local news topic of a city, region or country, with its topic token and name, for the Google News topic feed. Costs 1 credit.
 
         Args:
             place: City, region or country name.
@@ -501,7 +501,7 @@ class SyncGoogleNews(SyncAPIResource):
         section_token: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsPublicationPage:
-        """Get a publisher's latest articles on Google News, or one section's. A publisher Google leaves out of the requested edition is read in `US:en`; `edition` shows which. Costs 6 credits.
+        """Google News publisher feed: a publisher's latest articles, or one section's, with title, snippet, authors, publish time and URL. A publisher missing from the requested edition is read in `US:en`; `edition` shows which. Costs 6 credits.
 
         Args:
             publication_token: Publication token: an article's
@@ -537,7 +537,7 @@ class SyncGoogleNews(SyncAPIResource):
         hl: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsPublicationSections:
-        """Get a publisher's name, icon and section tokens on Google News. Costs 6 credits.
+        """Google News publisher sections: a publisher's name, domain, icon and section tokens, for the Google News publisher articles feed. Costs 6 credits.
 
         Args:
             publication_token: Publication token: an article's
@@ -569,7 +569,7 @@ class SyncGoogleNews(SyncAPIResource):
         timeframe: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsSearchPage:
-        """Search Google News articles by text, in any country and language edition. Costs 2 credits.
+        """Google News search: news articles for a keyword in any country and language edition, with title, snippet, source, authors, publish time and URL. Costs 2 credits.
 
         Args:
             query: Search text; `-word`, `OR`, `site:`, `"exact phrase"`, `when:`,
@@ -616,7 +616,7 @@ class SyncGoogleNews(SyncAPIResource):
         section_token: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsStoryPage:
-        """Get a story's full coverage: its articles from every publisher and the social posts quoted beside them. Costs 6 credits.
+        """Google News full coverage of one story: its articles from every publisher and the social posts quoted beside them, with title, source, publish time and URL. Costs 6 credits.
 
         Args:
             story_token: Story token: an article's `story.story_token` or a URL
@@ -651,7 +651,7 @@ class SyncGoogleNews(SyncAPIResource):
         topic_token: str | None = None,
         timeout: float | Timeout | NotGiven | None = not_given,
     ) -> GoogleNewsTopicPage:
-        """Get a topic's or a topic section's latest articles, by topic token or Knowledge Graph id. Costs 7 credits.
+        """Google News topic feed: the latest articles of a topic such as Business or Technology, or of one of its sections, with title, source, publish time and URL, plus market quotes. Costs 7 credits.
 
         Args:
             gl: Two-letter country code, any case; it picks the Google News edition,
