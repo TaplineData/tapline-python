@@ -1,6 +1,6 @@
 # tapline
 
-Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Zillow v2, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, DuckDuckGo, Gemini, and ChatGPT in Python.
+Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Zillow v2, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, Google News, DuckDuckGo, Gemini, and ChatGPT in Python.
 
 [![PyPI](https://img.shields.io/pypi/v/tapline)](https://pypi.org/project/tapline/)
 [![Python](https://img.shields.io/pypi/pyversions/tapline)](https://pypi.org/project/tapline/)
@@ -35,6 +35,7 @@ Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, Go
 | Facebook Marketplace | Find Marketplace locations, search and browse listings around a point, read a listing with its seller, photos and videos, and map rentals | [Facebook Marketplace guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook_marketplace/README.md) |
 | Facebook | Turn facebook.com URLs into ids, read pages and profiles, posts, photos, videos, reels and comments, search videos and events, and read public groups | [Facebook guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook/README.md) |
 | Google Maps | Search places, read a place with its reviews, photos, owner posts and popular times, get directions and search suggestions, find the address at a point, and read contributors, shared lists, Street View panoramas, area traffic and weather | [Google Maps guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/google_maps/README.md) |
+| Google News | Search news articles, and read the headlines, topics, full-coverage stories and publisher feeds of any of 90 editions | [Google News guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/google_news/README.md) |
 | DuckDuckGo | Search the web, images, videos, news, shopping and places, get instant and AI answers, search Hacker News, and look up weather, currency and crypto rates, stocks and translations | [DuckDuckGo guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/duckduckgo/README.md) |
 | ChatGPT | Ask ChatGPT a question from one of 34 countries and get its answer in markdown with the sources it cites | [ChatGPT guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/chatgpt/README.md) |
 | Gemini | Ask Gemini a question from one of 34 countries and get its answer in markdown with the sources it cites | [Gemini guide](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/gemini/README.md) |
@@ -246,6 +247,7 @@ Use the [Tapline API reference](https://tapline.sh/docs?utm_source=python_client
 - [Facebook Marketplace](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook_marketplace/README.md)
 - [Facebook](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/facebook/README.md)
 - [Google Maps](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/google_maps/README.md)
+- [Google News](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/google_news/README.md)
 - [DuckDuckGo](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/duckduckgo/README.md)
 - [Gemini](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/gemini/README.md)
 - [ChatGPT](https://github.com/TaplineData/tapline-python/blob/main/src/tapline/chatgpt/README.md)
