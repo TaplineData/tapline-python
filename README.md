@@ -1,6 +1,6 @@
 # tapline
 
-Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Zillow v2, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, Google News, Google Trends, DuckDuckGo, Gemini, and ChatGPT in Python., ChatGPT, and Pexels in Python., and Unsplash in Python.
+Use `tapline` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Zillow v2, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, Google News, Google Trends, DuckDuckGo, Gemini, ChatGPT, Pexels, and Unsplash in Python.
 
 [![PyPI](https://img.shields.io/pypi/v/tapline)](https://pypi.org/project/tapline/)
 [![Python](https://img.shields.io/pypi/pyversions/tapline)](https://pypi.org/project/tapline/)

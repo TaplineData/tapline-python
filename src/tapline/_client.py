@@ -4,18 +4,13 @@
 Async is the unprefixed name because that is how the API is expected to be
 called: every endpoint fetches from its upstream site live, so a caller almost
 always wants several in flight at once. Each client carries ``account``, for
-the key's credit balance, and one namespace per service (``airbnb``,
-``bing``, ``birdeye``, ``brave_search``, ``chatgpt``, ``duckduckgo``, ``expedia``, ``facebook``,
-``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gemini``, ``gmgn``,
-``google_maps``, ``google_news``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``,
-``google_maps``, ``google_trends``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``,
-``linkedin``, ``pinterest``, ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``,
-``twitter``, ``youtube``, ``zillow``, ``zillow_v2``),
-``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pexels``,
-``pinterest``, ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``youtube``,
-``google_maps``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pinterest``,
-``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``unsplash``, ``youtube``,
-``zillow``, ``zillow_v2``),
+the key's credit balance, and one namespace per service (``airbnb``, ``bing``,
+``birdeye``, ``brave_search``, ``chatgpt``, ``duckduckgo``, ``expedia``, ``facebook``,
+``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gemini``,
+``gmgn``, ``google_maps``, ``google_news``, ``google_trends``, ``goplus``,
+``imovelweb``, ``indeed``, ``instagram``, ``linkedin``, ``pexels``, ``pinterest``,
+``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``, ``twitter``, ``unsplash``,
+``youtube``, ``zillow``, ``zillow_v2``),
 all sharing its API key, connection pool and retry policy.
 """
 
@@ -171,6 +166,7 @@ class TaplineClient(AsyncAPIClient):
 
     google_news: GoogleNews
     """The Google News endpoints."""
+
     google_trends: GoogleTrends
     """The Google Trends endpoints."""
 
@@ -366,6 +362,7 @@ class SyncTaplineClient(SyncAPIClient):
 
     google_news: SyncGoogleNews
     """The Google News endpoints."""
+
     google_trends: SyncGoogleTrends
     """The Google Trends endpoints."""
 
