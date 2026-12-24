@@ -8,6 +8,7 @@ the key's credit balance, and one namespace per service (``airbnb``,
 ``bing``, ``birdeye``, ``brave_search``, ``chatgpt``, ``duckduckgo``, ``expedia``, ``facebook``,
 ``facebook_ad_library``, ``facebook_marketplace``, ``geckoterminal``, ``gemini``, ``gmgn``,
 ``google_maps``, ``google_news``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``,
+``google_maps``, ``google_trends``, ``goplus``, ``imovelweb``, ``indeed``, ``instagram``,
 ``linkedin``, ``pinterest``, ``pinterest_v2``, ``ponsfamily``, ``pumpfun``, ``tiktok``,
 ``twitter``, ``youtube``, ``zillow``, ``zillow_v2``),
 all sharing its API key, connection pool and retry policy.
@@ -39,6 +40,7 @@ from .resources import (
     Gmgn,
     GoogleMaps,
     GoogleNews,
+    GoogleTrends,
     Goplus,
     Imovelweb,
     Indeed,
@@ -64,6 +66,7 @@ from .resources import (
     SyncGmgn,
     SyncGoogleMaps,
     SyncGoogleNews,
+    SyncGoogleTrends,
     SyncGoplus,
     SyncImovelweb,
     SyncIndeed,
@@ -159,6 +162,8 @@ class TaplineClient(AsyncAPIClient):
 
     google_news: GoogleNews
     """The Google News endpoints."""
+    google_trends: GoogleTrends
+    """The Google Trends endpoints."""
 
     goplus: Goplus
     """The GoPlus Security endpoints."""
@@ -263,6 +268,7 @@ class TaplineClient(AsyncAPIClient):
         self.gmgn = Gmgn(self)
         self.google_maps = GoogleMaps(self)
         self.google_news = GoogleNews(self)
+        self.google_trends = GoogleTrends(self)
         self.goplus = Goplus(self)
         self.imovelweb = Imovelweb(self)
         self.indeed = Indeed(self)
@@ -343,6 +349,8 @@ class SyncTaplineClient(SyncAPIClient):
 
     google_news: SyncGoogleNews
     """The Google News endpoints."""
+    google_trends: SyncGoogleTrends
+    """The Google Trends endpoints."""
 
     goplus: SyncGoplus
     """The GoPlus Security endpoints."""
@@ -447,6 +455,7 @@ class SyncTaplineClient(SyncAPIClient):
         self.gmgn = SyncGmgn(self)
         self.google_maps = SyncGoogleMaps(self)
         self.google_news = SyncGoogleNews(self)
+        self.google_trends = SyncGoogleTrends(self)
         self.goplus = SyncGoplus(self)
         self.imovelweb = SyncImovelweb(self)
         self.indeed = SyncIndeed(self)
