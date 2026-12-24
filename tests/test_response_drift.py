@@ -82,17 +82,6 @@ async def walk_pages_async(
     return pages
 
 
-def is_refused_before_sending(method: Callable[..., Any], arguments: dict[str, Any]) -> bool:
-    """Whether the client rejects the captured arguments itself, so no error body ever arrives."""
-    try:
-        method(**arguments)
-    except ValueError:
-        return True
-    except APIStatusError:
-        return False
-    return False
-
-
 def is_paginated(method: Callable[..., Any], response: object) -> bool:
     return "cursor" in inspect.signature(method).parameters and hasattr(response, "pagination")
 
@@ -142,8 +131,6 @@ async def test_a_drifted_error_body_raises_the_status_error(service: str, stem: 
             sync_method = find_method(getattr(blocking, service), stem)
             async_method = find_method(getattr(awaitable, service), stem)
             arguments = build_captured_arguments(sync_method, service, stem)
-            if is_refused_before_sending(sync_method, arguments):
-                pytest.skip("the client refuses this request before sending it")
             for mutation, drifted in list_drifted_payloads(body):
                 api.body = drifted
                 with pytest.raises(APIStatusError) as blocking_error:
